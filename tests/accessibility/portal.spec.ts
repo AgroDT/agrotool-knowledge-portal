@@ -239,3 +239,27 @@ test("graph exposes a coherent screen-reader accessibility tree", async ({
   expect(snapshot).toContain('region "Accessible node table"');
   expect(snapshot).toContain('checkbox "Select:');
 });
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("core navigation and the graph table remain usable", async ({
+    page,
+  }) => {
+    await page.goto(`${base}/ru/`);
+    await page.getByRole("link", { name: "Каталог", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${base}/ru/catalog/$`));
+    await expect(page.locator("main h1")).toContainText("Каталоги выпуска");
+
+    await page.getByRole("link", { name: "Графы", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${base}/ru/graphs/$`));
+    await page
+      .locator('a[href*="/graphs/GP_PP_AB_VERIFIED_ALL/"]')
+      .first()
+      .click();
+    await expect(page.locator("#node-table")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Загрузить интерактивный граф" }),
+    ).toBeVisible();
+  });
+});

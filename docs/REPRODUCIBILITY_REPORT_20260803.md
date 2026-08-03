@@ -95,7 +95,7 @@ npx --yes --package node@24.18.0 --package npm@11.18.0 --call `
 - dependency/workflow policy: `PUBLIC_POLICY_OK 512 dependencies, 2 workflows`;
 - unit tests: 5 files, 32 tests passed;
 - статическая сборка и внутренняя проверка ссылок прошли;
-- accessibility/e2e: 21 tests passed.
+- accessibility/e2e: 22 tests passed.
 
 После окончательного восстановления двухкоммитной release-истории этот же
 полный набор выполняется ещё раз из нового клона; release tag разрешён только

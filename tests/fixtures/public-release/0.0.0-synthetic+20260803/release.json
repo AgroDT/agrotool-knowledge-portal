@@ -201,6 +201,13 @@
       "sha256": "bf44d2e57c4c5f191b1f5d2b0a90dd653cce61c293be779c0317e4296d165627"
     },
     {
+      "bytes": 787,
+      "media_type": "application/json",
+      "path": "schemas/current.schema.json",
+      "schema_id": null,
+      "sha256": "632d132a966a45de84e5d859ff0dfb35cf3b2442c1c7a120813134f594c0e9b9"
+    },
+    {
       "bytes": 1989,
       "media_type": "application/json",
       "path": "schemas/evidence_summaries.schema.json",

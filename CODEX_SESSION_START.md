@@ -2,13 +2,14 @@
 
 ## Objective
 
-Implement the AgroTool Knowledge Portal from the approved technical
+Maintain and release the AgroTool Knowledge Portal from the approved technical
 specification. The portal is a separate public product built from a safe,
 versioned export of the private AgroTool publication corpus.
 
-The previous session completed requirements and documentation only. It did not
-bootstrap Astro, install packages, create an exporter, calculate final research
-groups, configure CI or deploy GitHub Pages. Do not report those items as done.
+The initial Astro portal, schemas, validators, private exporter, research graph,
+four-locale UX, static alternatives and fail-closed CI are implemented. Verify
+the live branch, `public/data/current.json`, release manifest, dated
+reproducibility report and remote CI before making current-state claims.
 
 ## Repositories
 
@@ -45,7 +46,7 @@ git log -5 --oneline --decorate
 Test-Path ..\w_AgroTool_knowledge\.git
 git -C ..\w_AgroTool_knowledge status --short --branch
 git -C ..\w_AgroTool_knowledge rev-parse HEAD
-git -C ..\w_AgroTool_knowledge tag --points-at 3fb54395bdfb5b8bd1bfbdb22fcffa43d394c831
+git -C ..\w_AgroTool_knowledge tag --points-at HEAD
 ```
 
 If GitHub CLI is not yet visible through `PATH`, the verified installation in
@@ -73,7 +74,7 @@ Read every file listed in `AGENTS.md` before implementing. The key rules are:
 - Russian is primary; `en`, `es` and `zh-Hans` are supported;
 - original publication titles are not machine-translated in place.
 
-## Verified source baseline
+## Dated source baseline and current release source
 
 The live private checkout inspected during specification preparation was:
 
@@ -90,20 +91,24 @@ The live private checkout inspected during specification preparation was:
 Treat these as a dated baseline. Recompute and record a new baseline if the
 private HEAD changes.
 
-## First implementation objective
+The first stable public package was rebuilt from private commit
+`254a2a3bd7a23720fda793d93bf7501e0c6e027b`, tagged locally as
+`portal-source-v1.0.0-20260803-final`. Confirm the tag and remote state live;
+do not infer publication from this handoff file.
 
-Start with Stage 1 in `docs/IMPLEMENTATION_PLAN.md`:
+## Current release objective
 
-1. verify the clean public worktree and approved specification;
-2. create a feature branch;
-3. pin the current supported Node and package-manager versions;
-4. bootstrap the smallest Astro shell with the four locales;
-5. add schema/test tooling without importing scientific data;
-6. make a bounded commit and report exact checks.
+Before changing or publishing a release:
 
-The safe exporter belongs in the private repository and starts only after the
-public schemas are implemented and reviewed. Never improvise by copying the
-private JSONL files into this repository.
+1. verify both worktrees, branches, remotes and exact commits;
+2. run the private deterministic exporter and independent public validator;
+3. keep portal/infrastructure commits before the immutable payload commit;
+4. create payload commit A, then metadata-only commit B with A in `release.json`;
+5. run clean Windows and Linux checks, accessibility review and audits;
+6. require the stable Git tag to point to B and match `current.json`.
+
+The safe exporter remains in the private repository. Never improvise by copying
+private JSONL files into this repository or weakening a release gate.
 
 ## Definition of a good handoff from the next session
 
@@ -113,5 +118,5 @@ Report:
 - files changed and why;
 - commands run and their results;
 - which acceptance criteria now pass;
-- which stage remains active;
+- the release/tag/Pages state that remains active;
 - any scientific or publication boundary that could not be proven.

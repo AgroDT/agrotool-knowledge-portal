@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph id="GP_PP_A_VERIFIED_2000_2009" edgedefault="undirected">
+    <node id="P000001"/>
+    <node id="P000002"/>
+    <node id="P000003"/>
+    <node id="P000004"/>
+    <node id="P000005"/>
+    <node id="P000006"/>
+    <node id="P000007"/>
+    <node id="P000008"/>
+    <node id="P000016"/>
+    <node id="P000021"/>
+    <node id="P000220"/>
+    <node id="P000740"/>
+    <node id="P000749"/>
+    <edge id="ECOD5A27CD2EE108184" source="P000001" target="P000002"/>
+    <edge id="ECO15C103B3E35336F8" source="P000001" target="P000003"/>
+    <edge id="ECOB8850CB077D5F456" source="P000001" target="P000004"/>
+    <edge id="ECO4D1FDB4E51F3C849" source="P000001" target="P000005"/>
+    <edge id="ECOFBC8A0D692E88139" source="P000001" target="P000006"/>
+    <edge id="ECO6E504BD5DFDE27A0" source="P000001" target="P000007"/>
+    <edge id="ECO4BA7D64AD9CB1E73" source="P000001" target="P000008"/>
+    <edge id="ECOA5713F3488CEE561" source="P000001" target="P000016"/>
+    <edge id="ECO4C48432CD40A0F61" source="P000001" target="P000021"/>
+    <edge id="ECO11EA882801CD8763" source="P000001" target="P000220"/>
+    <edge id="ECOE3FEA0FEB6D31584" source="P000002" target="P000003"/>
+    <edge id="ECOBD93EC25A8D16C58" source="P000002" target="P000004"/>
+    <edge id="ECO7B9C5993FDC0A552" source="P000002" target="P000005"/>
+    <edge id="ECOEC61E78BACDD6442" source="P000002" target="P000006"/>
+    <edge id="ECOF32EF40F31DB876A" source="P000002" target="P000007"/>
+    <edge id="ECO3A462881764DA018" source="P000002" target="P000016"/>
+    <edge id="ECO7CB7056CB4D7B4F8" source="P000003" target="P000004"/>
+    <edge id="ECO5A39BE3CBD963410" source="P000003" target="P000005"/>
+    <edge id="ECO01FFED9A00F55588" source="P000003" target="P000006"/>
+    <edge id="ECOAE225328F6F58192" source="P000003" target="P000007"/>
+    <edge id="ECO159559588924BC21" source="P000003" target="P000016"/>
+    <edge id="ECO502FAA4631AB0A88" source="P000004" target="P000005"/>
+    <edge id="ECOD73B2092081BECA1" source="P000004" target="P000006"/>
+    <edge id="ECO70B64447FB07393D" source="P000005" target="P000006"/>
+    <edge id="ECO5B8579626650162C" source="P000005" target="P000007"/>
+    <edge id="ECODD4F0E74C148F850" source="P000005" target="P000008"/>
+    <edge id="ECO6CBC969915778943" source="P000007" target="P000008"/>
+    <edge id="ECO58629A89E19F2B8B" source="P000007" target="P000016"/>
+    <edge id="ECOB075D5903B67FF9F" source="P000007" target="P000021"/>
+    <edge id="ECO6C2E8E330D6F5E80" source="P000007" target="P000740"/>
+    <edge id="ECOCF6564BE2E8CED21" source="P000007" target="P000749"/>
+    <edge id="ECO7CE8EDDE4EF88067" source="P000021" target="P000220"/>
+  </graph>
+</graphml>

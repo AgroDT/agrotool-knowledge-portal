@@ -13,6 +13,19 @@ const { locale, graph } = Astro.props;
 const graphUrl = withBase(
   `/data/releases/${RELEASE_ID}/json/graphs/${graph.graph_projection_id.toLocaleLowerCase("en")}.json`,
 );
+const artifactName = graph.graph_projection_id.toLocaleLowerCase("en");
+const staticSvgUrl = withBase(
+  `/data/releases/${RELEASE_ID}/static/${artifactName}.svg`,
+);
+const staticPngUrl = withBase(
+  `/data/releases/${RELEASE_ID}/static/${artifactName}.png`,
+);
+const graphMlUrl = withBase(
+  `/data/releases/${RELEASE_ID}/graphml/${artifactName}.graphml`,
+);
+const projectionUrl = withBase(
+  `/${locale}/graphs/${graph.graph_projection_id}/`,
+);
 const collectionByType = {
   person: "persons",
   work: "works",
@@ -54,11 +67,46 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
     )
   }
   <p><a href={graphUrl}>Download this projection as JSON</a></p>
+  <figure class="static-graph">
+    <a href={staticSvgUrl}>
+      <img
+        src={staticSvgUrl}
+        width="1200"
+        height="800"
+        loading="lazy"
+        alt={`Static ${graph.mode} graph: ${graph.nodes.length} nodes and ${graph.edges.length} edges`}
+      />
+    </a>
+    <figcaption>
+      Static SVG alternative generated from the same release, filters and
+      precomputed positions. Release {RELEASE_ID}; layers {
+        graph.layers.join(", ")
+      }; identity {graph.identity_statuses.join(", ")}; period {
+        graph.period.from
+      }–{graph.period.to}; peripheral memberships excluded by default. <a
+        href={staticPngUrl}>Download PNG</a
+      > · <a href={graphMlUrl}>Download GraphML</a>
+    </figcaption>
+  </figure>
+  <form class="graph-controls" method="get" action={projectionUrl}>
+    <label>
+      <input
+        type="checkbox"
+        name="include_peripheral"
+        value="1"
+        data-peripheral-toggle
+      /> Include peripheral group memberships (explicit opt-in)
+    </label>
+    <button type="submit">Apply and update shareable URL</button>
+  </form>
+  <p class="visually-muted" data-membership-summary aria-live="polite">
+    Core memberships only. The static SVG uses this default.
+  </p>
   <button class="button-link load-graph" type="button"
     >Load interactive graph</button
   >
   <div class="graph-view" hidden aria-label="Interactive research graph"></div>
-  <h2>Accessible node table</h2>
+  <h2 id="node-table">Accessible node table</h2>
   <p>
     {graph.nodes.length} nodes; multi-membership is preserved and no primary group
     is forced.
@@ -84,9 +132,18 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
                 <a href={entityUrl(node.entity_type, node.id)}>{node.label}</a>
               </td>
               <td>
-                {node.group_version_ids.length
-                  ? node.group_version_ids.join(", ")
+                {(node.core_group_version_ids ?? node.group_version_ids).length
+                  ? (
+                      node.core_group_version_ids ?? node.group_version_ids
+                    ).join(", ")
                   : "—"}
+                {(node.peripheral_group_version_ids ?? []).length > 0 && (
+                  <span data-peripheral-memberships hidden>
+                    {` · peripheral: ${(
+                      node.peripheral_group_version_ids ?? []
+                    ).join(", ")}`}
+                  </span>
+                )}
               </td>
               <td>
                 {node.position.x.toFixed(3)}, {node.position.y.toFixed(3)}
@@ -105,6 +162,8 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
     label: string;
     entity_type: string;
     group_version_ids: string[];
+    core_group_version_ids?: string[];
+    peripheral_group_version_ids?: string[];
     position: { x: number; y: number };
   };
   type GraphEdge = {
@@ -117,6 +176,24 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
   for (const island of document.querySelectorAll<HTMLElement>(
     "[data-graph-island]",
   )) {
+    const query = new URLSearchParams(window.location.search);
+    const includePeripheral = query.get("include_peripheral") === "1";
+    const peripheralToggle = island.querySelector<HTMLInputElement>(
+      "[data-peripheral-toggle]",
+    );
+    const membershipSummary = island.querySelector<HTMLElement>(
+      "[data-membership-summary]",
+    );
+    if (peripheralToggle) peripheralToggle.checked = includePeripheral;
+    for (const value of island.querySelectorAll<HTMLElement>(
+      "[data-peripheral-memberships]",
+    )) {
+      value.hidden = !includePeripheral;
+    }
+    if (membershipSummary && includePeripheral) {
+      membershipSummary.textContent =
+        "Core and peripheral memberships are visible. The URL records this explicit opt-in.";
+    }
     const button = island.querySelector<HTMLButtonElement>(".load-graph");
     const view = island.querySelector<HTMLElement>(".graph-view");
     button?.addEventListener("click", async () => {
@@ -139,7 +216,10 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
               id: node.id,
               label: node.label,
               type: node.entity_type,
-              groups: node.group_version_ids.length,
+              groups: includePeripheral
+                ? node.group_version_ids.length
+                : (node.core_group_version_ids ?? node.group_version_ids)
+                    .length,
             },
             position: node.position,
           })),
@@ -152,7 +232,7 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
             },
           })),
         ];
-        cytoscape({
+        const cy = cytoscape({
           container: view,
           elements,
           layout: { name: "preset", fit: true, padding: 30 },
@@ -204,6 +284,25 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
               style: { "border-color": "#a13e00", "border-width": 5 },
             },
           ],
+        });
+        const selected = new Set(
+          (query.get("selected") ?? "").split(",").filter(Boolean),
+        );
+        cy.nodes().forEach((node) => {
+          if (selected.has(node.id())) node.select();
+        });
+        cy.on("select unselect", "node", () => {
+          const next = new URL(window.location.href);
+          const identifiers = cy
+            .nodes(":selected")
+            .map((node) => node.id())
+            .sort((left, right) => left.localeCompare(right, "en"));
+          if (identifiers.length) {
+            next.searchParams.set("selected", identifiers.join(","));
+          } else {
+            next.searchParams.delete("selected");
+          }
+          window.history.replaceState(null, "", next);
         });
         view.hidden = false;
         island.dataset.loaded = "true";

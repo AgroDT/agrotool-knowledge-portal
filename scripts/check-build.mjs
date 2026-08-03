@@ -25,7 +25,7 @@ const releasePage = await readFile(
   new URL("../dist/ru/index.html", import.meta.url),
   "utf8",
 );
-for (const expected of ["0.1.0-rc.3+20260803", "1 222", "1 290"]) {
+for (const expected of ["0.1.0-rc.4+20260803", "1 222", "1 290"]) {
   if (!releasePage.includes(expected)) {
     throw new Error(`Release-derived home page value is missing: ${expected}`);
   }

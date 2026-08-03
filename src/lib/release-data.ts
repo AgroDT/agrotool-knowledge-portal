@@ -9,7 +9,7 @@ import type {
 import type { PublicGraphProjection } from "../types/graphs.generated";
 import type { Locale } from "../i18n/config";
 
-export const RELEASE_ID = "0.1.0-rc.3+20260803";
+export const RELEASE_ID = "0.1.0-rc.4+20260803";
 export const PAGE_SIZE = 50;
 
 const releaseRoot = resolve("public", "data", "releases", RELEASE_ID);

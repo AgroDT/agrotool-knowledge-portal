@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 import { stableJson } from "./lib/stable-json.mjs";
 
-const releaseId = "0.1.0-rc.3+20260803";
+const releaseId = "0.1.0-rc.4+20260803";
 const locales = ["ru", "en", "es", "zh-Hans"];
 const releaseRoot = resolve("public", "data", "releases", releaseId, "json");
 const outputRoot = resolve("public", "search");

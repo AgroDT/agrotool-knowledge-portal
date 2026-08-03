@@ -93,7 +93,7 @@ npx --yes --package node@24.18.0 --package npm@11.18.0 --call `
 - public fixture и stable current release валидны;
 - secret scan: `SECRET_SCAN_OK 1963 files`;
 - dependency/workflow policy: `PUBLIC_POLICY_OK 512 dependencies, 2 workflows`;
-- unit tests: 5 files, 29 tests passed;
+- unit tests: 5 files, 32 tests passed;
 - статическая сборка и внутренняя проверка ссылок прошли;
 - accessibility/e2e: 21 tests passed.
 

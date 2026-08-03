@@ -108,6 +108,30 @@ describe("public release contract", () => {
       "forbidden key",
     ],
     [
+      "raw body",
+      "json/works.json",
+      (rows) => {
+        rows[0].raw_text = "Synthetic private body that must never be public.";
+      },
+      "forbidden key",
+    ],
+    [
+      "local non-HTTPS URL",
+      "json/sources.json",
+      (rows) => {
+        rows[0].url = "http://localhost/private";
+      },
+      "only HTTPS public URLs are allowed",
+    ],
+    [
+      "unknown public field",
+      "json/topics.json",
+      (rows) => {
+        rows[0].unreviewed_field = "must fail closed";
+      },
+      "unevaluated properties",
+    ],
+    [
       "non-redistributable record",
       "json/works.json",
       (rows) => {

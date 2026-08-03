@@ -13,7 +13,7 @@ export function getStaticPaths() {
 interface Props {
   locale: Locale;
 }
-const { locale } = Astro.props;
+const { locale } = Astro.props as Props;
 const copy = interfaceCopy[locale];
 const stats = [
   [copy.works, manifest.counts.works],

@@ -23,7 +23,7 @@ interface Props {
   locale: Locale;
   collection: CollectionKey;
 }
-const { locale, collection } = Astro.props;
+const { locale, collection } = Astro.props as Props;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
 const records = collectionRecords(collection) as unknown[];

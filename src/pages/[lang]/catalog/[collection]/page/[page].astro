@@ -31,7 +31,7 @@ interface Props {
   collection: CollectionKey;
   page: number;
 }
-const { locale, collection, page } = Astro.props;
+const { locale, collection, page } = Astro.props as Props;
 const copy = interfaceCopy[locale];
 const records = collectionRecords(collection) as unknown[];
 const pages = Math.ceil(records.length / PAGE_SIZE);

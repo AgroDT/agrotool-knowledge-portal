@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { interfaceCopy, isLocale, locales } from "../src/i18n/config";
 import { pageCopy } from "../src/i18n/page-copy";
+import { getTable, pickLocalized, recordLabel } from "../src/lib/release-data";
 
 describe("locale contract", () => {
   it("keeps the four approved locales in stable order", () => {
@@ -45,6 +46,29 @@ describe("locale contract", () => {
         expect(pageCopy[locale][key].trim()).not.toBe("");
       }
       expect(pageCopy[locale].limitationItems).toHaveLength(6);
+    }
+  });
+
+  it("marks Russian scientific fallback without relabelling it as a translation", () => {
+    expect(
+      pickLocalized(
+        { ru: { text: "Научное описание", status: "approved" } },
+        "es",
+      ),
+    ).toEqual({
+      text: "Научное описание",
+      status: "fallback_ru",
+      usedLocale: "ru",
+    });
+  });
+
+  it("keeps publication titles original in every locale", () => {
+    const work = getTable("works")[0];
+    for (const locale of locales) {
+      expect(recordLabel("works", work, locale)).toBe(work.title_original);
+      expect(recordLabel("works", work, locale)).not.toBe(
+        work.title_translated_ru,
+      );
     }
   });
 });

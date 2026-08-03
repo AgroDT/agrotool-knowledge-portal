@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/graphs.schema.json",
+  "title": "PublicGraphProjection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "graph_projection_id",
+    "mode",
+    "layers",
+    "identity_statuses",
+    "period",
+    "filters",
+    "nodes",
+    "edges",
+    "algorithm_version",
+    "input_sha256"
+  ],
+  "properties": {
+    "graph_projection_id": {
+      "type": "string",
+      "pattern": "^GP[A-Z0-9_-]{2,62}$"
+    },
+    "mode": {
+      "enum": [
+        "person_person",
+        "person_work",
+        "person_component",
+        "person_organization"
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "enum": ["A_CORE", "B_COMPONENT", "C_ECOSYSTEM", "D_CONTEXT"]
+      },
+      "uniqueItems": true
+    },
+    "identity_statuses": {
+      "type": "array",
+      "items": { "enum": ["verified", "provisional"] },
+      "uniqueItems": true
+    },
+    "period": { "$ref": "common.schema.json#/$defs/period" },
+    "filters": { "type": "object" },
+    "community_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysis_version",
+        "seeds",
+        "resolutions",
+        "core_threshold",
+        "periphery_threshold",
+        "runs",
+        "coassignment"
+      ],
+      "properties": {
+        "analysis_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "seeds": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "uniqueItems": true
+        },
+        "resolutions": {
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "uniqueItems": true
+        },
+        "core_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "periphery_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "algorithm",
+              "implementation",
+              "package_version",
+              "seed",
+              "resolution",
+              "modularity",
+              "assignments",
+              "input_sha256"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "pattern": "^CR[A-Z0-9_-]{2,62}$"
+              },
+              "algorithm": { "enum": ["louvain", "leiden"] },
+              "implementation": { "enum": ["networkx", "igraph"] },
+              "package_version": { "type": "string", "minLength": 1 },
+              "seed": { "type": "integer", "minimum": 0 },
+              "resolution": { "type": "number", "exclusiveMinimum": 0 },
+              "modularity": { "type": "number", "minimum": -1, "maximum": 1 },
+              "assignments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["person_id", "community_id"],
+                  "properties": {
+                    "person_id": {
+                      "type": "string",
+                      "pattern": "^P[A-Z0-9_-]{3,63}$"
+                    },
+                    "community_id": {
+                      "type": "string",
+                      "pattern": "^C[A-Z0-9_-]{3,63}$"
+                    }
+                  }
+                }
+              },
+              "input_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "coassignment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_person_id",
+              "target_person_id",
+              "coassignment_rate",
+              "run_count"
+            ],
+            "properties": {
+              "source_person_id": {
+                "type": "string",
+                "pattern": "^P[A-Z0-9_-]{3,63}$"
+              },
+              "target_person_id": {
+                "type": "string",
+                "pattern": "^P[A-Z0-9_-]{3,63}$"
+              },
+              "coassignment_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "run_count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "entity_type",
+          "label",
+          "position",
+          "group_version_ids"
+        ],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/stableId" },
+          "entity_type": {
+            "enum": ["person", "work", "topic", "organization"]
+          },
+          "label": { "type": "string", "minLength": 1 },
+          "position": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          },
+          "group_version_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "target",
+          "relation_type",
+          "directed",
+          "work_ids"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{3,63}$" },
+          "source": { "$ref": "common.schema.json#/$defs/stableId" },
+          "target": { "$ref": "common.schema.json#/$defs/stableId" },
+          "relation_type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "directed": { "type": "boolean" },
+          "weight": { "type": "number" },
+          "work_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^W[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "algorithm_version": { "type": "string", "minLength": 1 },
+    "input_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

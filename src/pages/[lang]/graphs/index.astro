@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { pageCopy } from "../../../i18n/page-copy";
 import { getGraphProjectionIds, manifest } from "../../../lib/release-data";
 import { withBase } from "../../../lib/paths";
 
@@ -15,12 +16,13 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const projectionIds = getGraphProjectionIds();
 const modes = [
-  { prefix: "GP_PP_", title: "Person ↔ person" },
-  { prefix: "GP_PW_", title: "Person ↔ work" },
-  { prefix: "GP_PC_", title: "Person ↔ component" },
-  { prefix: "GP_PO_", title: "Person ↔ organization" },
+  { prefix: "GP_PP_", title: page.graphModePerson },
+  { prefix: "GP_PW_", title: page.graphModeWork },
+  { prefix: "GP_PC_", title: page.graphModeComponent },
+  { prefix: "GP_PO_", title: page.graphModeOrganization },
 ];
 ---
 
@@ -36,19 +38,16 @@ const modes = [
     </p>
     <h1>{copy.graph}</h1>
     <p class="lede">
-      Four independent graph modes use precomputed positions and versioned
-      filters. Open a stable projection URL for its table, metadata, download
-      and optional lazy interactive view.
+      {page.graphIntro}
     </p>
     <p class="warning">
-      Network centrality is not scientific quality, contribution, supervision or
-      leadership. Algorithmic communities are working hypotheses.
+      {page.graphWarning}
     </p>
     <p>
       <a
         class="button-link"
         href={withBase(`/${locale}/graphs/GP_PP_AB_VERIFIED_ALL/`)}
-        >Open default verified A+B projection</a
+        >{page.defaultGraph}</a
       >
     </p>
     <div class="catalogue-grid">
@@ -59,7 +58,9 @@ const modes = [
             <article>
               <>
                 <h2>{mode.title}</h2>
-                <p>{ids.length} projections</p>
+                <p>
+                  {ids.length} {page.graphProjection.toLocaleLowerCase(locale)}
+                </p>
                 <ul>
                   {ids.map((id) => (
                     <li>

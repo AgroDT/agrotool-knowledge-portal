@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro dev",
-    "build": "npm run search:check && cross-env ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-build.mjs",
+    "build": "npm run search:check && cross-env ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/check-build.mjs && node scripts/check-links.mjs",
     "preview": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -20,6 +20,7 @@
     "generate:types:check": "node scripts/generate-public-types.mjs --check",
     "search:build": "node scripts/build-search-index.mjs",
     "search:check": "node scripts/build-search-index.mjs --check",
+    "links:check": "node scripts/check-links.mjs",
     "lint": "eslint .",
     "typecheck": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
     "test": "vitest run",

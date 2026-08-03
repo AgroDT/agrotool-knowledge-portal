@@ -1,0 +1,203 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { pageCopy } from "../../i18n/page-copy";
+import { manifest, RELEASE_ID } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
+const text = {
+  ru: {
+    intro:
+      "Поля принимаются в публичный контракт только после добавления схемы и тестов. Названия полей ниже являются стабильными машиночитаемыми идентификаторами.",
+    collection: "Набор",
+    records: "Записей",
+    purpose: "Назначение",
+    schema: "Схема",
+    claims: "Разделённые утверждения",
+    claimsText:
+      "relevance_status, body_status, doi_status, access_status, identity_status и screening_status нельзя сводить в один показатель. Статус одного поля не доказывает значение другого.",
+  },
+  en: {
+    intro:
+      "A field enters the public contract only after a schema and tests are added. Field names are stable machine-readable identifiers.",
+    collection: "Collection",
+    records: "Records",
+    purpose: "Purpose",
+    schema: "Schema",
+    claims: "Claims kept separate",
+    claimsText:
+      "relevance_status, body_status, doi_status, access_status, identity_status and screening_status must not be collapsed into one score. One status does not prove another.",
+  },
+  es: {
+    intro:
+      "Un campo entra en el contrato público solo después de añadir su esquema y pruebas. Los nombres son identificadores estables legibles por máquina.",
+    collection: "Colección",
+    records: "Registros",
+    purpose: "Finalidad",
+    schema: "Esquema",
+    claims: "Afirmaciones separadas",
+    claimsText:
+      "relevance_status, body_status, doi_status, access_status, identity_status y screening_status no deben combinarse en una sola puntuación. Un estado no demuestra otro.",
+  },
+  "zh-Hans": {
+    intro:
+      "只有在加入模式和测试后，新字段才进入公共契约。下列字段名均为稳定的机器可读标识符。",
+    collection: "数据集",
+    records: "记录数",
+    purpose: "用途",
+    schema: "模式",
+    claims: "保持独立的声明",
+    claimsText:
+      "relevance_status、body_status、doi_status、access_status、identity_status 与 screening_status 不得合并为单一分数；一个状态不能证明另一个状态。",
+  },
+}[locale];
+
+const purposes: Record<Locale, Record<string, string>> = {
+  ru: {
+    works: "Библиографические записи и независимые статусы свидетельств.",
+    persons: "Нормализованные персоны с явным статусом идентичности.",
+    sources: "Происхождение публичных утверждений и уровень авторитетности.",
+    organizations: "Организации только из канонического корпуса.",
+    topics: "Версионированный тематический словарь.",
+    groups: "Тематические рабочие гипотезы без фамилий и рейтингов.",
+    group_versions: "Версии названий, периодов и тематик групп.",
+    memberships: "Множественные core/peripheral членства без primary group.",
+    person_relations: "Типизированные связи персон с уровнем доказательств.",
+    evidence_summaries:
+      "Краткие разрешённые сводки без полных внутренних карточек.",
+    routes: "Пять версионированных научных маршрутов.",
+    metrics: "Описательные метрики, не рейтинги качества.",
+    graphs: "Предрассчитанные проекции, позиции и анализ чувствительности.",
+  },
+  en: {
+    works: "Bibliographic records with independent evidence statuses.",
+    persons: "Normalized people with explicit identity status.",
+    sources: "Provenance and authority of public claims.",
+    organizations: "Organizations already present in the canonical corpus.",
+    topics: "Versioned thematic vocabulary.",
+    groups: "Thematic working hypotheses without surnames or rankings.",
+    group_versions: "Versioned labels, periods and group themes.",
+    memberships: "Multiple core/peripheral memberships with no primary group.",
+    person_relations: "Typed person relations with evidence levels.",
+    evidence_summaries: "Permitted summaries without full internal cards.",
+    routes: "Five versioned scientific routes.",
+    metrics: "Descriptive metrics, not quality rankings.",
+    graphs: "Precomputed projections, positions and sensitivity analysis.",
+  },
+  es: {
+    works: "Registros bibliográficos con estados de evidencia independientes.",
+    persons: "Personas normalizadas con estado de identidad explícito.",
+    sources: "Procedencia y autoridad de las afirmaciones públicas.",
+    organizations: "Organizaciones ya presentes en el corpus canónico.",
+    topics: "Vocabulario temático versionado.",
+    groups: "Hipótesis temáticas sin apellidos ni clasificaciones.",
+    group_versions: "Etiquetas, periodos y temas de grupo versionados.",
+    memberships: "Pertenencias múltiples core/peripheral sin grupo principal.",
+    person_relations: "Relaciones tipificadas con niveles de evidencia.",
+    evidence_summaries: "Resúmenes permitidos sin fichas internas completas.",
+    routes: "Cinco rutas científicas versionadas.",
+    metrics: "Métricas descriptivas, no clasificaciones de calidad.",
+    graphs: "Proyecciones, posiciones y sensibilidad precalculadas.",
+  },
+  "zh-Hans": {
+    works: "含独立证据状态的书目记录。",
+    persons: "具有明确身份状态的规范化人物。",
+    sources: "公共声明的来源与权威级别。",
+    organizations: "仅含规范语料库已有机构。",
+    topics: "版本化主题词表。",
+    groups: "不含姓氏或排名的主题工作假设。",
+    group_versions: "群组标签、时期与主题的版本。",
+    memberships: "无主群组的多重 core/peripheral 成员关系。",
+    person_relations: "带证据级别的类型化人物关系。",
+    evidence_summaries: "不含完整内部卡片的许可摘要。",
+    routes: "五条版本化科学路线。",
+    metrics: "描述性指标，不是质量排名。",
+    graphs: "预计算投影、位置与敏感性分析。",
+  },
+};
+
+const rows = [
+  "works",
+  "persons",
+  "sources",
+  "organizations",
+  "topics",
+  "groups",
+  "group_versions",
+  "memberships",
+  "person_relations",
+  "evidence_summaries",
+  "routes",
+  "metrics",
+  "graphs",
+] as const;
+const releaseRoot = `/data/releases/${RELEASE_ID}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${page.dataDictionary} · ${copy.pageTitle}`}
+  active="downloads"
+  path="/data-dictionary/"
+>
+  <article class="content-shell prose-page">
+    <p class="eyebrow">{manifest.release_id}</p>
+    <h1>{page.dataDictionary}</h1>
+    <p class="lede">{text.intro}</p>
+    <h2>{text.claims}</h2>
+    <p>{text.claimsText}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>{text.collection}</th>
+          <th>{text.records}</th>
+          <th>{text.purpose}</th>
+          <th>{text.schema}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((name) => {
+            const schemaName = name === "graphs" ? "graphs" : name;
+            const count =
+              name === "graphs"
+                ? manifest.counts.graph_projections
+                : manifest.counts[name];
+            return (
+              <tr>
+                <td>
+                  <code>{name}</code>
+                </td>
+                <td>{count.toLocaleString(locale)}</td>
+                <td>{purposes[locale][name]}</td>
+                <td>
+                  <a
+                    href={withBase(
+                      `${releaseRoot}/schemas/${schemaName}.schema.json`,
+                    )}
+                  >
+                    {schemaName}.schema.json
+                  </a>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </article>
+</BaseLayout>

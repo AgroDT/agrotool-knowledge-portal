@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { pageCopy } from "../../../i18n/page-copy";
 import { getTable, pickLocalized } from "../../../lib/release-data";
 import { withBase } from "../../../lib/paths";
 export function getStaticPaths() {
@@ -14,6 +15,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const routes = getTable("routes");
 ---
 
@@ -23,11 +25,10 @@ const routes = getTable("routes");
   active="routes"
   path="/routes/"
   ><section class="content-shell prose-page">
-    <p class="eyebrow">{routes.length} routes</p><h1>{copy.routes}</h1><p
-      class="lede"
-    >
-      Versioned, evidence-oriented paths through the release. Each step links to
-      the same stable public entities used by the catalogues and graphs.
+    <p class="eyebrow">{routes.length} {page.routeCount}</p><h1>
+      {copy.routes}
+    </h1><p class="lede">
+      {page.routeIntro}
     </p><div class="catalogue-grid">
       {
         routes.map((route) => {

@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import RouteEntityLinks from "../../../components/RouteEntityLinks.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { pageCopy } from "../../../i18n/page-copy";
 import { getTable, pickLocalized } from "../../../lib/release-data";
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
@@ -18,6 +19,7 @@ interface Props {
 }
 const { locale, route } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const label = pickLocalized(route.labels, locale);
 const description = pickLocalized(route.descriptions, locale);
 ---
@@ -50,7 +52,9 @@ const description = pickLocalized(route.descriptions, locale);
                   )}
                   <RouteEntityLinks {locale} ids={step.entity_ids} />
                   {step.evidence_summary_ids.length > 0 && (
-                    <p>Evidence: {step.evidence_summary_ids.join(", ")}</p>
+                    <p>
+                      {page.evidence}: {step.evidence_summary_ids.join(", ")}
+                    </p>
                   )}
                 </article>
               </li>

@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import GraphProjectionView from "../../../components/GraphProjectionView.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { pageCopy } from "../../../i18n/page-copy";
 import { getGraph, getGraphProjectionIds } from "../../../lib/release-data";
 
 export function getStaticPaths() {
@@ -19,6 +20,7 @@ interface Props {
 }
 const { locale, projection, graph } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 ---
 
 <BaseLayout
@@ -28,11 +30,10 @@ const copy = interfaceCopy[locale];
   path={`/graphs/${projection}/`}
 >
   <article class="content-shell prose-page">
-    <p class="eyebrow">Versioned graph projection</p><h1>{projection}</h1><p
+    <p class="eyebrow">{page.graphVersioned}</p><h1>{projection}</h1><p
       class="lede"
     >
-      This URL fixes the mode, evidence layers, identity policy, period,
-      algorithm version and input hash.
+      {page.graphStableUrl}
     </p><GraphProjectionView {locale} {graph} />
   </article>
 </BaseLayout>

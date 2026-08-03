@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../i18n/config";
+import { pageCopy } from "../i18n/page-copy";
 import {
   getTable,
   recordLabel,
@@ -13,6 +14,7 @@ interface Props {
   ids: string[];
 }
 const { locale, ids } = Astro.props;
+const page = pageCopy[locale];
 const collections: CollectionKey[] = [
   "works",
   "persons",
@@ -46,7 +48,7 @@ for (const collection of collections) {
             </a>
           ) : id.startsWith("GP_") ? (
             <a href={withBase(`/${locale}/graphs/${id}/`)}>
-              Graph projection <code>{id}</code>
+              {page.graphProjection} <code>{id}</code>
             </a>
           ) : (
             <code>{id}</code>

@@ -1,6 +1,7 @@
 ---
 import LinkedIds from "./LinkedIds.astro";
 import { interfaceCopy, type Locale } from "../i18n/config";
+import { pageCopy } from "../i18n/page-copy";
 import {
   getTable,
   pickLocalized,
@@ -18,6 +19,7 @@ interface Props {
 const { locale, collection, record } = Astro.props;
 const row = record as Record<string, unknown>;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const id = recordId(collection, record);
 const label = recordLabel(collection, record, locale);
 const githubTemplate =
@@ -324,7 +326,7 @@ const linkedWorks =
     collection === "groups" && (
       <>
         <p class="warning" role="note">
-          Рабочая гипотеза · {String(row.status)}
+          {page.workingHypothesis} · {String(row.status)}
         </p>
         <section>
           <>
@@ -363,7 +365,9 @@ const linkedWorks =
                 <p>
                   {copy.translationStatus}: {localized.status}
                 </p>
-                <p>{version.membership_ids.length} memberships</p>
+                <p>
+                  {version.membership_ids.length} {page.memberships}
+                </p>
               </article>
             );
           })}

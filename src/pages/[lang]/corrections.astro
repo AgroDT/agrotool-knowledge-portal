@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { pageCopy } from "../../i18n/page-copy";
 export function getStaticPaths() {
   return locales.map((locale) => ({
     params: { lang: locale },
@@ -12,6 +13,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const issueRoot =
   "https://github.com/AgroDT/agrotool-knowledge-portal/issues/new";
 ---
@@ -28,28 +30,26 @@ const issueRoot =
       <article>
         <h2>{copy.works}</h2><a
           href={`${issueRoot}?template=publication-correction.yml`}
-          >Publication correction</a
+          >{page.publicationCorrection}</a
         >
       </article><article>
         <h2>{copy.persons}</h2><a
           href={`${issueRoot}?template=person-correction.yml`}
-          >Person correction</a
+          >{page.personCorrection}</a
         >
       </article><article>
         <h2>{copy.groups}</h2><a
           href={`${issueRoot}?template=relation-group-correction.yml`}
-          >Relation or group correction</a
+          >{page.relationGroupCorrection}</a
         >
       </article><article>
         <h2>{copy.translationStatus}</h2><a
           href={`${issueRoot}?template=translation-correction.yml`}
-          >Translation correction</a
+          >{page.translationCorrection}</a
         >
       </article>
-    </div><h2>Public safety</h2><p>
-      Do not attach private files, restricted full texts, contact details,
-      credentials or personal correspondence. Use only public links and short
-      quotations permitted by their licence.
+    </div><h2>{page.publicSafety}</h2><p>
+      {page.publicSafetyText}
     </p>
   </article></BaseLayout
 >

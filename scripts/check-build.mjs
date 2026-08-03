@@ -12,6 +12,8 @@ for (const locale of locales) {
     "methodology/index.html",
     "limitations/index.html",
     "downloads/index.html",
+    "data-dictionary/index.html",
+    "provenance/index.html",
     "corrections/index.html",
     "search/index.html",
     "routes/index.html",

@@ -6,6 +6,7 @@ import {
   locales,
   type Locale,
 } from "../../../../../i18n/config";
+import { pageCopy } from "../../../../../i18n/page-copy";
 import { getTable } from "../../../../../lib/release-data";
 
 export function getStaticPaths() {
@@ -19,6 +20,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const records = getTable("persons").filter(
   (person) => person.identity_status === "provisional",
 );
@@ -26,14 +28,14 @@ const records = getTable("persons").filter(
 
 <BaseLayout
   locale={locale}
-  title={`Provisional identities · ${copy.pageTitle}`}
+  title={`${page.provisionalTitle} · ${copy.pageTitle}`}
   active="catalog"
   path="/catalog/persons/provisional/"
 >
   <section class="content-shell prose-page">
-    <p class="eyebrow">Explicit opt-in</p><h1>Provisional identities</h1><p
-      class="warning"
-    >
+    <p class="eyebrow">{page.explicitOptIn}</p><h1>
+      {page.provisionalTitle}
+    </h1><p class="warning">
       {copy.provisionalNotice}
     </p><RecordList {locale} collection="persons" {records} />
   </section>

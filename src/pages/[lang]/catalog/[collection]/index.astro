@@ -2,6 +2,7 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RecordList from "../../../../components/RecordList.astro";
 import { interfaceCopy, locales, type Locale } from "../../../../i18n/config";
+import { pageCopy } from "../../../../i18n/page-copy";
 import {
   collectionKeys,
   collectionRecords,
@@ -24,6 +25,7 @@ interface Props {
 }
 const { locale, collection } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const records = collectionRecords(collection) as unknown[];
 const pages = Math.ceil(records.length / PAGE_SIZE);
 ---
@@ -47,7 +49,7 @@ const pages = Math.ceil(records.length / PAGE_SIZE);
             <p>{copy.verifiedOnly}</p>
             <p>
               <a href={withBase(`/${locale}/catalog/persons/provisional/`)}>
-                Provisional identities (explicit opt-in)
+                {page.provisionalTitle} ({page.explicitOptIn})
               </a>
             </p>
           </>

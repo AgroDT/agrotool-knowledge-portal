@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { interfaceCopy, isLocale, locales } from "../src/i18n/config";
+import { pageCopy } from "../src/i18n/page-copy";
 
 describe("locale contract", () => {
   it("keeps the four approved locales in stable order", () => {
@@ -28,5 +29,22 @@ describe("locale contract", () => {
     expect(isLocale("ru")).toBe(true);
     expect(isLocale("de")).toBe(false);
     expect(isLocale(undefined)).toBe(false);
+  });
+
+  it("provides complete localized copy for scientific and graph pages", () => {
+    const requiredKeys = [
+      "searchTitle",
+      "evidenceLayersText",
+      "publicSafetyText",
+      "graphWarning",
+      "staticCaption",
+      "coreAndPeripheral",
+    ] as const;
+    for (const locale of locales) {
+      for (const key of requiredKeys) {
+        expect(pageCopy[locale][key].trim()).not.toBe("");
+      }
+      expect(pageCopy[locale].limitationItems).toHaveLength(6);
+    }
   });
 });

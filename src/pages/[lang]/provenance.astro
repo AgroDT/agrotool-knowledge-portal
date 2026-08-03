@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { pageCopy } from "../../i18n/page-copy";
+import { manifest, RELEASE_ID } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
+const text = {
+  ru: {
+    intro:
+      "Публичный выпуск создан односторонним экспортом из приватного канонического корпуса. Публичная сборка никогда не читает приватный репозиторий.",
+    flow: "Поток публикации",
+    steps: [
+      "Фиксируется точный commit приватного канонического корпуса.",
+      "Allowlist-экспортёр создаёт только разрешённые схемой поля.",
+      "Независимые проверки блокируют нарушения приватности, лицензий, ссылок и воспроизводимости.",
+      "Проверенный payload добавляется как неизменяемый публичный выпуск.",
+    ],
+    versions: "Версии алгоритмов",
+    verify: "Проверка",
+    verifyText:
+      "Скачайте checksums.sha256 и пересчитайте SHA-256 всех объявленных артефактов. release.json связывает снимок, схемы, алгоритмы и исходный commit.",
+  },
+  en: {
+    intro:
+      "The public release is produced by a one-way export from the private canonical corpus. The public build never reads the private repository.",
+    flow: "Publication flow",
+    steps: [
+      "Fix the exact private canonical-corpus commit.",
+      "The allowlist exporter emits only schema-approved fields.",
+      "Independent checks block privacy, licensing, reference and reproducibility failures.",
+      "The validated payload enters the public repository as an immutable release.",
+    ],
+    versions: "Algorithm versions",
+    verify: "Verification",
+    verifyText:
+      "Download checksums.sha256 and recompute SHA-256 for every declared artifact. release.json links the snapshot, schemas, algorithms and source commit.",
+  },
+  es: {
+    intro:
+      "La versión pública procede de una exportación unidireccional del corpus canónico privado. La compilación pública nunca lee el repositorio privado.",
+    flow: "Flujo de publicación",
+    steps: [
+      "Fijar el commit exacto del corpus canónico privado.",
+      "El exportador con allowlist emite solo campos aprobados por el esquema.",
+      "Controles independientes bloquean fallos de privacidad, licencia, referencias y reproducibilidad.",
+      "La carga validada entra en el repositorio público como versión inmutable.",
+    ],
+    versions: "Versiones de algoritmos",
+    verify: "Verificación",
+    verifyText:
+      "Descargue checksums.sha256 y recalcule SHA-256 para cada artefacto declarado. release.json enlaza la instantánea, esquemas, algoritmos y commit de origen.",
+  },
+  "zh-Hans": {
+    intro: "公共版本由私有规范语料库单向导出生成；公共构建绝不读取私有仓库。",
+    flow: "发布流程",
+    steps: [
+      "固定私有规范语料库的精确提交。",
+      "白名单导出器仅输出模式批准的字段。",
+      "独立检查阻止隐私、许可、引用完整性及可复现性故障。",
+      "验证后的载荷作为不可变版本进入公共仓库。",
+    ],
+    versions: "算法版本",
+    verify: "验证",
+    verifyText:
+      "下载 checksums.sha256 并重新计算每个声明制品的 SHA-256。release.json 将快照、模式、算法与源提交关联起来。",
+  },
+}[locale];
+const releaseRoot = `/data/releases/${RELEASE_ID}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${page.provenance} · ${copy.pageTitle}`}
+  active="downloads"
+  path="/provenance/"
+>
+  <article class="content-shell prose-page">
+    <p class="eyebrow">{manifest.release_id}</p>
+    <h1>{page.provenance}</h1>
+    <p class="lede">{text.intro}</p>
+    <dl class="metadata-grid">
+      <div><dt>snapshot_date</dt><dd>{manifest.snapshot_date}</dd></div>
+      <div>
+        <dt>source_private_commit</dt><dd>
+          <code>{manifest.source_private_commit}</code>
+        </dd>
+      </div>
+      <div>
+        <dt>public_commit</dt><dd>
+          <code>{manifest.public_commit ?? "null"}</code>
+        </dd>
+      </div>
+      <div><dt>release_id</dt><dd>{manifest.release_id}</dd></div>
+    </dl>
+    <h2>{text.flow}</h2>
+    <ol>{text.steps.map((step) => <li>{step}</li>)}</ol>
+    <h2>{text.versions}</h2>
+    <table>
+      <thead><tr><th>{page.label}</th><th>{copy.details}</th></tr></thead>
+      <tbody>
+        {
+          Object.entries(manifest.algorithm_versions).map(([name, version]) => (
+            <tr>
+              <>
+                <td>
+                  <code>{name}</code>
+                </td>
+                <td>{version}</td>
+              </>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <h2>{text.verify}</h2>
+    <p>{text.verifyText}</p>
+    <p>
+      <a href={withBase(`${releaseRoot}/checksums.sha256`)}>checksums.sha256</a>
+      · <a href={withBase(`${releaseRoot}/release.json`)}>release.json</a>
+    </p>
+  </article>
+</BaseLayout>

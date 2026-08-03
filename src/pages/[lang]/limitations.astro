@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { pageCopy } from "../../i18n/page-copy";
 import { manifest } from "../../lib/release-data";
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -13,6 +14,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 ---
 
 <BaseLayout
@@ -24,24 +26,8 @@ const copy = interfaceCopy[locale];
     <p class="eyebrow">{manifest.release_id}</p><h1>
       {copy.limitationsHeading}
     </h1><p class="lede">{copy.limitationsIntro}</p><ul>
-      <li>
-        A DOI search boundary or provider failure is not proof that a DOI does
-        not exist.
-      </li><li>
-        Metadata-only access does not imply absence of a full text elsewhere.
-      </li><li>
-        Author order is not evidence of contribution, supervision or leadership.
-      </li><li>
-        A person can belong to multiple groups; there is no forced primary
-        group.
-      </li><li>
-        Missing translations are warnings and are displayed with their fallback
-        status.
-      </li><li>
-        Centrality values are descriptive network measures and must not be used
-        for researcher rankings.
-      </li>
-    </ul><h2>Release warnings</h2><ul>
+      {page.limitationItems.map((item) => <li>{item}</li>)}
+    </ul><h2>{page.releaseWarnings}</h2><ul>
       {manifest.warnings.map((warning) => <li>{warning}</li>)}
     </ul>
   </article></BaseLayout

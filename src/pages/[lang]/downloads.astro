@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { pageCopy } from "../../i18n/page-copy";
 import { manifest, RELEASE_ID } from "../../lib/release-data";
 import { withBase } from "../../lib/paths";
 export function getStaticPaths() {
@@ -14,6 +15,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const page = pageCopy[locale];
 const root = `/data/releases/${RELEASE_ID}`;
 ---
 
@@ -30,14 +32,19 @@ const root = `/data/releases/${RELEASE_ID}`;
         <a href={withBase(`${root}/checksums.sha256`)}>checksums.sha256</a>
       </li><li>
         <a href={withBase(`${root}/CHANGELOG.md`)}>CHANGELOG.md</a>
-      </li><li><a href={withBase(`${root}/json/`)}>JSON directory</a></li><li>
-        <a href={withBase(`${root}/csv/`)}>CSV directory</a>
       </li><li>
-        <a href={withBase(`${root}/graphml/`)}>GraphML directory</a>
-      </li><li><a href={withBase(`${root}/schemas/`)}>JSON Schemas</a></li>
-    </ul><h2>Artifact inventory</h2><table>
+        <a href={withBase(`/${locale}/data-dictionary/`)}
+          >{page.dataDictionary}</a
+        >
+      </li><li>
+        <a href={withBase(`/${locale}/provenance/`)}>{page.provenance}</a>
+      </li>
+    </ul><h2>{page.artifactInventory}</h2><table>
       <thead
-        ><tr><th>Path</th><th>Type</th><th>Bytes</th><th>SHA-256</th></tr
+        ><tr
+          ><th>{page.artifactPath}</th><th>{page.artifactType}</th><th
+            >{page.artifactBytes}</th
+          ><th>SHA-256</th></tr
         ></thead
       ><tbody
         >{

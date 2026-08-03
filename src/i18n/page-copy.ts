@@ -1,0 +1,436 @@
+import type { Locale } from "./config";
+
+type PageCopy = {
+  searchTitle: string;
+  searchThisRelease: string;
+  searchQuery: string;
+  searchIncludeProvisional: string;
+  searchAction: string;
+  searchNoScript: string;
+  searchResults: string;
+  provisionalTitle: string;
+  explicitOptIn: string;
+  workingHypothesis: string;
+  memberships: string;
+  graphProjection: string;
+  routeCount: string;
+  routeIntro: string;
+  evidence: string;
+  evidenceLayersHeading: string;
+  evidenceLayersText: string;
+  deterministicHeading: string;
+  deterministicText: string;
+  graphAnalysisHeading: string;
+  graphAnalysisText: string;
+  limitationItems: readonly string[];
+  releaseWarnings: string;
+  artifactInventory: string;
+  artifactPath: string;
+  artifactType: string;
+  artifactBytes: string;
+  dataDictionary: string;
+  provenance: string;
+  publicationCorrection: string;
+  personCorrection: string;
+  relationGroupCorrection: string;
+  translationCorrection: string;
+  publicSafety: string;
+  publicSafetyText: string;
+  graphIntro: string;
+  defaultGraph: string;
+  graphModePerson: string;
+  graphModeWork: string;
+  graphModeComponent: string;
+  graphModeOrganization: string;
+  graphVersioned: string;
+  graphStableUrl: string;
+  graphWarning: string;
+  staticAlternative: string;
+  staticCaption: string;
+  downloadPng: string;
+  downloadGraphMl: string;
+  downloadJson: string;
+  includePeripheral: string;
+  applyShareable: string;
+  coreOnly: string;
+  coreAndPeripheral: string;
+  loadGraph: string;
+  loading: string;
+  graphLoaded: string;
+  accessibleTable: string;
+  graphNodeSummary: string;
+  id: string;
+  entityType: string;
+  label: string;
+  groupVersions: string;
+  position: string;
+  peripheral: string;
+  organizationTimeWarning: string;
+  communityRuns: string;
+  notApplicable: string;
+  graphUnavailable: string;
+};
+
+export const pageCopy: Record<Locale, PageCopy> = {
+  ru: {
+    searchTitle: "Поиск",
+    searchThisRelease: "Поиск по этому выпуску",
+    searchQuery: "Запрос",
+    searchIncludeProvisional:
+      "Включить предварительные идентичности и алгоритмические кандидаты",
+    searchAction: "Найти",
+    searchNoScript:
+      "Для поиска нужен JavaScript. Полный каталог остаётся доступен без него.",
+    searchResults: "результатов",
+    provisionalTitle: "Предварительные идентичности",
+    explicitOptIn: "Явное включение",
+    workingHypothesis: "Рабочая гипотеза",
+    memberships: "членств",
+    graphProjection: "Проекция графа",
+    routeCount: "маршрутов",
+    routeIntro:
+      "Версионированные маршруты по свидетельствам выпуска. Каждый шаг ссылается на те же стабильные сущности, что каталоги и графы.",
+    evidence: "Свидетельства",
+    evidenceLayersHeading: "Слои свидетельств",
+    evidenceLayersText:
+      "A_CORE, B_COMPONENT, C_ECOSYSTEM и D_CONTEXT — независимые слои охвата. Релевантность, наличие полного текста, разрешение DOI, доступ, статус идентичности и экспертная проверка остаются отдельными утверждениями.",
+    deterministicHeading: "Детерминированный выпуск",
+    deterministicText:
+      "Стабильная сортировка, закреплённые версии схем и алгоритмов, заданные seed, хеши артефактов и fail-closed валидация обеспечивают воспроизводимость. Выпуск не содержит сырые приватные файлы или полные внутренние карточки свидетельств.",
+    graphAnalysisHeading: "Анализ графа",
+    graphAnalysisText:
+      "Вес соавторства равен сумме 1/(n-1) по совместным работам. Чувствительность сообществ оценивается по фиксированным алгоритмам, разрешениям и seed; браузер не пересчитывает сообщества.",
+    limitationItems: [
+      "Граница поиска DOI или сбой провайдера не доказывают отсутствие DOI.",
+      "Доступ только к метаданным не означает отсутствия полного текста в другом месте.",
+      "Порядок авторов не доказывает вклад, руководство или научное наставничество.",
+      "Персона может входить в несколько групп; принудительной основной группы нет.",
+      "Отсутствующие переводы являются предупреждениями и показываются со статусом fallback.",
+      "Центральность — описательная сетевая метрика, её нельзя использовать для рейтингов исследователей.",
+    ],
+    releaseWarnings: "Предупреждения выпуска",
+    artifactInventory: "Реестр артефактов",
+    artifactPath: "Путь",
+    artifactType: "Тип",
+    artifactBytes: "Байты",
+    dataDictionary: "Словарь данных",
+    provenance: "Происхождение и воспроизводимость",
+    publicationCorrection: "Исправление публикации",
+    personCorrection: "Исправление персоны",
+    relationGroupCorrection: "Исправление связи или группы",
+    translationCorrection: "Исправление перевода",
+    publicSafety: "Безопасность публичного обращения",
+    publicSafetyText:
+      "Не прикладывайте приватные файлы, закрытые полные тексты, контактные данные, учётные данные или личную переписку. Используйте только публичные ссылки и короткие цитаты, разрешённые лицензией.",
+    graphIntro:
+      "Четыре независимых режима используют заранее рассчитанные позиции и версионированные фильтры. Стабильный URL открывает таблицу, метаданные, файлы и необязательное интерактивное представление.",
+    defaultGraph: "Открыть проекцию A+B с подтверждёнными идентичностями",
+    graphModePerson: "Персона ↔ персона",
+    graphModeWork: "Персона ↔ публикация",
+    graphModeComponent: "Персона ↔ компонент",
+    graphModeOrganization: "Персона ↔ организация",
+    graphVersioned: "Версионированная проекция графа",
+    graphStableUrl:
+      "Этот URL фиксирует режим, слои свидетельств, политику идентичности, период, версию алгоритма и хеш входа.",
+    graphWarning:
+      "Сетевая центральность не измеряет научное качество, вклад, руководство или наставничество. Алгоритмические сообщества — рабочие гипотезы.",
+    staticAlternative: "Статическая альтернатива графа",
+    staticCaption:
+      "Статический SVG создан из того же выпуска, фильтров и заранее рассчитанных позиций; периферийные членства по умолчанию исключены.",
+    downloadPng: "Скачать PNG",
+    downloadGraphMl: "Скачать GraphML",
+    downloadJson: "Скачать эту проекцию в JSON",
+    includePeripheral: "Включить периферийные членства (явный выбор)",
+    applyShareable: "Применить и обновить общий URL",
+    coreOnly:
+      "Показаны только основные членства. Статический SVG использует этот режим.",
+    coreAndPeripheral:
+      "Показаны основные и периферийные членства. Явный выбор записан в URL.",
+    loadGraph: "Загрузить интерактивный граф",
+    loading: "Загрузка…",
+    graphLoaded: "Интерактивный граф загружен",
+    accessibleTable: "Доступная таблица узлов",
+    graphNodeSummary:
+      "узлов; множественное членство сохранено, основная группа не назначается принудительно.",
+    id: "ID",
+    entityType: "Тип",
+    label: "Название",
+    groupVersions: "Версии групп",
+    position: "Позиция",
+    peripheral: "периферийные",
+    organizationTimeWarning:
+      "Принадлежность к организации взята из метаданных корпуса и не считается синхронизированной с выбранным периодом публикаций.",
+    communityRuns: "запуски анализа сообществ",
+    notApplicable: "не применимо",
+    graphUnavailable: "Граф недоступен",
+  },
+  en: {
+    searchTitle: "Search",
+    searchThisRelease: "Search this release",
+    searchQuery: "Query",
+    searchIncludeProvisional:
+      "Include provisional identities and algorithmic candidates",
+    searchAction: "Search",
+    searchNoScript:
+      "Search requires JavaScript. The full catalogue remains available without it.",
+    searchResults: "results",
+    provisionalTitle: "Provisional identities",
+    explicitOptIn: "Explicit opt-in",
+    workingHypothesis: "Working hypothesis",
+    memberships: "memberships",
+    graphProjection: "Graph projection",
+    routeCount: "routes",
+    routeIntro:
+      "Versioned, evidence-oriented paths through the release. Every step links to the same stable entities used by the catalogues and graphs.",
+    evidence: "Evidence",
+    evidenceLayersHeading: "Evidence layers",
+    evidenceLayersText:
+      "A_CORE, B_COMPONENT, C_ECOSYSTEM and D_CONTEXT are independent scope layers. Relevance, body/full-text status, DOI resolution, access resolution, identity status and expert review remain separate claims.",
+    deterministicHeading: "Deterministic release",
+    deterministicText:
+      "Stable sorting, pinned schema and algorithm versions, configured seeds, artifact hashes and fail-closed validation make the result reproducible. The release contains no raw private files or unrestricted evidence cards.",
+    graphAnalysisHeading: "Graph analysis",
+    graphAnalysisText:
+      "Co-author weight is the sum of 1/(n-1) over joint works. Community sensitivity is evaluated across fixed algorithms, resolutions and seeds; browser code does not recompute communities.",
+    limitationItems: [
+      "A DOI search boundary or provider failure is not proof that a DOI does not exist.",
+      "Metadata-only access does not imply absence of a full text elsewhere.",
+      "Author order is not evidence of contribution, supervision or leadership.",
+      "A person can belong to multiple groups; no primary group is forced.",
+      "Missing translations are warnings and display their fallback status.",
+      "Centrality is descriptive and must not be used for researcher rankings.",
+    ],
+    releaseWarnings: "Release warnings",
+    artifactInventory: "Artifact inventory",
+    artifactPath: "Path",
+    artifactType: "Type",
+    artifactBytes: "Bytes",
+    dataDictionary: "Data dictionary",
+    provenance: "Provenance and reproducibility",
+    publicationCorrection: "Publication correction",
+    personCorrection: "Person correction",
+    relationGroupCorrection: "Relation or group correction",
+    translationCorrection: "Translation correction",
+    publicSafety: "Public safety",
+    publicSafetyText:
+      "Do not attach private files, restricted full texts, contact details, credentials or personal correspondence. Use only public links and short quotations permitted by their licence.",
+    graphIntro:
+      "Four independent graph modes use precomputed positions and versioned filters. A stable URL opens the table, metadata, files and optional interactive view.",
+    defaultGraph: "Open the verified A+B projection",
+    graphModePerson: "Person ↔ person",
+    graphModeWork: "Person ↔ work",
+    graphModeComponent: "Person ↔ component",
+    graphModeOrganization: "Person ↔ organization",
+    graphVersioned: "Versioned graph projection",
+    graphStableUrl:
+      "This URL fixes the mode, evidence layers, identity policy, period, algorithm version and input hash.",
+    graphWarning:
+      "Network centrality is not scientific quality, contribution, supervision or leadership. Algorithmic communities are working hypotheses.",
+    staticAlternative: "Static graph alternative",
+    staticCaption:
+      "The static SVG uses the same release, filters and precomputed positions; peripheral memberships are excluded by default.",
+    downloadPng: "Download PNG",
+    downloadGraphMl: "Download GraphML",
+    downloadJson: "Download this projection as JSON",
+    includePeripheral: "Include peripheral memberships (explicit opt-in)",
+    applyShareable: "Apply and update shareable URL",
+    coreOnly: "Core memberships only. The static SVG uses this default.",
+    coreAndPeripheral:
+      "Core and peripheral memberships are visible. The URL records this explicit opt-in.",
+    loadGraph: "Load interactive graph",
+    loading: "Loading…",
+    graphLoaded: "Interactive graph loaded",
+    accessibleTable: "Accessible node table",
+    graphNodeSummary:
+      "nodes; multi-membership is preserved and no primary group is forced.",
+    id: "ID",
+    entityType: "Type",
+    label: "Label",
+    groupVersions: "Group versions",
+    position: "Position",
+    peripheral: "peripheral",
+    organizationTimeWarning:
+      "Organization affiliation is corpus metadata and is not assumed to be time-aligned with the selected publication period.",
+    communityRuns: "community runs",
+    notApplicable: "not applicable",
+    graphUnavailable: "Graph unavailable",
+  },
+  es: {
+    searchTitle: "Buscar",
+    searchThisRelease: "Buscar en esta versión",
+    searchQuery: "Consulta",
+    searchIncludeProvisional:
+      "Incluir identidades provisionales y candidatos algorítmicos",
+    searchAction: "Buscar",
+    searchNoScript:
+      "La búsqueda requiere JavaScript. El catálogo completo sigue disponible sin él.",
+    searchResults: "resultados",
+    provisionalTitle: "Identidades provisionales",
+    explicitOptIn: "Inclusión explícita",
+    workingHypothesis: "Hipótesis de trabajo",
+    memberships: "pertenencias",
+    graphProjection: "Proyección del grafo",
+    routeCount: "rutas",
+    routeIntro:
+      "Rutas versionadas orientadas a la evidencia. Cada paso enlaza las mismas entidades estables usadas por los catálogos y grafos.",
+    evidence: "Evidencia",
+    evidenceLayersHeading: "Capas de evidencia",
+    evidenceLayersText:
+      "A_CORE, B_COMPONENT, C_ECOSYSTEM y D_CONTEXT son capas de alcance independientes. Relevancia, texto completo, resolución de DOI, acceso, identidad y revisión experta siguen siendo afirmaciones separadas.",
+    deterministicHeading: "Versión determinista",
+    deterministicText:
+      "La ordenación estable, versiones fijadas, semillas configuradas, hashes y validación fail-closed permiten reproducir el resultado. La versión no contiene archivos privados sin procesar ni fichas internas completas.",
+    graphAnalysisHeading: "Análisis del grafo",
+    graphAnalysisText:
+      "El peso de coautoría es la suma de 1/(n-1) en los trabajos conjuntos. La sensibilidad de comunidades usa algoritmos, resoluciones y semillas fijos; el navegador no recalcula comunidades.",
+    limitationItems: [
+      "El límite de una búsqueda DOI o un fallo del proveedor no prueba que el DOI no exista.",
+      "El acceso solo a metadatos no implica que no haya texto completo en otro lugar.",
+      "El orden de autoría no demuestra contribución, supervisión ni liderazgo.",
+      "Una persona puede pertenecer a varios grupos; no se fuerza un grupo principal.",
+      "Las traducciones ausentes son advertencias y muestran su estado fallback.",
+      "La centralidad es descriptiva y no debe usarse para clasificar investigadores.",
+    ],
+    releaseWarnings: "Advertencias de la versión",
+    artifactInventory: "Inventario de artefactos",
+    artifactPath: "Ruta",
+    artifactType: "Tipo",
+    artifactBytes: "Bytes",
+    dataDictionary: "Diccionario de datos",
+    provenance: "Procedencia y reproducibilidad",
+    publicationCorrection: "Corrección de publicación",
+    personCorrection: "Corrección de persona",
+    relationGroupCorrection: "Corrección de relación o grupo",
+    translationCorrection: "Corrección de traducción",
+    publicSafety: "Seguridad pública",
+    publicSafetyText:
+      "No adjunte archivos privados, textos completos restringidos, datos de contacto, credenciales ni correspondencia personal. Use solo enlaces públicos y citas breves permitidas por su licencia.",
+    graphIntro:
+      "Cuatro modos independientes usan posiciones precalculadas y filtros versionados. Una URL estable abre tabla, metadatos, archivos y una vista interactiva opcional.",
+    defaultGraph: "Abrir la proyección A+B verificada",
+    graphModePerson: "Persona ↔ persona",
+    graphModeWork: "Persona ↔ publicación",
+    graphModeComponent: "Persona ↔ componente",
+    graphModeOrganization: "Persona ↔ organización",
+    graphVersioned: "Proyección versionada del grafo",
+    graphStableUrl:
+      "Esta URL fija modo, capas de evidencia, política de identidad, periodo, versión del algoritmo y hash de entrada.",
+    graphWarning:
+      "La centralidad no mide calidad, contribución, supervisión ni liderazgo científicos. Las comunidades algorítmicas son hipótesis de trabajo.",
+    staticAlternative: "Alternativa estática del grafo",
+    staticCaption:
+      "El SVG estático usa la misma versión, filtros y posiciones; las pertenencias periféricas se excluyen por defecto.",
+    downloadPng: "Descargar PNG",
+    downloadGraphMl: "Descargar GraphML",
+    downloadJson: "Descargar esta proyección en JSON",
+    includePeripheral: "Incluir pertenencias periféricas (elección explícita)",
+    applyShareable: "Aplicar y actualizar la URL compartible",
+    coreOnly: "Solo pertenencias centrales. El SVG estático usa este valor.",
+    coreAndPeripheral:
+      "Se muestran pertenencias centrales y periféricas. La elección queda en la URL.",
+    loadGraph: "Cargar grafo interactivo",
+    loading: "Cargando…",
+    graphLoaded: "Grafo interactivo cargado",
+    accessibleTable: "Tabla accesible de nodos",
+    graphNodeSummary:
+      "nodos; se conserva la pertenencia múltiple y no se fuerza un grupo principal.",
+    id: "ID",
+    entityType: "Tipo",
+    label: "Etiqueta",
+    groupVersions: "Versiones de grupo",
+    position: "Posición",
+    peripheral: "periféricas",
+    organizationTimeWarning:
+      "La afiliación institucional procede de los metadatos y no se supone sincronizada con el periodo de publicación elegido.",
+    communityRuns: "ejecuciones de comunidades",
+    notApplicable: "no aplicable",
+    graphUnavailable: "Grafo no disponible",
+  },
+  "zh-Hans": {
+    searchTitle: "搜索",
+    searchThisRelease: "搜索此版本",
+    searchQuery: "查询",
+    searchIncludeProvisional: "包含暂定身份和算法候选项",
+    searchAction: "搜索",
+    searchNoScript: "搜索需要 JavaScript；完整目录在无 JavaScript 时仍可使用。",
+    searchResults: "条结果",
+    provisionalTitle: "暂定身份",
+    explicitOptIn: "明确选择加入",
+    workingHypothesis: "工作假设",
+    memberships: "项成员关系",
+    graphProjection: "图谱投影",
+    routeCount: "条路线",
+    routeIntro:
+      "面向证据的版本化路线。每一步均链接到目录和图谱使用的同一稳定实体。",
+    evidence: "证据",
+    evidenceLayersHeading: "证据层",
+    evidenceLayersText:
+      "A_CORE、B_COMPONENT、C_ECOSYSTEM 与 D_CONTEXT 是相互独立的范围层。相关性、全文状态、DOI 解析、访问解析、身份状态和专家审核始终是独立声明。",
+    deterministicHeading: "确定性版本",
+    deterministicText:
+      "稳定排序、固定的模式和算法版本、设定的随机种子、制品哈希与 fail-closed 验证共同保证可复现性。版本不包含原始私有文件或完整内部证据卡。",
+    graphAnalysisHeading: "图谱分析",
+    graphAnalysisText:
+      "合著权重为所有共同作品的 1/(n-1) 之和。社区敏感性使用固定算法、分辨率与随机种子评估；浏览器不重新计算社区。",
+    limitationItems: [
+      "DOI 搜索边界或提供方故障不能证明 DOI 不存在。",
+      "仅能访问元数据不代表其他位置不存在全文。",
+      "作者顺序不能证明贡献、指导或领导关系。",
+      "同一人物可属于多个群组；系统不强制指定主群组。",
+      "缺失翻译属于警告，并显示其 fallback 状态。",
+      "中心性仅为描述性网络指标，不得用于研究者排名。",
+    ],
+    releaseWarnings: "版本警告",
+    artifactInventory: "制品清单",
+    artifactPath: "路径",
+    artifactType: "类型",
+    artifactBytes: "字节",
+    dataDictionary: "数据字典",
+    provenance: "来源与可复现性",
+    publicationCorrection: "出版物更正",
+    personCorrection: "人物更正",
+    relationGroupCorrection: "关系或群组更正",
+    translationCorrection: "翻译更正",
+    publicSafety: "公开提交安全",
+    publicSafetyText:
+      "请勿附加私有文件、受限全文、联系方式、凭据或私人通信。仅使用公开链接及许可证允许的短引文。",
+    graphIntro:
+      "四种独立模式使用预计算位置和版本化筛选器。稳定 URL 提供表格、元数据、文件及可选交互视图。",
+    defaultGraph: "打开已验证身份的 A+B 投影",
+    graphModePerson: "人物 ↔ 人物",
+    graphModeWork: "人物 ↔ 出版物",
+    graphModeComponent: "人物 ↔ 组件",
+    graphModeOrganization: "人物 ↔ 机构",
+    graphVersioned: "版本化图谱投影",
+    graphStableUrl:
+      "此 URL 固定模式、证据层、身份策略、时期、算法版本和输入哈希。",
+    graphWarning:
+      "网络中心性不衡量科学质量、贡献、指导或领导力。算法社区仅为工作假设。",
+    staticAlternative: "静态图谱替代视图",
+    staticCaption:
+      "静态 SVG 使用相同版本、筛选器和预计算位置；默认不含外围成员关系。",
+    downloadPng: "下载 PNG",
+    downloadGraphMl: "下载 GraphML",
+    downloadJson: "下载此投影的 JSON",
+    includePeripheral: "包含外围成员关系（明确选择）",
+    applyShareable: "应用并更新可共享 URL",
+    coreOnly: "仅显示核心成员关系；静态 SVG 使用此默认值。",
+    coreAndPeripheral: "已显示核心和外围成员关系；此选择已记录在 URL 中。",
+    loadGraph: "加载交互式图谱",
+    loading: "加载中…",
+    graphLoaded: "交互式图谱已加载",
+    accessibleTable: "可访问的节点表",
+    graphNodeSummary: "个节点；保留多重成员关系且不强制指定主群组。",
+    id: "ID",
+    entityType: "类型",
+    label: "标签",
+    groupVersions: "群组版本",
+    position: "位置",
+    peripheral: "外围",
+    organizationTimeWarning:
+      "机构隶属关系来自语料库元数据，不假定与所选出版时期同步。",
+    communityRuns: "社区分析运行次数",
+    notApplicable: "不适用",
+    graphUnavailable: "图谱不可用",
+  },
+};

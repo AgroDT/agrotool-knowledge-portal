@@ -161,6 +161,38 @@ test("keyboard table selection synchronizes the selected node URL state", async 
   await expect(page).toHaveURL(new RegExp(`selected=${selectedId}`));
 });
 
+test("filtered SVG export contains the same visible node IDs as the table", async ({
+  page,
+}) => {
+  await page.goto(
+    `${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/?topics=T_SYSTEM_ARCHITECTURE`,
+  );
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+  await expect(
+    page.getByRole("button", { name: "Interactive graph loaded" }),
+  ).toBeVisible();
+
+  const visibleIds = await page
+    .locator("[data-node-row]:visible")
+    .evaluateAll((rows) =>
+      rows.map((row) => (row as HTMLElement).dataset.nodeId).sort(),
+    );
+  const downloadPromise = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Export current filtered SVG" })
+    .click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+  const svg = Buffer.concat(chunks).toString("utf8");
+  const exportedIds = [...svg.matchAll(/data-node-id="([^"]+)"/gu)]
+    .map((match) => match[1])
+    .sort();
+
+  expect(exportedIds).toEqual(visibleIds);
+});
+
 for (const { label, width } of [
   { label: "200%", width: 640 },
   { label: "400%", width: 320 },

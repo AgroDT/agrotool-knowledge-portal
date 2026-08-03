@@ -3,6 +3,9 @@ dist/
 .astro/
 .cache/
 coverage/
+test-results/
+playwright-report/
+blob-report/
 *.log
 .env
 .env.*

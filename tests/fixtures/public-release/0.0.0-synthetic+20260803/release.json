@@ -304,6 +304,20 @@
       "path": "schemas/works.schema.json",
       "schema_id": null,
       "sha256": "7063df265140c5ed34b39dbce64601bc95b806b4ec499843f85611d0e47e4233"
+    },
+    {
+      "bytes": 206,
+      "media_type": "image/png",
+      "path": "static/person_person.png",
+      "schema_id": null,
+      "sha256": "f42913681653b345ca0cd0d5167e6d498e44794dbbea3645ed1352c57dd366ed"
+    },
+    {
+      "bytes": 714,
+      "media_type": "image/svg+xml",
+      "path": "static/person_person.svg",
+      "schema_id": null,
+      "sha256": "5663cfaa9e6a873a98d6f929166d7335e7668994df084b982844337f6fce5b97"
     }
   ],
   "counts": {

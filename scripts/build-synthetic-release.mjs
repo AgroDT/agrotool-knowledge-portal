@@ -9,6 +9,7 @@ import {
 } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { deflateSync } from "node:zlib";
 
 import { sha256, stableJson } from "./lib/stable-json.mjs";
 
@@ -24,6 +25,7 @@ export const syntheticReleaseDirectory = join(
 const schemaDirectory = join(repositoryRoot, "schemas", "v1");
 const snapshotDate = "2026-08-03";
 const syntheticCommit = "0000000000000000000000000000000000000000";
+const syntheticReleaseId = "0.0.0-synthetic+20260803";
 const communitySeeds = [11, 23, 37, 53, 71, 89, 107, 131, 151, 181];
 const communityResolutions = [0.5, 0.75, 1, 1.25, 1.5];
 
@@ -671,6 +673,59 @@ function renderGraphMl(graph) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n  <key id="label" for="node" attr.name="label" attr.type="string"/>\n  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>\n  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>\n  <graph id="${xmlEscape(graph.graph_projection_id)}" edgedefault="undirected">\n${nodes}\n${edges}\n  </graph>\n</graphml>\n`;
 }
 
+function renderStaticSvg(graph, releaseId) {
+  const nodes = graph.nodes
+    .map(
+      (node) =>
+        `  <g data-node-id="${xmlEscape(node.id)}"><title>${xmlEscape(node.label)}</title><circle cx="${100 + node.position.x}" cy="${100 + node.position.y}" r="5" fill="#275c3e"/></g>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="${graph.graph_projection_id}" data-release-id="${releaseId}" data-node-count="${graph.nodes.length}" data-edge-count="${graph.edges.length}">\n  <title>${graph.graph_projection_id} synthetic static alternative</title>\n  <desc>Static graph fixture with matching projection, filters, positions and release identifier.</desc>\n  <metadata>{"include_peripheral":false,"synthetic":true}</metadata>\n${nodes}\n</svg>\n`;
+}
+
+function crc32(buffer) {
+  let crc = 0xffffffff;
+  for (const byte of buffer) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit += 1) {
+      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const kind = Buffer.from(type, "ascii");
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length);
+  const checksum = Buffer.alloc(4);
+  checksum.writeUInt32BE(crc32(Buffer.concat([kind, data])));
+  return Buffer.concat([length, kind, data, checksum]);
+}
+
+function renderStaticPng(graph, releaseId) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(2, 0);
+  ihdr.writeUInt32BE(2, 4);
+  ihdr.set([8, 6, 0, 0, 0], 8);
+  const pixels = Buffer.from([
+    0, 255, 254, 248, 255, 39, 92, 62, 255, 0, 85, 127, 178, 255, 209, 139, 36,
+    255,
+  ]);
+  const text = (key, value) =>
+    pngChunk("tEXt", Buffer.from(`${key}\0${value}`, "latin1"));
+  return Buffer.concat([
+    Buffer.from("89504e470d0a1a0a", "hex"),
+    pngChunk("IHDR", ihdr),
+    text("Projection", graph.graph_projection_id),
+    text("Release", releaseId),
+    text("NodeCount", String(graph.nodes.length)),
+    text("EdgeCount", String(graph.edges.length)),
+    pngChunk("IDAT", deflateSync(pixels, { level: 9 })),
+    pngChunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
 async function filesRecursively(root) {
   const entries = [];
   for (const name of await readdir(root)) {
@@ -686,6 +741,8 @@ function mediaType(path) {
   if (path.endsWith(".json")) return "application/json";
   if (path.endsWith(".csv")) return "text/csv";
   if (path.endsWith(".graphml")) return "application/graphml+xml";
+  if (path.endsWith(".svg")) return "image/svg+xml";
+  if (path.endsWith(".png")) return "image/png";
   return "text/markdown";
 }
 
@@ -697,6 +754,7 @@ export async function buildSyntheticRelease(
   await mkdir(join(output, "json", "graphs"), { recursive: true });
   await mkdir(join(output, "csv"), { recursive: true });
   await mkdir(join(output, "graphml"), { recursive: true });
+  await mkdir(join(output, "static"), { recursive: true });
   await mkdir(join(output, "schemas"), { recursive: true });
 
   const { bundle, graphs } = syntheticData();
@@ -722,6 +780,15 @@ export async function buildSyntheticRelease(
       join(output, "graphml", `${name}.graphml`),
       renderGraphMl(graph),
       "utf8",
+    );
+    await writeFile(
+      join(output, "static", `${name}.svg`),
+      renderStaticSvg(graph, syntheticReleaseId),
+      "utf8",
+    );
+    await writeFile(
+      join(output, "static", `${name}.png`),
+      renderStaticPng(graph, syntheticReleaseId),
     );
   }
 
@@ -770,7 +837,7 @@ export async function buildSyntheticRelease(
       (licenseSummary[row.license_class] ?? 0) + 1;
   }
   const release = {
-    release_id: "0.0.0-synthetic+20260803",
+    release_id: syntheticReleaseId,
     snapshot_date: snapshotDate,
     source_private_commit: syntheticCommit,
     public_commit: null,

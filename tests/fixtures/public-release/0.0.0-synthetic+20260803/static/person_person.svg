@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GPTEST001" data-release-id="0.0.0-synthetic+20260803" data-node-count="2" data-edge-count="1">
+  <title>GPTEST001 synthetic static alternative</title>
+  <desc>Static graph fixture with matching projection, filters, positions and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":true}</metadata>
+  <g data-node-id="PTEST001"><title>Researcher Alpha</title><circle cx="100" cy="100" r="5" fill="#275c3e"/></g>
+  <g data-node-id="PTEST002"><title>Researcher Beta</title><circle cx="220" cy="100" r="5" fill="#275c3e"/></g>
+</svg>

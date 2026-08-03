@@ -1028,6 +1028,67 @@ async function validateGraphMlParity(releaseDirectory, graphs, errors) {
   }
 }
 
+async function validateStaticGraphParity(
+  releaseDirectory,
+  manifest,
+  graphs,
+  errors,
+) {
+  const signature = Buffer.from("89504e470d0a1a0a", "hex");
+  for (const [name, graph] of Object.entries(graphs)) {
+    const svgPath = join(releaseDirectory, "static", `${name}.svg`);
+    const pngPath = join(releaseDirectory, "static", `${name}.png`);
+    try {
+      const svg = await readFile(svgPath, "utf8");
+      for (const expected of [
+        `data-projection-id="${graph.graph_projection_id}"`,
+        `data-release-id="${manifest.release_id}"`,
+        `data-node-count="${graph.nodes.length}"`,
+        `data-edge-count="${graph.edges.length}"`,
+        '"include_peripheral":false',
+      ]) {
+        if (!svg.includes(expected)) {
+          errors.push(`static/${name}.svg: missing ${expected}`);
+        }
+      }
+      const staticNodeIds = new Set(
+        [...svg.matchAll(/data-node-id="([A-Z][A-Z0-9_-]+)"/gu)].map(
+          (match) => match[1],
+        ),
+      );
+      if (
+        staticNodeIds.size !== graph.nodes.length ||
+        graph.nodes.some((node) => !staticNodeIds.has(node.id))
+      ) {
+        errors.push(`static/${name}.svg: node ID set mismatch`);
+      }
+      if (!svg.includes("<title>") || !svg.includes("<desc>")) {
+        errors.push(`static/${name}.svg: caption or long description missing`);
+      }
+    } catch (error) {
+      errors.push(`static/${name}.svg: ${error.message}`);
+    }
+    try {
+      const png = await readFile(pngPath);
+      if (!png.subarray(0, signature.length).equals(signature)) {
+        errors.push(`static/${name}.png: invalid PNG signature`);
+      }
+      for (const expected of [
+        `Projection\0${graph.graph_projection_id}`,
+        `Release\0${manifest.release_id}`,
+        `NodeCount\0${graph.nodes.length}`,
+        `EdgeCount\0${graph.edges.length}`,
+      ]) {
+        if (!png.includes(Buffer.from(expected, "latin1"))) {
+          errors.push(`static/${name}.png: missing ${expected}`);
+        }
+      }
+    } catch (error) {
+      errors.push(`static/${name}.png: ${error.message}`);
+    }
+  }
+}
+
 export async function validateRelease(releaseDirectory, options = {}) {
   const root = resolve(releaseDirectory);
   const schemaDirectory =
@@ -1118,6 +1179,7 @@ export async function validateRelease(releaseDirectory, options = {}) {
   await validateArtifacts(root, manifest, schemaDirectory, errors);
   await validateCsvParity(root, bundle, errors);
   await validateGraphMlParity(root, graphs, errors);
+  await validateStaticGraphParity(root, manifest, graphs, errors);
 
   return {
     valid: errors.length === 0,

@@ -203,4 +203,20 @@ describe("public release contract", () => {
       "undeclared file private-notes.txt",
     );
   });
+
+  it("rejects a static SVG whose graph counts differ from JSON", async () => {
+    const target = await copyFixture("negative-static-svg-count");
+    const relativePath = join("static", "person_person.svg");
+    const svg = await readFile(join(target, relativePath), "utf8");
+    await writeFile(
+      join(target, relativePath),
+      svg.replace(/data-node-count="\d+"/u, 'data-node-count="999"'),
+      "utf8",
+    );
+    const result = await validateRelease(target);
+    expect(result.valid).toBe(false);
+    expect(result.errors.join("\n")).toContain(
+      'static/person_person.svg: missing data-node-count="2"',
+    );
+  });
 });

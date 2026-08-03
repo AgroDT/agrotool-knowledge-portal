@@ -45,7 +45,7 @@ for (const collection of collections) {
               {found.label} <code>{id}</code>
             </a>
           ) : id.startsWith("GP_") ? (
-            <a href={withBase(`/${locale}/graphs/?projection=${id}`)}>
+            <a href={withBase(`/${locale}/graphs/${id}/`)}>
               Graph projection <code>{id}</code>
             </a>
           ) : (

@@ -25,11 +25,18 @@ const releasePage = await readFile(
   new URL("../dist/ru/index.html", import.meta.url),
   "utf8",
 );
-for (const expected of ["0.1.0-rc.2+20260803", "1 222", "1 290"]) {
+for (const expected of ["0.1.0-rc.3+20260803", "1 222", "1 290"]) {
   if (!releasePage.includes(expected)) {
     throw new Error(`Release-derived home page value is missing: ${expected}`);
   }
 }
+
+await access(
+  new URL(
+    "../dist/ru/graphs/GP_PP_AB_VERIFIED_ALL/index.html",
+    import.meta.url,
+  ),
+);
 
 const root = await readFile(
   new URL("../dist/index.html", import.meta.url),

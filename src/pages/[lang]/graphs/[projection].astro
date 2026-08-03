@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GraphProjectionView from "../../../components/GraphProjectionView.astro";
+import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { getGraph, getGraphProjectionIds } from "../../../lib/release-data";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    getGraphProjectionIds().map((projection) => ({
+      params: { lang: locale, projection },
+      props: { locale, projection, graph: getGraph(projection) },
+    })),
+  );
+}
+interface Props {
+  locale: Locale;
+  projection: string;
+  graph: ReturnType<typeof getGraph>;
+}
+const { locale, projection, graph } = Astro.props;
+const copy = interfaceCopy[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${projection} · ${copy.pageTitle}`}
+  active="graph"
+  path={`/graphs/${projection}/`}
+>
+  <article class="content-shell prose-page">
+    <p class="eyebrow">Versioned graph projection</p><h1>{projection}</h1><p
+      class="lede"
+    >
+      This URL fixes the mode, evidence layers, identity policy, period,
+      algorithm version and input hash.
+    </p><GraphProjectionView {locale} {graph} />
+  </article>
+</BaseLayout>

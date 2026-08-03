@@ -1,0 +1,217 @@
+---
+import type { PublicGraphProjection } from "../types/graphs.generated";
+import type { Locale } from "../i18n/config";
+import { RELEASE_ID } from "../lib/release-data";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  locale: Locale;
+  graph: PublicGraphProjection;
+}
+
+const { locale, graph } = Astro.props;
+const graphUrl = withBase(
+  `/data/releases/${RELEASE_ID}/json/graphs/${graph.graph_projection_id.toLocaleLowerCase("en")}.json`,
+);
+const collectionByType = {
+  person: "persons",
+  work: "works",
+  topic: "topics",
+  organization: "organizations",
+} as const;
+const entityUrl = (type: keyof typeof collectionByType, id: string) =>
+  withBase(`/${locale}/catalog/${collectionByType[type]}/${id}/`);
+---
+
+<section class="graph-projection" data-graph-island data-graph-url={graphUrl}>
+  <p class="warning">
+    Network centrality is not scientific quality, contribution, supervision or
+    leadership. Community assignments are algorithmic working hypotheses.
+  </p>
+  <dl class="metadata-grid">
+    <div><dt>mode</dt><dd>{graph.mode}</dd></div>
+    <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div>
+    <div>
+      <dt>identity_statuses</dt><dd>{graph.identity_statuses.join(", ")}</dd>
+    </div>
+    <div><dt>period</dt><dd>{graph.period.from}–{graph.period.to}</dd></div>
+    <div><dt>nodes</dt><dd>{graph.nodes.length}</dd></div>
+    <div><dt>edges</dt><dd>{graph.edges.length}</dd></div>
+    <div><dt>algorithm_version</dt><dd>{graph.algorithm_version}</dd></div>
+    <div>
+      <dt>community runs</dt><dd>
+        {graph.community_analysis?.runs.length ?? "not applicable"}
+      </dd>
+    </div>
+    <div><dt>input_sha256</dt><dd><code>{graph.input_sha256}</code></dd></div>
+  </dl>
+  {
+    graph.mode === "person_organization" && (
+      <p class="warning">
+        Organization affiliation is corpus metadata and is not assumed to be
+        time-aligned with the selected publication period.
+      </p>
+    )
+  }
+  <p><a href={graphUrl}>Download this projection as JSON</a></p>
+  <button class="button-link load-graph" type="button"
+    >Load interactive graph</button
+  >
+  <div class="graph-view" hidden aria-label="Interactive research graph"></div>
+  <h2>Accessible node table</h2>
+  <p>
+    {graph.nodes.length} nodes; multi-membership is preserved and no primary group
+    is forced.
+  </p>
+  <table>
+    <thead
+      ><tr
+        ><th>ID</th><th>Type</th><th>Label</th><th>Group versions</th><th
+          >Position</th
+        ></tr
+      ></thead
+    >
+    <tbody
+      >{
+        graph.nodes.map((node) => (
+          <tr>
+            <>
+              <td>
+                <code>{node.id}</code>
+              </td>
+              <td>{node.entity_type}</td>
+              <td>
+                <a href={entityUrl(node.entity_type, node.id)}>{node.label}</a>
+              </td>
+              <td>
+                {node.group_version_ids.length
+                  ? node.group_version_ids.join(", ")
+                  : "—"}
+              </td>
+              <td>
+                {node.position.x.toFixed(3)}, {node.position.y.toFixed(3)}
+              </td>
+            </>
+          </tr>
+        ))
+      }</tbody
+    >
+  </table>
+</section>
+
+<script>
+  type GraphNode = {
+    id: string;
+    label: string;
+    entity_type: string;
+    group_version_ids: string[];
+    position: { x: number; y: number };
+  };
+  type GraphEdge = {
+    id: string;
+    source: string;
+    target: string;
+    weight?: number;
+  };
+
+  for (const island of document.querySelectorAll<HTMLElement>(
+    "[data-graph-island]",
+  )) {
+    const button = island.querySelector<HTMLButtonElement>(".load-graph");
+    const view = island.querySelector<HTMLElement>(".graph-view");
+    button?.addEventListener("click", async () => {
+      if (!view || island.dataset.loaded === "true") return;
+      button.disabled = true;
+      button.textContent = "Loading…";
+      try {
+        const [{ default: cytoscape }, response] = await Promise.all([
+          import("cytoscape"),
+          fetch(island.dataset.graphUrl ?? ""),
+        ]);
+        if (!response.ok) throw new Error(`Graph HTTP ${response.status}`);
+        const graph = (await response.json()) as {
+          nodes: GraphNode[];
+          edges: GraphEdge[];
+        };
+        const elements = [
+          ...graph.nodes.map((node) => ({
+            data: {
+              id: node.id,
+              label: node.label,
+              type: node.entity_type,
+              groups: node.group_version_ids.length,
+            },
+            position: node.position,
+          })),
+          ...graph.edges.map((edge) => ({
+            data: {
+              id: edge.id,
+              source: edge.source,
+              target: edge.target,
+              weight: edge.weight ?? 1,
+            },
+          })),
+        ];
+        cytoscape({
+          container: view,
+          elements,
+          layout: { name: "preset", fit: true, padding: 30 },
+          minZoom: 0.08,
+          maxZoom: 4,
+          style: [
+            {
+              selector: "node",
+              style: {
+                label: "data(label)",
+                "font-size": 8,
+                width: 14,
+                height: 14,
+                "background-color": "#275c3e",
+                "border-width": 2,
+                "border-color": "#fff",
+              },
+            },
+            {
+              selector: "node[type = 'work']",
+              style: { shape: "rectangle", "background-color": "#557fb2" },
+            },
+            {
+              selector: "node[type = 'topic']",
+              style: { shape: "diamond", "background-color": "#d18b24" },
+            },
+            {
+              selector: "node[type = 'organization']",
+              style: {
+                shape: "round-rectangle",
+                "background-color": "#9b4d6f",
+              },
+            },
+            {
+              selector: "node[groups > 1]",
+              style: { "border-style": "double", "border-width": 5 },
+            },
+            {
+              selector: "edge",
+              style: {
+                width: "mapData(weight, 0, 5, 0.3, 3)",
+                "line-color": "#9aa99f",
+                opacity: 0.45,
+                "curve-style": "haystack",
+              },
+            },
+            {
+              selector: ":selected",
+              style: { "border-color": "#a13e00", "border-width": 5 },
+            },
+          ],
+        });
+        view.hidden = false;
+        island.dataset.loaded = "true";
+        button.textContent = "Interactive graph loaded";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = `Graph unavailable: ${String(error)}`;
+      }
+    });
+  }
+</script>

@@ -36,6 +36,30 @@ submitted
 Автоматическое принятие DOI/ORCID запрещено: даже устойчивый идентификатор может
 быть привязан к однофамильцу или другому bibliographic object.
 
+### Метки и причины закрытия
+
+Канонический набор меток хранится в `.github/labels.yml`. Типовые переходы
+отражаются метками `needs-triage`, `needs-evidence`,
+`accepted-for-private-review`, `applied-in-private` и
+`included-in-public-release`; отклонённые предложения получают `rejected`.
+Метки состояния взаимоисключаемы, кроме предметных меток `person`,
+`publication`, `research-graph`, `translation` и общей `correction`.
+
+Issue закрывается только с одной из следующих причин и комментарием редактора:
+
+- `completed`: изменение включено в public release; комментарий содержит
+  release ID, ссылку на immutable каталог и stable ID записи;
+- `not planned — duplicate`: указана исходная Issue;
+- `not planned — insufficient evidence`: перечислено, какого публичного
+  источника или локатора не хватает;
+- `not planned — out of scope`: приведена граница ТЗ или data contract;
+- `not planned — rejected after review`: дано краткое научное или
+  идентификационное обоснование без private notes.
+
+Закрытие Issue само по себе никогда не изменяет public payload. Даже
+`completed` означает, что изменение сначала прошло private review, exporter и
+release gates.
+
 ## 4. Изменение групп
 
 При изменении group name, period, membership или status сохраняются:

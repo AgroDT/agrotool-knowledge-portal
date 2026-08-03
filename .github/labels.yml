@@ -1,0 +1,33 @@
+- name: correction
+  color: "0E8A16"
+  description: Проверяемое исправление публичной записи.
+- name: person
+  color: "1D76DB"
+  description: Исправление персоны или её идентичности.
+- name: publication
+  color: "1D76DB"
+  description: Исправление публикации или библиографической записи.
+- name: research-graph
+  color: "5319E7"
+  description: Исправление связи, группы или графовой проекции.
+- name: translation
+  color: "C2E0C6"
+  description: Исправление интерфейсного или научного перевода.
+- name: needs-triage
+  color: "FBCA04"
+  description: Требуется первичная редакторская классификация.
+- name: needs-evidence
+  color: "D93F0B"
+  description: Недостаточно публичных доказательств для решения.
+- name: accepted-for-private-review
+  color: "0E8A16"
+  description: Принято для проверки в приватном каноническом корпусе.
+- name: applied-in-private
+  color: "006B75"
+  description: Исправление внесено в private canonical и ожидает выпуска.
+- name: included-in-public-release
+  color: "0052CC"
+  description: Исправление присутствует в указанном публичном выпуске.
+- name: rejected
+  color: "B60205"
+  description: Предложение отклонено с публичным обоснованием.

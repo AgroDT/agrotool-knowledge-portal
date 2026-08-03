@@ -43,6 +43,126 @@
     },
     "period": { "$ref": "common.schema.json#/$defs/period" },
     "filters": { "type": "object" },
+    "community_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysis_version",
+        "seeds",
+        "resolutions",
+        "core_threshold",
+        "periphery_threshold",
+        "runs",
+        "coassignment"
+      ],
+      "properties": {
+        "analysis_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "seeds": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 },
+          "uniqueItems": true
+        },
+        "resolutions": {
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "uniqueItems": true
+        },
+        "core_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "periphery_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "algorithm",
+              "implementation",
+              "package_version",
+              "seed",
+              "resolution",
+              "modularity",
+              "assignments",
+              "input_sha256"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "pattern": "^CR[A-Z0-9_-]{2,62}$"
+              },
+              "algorithm": { "enum": ["louvain", "leiden"] },
+              "implementation": { "enum": ["networkx", "igraph"] },
+              "package_version": { "type": "string", "minLength": 1 },
+              "seed": { "type": "integer", "minimum": 0 },
+              "resolution": { "type": "number", "exclusiveMinimum": 0 },
+              "modularity": { "type": "number", "minimum": -1, "maximum": 1 },
+              "assignments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["person_id", "community_id"],
+                  "properties": {
+                    "person_id": {
+                      "type": "string",
+                      "pattern": "^P[A-Z0-9_-]{3,63}$"
+                    },
+                    "community_id": {
+                      "type": "string",
+                      "pattern": "^C[A-Z0-9_-]{3,63}$"
+                    }
+                  }
+                }
+              },
+              "input_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "coassignment": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_person_id",
+              "target_person_id",
+              "coassignment_rate",
+              "run_count"
+            ],
+            "properties": {
+              "source_person_id": {
+                "type": "string",
+                "pattern": "^P[A-Z0-9_-]{3,63}$"
+              },
+              "target_person_id": {
+                "type": "string",
+                "pattern": "^P[A-Z0-9_-]{3,63}$"
+              },
+              "coassignment_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "run_count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
     "nodes": {
       "type": "array",
       "items": {

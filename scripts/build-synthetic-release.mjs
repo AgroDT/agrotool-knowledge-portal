@@ -24,6 +24,13 @@ export const syntheticReleaseDirectory = join(
 const schemaDirectory = join(repositoryRoot, "schemas", "v1");
 const snapshotDate = "2026-08-03";
 const syntheticCommit = "0000000000000000000000000000000000000000";
+const communitySeeds = [11, 23, 37, 53, 71, 89, 107, 131, 151, 181];
+const communityResolutions = [0.5, 0.75, 1, 1.25, 1.5];
+
+const syntheticRunId = (algorithm, resolution, seed) =>
+  `CRSYN_${algorithm === "louvain" ? "L" : "D"}_${String(
+    Math.round(resolution * 100),
+  ).padStart(3, "0")}_${String(seed).padStart(3, "0")}`;
 
 const localized = (ru, en, es = en, zhHans = en) => ({
   ru: { text: ru, status: "source" },
@@ -41,6 +48,11 @@ const metadata = (licenseClass = "project_cc_by_4_0") => ({
 });
 
 export function syntheticData() {
+  const communityRunIds = ["louvain", "leiden"].flatMap((algorithm) =>
+    communityResolutions.flatMap((resolution) =>
+      communitySeeds.map((seed) => syntheticRunId(algorithm, resolution, seed)),
+    ),
+  );
   const sources = [
     {
       ...metadata("link_only"),
@@ -321,7 +333,7 @@ export function syntheticData() {
       component_ids: ["soil_water"],
       membership_ids: ["MTEST001", "MTEST002", "MTEST003"],
       evidence_summary_ids: ["ETEST002"],
-      algorithm_run_ids: ["ARTEST001"],
+      algorithm_run_ids: communityRunIds,
       limitations: localized(
         "Это синтетическая рабочая гипотеза.",
         "This is a synthetic working hypothesis.",
@@ -347,7 +359,7 @@ export function syntheticData() {
       component_ids: ["soil_water"],
       membership_ids: ["MTEST004"],
       evidence_summary_ids: [],
-      algorithm_run_ids: ["ARTEST001"],
+      algorithm_run_ids: communityRunIds,
       limitations: localized(
         "Только алгоритмический сигнал.",
         "Algorithmic signal only.",
@@ -522,6 +534,27 @@ export function syntheticData() {
     metrics,
   };
 
+  const graphInputSha256 = sha256(
+    stableJson({ works, persons, personRelations }),
+  );
+  const communityRuns = ["louvain", "leiden"].flatMap((algorithm) =>
+    communityResolutions.flatMap((resolution) =>
+      communitySeeds.map((seed) => ({
+        run_id: syntheticRunId(algorithm, resolution, seed),
+        algorithm,
+        implementation: algorithm === "louvain" ? "networkx" : "igraph",
+        package_version: algorithm === "louvain" ? "3.6.1" : "1.0.0",
+        seed,
+        resolution,
+        modularity: 0,
+        assignments: [
+          { person_id: "PTEST001", community_id: "CTEST001" },
+          { person_id: "PTEST002", community_id: "CTEST001" },
+        ],
+        input_sha256: graphInputSha256,
+      })),
+    ),
+  );
   const graph = {
     graph_projection_id: "GPTEST001",
     mode: "person_person",
@@ -529,6 +562,22 @@ export function syntheticData() {
     identity_statuses: ["verified"],
     period: { from: 2005, to: 2010 },
     filters: { peripheral: false },
+    community_analysis: {
+      analysis_version: "1.0.0",
+      seeds: communitySeeds,
+      resolutions: communityResolutions,
+      core_threshold: 0.8,
+      periphery_threshold: 0.6,
+      runs: communityRuns,
+      coassignment: [
+        {
+          source_person_id: "PTEST001",
+          target_person_id: "PTEST002",
+          coassignment_rate: 1,
+          run_count: communityRuns.length,
+        },
+      ],
+    },
     nodes: [
       {
         id: "PTEST001",
@@ -557,7 +606,7 @@ export function syntheticData() {
       },
     ],
     algorithm_version: "synthetic-layout-1.0.0",
-    input_sha256: sha256(stableJson({ works, persons, personRelations })),
+    input_sha256: graphInputSha256,
   };
 
   return { bundle, graphs: { person_person: graph } };

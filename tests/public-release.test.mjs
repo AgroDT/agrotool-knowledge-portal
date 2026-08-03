@@ -151,6 +151,30 @@ describe("public release contract", () => {
       },
       "directed relation lacks evidence",
     ],
+    [
+      "community seed drift",
+      "json/graphs/person_person.json",
+      (graph) => {
+        graph.community_analysis.seeds[0] = 12;
+      },
+      "unexpected community seeds",
+    ],
+    [
+      "community assignment gap",
+      "json/graphs/person_person.json",
+      (graph) => {
+        graph.community_analysis.runs[0].assignments.pop();
+      },
+      "assignment set differs from graph nodes",
+    ],
+    [
+      "coassignment rate drift",
+      "json/graphs/person_person.json",
+      (graph) => {
+        graph.community_analysis.coassignment[0].coassignment_rate = 0.5;
+      },
+      "coassignment rate mismatch",
+    ],
   ])("rejects %s", async (name, relativePath, mutation, expectedError) => {
     const target = await copyFixture(`negative-${name.replaceAll(" ", "-")}`);
     await mutateJson(target, relativePath, mutation);

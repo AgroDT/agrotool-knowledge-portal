@@ -48,6 +48,9 @@ const requiredSchemas = [
   ...Object.values(tableDefinitions).map(({ schema }) => schema),
 ];
 
+const communitySeeds = [11, 23, 37, 53, 71, 89, 107, 131, 151, 181];
+const communityResolutions = [0.5, 0.75, 1, 1.25, 1.5];
+
 async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
 }
@@ -292,7 +295,157 @@ function validateCoauthorship(bundle, errors) {
   }
 }
 
-function validateReferentialIntegrity(bundle, graphs, errors) {
+function validateCommunityAnalyses(graphs, errors) {
+  const allRunIds = new Set();
+  for (const graph of Object.values(graphs)) {
+    const analysis = graph.community_analysis;
+    if (!analysis) continue;
+    if (graph.mode !== "person_person") {
+      errors.push(
+        `${graph.graph_projection_id}: community analysis requires person_person mode`,
+      );
+    }
+    if (JSON.stringify(analysis.seeds) !== JSON.stringify(communitySeeds)) {
+      errors.push(`${graph.graph_projection_id}: unexpected community seeds`);
+    }
+    if (
+      JSON.stringify(analysis.resolutions) !==
+      JSON.stringify(communityResolutions)
+    ) {
+      errors.push(
+        `${graph.graph_projection_id}: unexpected community resolutions`,
+      );
+    }
+    if (
+      analysis.core_threshold !== 0.8 ||
+      analysis.periphery_threshold !== 0.6
+    ) {
+      errors.push(
+        `${graph.graph_projection_id}: consensus thresholds must be 0.8/0.6 for algorithm v1`,
+      );
+    }
+    const nodeIds = new Set(graph.nodes.map((node) => node.id));
+    const combinations = new Set();
+    const coassignmentCounts = new Map();
+    for (const run of analysis.runs) {
+      if (allRunIds.has(run.run_id)) {
+        errors.push(`community runs: duplicate run_id ${run.run_id}`);
+      }
+      allRunIds.add(run.run_id);
+      const expectedImplementation =
+        run.algorithm === "louvain" ? "networkx" : "igraph";
+      if (run.implementation !== expectedImplementation) {
+        errors.push(
+          `${run.run_id}: ${run.algorithm} must use ${expectedImplementation}`,
+        );
+      }
+      if (!communitySeeds.includes(run.seed)) {
+        errors.push(`${run.run_id}: unexpected seed`);
+      }
+      if (!communityResolutions.includes(run.resolution)) {
+        errors.push(`${run.run_id}: unexpected resolution`);
+      }
+      const combination = `${run.algorithm}|${run.resolution}|${run.seed}`;
+      if (combinations.has(combination)) {
+        errors.push(
+          `${graph.graph_projection_id}: duplicate community run combination ${combination}`,
+        );
+      }
+      combinations.add(combination);
+      if (run.input_sha256 !== graph.input_sha256) {
+        errors.push(`${run.run_id}: input_sha256 differs from graph input`);
+      }
+      const assignments = new Map();
+      for (const assignment of run.assignments) {
+        if (assignments.has(assignment.person_id)) {
+          errors.push(
+            `${run.run_id}: duplicate assignment for ${assignment.person_id}`,
+          );
+        }
+        assignments.set(assignment.person_id, assignment.community_id);
+        if (!nodeIds.has(assignment.person_id)) {
+          errors.push(
+            `${run.run_id}: assignment references missing node ${assignment.person_id}`,
+          );
+        }
+      }
+      if (
+        assignments.size !== nodeIds.size ||
+        [...nodeIds].some((id) => !assignments.has(id))
+      ) {
+        errors.push(`${run.run_id}: assignment set differs from graph nodes`);
+      }
+      const communities = new Map();
+      for (const [personId, communityId] of assignments) {
+        if (!communities.has(communityId)) communities.set(communityId, []);
+        communities.get(communityId).push(personId);
+      }
+      for (const members of communities.values()) {
+        members.sort();
+        for (let left = 0; left < members.length; left += 1) {
+          for (let right = left + 1; right < members.length; right += 1) {
+            const key = `${members[left]}|${members[right]}`;
+            coassignmentCounts.set(key, (coassignmentCounts.get(key) ?? 0) + 1);
+          }
+        }
+      }
+    }
+    const expectedRunCount =
+      2 * communitySeeds.length * communityResolutions.length;
+    if (analysis.runs.length !== expectedRunCount) {
+      errors.push(
+        `${graph.graph_projection_id}: expected ${expectedRunCount} community runs`,
+      );
+    }
+    const observedPairs = new Set();
+    for (const row of analysis.coassignment) {
+      const [source, target] = [
+        row.source_person_id,
+        row.target_person_id,
+      ].sort();
+      const key = `${source}|${target}`;
+      if (row.source_person_id !== source || row.target_person_id !== target) {
+        errors.push(
+          `${graph.graph_projection_id}: coassignment pair is not stably ordered`,
+        );
+      }
+      if (observedPairs.has(key)) {
+        errors.push(
+          `${graph.graph_projection_id}: duplicate coassignment pair ${key}`,
+        );
+      }
+      observedPairs.add(key);
+      if (!nodeIds.has(source) || !nodeIds.has(target)) {
+        errors.push(
+          `${graph.graph_projection_id}: coassignment references missing node`,
+        );
+      }
+      const expectedCount = coassignmentCounts.get(key) ?? 0;
+      if (row.run_count !== analysis.runs.length) {
+        errors.push(
+          `${graph.graph_projection_id}: coassignment run_count mismatch`,
+        );
+      }
+      const expectedRate =
+        analysis.runs.length === 0 ? 0 : expectedCount / analysis.runs.length;
+      if (Math.abs(row.coassignment_rate - expectedRate) > 1e-12) {
+        errors.push(
+          `${graph.graph_projection_id}: coassignment rate mismatch for ${key}`,
+        );
+      }
+    }
+    for (const [key, count] of coassignmentCounts) {
+      if (count > 0 && !observedPairs.has(key)) {
+        errors.push(
+          `${graph.graph_projection_id}: missing coassignment pair ${key}`,
+        );
+      }
+    }
+  }
+  return allRunIds;
+}
+
+function validateReferentialIntegrity(bundle, graphs, communityRunIds, errors) {
   const sets = Object.fromEntries(
     Object.entries(tableDefinitions).map(([name, definition]) => [
       name,
@@ -453,6 +606,12 @@ function validateReferentialIntegrity(bundle, graphs, errors) {
       `${version.group_version_id}.source_ids`,
       version.source_ids,
       sets.sources,
+    );
+    requireReferences(
+      errors,
+      `${version.group_version_id}.algorithm_run_ids`,
+      version.algorithm_run_ids,
+      communityRunIds,
     );
   }
   for (const membership of bundle.memberships) {
@@ -882,7 +1041,8 @@ export async function validateRelease(releaseDirectory, options = {}) {
   validatePeriods(bundle, errors);
   validatePeriods(graphs, errors, "$.graphs");
   validateUrls(bundle, errors);
-  validateReferentialIntegrity(bundle, graphs, errors);
+  const communityRunIds = validateCommunityAnalyses(graphs, errors);
+  validateReferentialIntegrity(bundle, graphs, communityRunIds, errors);
   validateEvidenceRules(bundle, errors);
   validateCoauthorship(bundle, errors);
 

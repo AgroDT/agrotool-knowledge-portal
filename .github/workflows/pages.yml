@@ -33,6 +33,8 @@ jobs:
         run: npm install --global npm@11.18.0
       - name: Install locked dependencies
         run: npm ci
+      - name: Audit dependency vulnerabilities
+        run: npm audit --audit-level=high
       - name: Install Chromium and system dependencies
         run: npx playwright install --with-deps chromium
       - name: Run fail-closed quality gates

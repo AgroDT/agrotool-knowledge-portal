@@ -61,6 +61,9 @@ for (const name of workflowNames) {
       `${name}: public workflow references private infrastructure or credentials`,
     );
   }
+  if (!content.includes("npm audit --audit-level=high")) {
+    errors.push(`${name}: high-severity dependency audit is missing`);
+  }
   for (const match of content.matchAll(
     /^\s*uses:\s*([^\s#]+)(?:\s+#.*)?$/gmu,
   )) {

@@ -5,8 +5,7 @@ import { stableJson } from "./lib/stable-json.mjs";
 import { readCurrentRelease } from "./lib/current-release.mjs";
 
 const locales = ["ru", "en", "es", "zh-Hans"];
-const { pointer, releaseRoot: currentReleaseRoot } = await readCurrentRelease();
-const releaseId = pointer.release_id;
+const { releaseRoot: currentReleaseRoot } = await readCurrentRelease();
 const releaseRoot = resolve(currentReleaseRoot, "json");
 const outputRoot = resolve("public", "search");
 const checkOnly = process.argv.includes("--check");
@@ -136,7 +135,6 @@ function makeIndex(locale) {
     });
   }
   return {
-    release_id: releaseId,
     locale,
     fields: ["id", "type", "label", "secondary", "terms", "provisional"],
     entries: entries

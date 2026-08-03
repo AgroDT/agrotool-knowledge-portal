@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PP_AB_VERIFIED_1960_1969" data-release-id="0.1.0-rc.4+20260803" data-node-count="3" data-edge-count="1">
+  <title>GP_PP_AB_VERIFIED_1960_1969 in public release 0.1.0-rc.4+20260803</title>
+  <desc>Static person_person projection with 3 nodes and 1 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"excluded_large_team_work_ids":[],"identity_mode":"verified","identity_statuses":["verified"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT"],"max_unique_authors_per_work":null,"period":{"from":1960,"to":1969},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="ECOB217EB99119162B0" x1="825.377" y1="40.0" x2="875.601" y2="84.467"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000220" data-entity-type="person"><title>Глобус Александр Миронович</title>
+      <circle cx="324.399" cy="760.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="325.038,752.026 327.030,752.445 328.852,753.354 330.385,754.693 331.531,756.375 332.215,758.292 332.393,760.320 332.053,762.327 331.218,764.183 329.942,765.769 328.306,766.981 326.418,767.741 324.399,768.000 322.380,767.741 320.492,766.981 318.856,765.769 317.580,764.183 316.745,762.327 316.405,760.320 316.583,758.292 317.267,756.375 318.413,754.693 319.946,753.354 321.768,752.445 323.760,752.026" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000681" data-entity-type="person"><title>Royal Harvard Brooks</title>
+      <circle cx="825.377" cy="40.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5E319468EAB6A6DF" points="826.016,32.026 828.008,32.445 829.830,33.354 831.363,34.693 832.509,36.375 833.193,38.292 833.371,40.320 833.031,42.327 832.196,44.183 830.920,45.769 829.284,46.981 827.396,47.741 825.377,48.000 823.358,47.741 821.470,46.981 819.834,45.769 818.558,44.183 817.723,42.327 817.383,40.320 817.561,38.292 818.245,36.375 819.391,34.693 820.924,33.354 822.746,32.445 824.738,32.026" fill="none" stroke="#24573b" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000682" data-entity-type="person"><title>Arthur Thomas Corey</title>
+      <circle cx="875.601" cy="84.467" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5E319468EAB6A6DF" points="876.240,76.493 878.232,76.912 880.054,77.821 881.587,79.160 882.733,80.842 883.417,82.759 883.595,84.787 883.255,86.794 882.420,88.650 881.144,90.236 879.508,91.448 877.620,92.208 875.601,92.467 873.582,92.208 871.694,91.448 870.058,90.236 868.782,88.650 867.947,86.794 867.607,84.787 867.785,82.759 868.469,80.842 869.615,79.160 871.148,77.821 872.970,76.912 874.962,76.493" fill="none" stroke="#24573b" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

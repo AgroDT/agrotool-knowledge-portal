@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PP_A_PROVISIONAL_1990_1999" data-release-id="0.1.0-rc.4+20260803" data-node-count="8" data-edge-count="21">
+  <title>GP_PP_A_PROVISIONAL_1990_1999 in public release 0.1.0-rc.4+20260803</title>
+  <desc>Static person_person projection with 8 nodes and 21 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"excluded_large_team_work_ids":[],"identity_mode":"provisional","identity_statuses":["verified","provisional"],"include_peripheral":false,"layers":["A_CORE"],"max_unique_authors_per_work":null,"period":{"from":1990,"to":1999},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="ECOD8F8F7D01BCA7398" x1="930.794" y1="239.879" x2="926.482" y2="150.066"/>
+    <line data-edge-id="ECOEE7E58EBA54BE197" x1="930.794" y1="239.879" x2="1147.506" y2="246.811"/>
+    <line data-edge-id="ECO7F153DC12273BB25" x1="930.794" y1="239.879" x2="1005.575" y2="202.329"/>
+    <line data-edge-id="ECOFDF817C85EBE54DA" x1="930.794" y1="239.879" x2="993.676" y2="274.076"/>
+    <line data-edge-id="ECO17B711E522A4C4A4" x1="930.794" y1="239.879" x2="1017.024" y2="40.0"/>
+    <line data-edge-id="ECO74B4A94B30F9963E" x1="930.794" y1="239.879" x2="1136.218" y2="108.213"/>
+    <line data-edge-id="ECOE42D2EB534F0B88D" x1="926.482" y1="150.066" x2="1147.506" y2="246.811"/>
+    <line data-edge-id="ECOA5744E729CD30EB3" x1="926.482" y1="150.066" x2="1005.575" y2="202.329"/>
+    <line data-edge-id="ECO549EE5E4F76E6D28" x1="926.482" y1="150.066" x2="993.676" y2="274.076"/>
+    <line data-edge-id="ECO24D5295E616F4037" x1="926.482" y1="150.066" x2="1017.024" y2="40.0"/>
+    <line data-edge-id="ECOA1C5334443D9C065" x1="926.482" y1="150.066" x2="1136.218" y2="108.213"/>
+    <line data-edge-id="ECO7B97222130B7FB46" x1="1147.506" y1="246.811" x2="1005.575" y2="202.329"/>
+    <line data-edge-id="ECO71202EDA26933248" x1="1147.506" y1="246.811" x2="993.676" y2="274.076"/>
+    <line data-edge-id="ECOC5D3792E470C2C10" x1="1147.506" y1="246.811" x2="1017.024" y2="40.0"/>
+    <line data-edge-id="ECO2334D10D8543763E" x1="1147.506" y1="246.811" x2="1136.218" y2="108.213"/>
+    <line data-edge-id="ECO7E3128DB1C45D74D" x1="1005.575" y1="202.329" x2="993.676" y2="274.076"/>
+    <line data-edge-id="ECO8D9EB4BAEA452043" x1="1005.575" y1="202.329" x2="1017.024" y2="40.0"/>
+    <line data-edge-id="ECO019A0F6C07E23953" x1="1005.575" y1="202.329" x2="1136.218" y2="108.213"/>
+    <line data-edge-id="ECO9E974FFDD1CFFA2B" x1="993.676" y1="274.076" x2="1017.024" y2="40.0"/>
+    <line data-edge-id="ECOA4849BBB7D3767F6" x1="993.676" y1="274.076" x2="1136.218" y2="108.213"/>
+    <line data-edge-id="ECOE556A1AB11AF0BF0" x1="1017.024" y1="40.0" x2="1136.218" y2="108.213"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000001" data-entity-type="person"><title>Полуэктов Ратмир Александрович</title>
+      <circle cx="930.794" cy="239.879" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="931.433,231.905 933.425,232.324 935.247,233.233 936.780,234.572 937.926,236.254 938.610,238.171 938.788,240.199 938.448,242.206 937.613,244.062 936.337,245.648 934.701,246.860 932.813,247.620 930.794,247.879 928.775,247.620 926.887,246.860 925.251,245.648 923.975,244.062 923.140,242.206 922.800,240.199 922.978,238.171 923.662,236.254 924.808,234.572 926.341,233.233 928.163,232.324 930.155,231.905" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000002" data-entity-type="person"><title>Финтушал С. М.</title>
+      <circle cx="926.482" cy="150.066" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="927.121,142.092 929.113,142.511 930.935,143.420 932.468,144.759 933.614,146.441 934.298,148.358 934.476,150.386 934.136,152.393 933.301,154.249 932.025,155.835 930.389,157.047 928.501,157.807 926.482,158.066 924.463,157.807 922.575,157.047 920.939,155.835 919.663,154.249 918.828,152.393 918.488,150.386 918.666,148.358 919.350,146.441 920.496,144.759 922.029,143.420 923.851,142.511 925.843,142.092" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000003" data-entity-type="person"><title>Опарина Ирина Владимировна</title>
+      <circle cx="1147.506" cy="246.811" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="1148.145,238.837 1150.137,239.256 1151.959,240.165 1153.492,241.504 1154.638,243.186 1155.322,245.103 1155.500,247.131 1155.160,249.138 1154.325,250.994 1153.049,252.580 1151.413,253.792 1149.525,254.552 1147.506,254.811 1145.487,254.552 1143.599,253.792 1141.963,252.580 1140.687,250.994 1139.852,249.138 1139.512,247.131 1139.690,245.103 1140.374,243.186 1141.520,241.504 1143.053,240.165 1144.875,239.256 1146.867,238.837" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000007" data-entity-type="person"><title>Топаж Александр Григорьевич</title>
+      <circle cx="1005.575" cy="202.329" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVA840D21A1C377A7F" points="1006.214,194.355 1008.206,194.774 1010.028,195.683 1011.561,197.022 1012.707,198.704 1013.391,200.621 1013.569,202.649 1013.229,204.656 1012.394,206.512 1011.118,208.098 1009.482,209.310 1007.594,210.070 1005.575,210.329 1003.556,210.070 1001.668,209.310 1000.032,208.098 998.756,206.512 997.921,204.656 997.581,202.649 997.759,200.621 998.443,198.704 999.589,197.022 1001.122,195.683 1002.944,194.774 1004.936,194.355" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000016" data-entity-type="person"><title>Миршель Вильфрид</title>
+      <circle cx="993.676" cy="274.076" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="994.315,266.102 996.307,266.521 998.129,267.430 999.662,268.769 1000.808,270.451 1001.492,272.368 1001.670,274.396 1001.330,276.403 1000.495,278.259 999.219,279.845 997.583,281.057 995.695,281.817 993.676,282.076 991.657,281.817 989.769,281.057 988.133,279.845 986.857,278.259 986.022,276.403 985.682,274.396 985.860,272.368 986.544,270.451 987.690,268.769 989.223,267.430 991.045,266.521 993.037,266.102" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000036" data-entity-type="person"><title>Шульц А.</title>
+      <circle cx="1017.024" cy="40.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000361" data-entity-type="person"><title>G. Höflich</title>
+      <circle cx="1136.218" cy="108.213" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000740" data-entity-type="person"><title>Лыкова Н. А.</title>
+      <circle cx="52.494" cy="760.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVCB2486DF1A054B05" points="53.133,752.026 55.125,752.445 56.947,753.354 58.480,754.693 59.626,756.375 60.310,758.292 60.488,760.320 60.148,762.327 59.313,764.183 58.037,765.769 56.401,766.981 54.513,767.741 52.494,768.000 50.475,767.741 48.587,766.981 46.951,765.769 45.675,764.183 44.840,762.327 44.500,760.320 44.678,758.292 45.362,756.375 46.508,754.693 48.041,753.354 49.863,752.445 51.855,752.026" fill="none" stroke="#24573b" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

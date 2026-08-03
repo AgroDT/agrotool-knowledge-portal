@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph id="GP_PO_ABC_VERIFIED_ALL" edgedefault="undirected">
+    <node id="P000076"/>
+    <node id="P000090"/>
+    <node id="P000091"/>
+    <node id="P000095"/>
+    <node id="O2715E54281EFCCBB"/>
+    <node id="OB2268B375D6E3C43"/>
+    <node id="OF73EF71A3AF47065"/>
+    <edge id="EBID0820E71EF6DFC51" source="P000076" target="OB2268B375D6E3C43"/>
+    <edge id="EBI730AE0CF40E2E66F" source="P000090" target="O2715E54281EFCCBB"/>
+    <edge id="EBI94B3EFB99553754E" source="P000091" target="O2715E54281EFCCBB"/>
+    <edge id="EBI21EECC9B1BAF13DF" source="P000095" target="OF73EF71A3AF47065"/>
+  </graph>
+</graphml>

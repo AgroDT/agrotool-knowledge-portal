@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PP_AB_VERIFIED_1970_1979" data-release-id="0.1.0-rc.4+20260803" data-node-count="5" data-edge-count="4">
+  <title>GP_PP_AB_VERIFIED_1970_1979 in public release 0.1.0-rc.4+20260803</title>
+  <desc>Static person_person projection with 5 nodes and 4 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"excluded_large_team_work_ids":[],"identity_mode":"verified","identity_statuses":["verified"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT"],"max_unique_authors_per_work":null,"period":{"from":1970,"to":1979},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="ECOA7D1DB57CE703458" x1="217.531" y1="141.052" x2="288.835" y2="40.0"/>
+    <line data-edge-id="ECOC8026685CE93639B" x1="217.531" y1="141.052" x2="339.164" y2="129.265"/>
+    <line data-edge-id="ECO2B58872D097219A4" x1="217.531" y1="141.052" x2="94.152" y2="200.345"/>
+    <line data-edge-id="ECO909FBF481ECFFA88" x1="288.835" y1="40.0" x2="339.164" y2="129.265"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000001" data-entity-type="person"><title>Полуэктов Ратмир Александрович</title>
+      <circle cx="217.531" cy="141.052" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="218.170,133.078 220.162,133.497 221.984,134.406 223.517,135.745 224.663,137.427 225.347,139.344 225.525,141.372 225.185,143.379 224.350,145.235 223.074,146.821 221.438,148.033 219.550,148.793 217.531,149.052 215.512,148.793 213.624,148.033 211.988,146.821 210.712,145.235 209.877,143.379 209.537,141.372 209.715,139.344 210.399,137.427 211.545,135.745 213.078,134.406 214.900,133.497 216.892,133.078" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000002" data-entity-type="person"><title>Финтушал С. М.</title>
+      <circle cx="288.835" cy="40.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="289.474,32.026 291.466,32.445 293.288,33.354 294.821,34.693 295.967,36.375 296.651,38.292 296.829,40.320 296.489,42.327 295.654,44.183 294.378,45.769 292.742,46.981 290.854,47.741 288.835,48.000 286.816,47.741 284.928,46.981 283.292,45.769 282.016,44.183 281.181,42.327 280.841,40.320 281.019,38.292 281.703,36.375 282.849,34.693 284.382,33.354 286.204,32.445 288.196,32.026" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000427" data-entity-type="person"><title>Yechezkel Mualem</title>
+      <circle cx="1105.848" cy="760.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000633" data-entity-type="person"><title>Смысловский А. И.</title>
+      <circle cx="339.164" cy="129.265" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="339.803,121.291 341.795,121.710 343.617,122.619 345.150,123.958 346.296,125.640 346.980,127.557 347.158,129.585 346.818,131.592 345.983,133.448 344.707,135.034 343.071,136.246 341.183,137.006 339.164,137.265 337.145,137.006 335.257,136.246 333.621,135.034 332.345,133.448 331.510,131.592 331.170,129.585 331.348,127.557 332.032,125.640 333.178,123.958 334.711,122.619 336.533,121.710 338.525,121.291" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000636" data-entity-type="person"><title>Неусыпина Т. А.</title>
+      <circle cx="94.152" cy="200.345" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="94.791,192.371 96.783,192.790 98.605,193.699 100.138,195.038 101.284,196.720 101.968,198.637 102.146,200.665 101.806,202.672 100.971,204.528 99.695,206.114 98.059,207.326 96.171,208.086 94.152,208.345 92.133,208.086 90.245,207.326 88.609,206.114 87.333,204.528 86.498,202.672 86.158,200.665 86.336,198.637 87.020,196.720 88.166,195.038 89.699,193.699 91.521,192.790 93.513,192.371" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

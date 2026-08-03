@@ -10,7 +10,9 @@
 
 - проверить согласованность всех документов;
 - сверить baseline с приватным HEAD;
-- зарегистрировать спорные требования как Issues;
+- закрепить `public/data/releases`, публичную сущность Source и двухкоммитный
+  release protocol;
+- связать требования с этапами и проверками в `REQUIREMENTS_TRACEABILITY.md`;
 - подтвердить границы лицензирования и публикации.
 
 Результат:
@@ -26,8 +28,8 @@
 Задачи:
 
 - создать feature branch;
-- проверить актуальные Node, package manager, Astro и Cytoscape.js;
-- зафиксировать runtime и lockfile;
+- зафиксировать Node 24.18.0, npm 11.18.0, Astro 7.1.4 и `package-lock.json`;
+- отложить Cytoscape.js 3.34.0 до этапа интерактивных графов;
 - создать минимальную Astro-структуру;
 - настроить `ru`, `en`, `es`, `zh-Hans`;
 - добавить тестовый build и базовые quality scripts;
@@ -42,7 +44,7 @@
 
 Задачи:
 
-- реализовать JSON Schema для сущностей контракта;
+- реализовать JSON Schema для сущностей контракта, включая Source;
 - определить CSV и GraphML mappings;
 - создать малый синтетический fixture без реальных private данных;
 - реализовать referential-integrity и denylist tests;
@@ -214,6 +216,8 @@ credential.
 - выполнить полный acceptance checklist ТЗ;
 - зафиксировать known limitations;
 - создать версию `<semver>+<date>`;
+- добавить payload первым bounded commit и записать его SHA в manifest вторым
+  metadata-only commit;
 - создать GitHub Release;
 - проверить публичные ссылки, artifacts и checksums;
 - сохранить отчёт воспроизводимости.

@@ -401,9 +401,9 @@ denylist, referential integrity, лицензионную и privacy-прове�
 
 ### DR-002. Сущности
 
-Публичный контракт включает works, persons, organizations, topics, groups,
-group versions, memberships, person relations, evidence summaries, routes,
-metrics, graph projections и release manifest.
+Публичный контракт включает works, persons, sources, organizations, topics,
+groups, group versions, memberships, person relations, evidence summaries,
+routes, metrics, graph projections и release manifest.
 
 ### DR-003. Стабильность идентификаторов
 

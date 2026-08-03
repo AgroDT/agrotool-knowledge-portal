@@ -29,6 +29,9 @@
 7. [план реализации](docs/IMPLEMENTATION_PLAN.md);
 8. [правила выпусков и исправлений](docs/RELEASE_GOVERNANCE.md).
 
+Связь требований с этапами, автоматическими проверками и ручными evidence
+описана в [матрице трассируемости](docs/REQUIREMENTS_TRACEABILITY.md).
+
 Требования для Codex и других автоматизированных разработчиков находятся в
 [AGENTS.md](AGENTS.md).
 

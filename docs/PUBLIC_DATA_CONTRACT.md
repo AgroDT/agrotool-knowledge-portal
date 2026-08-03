@@ -7,15 +7,16 @@
 
 ## 2. Release layout
 
-Предлагаемая структура версии:
+Каноническая структура версии в публичном Astro-репозитории:
 
 ```text
-public/releases/<version>/
+public/data/releases/<version>/
   release.json
   schemas/
   json/
     works.json
     persons.json
+    sources.json
     organizations.json
     topics.json
     groups.json
@@ -33,8 +34,8 @@ public/releases/<version>/
   CHANGELOG.md
 ```
 
-`current.json` может указывать на стабильную версию, но не заменяет immutable
-release directory.
+`public/data/current.json` указывает на стабильную версию, но не заменяет
+immutable release directory. После публикации каталог версии не изменяется.
 
 ## 3. Release manifest
 
@@ -60,6 +61,13 @@ release directory.
 
 Artifact содержит path, media type, bytes, SHA-256 и schema ID.
 
+`public_commit` имеет точное значение: SHA commit, впервые добавившего payload
+версии в публичный репозиторий. Чтобы избежать самоссылки, первый bounded commit
+добавляет payload с `public_commit: null`, а следующий metadata-only commit
+записывает SHA первого commit, пересчитывает `checksums.sha256` и обновляет
+`public/data/current.json`. Release tag указывает на metadata-only commit.
+`checksums.sha256` не включает собственный hash.
+
 ## 4. Общие поля
 
 Каждая сущность имеет:
@@ -72,6 +80,19 @@ Artifact содержит path, media type, bytes, SHA-256 и schema ID.
 - `license_class`;
 - `last_verified_at`;
 - при необходимости `valid_from`/`valid_to`.
+
+### 4.1. Source
+
+`source_ids` всегда разрешаются через `json/sources.json`. Разрешённые поля:
+
+- `source_id`;
+- безопасные `title` и публичный `url`;
+- `source_type` и `source_class`;
+- `accessed_at`;
+- общие поля версии, статуса, происхождения, лицензии и даты проверки.
+
+Запрещены raw response/body, локальные и закрытые URL, credentials, внутренние
+заметки и сведения, не требуемые для проверки публичного утверждения.
 
 ## 5. Person
 

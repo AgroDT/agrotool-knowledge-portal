@@ -66,10 +66,14 @@
 2. строит release package во временном каталоге;
 3. запускает критические gates;
 4. создаёт checksums и changelog;
-5. с минимальным GitHub credential отправляет отдельный bounded commit/PR или
-   release branch в публичный репозиторий;
-6. публичный CI повторно валидирует package;
-7. merge в `main` запускает Pages build.
+5. с минимальным GitHub credential отправляет release branch в публичный
+   репозиторий; первый bounded commit добавляет immutable payload в
+   `public/data/releases/<version>` с `public_commit: null`;
+6. metadata-only commit записывает SHA первого commit в manifest, пересчитывает
+   checksums и обновляет `public/data/current.json`;
+7. публичный CI повторно валидирует package и оба commit;
+8. merge в `main` запускает Pages build, а release tag указывает на
+   metadata-only commit.
 
 Для первого выпуска допустим protected release branch и pull request, чтобы
 сохранить публичный review. Прямая запись в `main` не требуется архитектурой.
@@ -221,7 +225,7 @@ Tag проверяет совпадение version, manifest, current pointer �
 
 ## 13. Версии зависимостей
 
-ТЗ намеренно не фиксирует предполагаемые номера Astro/Cytoscape/Actions. При
-bootstrap новая сессия проверяет текущие поддерживаемые версии по официальным
-источникам, выбирает package manager, фиксирует runtime и lockfile и записывает
-решение в changelog/ADR.
+Bootstrap 2026-08-03 использует Node `24.18.0` LTS, npm `11.18.0`, Astro
+`7.1.4` и `package-lock.json`. Cytoscape.js `3.34.0` подключается только на
+этапе интерактивных графов. Patch/minor upgrades выполняются отдельным bounded
+PR после проверки совместимости, а не неявно при сборке.

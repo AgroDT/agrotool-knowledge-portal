@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { manifest } from "../../lib/release-data";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -8,11 +9,9 @@ export function getStaticPaths() {
     props: { locale },
   }));
 }
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
 ---
@@ -24,11 +23,28 @@ const copy = interfaceCopy[locale];
   path="/status/"
 >
   <section class="content-shell prose-page">
-    <p class="eyebrow">{copy.eyebrow}</p>
-    <h1>{copy.statusHeading}</h1>
-    <p class="lede">{copy.statusIntro}</p>
-    <ul class="status-list">
-      {copy.statusItems.map((item) => <li>{item}</li>)}
+    <p class="eyebrow">{manifest.release_id}</p><h1>{copy.statusHeading}</h1><p
+      class="lede"
+    >
+      {copy.statusIntro}
+    </p><dl class="metadata-grid">
+      <div><dt>snapshot_date</dt><dd>{manifest.snapshot_date}</dd></div><div>
+        <dt>source_private_commit</dt><dd>
+          <code>{manifest.source_private_commit}</code>
+        </dd>
+      </div><div>
+        <dt>public_commit</dt><dd>{manifest.public_commit ?? "null"}</dd>
+      </div><div>
+        <dt>schema release</dt><dd>{manifest.schema_versions.release}</dd>
+      </div><div>
+        <dt>public_exporter</dt><dd>
+          {manifest.algorithm_versions.public_exporter}
+        </dd>
+      </div><div>
+        <dt>graph projections</dt><dd>{manifest.counts.graph_projections}</dd>
+      </div>
+    </dl><h2>Warnings</h2><ul>
+      {manifest.warnings.map((warning) => <li>{warning}</li>)}
     </ul>
   </section>
 </BaseLayout>

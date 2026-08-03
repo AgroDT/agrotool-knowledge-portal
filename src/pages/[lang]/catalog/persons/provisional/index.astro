@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import RecordList from "../../../../../components/RecordList.astro";
+import {
+  interfaceCopy,
+  locales,
+  type Locale,
+} from "../../../../../i18n/config";
+import { getTable } from "../../../../../lib/release-data";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const records = getTable("persons").filter(
+  (person) => person.identity_status === "provisional",
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`Provisional identities · ${copy.pageTitle}`}
+  active="catalog"
+  path="/catalog/persons/provisional/"
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">Explicit opt-in</p><h1>Provisional identities</h1><p
+      class="warning"
+    >
+      {copy.provisionalNotice}
+    </p><RecordList {locale} collection="persons" {records} />
+  </section>
+</BaseLayout>

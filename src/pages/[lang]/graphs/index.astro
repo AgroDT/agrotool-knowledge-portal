@@ -1,0 +1,246 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { getGraph, RELEASE_ID } from "../../../lib/release-data";
+import { withBase } from "../../../lib/paths";
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const graph = getGraph("GP_PP_AB_VERIFIED_ALL");
+const graphUrl = withBase(
+  `/data/releases/${RELEASE_ID}/json/graphs/gp_pp_ab_verified_all.json`,
+);
+const personRoot = withBase(`/${locale}/catalog/persons`);
+const groupVersions = new Map(
+  getGraph("GP_PP_AB_VERIFIED_ALL").nodes.flatMap((node) =>
+    node.group_version_ids.map((id) => [id, id]),
+  ),
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.graph} · ${copy.pageTitle}`}
+  active="graph"
+  path="/graphs/"
+  ><section class="content-shell prose-page">
+    <p class="eyebrow">{graph.graph_projection_id}</p><h1>{copy.graph}</h1><p
+      class="lede"
+    >
+      The interactive view is an optional, lazy-loaded rendering of a
+      precomputed projection. The table below is the keyboard-accessible
+      source-equivalent and is present without JavaScript.
+    </p><p class="warning">
+      Network centrality is not scientific quality, contribution, supervision or
+      leadership. Community assignments are algorithmic working hypotheses.
+    </p><form id="graph-filters" class="filter-panel">
+      <label
+        >Mode <select name="mode"
+          ><option value="person_person">Person ↔ person</option><option
+            value="person_work"
+            disabled>Person ↔ work (not in RC2)</option
+          ><option value="person_component" disabled
+            >Person ↔ component (not in RC2)</option
+          ><option value="person_organization" disabled
+            >Person ↔ organization (not in RC2)</option
+          ></select
+        ></label
+      ><label
+        >Projection <select name="projection"
+          ><option value="GP_PP_AB_VERIFIED_ALL"
+            >Verified A+B · all years</option
+          ></select
+        ></label
+      ><label
+        ><input type="checkbox" name="include_provisional" value="1" /> Include provisional
+        identities</label
+      ><button type="submit">Apply URL state</button>
+    </form><dl class="metadata-grid">
+      <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div><div>
+        <dt>identity_statuses</dt><dd>{graph.identity_statuses.join(", ")}</dd>
+      </div><div>
+        <dt>period</dt><dd>{graph.period.from}–{graph.period.to}</dd>
+      </div><div><dt>nodes</dt><dd>{graph.nodes.length}</dd></div><div>
+        <dt>edges</dt><dd>{graph.edges.length}</dd>
+      </div><div>
+        <dt>algorithm_version</dt><dd>{graph.algorithm_version}</dd>
+      </div><div>
+        <dt>community runs</dt><dd>
+          {graph.community_analysis?.runs.length ?? 0}
+        </dd>
+      </div><div>
+        <dt>input_sha256</dt><dd><code>{graph.input_sha256}</code></dd>
+      </div>
+    </dl><button id="load-graph" class="button-link" type="button"
+      >Load interactive graph</button
+    ><div
+      id="graph-view"
+      class="graph-view"
+      data-graph-url={graphUrl}
+      hidden
+      aria-label="Interactive co-authorship graph"
+    >
+    </div><h2>Accessible node table</h2><p>
+      {graph.nodes.length} people; memberships can be multiple and no primary group
+      is forced.
+    </p><table>
+      <thead
+        ><tr
+          ><th>ID</th><th>Person</th><th>Group versions</th><th>Position</th
+          ></tr
+        ></thead
+      ><tbody
+        >{
+          graph.nodes.map((node) => (
+            <tr>
+              <>
+                <td>
+                  <code>{node.id}</code>
+                </td>
+                <td>
+                  <a href={`${personRoot}/${node.id}/`}>{node.label}</a>
+                </td>
+                <td>
+                  {node.group_version_ids.length
+                    ? node.group_version_ids.join(", ")
+                    : "—"}
+                </td>
+                <td>
+                  {node.position.x.toFixed(3)}, {node.position.y.toFixed(3)}
+                </td>
+              </>
+            </tr>
+          ))
+        }</tbody
+      >
+    </table><p class="visually-muted">
+      Group-version keys in this projection: {groupVersions.size}.
+    </p>
+  </section><script>
+    const filterForm =
+      document.querySelector<HTMLFormElement>("#graph-filters");
+    const loadButton = document.querySelector<HTMLButtonElement>("#load-graph");
+    const graphView = document.querySelector<HTMLElement>("#graph-view");
+    const params = new URLSearchParams(location.search);
+    if (filterForm) {
+      const projection = filterForm.elements.namedItem(
+        "projection",
+      ) as HTMLSelectElement;
+      const provisional = filterForm.elements.namedItem(
+        "include_provisional",
+      ) as HTMLInputElement;
+      if (params.get("projection"))
+        projection.value = params.get("projection") ?? projection.value;
+      provisional.checked = params.get("include_provisional") === "1";
+      filterForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const next = new URLSearchParams();
+        for (const [key, value] of new FormData(filterForm)) {
+          next.append(key, String(value));
+        }
+        history.replaceState(null, "", `${location.pathname}?${next}`);
+      });
+    }
+    loadButton?.addEventListener("click", async () => {
+      if (!graphView || graphView.dataset.loaded === "true") return;
+      loadButton.disabled = true;
+      loadButton.textContent = "Loading…";
+      const [{ default: cytoscape }, response] = await Promise.all([
+        import("cytoscape"),
+        fetch(graphView.dataset.graphUrl ?? ""),
+      ]);
+      if (!response.ok) throw new Error(`Graph HTTP ${response.status}`);
+      type GraphNode = {
+        id: string;
+        label: string;
+        group_version_ids: string[];
+        position: { x: number; y: number };
+      };
+      type GraphEdge = {
+        id: string;
+        source: string;
+        target: string;
+        weight?: number;
+      };
+      const graph = (await response.json()) as {
+        nodes: GraphNode[];
+        edges: GraphEdge[];
+      };
+      const palette = [
+        "#275c3e",
+        "#d18b24",
+        "#557fb2",
+        "#9b4d6f",
+        "#6e5aa8",
+        "#3b8d88",
+      ];
+      const elements = [
+        ...graph.nodes.map((node) => ({
+          data: {
+            id: node.id,
+            label: node.label,
+            groups: node.group_version_ids.length,
+          },
+          position: node.position,
+        })),
+        ...graph.edges.map((edge) => ({
+          data: {
+            id: edge.id,
+            source: edge.source,
+            target: edge.target,
+            weight: edge.weight ?? 1,
+          },
+        })),
+      ];
+      cytoscape({
+        container: graphView,
+        elements,
+        layout: { name: "preset", fit: true, padding: 30 },
+        minZoom: 0.15,
+        maxZoom: 4,
+        style: [
+          {
+            selector: "node",
+            style: {
+              label: "data(label)",
+              "font-size": 8,
+              width: 14,
+              height: 14,
+              "background-color": palette[0],
+              "border-width": 2,
+              "border-color": "#fff",
+            },
+          },
+          {
+            selector: "node[groups > 1]",
+            style: { "background-color": palette[1], shape: "diamond" },
+          },
+          {
+            selector: "edge",
+            style: {
+              width: "mapData(weight, 0, 5, 0.3, 3)",
+              "line-color": "#9aa99f",
+              opacity: 0.45,
+              "curve-style": "haystack",
+            },
+          },
+          {
+            selector: ":selected",
+            style: { "border-color": "#a13e00", "border-width": 4 },
+          },
+        ],
+      });
+      graphView.hidden = false;
+      graphView.dataset.loaded = "true";
+      loadButton.textContent = "Interactive graph loaded";
+    });
+  </script></BaseLayout
+>

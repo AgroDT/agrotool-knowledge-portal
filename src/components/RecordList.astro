@@ -1,0 +1,56 @@
+---
+import { interfaceCopy, type Locale } from "../i18n/config";
+import {
+  recordId,
+  recordLabel,
+  relatedLink,
+  type CollectionKey,
+} from "../lib/release-data";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  locale: Locale;
+  collection: CollectionKey;
+  records: unknown[];
+}
+
+const { locale, collection, records } = Astro.props;
+const copy = interfaceCopy[locale];
+
+function secondary(record: unknown): string {
+  const row = record as Record<string, unknown>;
+  if (collection === "works") {
+    return [row.publication_year, row.work_type, row.relation_layer]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  if (collection === "persons") {
+    return `${String(row.identity_status)} · ${(row.work_ids as string[]).length} ${copy.works.toLocaleLowerCase(locale)}`;
+  }
+  if (collection === "sources") {
+    return [row.source_class, row.authority_level].filter(Boolean).join(" · ");
+  }
+  if (collection === "groups") return String(row.status);
+  if (collection === "topics") return String(row.status);
+  return [row.organization_type, row.status].filter(Boolean).join(" · ");
+}
+---
+
+<ol class="record-list">
+  {
+    records.map((record) => {
+      const id = recordId(collection, record);
+      return (
+        <li>
+          <div>
+            <a href={withBase(relatedLink(locale, collection, id))}>
+              {recordLabel(collection, record, locale)}
+            </a>
+            <p>{secondary(record)}</p>
+          </div>
+          <code>{id}</code>
+        </li>
+      );
+    })
+  }
+</ol>

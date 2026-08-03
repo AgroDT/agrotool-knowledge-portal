@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const issueRoot =
+  "https://github.com/AgroDT/agrotool-knowledge-portal/issues/new";
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.correctionsHeading} · ${copy.pageTitle}`}
+  active="corrections"
+  path="/corrections/"
+  ><article class="content-shell prose-page">
+    <h1>{copy.correctionsHeading}</h1><p class="lede">
+      {copy.correctionsIntro}
+    </p><div class="card-grid">
+      <article>
+        <h2>{copy.works}</h2><a
+          href={`${issueRoot}?template=publication-correction.yml`}
+          >Publication correction</a
+        >
+      </article><article>
+        <h2>{copy.persons}</h2><a
+          href={`${issueRoot}?template=person-correction.yml`}
+          >Person correction</a
+        >
+      </article><article>
+        <h2>{copy.groups}</h2><a
+          href={`${issueRoot}?template=relation-group-correction.yml`}
+          >Relation or group correction</a
+        >
+      </article><article>
+        <h2>{copy.translationStatus}</h2><a
+          href={`${issueRoot}?template=translation-correction.yml`}
+          >Translation correction</a
+        >
+      </article>
+    </div><h2>Public safety</h2><p>
+      Do not attach private files, restricted full texts, contact details,
+      credentials or personal correspondence. Use only public links and short
+      quotations permitted by their licence.
+    </p>
+  </article></BaseLayout
+>

@@ -117,7 +117,8 @@ a:focus-visible,
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: Georgia, "Noto Serif", serif;
   line-height: 1.12;
 }
@@ -151,6 +152,240 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--paper);
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--accent-strong);
+  border-radius: 0.35rem;
+  background: var(--accent-strong);
+  color: white;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.release-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 1.4fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--paper);
+}
+
+.stats-grid,
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.stats-grid div,
+.metadata-grid div {
+  padding: 0.8rem;
+  border-left: 0.25rem solid var(--accent);
+  background: var(--surface);
+}
+
+.stats-grid dt,
+.metadata-grid dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.stats-grid dd {
+  margin: 0.2rem 0 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.metadata-grid dd {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.catalogue-grid article,
+.subrecord {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+
+.stat-number {
+  margin: 0.3rem 0;
+  color: var(--accent-strong);
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.record-list {
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  justify-content: space-between;
+  padding: 1rem;
+  border-top: 1px solid var(--line);
+  background: rgb(255 254 248 / 65%);
+}
+
+.record-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.record-list p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pagination {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.entity-detail > header,
+.entity-detail > section {
+  margin-bottom: 2rem;
+}
+
+.entity-detail h1 {
+  max-width: 25ch;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+}
+
+.linked-ids {
+  columns: 2 18rem;
+}
+
+.linked-ids li {
+  break-inside: avoid;
+  margin-bottom: 0.45rem;
+}
+
+.warning {
+  padding: 1rem;
+  border: 2px solid #9b5c00;
+  border-radius: 0.35rem;
+  background: #fff4cf;
+  color: #4e2c00;
+}
+
+.translation-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.correction-link {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+td code {
+  overflow-wrap: anywhere;
+}
+
+.download-list {
+  columns: 2 18rem;
+}
+
+.route-steps {
+  padding-left: 1.5rem;
+}
+
+.route-steps > li {
+  margin-bottom: 2rem;
+  padding-left: 1rem;
+}
+
+.route-steps article,
+.filter-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--paper);
+}
+
+.filter-panel,
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: end;
+  margin-block: 2rem;
+}
+
+.filter-panel label,
+.search-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+input,
+select,
+button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--accent-strong);
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.graph-view {
+  width: 100%;
+  height: min(75vh, 48rem);
+  margin-block: 1rem 2rem;
+  border: 2px solid var(--line);
+  background: var(--paper);
+}
+
+.visually-muted {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .prose-page,
@@ -187,6 +422,14 @@ footer {
 
   .brand {
     margin-right: 0;
+  }
+
+  .release-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .record-list li {
+    flex-direction: column;
   }
 }
 

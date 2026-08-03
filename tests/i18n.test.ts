@@ -8,9 +8,19 @@ describe("locale contract", () => {
   });
 
   it("provides non-empty core interface copy for every locale", () => {
+    const requiredKeys = [
+      "heading",
+      "catalogueHeading",
+      "methodHeading",
+      "limitationsHeading",
+      "downloadsHeading",
+      "correctionsHeading",
+      "fallbackNotice",
+    ] as const;
     for (const locale of locales) {
-      expect(interfaceCopy[locale].heading.trim()).not.toBe("");
-      expect(interfaceCopy[locale].statusItems).toHaveLength(3);
+      for (const key of requiredKeys) {
+        expect(interfaceCopy[locale][key].trim()).not.toBe("");
+      }
     }
   });
 

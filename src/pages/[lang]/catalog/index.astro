@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { collectionKeys, manifest } from "../../../lib/release-data";
+import { withBase } from "../../../lib/paths";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.catalogueHeading} · ${copy.pageTitle}`}
+  active="catalog"
+  path="/catalog/"
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">{manifest.release_id}</p>
+    <h1>{copy.catalogueHeading}</h1>
+    <p class="lede">{copy.catalogueIntro}</p>
+    <p>
+      <a class="button-link" href={withBase(`/${locale}/search/`)}
+        >Search this release</a
+      >
+    </p>
+    <div class="catalogue-grid">
+      {
+        collectionKeys.map((collection) => (
+          <article>
+            <p class="stat-number">
+              {manifest.counts[collection].toLocaleString(locale)}
+            </p>
+            {collection === "persons" && <p>{copy.verifiedOnly}</p>}
+            <a href={withBase(`/${locale}/catalog/${collection}/`)}>
+              {copy.openCatalogue}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

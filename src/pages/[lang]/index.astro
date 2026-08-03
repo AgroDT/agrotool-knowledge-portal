@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { manifest } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -8,35 +10,72 @@ export function getStaticPaths() {
     props: { locale },
   }));
 }
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
+const stats = [
+  [copy.works, manifest.counts.works],
+  [copy.persons, manifest.counts.persons],
+  [copy.sources, manifest.counts.sources],
+  [copy.groups, manifest.counts.groups],
+  [copy.topics, manifest.counts.topics],
+  [copy.routes, manifest.counts.routes],
+] as const;
 ---
 
 <BaseLayout locale={locale} title={copy.pageTitle} active="home">
   <section class="hero">
     <div class="content-shell">
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h1>{copy.heading}</h1>
-      <p class="lede">{copy.summary}</p>
+      <p class="eyebrow">{copy.eyebrow}</p><h1>{copy.heading}</h1><p
+        class="lede"
+      >
+        {copy.summary}
+      </p><p>
+        <a class="button-link" href={withBase(`/${locale}/catalog/`)}
+          >{copy.openCatalogue}</a
+        >
+      </p>
     </div>
   </section>
-  <section class="content-shell card-grid" aria-label={copy.statusHeading}>
+  <section
+    class="content-shell release-panel"
+    aria-labelledby="release-heading"
+  >
+    <div>
+      <p class="eyebrow">{manifest.release_id}</p><h2 id="release-heading">
+        {copy.releaseTitle}
+      </h2><p>{copy.releaseIntro}</p><p>
+        <strong>{copy.snapshot}:</strong>
+        {manifest.snapshot_date}
+      </p>
+    </div><dl class="stats-grid">
+      {
+        stats.map(([label, value]) => (
+          <div>
+            <>
+              <dt>{label}</dt>
+              <dd>{value.toLocaleString(locale)}</dd>
+            </>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+  <section class="content-shell card-grid">
     <article>
-      <h2>{copy.boundaryTitle}</h2>
-      <p>{copy.boundaryBody}</p>
-    </article>
-    <article>
-      <h2>{copy.releaseTitle}</h2>
-      <p>{copy.releaseBody}</p>
-    </article>
-    <article>
-      <h2>{copy.nextTitle}</h2>
-      <p>{copy.nextBody}</p>
+      <h2>{copy.methodHeading}</h2><p>{copy.methodIntro}</p><a
+        href={withBase(`/${locale}/methodology/`)}>{copy.methodology}</a
+      >
+    </article><article>
+      <h2>{copy.limitationsHeading}</h2><p>{copy.limitationsIntro}</p><a
+        href={withBase(`/${locale}/limitations/`)}>{copy.limitations}</a
+      >
+    </article><article>
+      <h2>{copy.downloadsHeading}</h2><p>{copy.downloadsIntro}</p><a
+        href={withBase(`/${locale}/downloads/`)}>{copy.downloads}</a
+      >
     </article>
   </section>
 </BaseLayout>

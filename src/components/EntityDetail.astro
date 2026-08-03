@@ -1,0 +1,458 @@
+---
+import LinkedIds from "./LinkedIds.astro";
+import { interfaceCopy, type Locale } from "../i18n/config";
+import {
+  getTable,
+  pickLocalized,
+  recordId,
+  recordLabel,
+  type CollectionKey,
+} from "../lib/release-data";
+
+interface Props {
+  locale: Locale;
+  collection: CollectionKey;
+  record: unknown;
+}
+
+const { locale, collection, record } = Astro.props;
+const row = record as Record<string, unknown>;
+const copy = interfaceCopy[locale];
+const id = recordId(collection, record);
+const label = recordLabel(collection, record, locale);
+const githubTemplate =
+  collection === "works"
+    ? "publication-correction.yml"
+    : collection === "persons"
+      ? "person-correction.yml"
+      : "relation-group-correction.yml";
+const correctionUrl = `https://github.com/AgroDT/agrotool-knowledge-portal/issues/new?template=${githubTemplate}&title=${encodeURIComponent(`[Correction] ${id}`)}`;
+
+const versions =
+  collection === "groups"
+    ? getTable("group_versions").filter((version) => version.group_id === id)
+    : [];
+const linkedWorks =
+  collection === "sources"
+    ? getTable("works")
+        .filter((work) => work.source_ids.includes(id))
+        .map((work) => work.work_id)
+    : [];
+---
+
+<article class="entity-detail">
+  <header>
+    <p class="eyebrow"><code>{id}</code></p>
+    <h1>{label}</h1>
+    {
+      collection === "persons" && row.identity_status === "provisional" && (
+        <p class="warning" role="note">
+          {copy.provisionalNotice}
+        </p>
+      )
+    }
+  </header>
+
+  {
+    collection === "works" && (
+      <>
+        <section>
+          <h2>{copy.originalTitle}</h2>
+          <p lang={(row.languages as string[])[0]}>
+            {String(row.title_original)}
+          </p>
+        </section>
+        {row.title_translated_ru && (
+          <section>
+            <h2>{copy.russianTranslation}</h2>
+            <p lang="ru">{String(row.title_translated_ru)}</p>
+            <p class="translation-status">{copy.translationStatus}: source</p>
+          </section>
+        )}
+        <section>
+          <h2>{copy.evidenceStatus}</h2>
+          <dl class="metadata-grid">
+            <div>
+              <>
+                <dt>relation_layer</dt>
+                <dd>{String(row.relation_layer)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>relation_confidence</dt>
+                <dd>{String(row.relation_confidence)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>relevance_status</dt>
+                <dd>{String(row.relevance_status)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>body_status</dt>
+                <dd>{String(row.body_status)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>doi_status</dt>
+                <dd>{String(row.doi_status)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>access_status</dt>
+                <dd>{String(row.access_status)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>expert_review</dt>
+                <dd>{String(row.screening_status)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>verification_status</dt>
+                <dd>{String(row.verification_status)}</dd>
+              </>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>{copy.details}</h2>
+          <dl class="metadata-grid">
+            <div>
+              <>
+                <dt>year</dt>
+                <dd>{row.publication_year ?? copy.noValue}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>type</dt>
+                <dd>{String(row.work_type)}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>venue</dt>
+                <dd>{row.venue ? String(row.venue) : copy.noValue}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>DOI</dt>
+                <dd>{row.doi ? String(row.doi) : copy.noValue}</dd>
+              </>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <>
+            <h2>{copy.persons}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="persons"
+              ids={row.person_ids as string[]}
+            />
+          </>
+        </section>
+        <section>
+          <>
+            <h2>{copy.topics}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="topics"
+              ids={row.topic_ids as string[]}
+            />
+          </>
+        </section>
+        <section>
+          <>
+            <h2>{copy.sources}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="sources"
+              ids={row.source_ids as string[]}
+            />
+          </>
+        </section>
+        {(row.urls as string[]).length > 0 && (
+          <section>
+            <h2>{copy.externalLinks}</h2>
+            <ul>
+              {(row.urls as string[]).map((url) => (
+                <li>
+                  <a href={url} rel="external">
+                    {url}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    )
+  }
+
+  {
+    collection === "persons" && (
+      <>
+        <section>
+          <>
+            <h2>{copy.identifiers}</h2>
+            <dl class="metadata-grid">
+              <>
+                <div>
+                  <>
+                    <dt>identity_status</dt>
+                    <dd>{String(row.identity_status)}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>ORCID</dt>
+                    <dd>{row.orcid ? String(row.orcid) : copy.noValue}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>OpenAlex</dt>
+                    <dd>
+                      {row.openalex_id ? String(row.openalex_id) : copy.noValue}
+                    </dd>
+                  </>
+                </div>
+              </>
+            </dl>
+          </>
+        </section>
+        <section>
+          <>
+            <h2>{copy.works}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="works"
+              ids={row.work_ids as string[]}
+            />
+          </>
+        </section>
+        <section>
+          <>
+            <h2>{copy.groups}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="groups"
+              ids={row.group_ids as string[]}
+            />
+          </>
+        </section>
+        <section>
+          <>
+            <h2>{copy.topics}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="topics"
+              ids={row.topic_ids as string[]}
+            />
+          </>
+        </section>
+        <section>
+          <>
+            <h2>{copy.organizations}</h2>
+            <LinkedIds
+              locale={locale}
+              collection="organizations"
+              ids={row.organization_ids as string[]}
+            />
+          </>
+        </section>
+      </>
+    )
+  }
+
+  {
+    collection === "sources" && (
+      <>
+        <section>
+          <>
+            <h2>{copy.details}</h2>
+            <dl class="metadata-grid">
+              <>
+                <div>
+                  <>
+                    <dt>source_class</dt>
+                    <dd>{String(row.source_class)}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>authority_level</dt>
+                    <dd>{String(row.authority_level)}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>accessed_at</dt>
+                    <dd>{String(row.accessed_at)}</dd>
+                  </>
+                </div>
+              </>
+            </dl>
+          </>
+        </section>
+        <p>
+          <a href={String(row.url)} rel="external">
+            {String(row.url)}
+          </a>
+        </p>
+        <section>
+          <>
+            <h2>{copy.works}</h2>
+            <LinkedIds locale={locale} collection="works" ids={linkedWorks} />
+          </>
+        </section>
+      </>
+    )
+  }
+
+  {
+    collection === "groups" && (
+      <>
+        <p class="warning" role="note">
+          Рабочая гипотеза · {String(row.status)}
+        </p>
+        <section>
+          <>
+            <h2>{copy.details}</h2>
+            <dl class="metadata-grid">
+              <>
+                <div>
+                  <>
+                    <dt>group_type</dt>
+                    <dd>{String(row.group_type)}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>status</dt>
+                    <dd>{String(row.status)}</dd>
+                  </>
+                </div>
+              </>
+            </dl>
+          </>
+        </section>
+        <section>
+          <h2>{copy.groups}</h2>
+          {versions.map((version) => {
+            const localized = pickLocalized(version.labels, locale);
+            return (
+              <article class="subrecord">
+                <h3>{localized.text}</h3>
+                {localized.status === "fallback_ru" && (
+                  <p class="translation-status">{copy.fallbackNotice}</p>
+                )}
+                <p>
+                  {version.period.from ?? "…"}–{version.period.to ?? "…"}
+                </p>
+                <p>
+                  {copy.translationStatus}: {localized.status}
+                </p>
+                <p>{version.membership_ids.length} memberships</p>
+              </article>
+            );
+          })}
+        </section>
+      </>
+    )
+  }
+
+  {
+    collection === "topics" &&
+      (() => {
+        const localized = pickLocalized(row.definition as never, locale);
+        return (
+          <>
+            <>
+              <section>
+                <p>{localized.text}</p>
+                {localized.status === "fallback_ru" && (
+                  <p class="translation-status">{copy.fallbackNotice}</p>
+                )}
+                <p>
+                  {copy.translationStatus}: {localized.status}
+                </p>
+              </section>
+              <section>
+                <>
+                  <h2>{copy.sources}</h2>
+                  <LinkedIds
+                    locale={locale}
+                    collection="sources"
+                    ids={row.source_ids as string[]}
+                  />
+                </>
+              </section>
+            </>
+          </>
+        );
+      })()
+  }
+
+  {
+    collection === "organizations" && (
+      <>
+        <>
+          <section>
+            <>
+              <h2>{copy.details}</h2>
+              <dl class="metadata-grid">
+                <>
+                  <div>
+                    <>
+                      <dt>organization_type</dt>
+                      <dd>{String(row.organization_type)}</dd>
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <dt>status</dt>
+                      <dd>{String(row.status)}</dd>
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <dt>country</dt>
+                      <dd>
+                        {row.country ? String(row.country) : copy.noValue}
+                      </dd>
+                    </>
+                  </div>
+                </>
+              </dl>
+            </>
+          </section>
+          <section>
+            <>
+              <h2>{copy.sources}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="sources"
+                ids={row.source_ids as string[]}
+              />
+            </>
+          </section>
+        </>
+      </>
+    )
+  }
+
+  <p class="correction-link">
+    <a href={correctionUrl}>{copy.reportCorrection}</a>
+  </p>
+</article>

@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { RELEASE_ID } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const indexUrl = withBase(`/search/${locale}.json`);
+const catalogRoot = withBase(`/${locale}/catalog`);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`Search · ${copy.pageTitle}`}
+  active="catalog"
+  path="/search/"
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">{RELEASE_ID}</p><h1>Search</h1><form
+      id="search-form"
+      class="search-form"
+      role="search"
+    >
+      <label
+        >Query <input
+          id="search-query"
+          name="q"
+          type="search"
+          minlength="2"
+          required
+        /></label
+      ><label
+        ><input
+          id="include-provisional"
+          name="include_provisional"
+          type="checkbox"
+          value="1"
+        /> Include provisional identities and algorithmic candidates</label
+      ><button type="submit">Search</button>
+    </form><p id="search-status" aria-live="polite"></p><ol
+      id="search-results"
+      class="record-list"
+    >
+    </ol><noscript
+      ><p>
+        Search requires JavaScript. <a href={withBase(`/${locale}/catalog/`)}
+          >{copy.catalogueHeading}</a
+        > remains fully available without it.
+      </p></noscript
+    >
+  </section>
+  <script is:inline define:vars={{ indexUrl, catalogRoot }}>
+    const form = document.querySelector("#search-form");
+    const queryInput = document.querySelector("#search-query");
+    const provisionalInput = document.querySelector("#include-provisional");
+    const results = document.querySelector("#search-results");
+    const status = document.querySelector("#search-status");
+    const params = new URLSearchParams(location.search);
+    queryInput.value = params.get("q") ?? "";
+    provisionalInput.checked = params.get("include_provisional") === "1";
+    let indexPromise;
+    async function runSearch() {
+      const query = queryInput.value.trim().toLocaleLowerCase();
+      if (query.length < 2) return;
+      const includeProvisional = provisionalInput.checked;
+      const nextParams = new URLSearchParams({ q: queryInput.value.trim() });
+      if (includeProvisional) nextParams.set("include_provisional", "1");
+      history.replaceState(null, "", `${location.pathname}?${nextParams}`);
+      indexPromise ??= fetch(indexUrl).then((response) => {
+        if (!response.ok) throw new Error(`Index HTTP ${response.status}`);
+        return response.json();
+      });
+      const index = await indexPromise;
+      const matches = index.entries
+        .filter((entry) => {
+          if (entry.provisional && !includeProvisional) return false;
+          return [entry.id, entry.label, entry.secondary, ...entry.terms]
+            .join(" ")
+            .toLocaleLowerCase()
+            .includes(query);
+        })
+        .slice(0, 200);
+      results.replaceChildren(
+        ...matches.map((entry) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = `${catalogRoot}/${entry.type}/${encodeURIComponent(entry.id)}/`;
+          link.textContent = entry.label;
+          const id = document.createElement("code");
+          id.textContent = entry.id;
+          item.append(link, id);
+          return item;
+        }),
+      );
+      status.textContent = `${matches.length} results`;
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      runSearch().catch((error) => {
+        status.textContent = String(error);
+      });
+    });
+    if (queryInput.value.length >= 2)
+      runSearch().catch((error) => {
+        status.textContent = String(error);
+      });
+  </script>
+</BaseLayout>

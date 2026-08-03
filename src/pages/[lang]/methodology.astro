@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { manifest } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.methodHeading} · ${copy.pageTitle}`}
+  active="methodology"
+  path="/methodology/"
+  ><article class="content-shell prose-page">
+    <p class="eyebrow">{manifest.release_id}</p><h1>{copy.methodHeading}</h1><p
+      class="lede"
+    >
+      {copy.methodIntro}
+    </p><h2>Evidence layers</h2><p>
+      A_CORE, B_COMPONENT, C_ECOSYSTEM and D_CONTEXT are independent scope
+      layers. Relevance, body/full-text status, DOI resolution, access
+      resolution, identity status and expert review remain separate claims.
+    </p><h2>Deterministic release</h2><p>
+      Stable sorting, pinned schema and algorithm versions, configured seeds,
+      artifact hashes and fail-closed validation make the published result
+      reproducible. The release never contains raw private files or unrestricted
+      evidence cards.
+    </p><h2>Graph analysis</h2><p>
+      The default projection is {manifest.filters.default_projection}. Co-author
+      weight is the sum of 1/(n-1) over joint works. Community sensitivity is
+      evaluated across fixed algorithms, resolutions and seeds; browser code
+      does not recompute communities.
+    </p><p>
+      <a href={withBase(`/${locale}/downloads/`)}>{copy.downloadsHeading}</a>
+    </p>
+  </article></BaseLayout
+>

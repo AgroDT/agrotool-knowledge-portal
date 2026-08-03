@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+import { manifest, RELEASE_ID } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const root = `/data/releases/${RELEASE_ID}`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.downloadsHeading} · ${copy.pageTitle}`}
+  active="downloads"
+  path="/downloads/"
+  ><article class="content-shell prose-page">
+    <p class="eyebrow">{manifest.release_id}</p><h1>
+      {copy.downloadsHeading}
+    </h1><p class="lede">{copy.downloadsIntro}</p><ul class="download-list">
+      <li><a href={withBase(`${root}/release.json`)}>release.json</a></li><li>
+        <a href={withBase(`${root}/checksums.sha256`)}>checksums.sha256</a>
+      </li><li>
+        <a href={withBase(`${root}/CHANGELOG.md`)}>CHANGELOG.md</a>
+      </li><li><a href={withBase(`${root}/json/`)}>JSON directory</a></li><li>
+        <a href={withBase(`${root}/csv/`)}>CSV directory</a>
+      </li><li>
+        <a href={withBase(`${root}/graphml/`)}>GraphML directory</a>
+      </li><li><a href={withBase(`${root}/schemas/`)}>JSON Schemas</a></li>
+    </ul><h2>Artifact inventory</h2><table>
+      <thead
+        ><tr><th>Path</th><th>Type</th><th>Bytes</th><th>SHA-256</th></tr
+        ></thead
+      ><tbody
+        >{
+          manifest.artifacts.map((artifact) => (
+            <tr>
+              <>
+                <td>
+                  <a href={withBase(`${root}/${artifact.path}`)}>
+                    {artifact.path}
+                  </a>
+                </td>
+                <td>{artifact.media_type}</td>
+                <td>{artifact.bytes.toLocaleString(locale)}</td>
+                <td>
+                  <code>{artifact.sha256}</code>
+                </td>
+              </>
+            </tr>
+          ))
+        }</tbody
+      >
+    </table>
+  </article></BaseLayout
+>

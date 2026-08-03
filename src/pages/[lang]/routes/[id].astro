@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RouteEntityLinks from "../../../components/RouteEntityLinks.astro";
+import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { getTable, pickLocalized } from "../../../lib/release-data";
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    getTable("routes").map((route) => ({
+      params: { lang: locale, id: route.route_id },
+      props: { locale, route },
+    })),
+  );
+}
+type Route = ReturnType<typeof getTable<"routes">>[number];
+interface Props {
+  locale: Locale;
+  route: Route;
+}
+const { locale, route } = Astro.props;
+const copy = interfaceCopy[locale];
+const label = pickLocalized(route.labels, locale);
+const description = pickLocalized(route.descriptions, locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${label.text} · ${copy.pageTitle}`}
+  active="routes"
+  path={`/routes/${route.route_id}/`}
+  ><article class="content-shell prose-page">
+    <p class="eyebrow">
+      <code>{route.route_id}</code> · v{route.route_version}
+    </p><h1>{label.text}</h1><p class="lede">{description.text}</p>{
+      (label.status === "fallback_ru" ||
+        description.status === "fallback_ru") && (
+        <p class="translation-status">{copy.fallbackNotice}</p>
+      )
+    }<ol class="route-steps">
+      {
+        [...route.steps]
+          .sort((a, b) => a.order - b.order)
+          .map((step) => {
+            const explanation = pickLocalized(step.explanation, locale);
+            return (
+              <li>
+                <article>
+                  <p>{explanation.text}</p>
+                  {explanation.status === "fallback_ru" && (
+                    <p class="translation-status">{copy.fallbackNotice}</p>
+                  )}
+                  <RouteEntityLinks {locale} ids={step.entity_ids} />
+                  {step.evidence_summary_ids.length > 0 && (
+                    <p>Evidence: {step.evidence_summary_ids.join(", ")}</p>
+                  )}
+                </article>
+              </li>
+            );
+          })
+      }
+    </ol>
+  </article></BaseLayout
+>

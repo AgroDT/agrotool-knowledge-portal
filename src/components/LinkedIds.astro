@@ -1,0 +1,45 @@
+---
+import type { Locale } from "../i18n/config";
+import type { CollectionKey } from "../lib/release-data";
+import {
+  collectionRecords,
+  recordLabel,
+  relatedLink,
+} from "../lib/release-data";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  locale: Locale;
+  collection: CollectionKey;
+  ids: string[];
+}
+
+const { locale, collection, ids } = Astro.props;
+const records = collectionRecords(collection) as unknown[];
+const idKey = collection.slice(0, -1) + "_id";
+const byId = new Map(
+  records.map((record) => [
+    String((record as Record<string, unknown>)[idKey]),
+    record,
+  ]),
+);
+---
+
+<ul class="linked-ids">
+  {
+    ids.map((id) => {
+      const record = byId.get(id);
+      return (
+        <li>
+          {record ? (
+            <a href={withBase(relatedLink(locale, collection, id))}>
+              {recordLabel(collection, record, locale)}
+            </a>
+          ) : (
+            <code>{id}</code>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>

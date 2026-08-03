@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { getTable, pickLocalized } from "../../../lib/release-data";
+import { withBase } from "../../../lib/paths";
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+const routes = getTable("routes");
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.routes} · ${copy.pageTitle}`}
+  active="routes"
+  path="/routes/"
+  ><section class="content-shell prose-page">
+    <p class="eyebrow">{routes.length} routes</p><h1>{copy.routes}</h1><p
+      class="lede"
+    >
+      Versioned, evidence-oriented paths through the release. Each step links to
+      the same stable public entities used by the catalogues and graphs.
+    </p><div class="catalogue-grid">
+      {
+        routes.map((route) => {
+          const label = pickLocalized(route.labels, locale);
+          const description = pickLocalized(route.descriptions, locale);
+          return (
+            <article>
+              <h2>
+                <a href={withBase(`/${locale}/routes/${route.route_id}/`)}>
+                  {label.text}
+                </a>
+              </h2>
+              <p>{description.text}</p>
+              {(label.status === "fallback_ru" ||
+                description.status === "fallback_ru") && (
+                <p class="translation-status">{copy.fallbackNotice}</p>
+              )}
+              <p>
+                <code>{route.route_id}</code> · v{route.route_version}
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section></BaseLayout
+>

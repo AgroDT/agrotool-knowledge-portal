@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import EntityDetail from "../../../../components/EntityDetail.astro";
+import { interfaceCopy, locales, type Locale } from "../../../../i18n/config";
+import {
+  collectionKeys,
+  getTable,
+  recordId,
+  recordLabel,
+  type CollectionKey,
+} from "../../../../lib/release-data";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    collectionKeys.flatMap((collection) =>
+      (getTable(collection) as unknown[]).map((record) => ({
+        params: { lang: locale, collection, id: recordId(collection, record) },
+        props: { locale, collection, record },
+      })),
+    ),
+  );
+}
+interface Props {
+  locale: Locale;
+  collection: CollectionKey;
+  record: unknown;
+}
+const { locale, collection, record } = Astro.props;
+const copy = interfaceCopy[locale];
+const title = recordLabel(collection, record, locale);
+const id = recordId(collection, record);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} · ${copy.pageTitle}`}
+  active="catalog"
+  path={`/catalog/${collection}/${id}/`}
+>
+  <div class="content-shell prose-page">
+    <EntityDetail {locale} {collection} {record} />
+  </div>
+</BaseLayout>

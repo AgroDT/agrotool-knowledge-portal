@@ -1,0 +1,58 @@
+---
+import type { Locale } from "../i18n/config";
+import {
+  getTable,
+  recordLabel,
+  relatedLink,
+  type CollectionKey,
+} from "../lib/release-data";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  locale: Locale;
+  ids: string[];
+}
+const { locale, ids } = Astro.props;
+const collections: CollectionKey[] = [
+  "works",
+  "persons",
+  "groups",
+  "topics",
+  "organizations",
+  "sources",
+];
+const lookup = new Map<string, { collection: CollectionKey; label: string }>();
+for (const collection of collections) {
+  for (const record of getTable(collection) as unknown[]) {
+    const key = `${collection.slice(0, -1)}_id`;
+    const id = String((record as Record<string, unknown>)[key]);
+    lookup.set(id, {
+      collection,
+      label: recordLabel(collection, record, locale),
+    });
+  }
+}
+---
+
+<ul class="linked-ids">
+  {
+    ids.map((id) => {
+      const found = lookup.get(id);
+      return (
+        <li>
+          {found ? (
+            <a href={withBase(relatedLink(locale, found.collection, id))}>
+              {found.label} <code>{id}</code>
+            </a>
+          ) : id.startsWith("GP_") ? (
+            <a href={withBase(`/${locale}/graphs/?projection=${id}`)}>
+              Graph projection <code>{id}</code>
+            </a>
+          ) : (
+            <code>{id}</code>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>

@@ -10,7 +10,10 @@ interface Props {
 const { currentLocale, path = "/" } = Astro.props;
 ---
 
-<nav aria-label="Language selector" class="language-switcher">
+<nav
+  aria-label={interfaceCopy[currentLocale].languageLabel}
+  class="language-switcher"
+>
   <ul>
     {
       locales.map((locale) => (

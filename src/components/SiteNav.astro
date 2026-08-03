@@ -1,38 +1,42 @@
 ---
-import { type Locale, interfaceCopy } from "../i18n/config";
+import { type Locale, type NavActive, interfaceCopy } from "../i18n/config";
 import { withBase } from "../lib/paths";
 
 interface Props {
   locale: Locale;
-  active: "home" | "status";
+  active: NavActive;
 }
 
 const { locale, active } = Astro.props;
 const copy = interfaceCopy[locale];
+const items: Array<{ key: NavActive; label: string; path: string }> = [
+  { key: "home", label: copy.home, path: "/" },
+  { key: "catalog", label: copy.catalog, path: "/catalog/" },
+  { key: "graph", label: copy.graph, path: "/graphs/" },
+  { key: "routes", label: copy.routes, path: "/routes/" },
+  { key: "methodology", label: copy.methodology, path: "/methodology/" },
+  { key: "downloads", label: copy.downloads, path: "/downloads/" },
+];
 ---
 
 <nav aria-label={copy.navigationLabel} class="site-nav">
   <ul>
+    {
+      items.map((item) => (
+        <li>
+          <a
+            aria-current={active === item.key ? "page" : undefined}
+            href={withBase(`/${locale}${item.path}`)}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
     <li>
-      <a
-        aria-current={active === "home" ? "page" : undefined}
-        href={withBase(`/${locale}/`)}
-      >
-        {copy.home}
+      <a href="https://github.com/AgroDT/agrotool-knowledge-portal">
+        {copy.repository}
       </a>
-    </li>
-    <li>
-      <a
-        aria-current={active === "status" ? "page" : undefined}
-        href={withBase(`/${locale}/status/`)}
-      >
-        {copy.status}
-      </a>
-    </li>
-    <li>
-      <a href="https://github.com/AgroDT/agrotool-knowledge-portal"
-        >{copy.repository}</a
-      >
     </li>
   </ul>
 </nav>

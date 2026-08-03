@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import RecordList from "../../../../components/RecordList.astro";
+import { interfaceCopy, locales, type Locale } from "../../../../i18n/config";
+import {
+  collectionKeys,
+  collectionRecords,
+  PAGE_SIZE,
+  type CollectionKey,
+} from "../../../../lib/release-data";
+import { withBase } from "../../../../lib/paths";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    collectionKeys.map((collection) => ({
+      params: { lang: locale, collection },
+      props: { locale, collection },
+    })),
+  );
+}
+interface Props {
+  locale: Locale;
+  collection: CollectionKey;
+}
+const { locale, collection } = Astro.props;
+const copy = interfaceCopy[locale];
+const records = collectionRecords(collection) as unknown[];
+const pages = Math.ceil(records.length / PAGE_SIZE);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy[collection]} · ${copy.pageTitle}`}
+  active="catalog"
+  path={`/catalog/${collection}/`}
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">
+      {records.length.toLocaleString(locale)}
+      {copy.records.toLocaleLowerCase(locale)}
+    </p>
+    <h1>{copy[collection]}</h1>
+    {
+      collection === "persons" && (
+        <>
+          <>
+            <p>{copy.verifiedOnly}</p>
+            <p>
+              <a href={withBase(`/${locale}/catalog/persons/provisional/`)}>
+                Provisional identities (explicit opt-in)
+              </a>
+            </p>
+          </>
+        </>
+      )
+    }
+    <RecordList {locale} {collection} records={records.slice(0, PAGE_SIZE)} />
+    {
+      pages > 1 && (
+        <nav class="pagination" aria-label={copy.page}>
+          <>
+            <span>
+              {copy.page} 1 {copy.of} {pages}
+            </span>
+            <a href={withBase(`/${locale}/catalog/${collection}/page/2/`)}>
+              {copy.next}
+            </a>
+          </>
+        </nav>
+      )
+    }
+  </section>
+</BaseLayout>

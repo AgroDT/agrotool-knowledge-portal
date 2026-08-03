@@ -75,6 +75,11 @@
 8. merge в `main` запускает Pages build, а release tag указывает на
    metadata-only commit.
 
+Portal build разрешает release через `public/data/current.json`: JSON Schema,
+совпадение `release_id`/`release_path`, hash manifest и стабильность канала
+проверяются до чтения данных. Preview pointer допустим только на feature/release
+ветке и не является стабильной публикацией.
+
 Для первого выпуска допустим protected release branch и pull request, чтобы
 сохранить публичный review. Прямая запись в `main` не требуется архитектурой.
 

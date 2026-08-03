@@ -9,10 +9,20 @@ import type {
 import type { PublicGraphProjection } from "../types/graphs.generated";
 import type { Locale } from "../i18n/config";
 
-export const RELEASE_ID = "0.1.0-rc.4+20260803";
+type ReleasePointer = {
+  release_id: string;
+  release_path: string;
+  channel: "preview" | "stable";
+  release_manifest_sha256: string;
+};
+
+const pointer = JSON.parse(
+  readFileSync(resolve("public", "data", "current.json"), "utf8"),
+) as ReleasePointer;
+export const RELEASE_ID = pointer.release_id;
 export const PAGE_SIZE = 50;
 
-const releaseRoot = resolve("public", "data", "releases", RELEASE_ID);
+const releaseRoot = resolve("public", "data", pointer.release_path);
 const cache = new Map<string, unknown>();
 
 export type ReleaseManifest = {

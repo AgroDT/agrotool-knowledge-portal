@@ -2,10 +2,12 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { stableJson } from "./lib/stable-json.mjs";
+import { readCurrentRelease } from "./lib/current-release.mjs";
 
-const releaseId = "0.1.0-rc.4+20260803";
 const locales = ["ru", "en", "es", "zh-Hans"];
-const releaseRoot = resolve("public", "data", "releases", releaseId, "json");
+const { pointer, releaseRoot: currentReleaseRoot } = await readCurrentRelease();
+const releaseId = pointer.release_id;
+const releaseRoot = resolve(currentReleaseRoot, "json");
 const outputRoot = resolve("public", "search");
 const checkOnly = process.argv.includes("--check");
 

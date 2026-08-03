@@ -1,5 +1,7 @@
 import { access, readFile } from "node:fs/promises";
 
+import { readCurrentRelease } from "./lib/current-release.mjs";
+
 const locales = ["ru", "en", "es", "zh-Hans"];
 
 for (const locale of locales) {
@@ -27,7 +29,13 @@ const releasePage = await readFile(
   new URL("../dist/ru/index.html", import.meta.url),
   "utf8",
 );
-for (const expected of ["0.1.0-rc.4+20260803", "1 222", "1 290"]) {
+const { manifest, pointer } = await readCurrentRelease();
+const formatCount = new Intl.NumberFormat("ru-RU").format;
+for (const expected of [
+  pointer.release_id,
+  formatCount(manifest.counts.works),
+  formatCount(manifest.counts.sources),
+]) {
   if (!releasePage.includes(expected)) {
     throw new Error(`Release-derived home page value is missing: ${expected}`);
   }

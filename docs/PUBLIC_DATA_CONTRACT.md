@@ -36,6 +36,11 @@ public/data/releases/<version>/
 
 `public/data/current.json` указывает на стабильную версию, но не заменяет
 immutable release directory. После публикации каталог версии не изменяется.
+Указатель проверяется схемой `schemas/v1/current.schema.json` и содержит только
+`release_id`, относительный `release_path`, `channel` и SHA-256 файла
+`release.json`. В `main` и на release tag допустим только `channel: stable` с
+не-prerelease ID и заполненным `public_commit`. На непубликуемой release-ветке
+`channel: preview` может временно указывать на проверенный prerelease.
 
 ## 3. Release manifest
 

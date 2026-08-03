@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { interfaceCopy, locales, type Locale } from "../../i18n/config";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = interfaceCopy[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.statusHeading} · ${copy.pageTitle}`}
+  active="status"
+  path="/status/"
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.statusHeading}</h1>
+    <p class="lede">{copy.statusIntro}</p>
+    <ul class="status-list">
+      {copy.statusItems.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+</BaseLayout>

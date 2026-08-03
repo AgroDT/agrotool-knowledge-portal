@@ -1,0 +1,7 @@
+.astro/
+dist/
+node_modules/
+public/data/releases/
+docs/
+.github/
+*.md

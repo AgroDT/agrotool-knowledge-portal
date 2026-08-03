@@ -1,0 +1,31 @@
+---
+import { interfaceCopy, locales } from "../i18n/config";
+import { withBase } from "../lib/paths";
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>AgroTool Knowledge Portal</title>
+  </head>
+  <body>
+    <main id="main-content" class="language-entry">
+      <p class="eyebrow">AgroTool Knowledge Portal</p>
+      <h1>Выберите язык · Choose a language</h1>
+      <ul class="language-entry__list">
+        {
+          locales.map((locale) => (
+            <li>
+              <a href={withBase(`/${locale}/`)} lang={locale}>
+                {interfaceCopy[locale].languageName}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>

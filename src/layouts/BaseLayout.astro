@@ -1,0 +1,48 @@
+---
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import SiteNav from "../components/SiteNav.astro";
+import { interfaceCopy, type Locale } from "../i18n/config";
+import "../styles/global.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  active: "home" | "status";
+  path?: string;
+}
+
+const { locale, title, active, path = "/" } = Astro.props;
+const copy = interfaceCopy[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="A public, reproducible research portal for the AgroTool publication corpus."
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{copy.skipToContent}</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href={import.meta.env.BASE_URL}
+          >AgroTool Knowledge Portal</a
+        >
+        <SiteNav {locale} {active} />
+        <LanguageSwitcher currentLocale={locale} {path} />
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <p>AgroTool Knowledge Portal · Apache-2.0 / CC BY 4.0</p>
+    </footer>
+  </body>
+</html>

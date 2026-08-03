@@ -1,0 +1,30 @@
+---
+import { interfaceCopy, locales, type Locale } from "../i18n/config";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  currentLocale: Locale;
+  path?: string;
+}
+
+const { currentLocale, path = "/" } = Astro.props;
+---
+
+<nav aria-label="Language selector" class="language-switcher">
+  <ul>
+    {
+      locales.map((locale) => (
+        <li>
+          <a
+            aria-current={locale === currentLocale ? "page" : undefined}
+            href={withBase(`/${locale}${path}`)}
+            hreflang={locale}
+            lang={locale}
+          >
+            {interfaceCopy[locale].languageName}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

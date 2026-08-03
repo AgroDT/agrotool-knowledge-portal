@@ -1,0 +1,83 @@
+[
+  {
+    "descriptions": {
+      "en": {
+        "status": "approved",
+        "text": "Exercises fixture relations."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Exercises fixture relations."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Проверяет связи fixture."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Exercises fixture relations."
+      }
+    },
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic route"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic route"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетический маршрут"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic route"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "route_id": "RTTEST001",
+    "route_version": "1.0.0",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "steps": [
+      {
+        "entity_ids": [
+          "WTEST001",
+          "TTEST002",
+          "GVTEST001"
+        ],
+        "evidence_summary_ids": [
+          "ETEST002"
+        ],
+        "explanation": {
+          "en": {
+            "status": "approved",
+            "text": "From a work to a topic and group."
+          },
+          "es": {
+            "status": "approved",
+            "text": "From a work to a topic and group."
+          },
+          "ru": {
+            "status": "source",
+            "text": "От работы к теме и группе."
+          },
+          "zh-Hans": {
+            "status": "approved",
+            "text": "From a work to a topic and group."
+          }
+        },
+        "order": 1,
+        "step_id": "STEPTEST001"
+      }
+    ]
+  }
+]

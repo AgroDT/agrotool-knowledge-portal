@@ -1,0 +1,114 @@
+[
+  {
+    "aliases": [
+      "plant process"
+    ],
+    "component_ids": [
+      "plant_process"
+    ],
+    "definition": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic root topic."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Tema raíz sintético."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая корневая тема."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "合成根主题。"
+      }
+    },
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Plant processes"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Procesos vegetales"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Процессы растений"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "植物过程"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "parent_topic_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "status": "curated",
+    "taxonomy_version": "1.0.0",
+    "topic_id": "TTEST001"
+  },
+  {
+    "aliases": [
+      "soil water"
+    ],
+    "component_ids": [
+      "soil_water"
+    ],
+    "definition": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic water-regime topic."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Tema sintético de régimen hídrico."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая тема водного режима."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "合成水分状况主题。"
+      }
+    },
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Water regime"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Régimen hídrico"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Водный режим"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "水分状况"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "parent_topic_id": "TTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "status": "curated",
+    "taxonomy_version": "1.0.0",
+    "topic_id": "TTEST002"
+  }
+]

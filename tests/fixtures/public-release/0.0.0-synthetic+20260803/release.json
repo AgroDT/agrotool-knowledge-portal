@@ -1,0 +1,373 @@
+{
+  "algorithm_versions": {
+    "graph_projection": "synthetic-layout-1.0.0",
+    "group_consensus": "synthetic-consensus-1.0.0"
+  },
+  "artifacts": [
+    {
+      "bytes": 89,
+      "media_type": "text/markdown",
+      "path": "CHANGELOG.md",
+      "schema_id": null,
+      "sha256": "8adabd9664e6ace24a5be0690156a32d0f4fb286b5d1994e204abb9d732f665e"
+    },
+    {
+      "bytes": 1515,
+      "media_type": "text/csv",
+      "path": "csv/evidence_summaries.csv",
+      "schema_id": null,
+      "sha256": "23774d8b664ccb00e7125dd57c7fda57449c80cd4715b2d240b8e58d131c7b1e"
+    },
+    {
+      "bytes": 2805,
+      "media_type": "text/csv",
+      "path": "csv/group_versions.csv",
+      "schema_id": null,
+      "sha256": "7a3c5184285bb7d49c9a684f88b40a77b4b7b65f9bf300dfe040e8175318a5b1"
+    },
+    {
+      "bytes": 493,
+      "media_type": "text/csv",
+      "path": "csv/groups.csv",
+      "schema_id": null,
+      "sha256": "cf412a321e49d7df3900fb2c49cc35677748eb8194ae5681545bd5366481bc41"
+    },
+    {
+      "bytes": 2309,
+      "media_type": "text/csv",
+      "path": "csv/memberships.csv",
+      "schema_id": null,
+      "sha256": "630ef9ce5995e1d56588afd89b3a347b22c58c65172f3611a518bee03f59fabb"
+    },
+    {
+      "bytes": 696,
+      "media_type": "text/csv",
+      "path": "csv/metrics.csv",
+      "schema_id": null,
+      "sha256": "9b53d942dd1a048a84b099e79bc741e8663852e9b60e896c51c03eca922baf1f"
+    },
+    {
+      "bytes": 648,
+      "media_type": "text/csv",
+      "path": "csv/organizations.csv",
+      "schema_id": null,
+      "sha256": "d88fbe0224409b153648db72575a7f39e64baad935df421a6f3d5b2230dba4a1"
+    },
+    {
+      "bytes": 967,
+      "media_type": "text/csv",
+      "path": "csv/person_relations.csv",
+      "schema_id": null,
+      "sha256": "6ae12401c5888e3d593901ca8fb2aef0943cb7eff1a27f5728996780e744ccbb"
+    },
+    {
+      "bytes": 976,
+      "media_type": "text/csv",
+      "path": "csv/persons.csv",
+      "schema_id": null,
+      "sha256": "def3ac7bf173974e8d410f11ba00ca756f62633a3babf04b76cd3e5dbc3f4a59"
+    },
+    {
+      "bytes": 1337,
+      "media_type": "text/csv",
+      "path": "csv/routes.csv",
+      "schema_id": null,
+      "sha256": "dabe30db815ca6aaac7f1347389bff12bec1d5a9516c030f3505b3e8c4575b09"
+    },
+    {
+      "bytes": 564,
+      "media_type": "text/csv",
+      "path": "csv/sources.csv",
+      "schema_id": null,
+      "sha256": "a7ddfeed1f8eee194bef2f8f0e74f711dce4e8fddb418250a36d0cf7ee2827f1"
+    },
+    {
+      "bytes": 1660,
+      "media_type": "text/csv",
+      "path": "csv/topics.csv",
+      "schema_id": null,
+      "sha256": "cd254ac6369c4137a4191c32194c2b30654b868b0bc66ad7ba7d58bef4585c39"
+    },
+    {
+      "bytes": 1448,
+      "media_type": "text/csv",
+      "path": "csv/works.csv",
+      "schema_id": null,
+      "sha256": "2ee1b5a5e51559dd39b968ed9e3a6f5df7147cc7cf3db36abf347c2741686b42"
+    },
+    {
+      "bytes": 690,
+      "media_type": "application/graphml+xml",
+      "path": "graphml/person_person.graphml",
+      "schema_id": null,
+      "sha256": "645acaa2f3d3a417693d6868dd6399c7213283803dbc9414e5b1ad14da32f965"
+    },
+    {
+      "bytes": 2337,
+      "media_type": "application/json",
+      "path": "json/evidence_summaries.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/evidence_summaries.schema.json",
+      "sha256": "c985287418d84774fdc030427dd5fc044c5283ed143f3d2ae959a6d218a4bd47"
+    },
+    {
+      "bytes": 1150,
+      "media_type": "application/json",
+      "path": "json/graphs/person_person.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/graphs.schema.json",
+      "sha256": "3b64421bd30aeb5409e8645d195ad9783db1169d8654b8358df47fc379fd5e86"
+    },
+    {
+      "bytes": 4192,
+      "media_type": "application/json",
+      "path": "json/group_versions.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/group_versions.schema.json",
+      "sha256": "7d81e7ad0932d5d14f6ff64a415506d2f4ceb87ca2c8515c77d00aa092922742"
+    },
+    {
+      "bytes": 930,
+      "media_type": "application/json",
+      "path": "json/groups.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/groups.schema.json",
+      "sha256": "a5993b9381c0eadb97d99d82847ac94846f487095983667c8c363e212aaefeb8"
+    },
+    {
+      "bytes": 4305,
+      "media_type": "application/json",
+      "path": "json/memberships.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/memberships.schema.json",
+      "sha256": "2d71c033ccd63048f0a67b795f1865b88d02eb5ad38827fcc98f1d1df542949b"
+    },
+    {
+      "bytes": 995,
+      "media_type": "application/json",
+      "path": "json/metrics.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/metrics.schema.json",
+      "sha256": "8a8fd993b9e6f4e6e2996f6fd1047702196a67fe7cbbd23b549fc1cad53145f2"
+    },
+    {
+      "bytes": 935,
+      "media_type": "application/json",
+      "path": "json/organizations.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/organizations.schema.json",
+      "sha256": "59e87b79085cdf9febfe4db73d1f4295ea9f90fde31348c4c1889e734cb35b1a"
+    },
+    {
+      "bytes": 1786,
+      "media_type": "application/json",
+      "path": "json/person_relations.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/person_relations.schema.json",
+      "sha256": "4eea4a62f0b0a74924de06359f8dadc2ea6cbf5397986a739916cae3d194e91d"
+    },
+    {
+      "bytes": 2057,
+      "media_type": "application/json",
+      "path": "json/persons.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/persons.schema.json",
+      "sha256": "5e5ef212834d9ecbc2813e4972a710258dda151a9707ac28f36d5bed40ea0b40"
+    },
+    {
+      "bytes": 1951,
+      "media_type": "application/json",
+      "path": "json/routes.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/routes.schema.json",
+      "sha256": "0d1472290668f218c37b466ed94d3145aa32cbd136792c697e4f883fab1f4819"
+    },
+    {
+      "bytes": 973,
+      "media_type": "application/json",
+      "path": "json/sources.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/sources.schema.json",
+      "sha256": "38b10b7c453d199abacf03be62e8e3efe941961b194d99d7a0e42e26cd1825e8"
+    },
+    {
+      "bytes": 2578,
+      "media_type": "application/json",
+      "path": "json/topics.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/topics.schema.json",
+      "sha256": "be201fa399cadc69207d6035827aa64c7ed038337fc45316eb8b1133ec765e6b"
+    },
+    {
+      "bytes": 2600,
+      "media_type": "application/json",
+      "path": "json/works.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/works.schema.json",
+      "sha256": "468ac28955ea504ceb096d0dbf32d41d78310a2e9acf11f9b62eddd360a0463b"
+    },
+    {
+      "bytes": 2941,
+      "media_type": "application/json",
+      "path": "schemas/common.schema.json",
+      "schema_id": null,
+      "sha256": "bf44d2e57c4c5f191b1f5d2b0a90dd653cce61c293be779c0317e4296d165627"
+    },
+    {
+      "bytes": 1989,
+      "media_type": "application/json",
+      "path": "schemas/evidence_summaries.schema.json",
+      "schema_id": null,
+      "sha256": "77dcbe43cb8fe49a4219a1e70c368696d88970d99e173c828b31a0a37ace6357"
+    },
+    {
+      "bytes": 3137,
+      "media_type": "application/json",
+      "path": "schemas/graphs.schema.json",
+      "schema_id": null,
+      "sha256": "802b29e0f126c6bb9210f478678c608c86d7bd06766f9a14558c7b0d92a8c280"
+    },
+    {
+      "bytes": 2453,
+      "media_type": "application/json",
+      "path": "schemas/group_versions.schema.json",
+      "schema_id": null,
+      "sha256": "c6fd70ef592d38c3f82f0e003521504a5827112004e474596bb492fcee37fc16"
+    },
+    {
+      "bytes": 1917,
+      "media_type": "application/json",
+      "path": "schemas/groups.schema.json",
+      "schema_id": null,
+      "sha256": "57d020550e5b9ea0fb4cc90d475da4dff971f5f018ad026e40bfacf9b6b05883"
+    },
+    {
+      "bytes": 2125,
+      "media_type": "application/json",
+      "path": "schemas/memberships.schema.json",
+      "schema_id": null,
+      "sha256": "9cfb3e455aed9eb9ecca4beb2348008cdb9f08daa56a6ba3a4172a526a53a2a0"
+    },
+    {
+      "bytes": 1467,
+      "media_type": "application/json",
+      "path": "schemas/metrics.schema.json",
+      "schema_id": null,
+      "sha256": "22acaec9c3e8fe6ea49bf56ccf2c5c893d01e2eadca5bc17cbd5e2f027788a66"
+    },
+    {
+      "bytes": 1752,
+      "media_type": "application/json",
+      "path": "schemas/organizations.schema.json",
+      "schema_id": null,
+      "sha256": "13a7fa8fa781f545bc41975df32d4f3edac57f6a170ea92ee6c4d6b943a49b40"
+    },
+    {
+      "bytes": 3274,
+      "media_type": "application/json",
+      "path": "schemas/person_relations.schema.json",
+      "schema_id": null,
+      "sha256": "9d7394ce2c68bf48dcbca261b8354c7a25d4307d71090c2c09b9821436c86519"
+    },
+    {
+      "bytes": 2297,
+      "media_type": "application/json",
+      "path": "schemas/persons.schema.json",
+      "schema_id": null,
+      "sha256": "888f43f96b0411cbaf6d09ccd7d59c5193a7203fdd3ae74e352cf45539fcb289"
+    },
+    {
+      "bytes": 1164,
+      "media_type": "application/json",
+      "path": "schemas/public-data.schema.json",
+      "schema_id": null,
+      "sha256": "fcf4b399b0e579e570e1d7f0ee51b675efb3a807b44660d97aeaf3b10e68def9"
+    },
+    {
+      "bytes": 2934,
+      "media_type": "application/json",
+      "path": "schemas/release.schema.json",
+      "schema_id": null,
+      "sha256": "e0f9ed69ebfe8ecf37c9d64f577d1b61c258da5857a90b09d4c0726944fff1b1"
+    },
+    {
+      "bytes": 2136,
+      "media_type": "application/json",
+      "path": "schemas/routes.schema.json",
+      "schema_id": null,
+      "sha256": "4478abdd950b4864bb85741e9dc2d6d94f0ecb4cdcf51d673f0565917a0dfe00"
+    },
+    {
+      "bytes": 1443,
+      "media_type": "application/json",
+      "path": "schemas/sources.schema.json",
+      "schema_id": null,
+      "sha256": "e48f0e9f382ffd1f8733c4aa43ded69352655a9d8abbcb116119b49f454bfe48"
+    },
+    {
+      "bytes": 1627,
+      "media_type": "application/json",
+      "path": "schemas/topics.schema.json",
+      "schema_id": null,
+      "sha256": "fa62eff9891059803b397c28d46429e44b4cc99743d916410a5634b0e034a336"
+    },
+    {
+      "bytes": 3902,
+      "media_type": "application/json",
+      "path": "schemas/works.schema.json",
+      "schema_id": null,
+      "sha256": "7063df265140c5ed34b39dbce64601bc95b806b4ec499843f85611d0e47e4233"
+    }
+  ],
+  "counts": {
+    "evidence_summaries": 2,
+    "graph_projections": 1,
+    "group_versions": 2,
+    "groups": 2,
+    "memberships": 4,
+    "metrics": 1,
+    "organizations": 1,
+    "person_relations": 2,
+    "persons": 3,
+    "routes": 1,
+    "sources": 2,
+    "topics": 2,
+    "works": 2
+  },
+  "filters": {
+    "default_identity_statuses": [
+      "verified"
+    ],
+    "default_layers": [
+      "A_CORE",
+      "B_COMPONENT"
+    ]
+  },
+  "license_summary": {
+    "link_only": 1,
+    "project_cc_by_4_0": 16,
+    "third_party_metadata_source_terms": 7
+  },
+  "locales": [
+    "ru",
+    "en",
+    "es",
+    "zh-Hans"
+  ],
+  "public_commit": null,
+  "release_id": "0.0.0-synthetic+20260803",
+  "schema_versions": {
+    "evidence_summaries": "1.0.0",
+    "graphs": "1.0.0",
+    "group_versions": "1.0.0",
+    "groups": "1.0.0",
+    "memberships": "1.0.0",
+    "metrics": "1.0.0",
+    "organizations": "1.0.0",
+    "person_relations": "1.0.0",
+    "persons": "1.0.0",
+    "release": "1.0.0",
+    "routes": "1.0.0",
+    "sources": "1.0.0",
+    "topics": "1.0.0",
+    "works": "1.0.0"
+  },
+  "snapshot_date": "2026-08-03",
+  "source_private_commit": "0000000000000000000000000000000000000000",
+  "translation_completeness": {
+    "en": 1,
+    "es": 1,
+    "ru": 1,
+    "zh-Hans": 1
+  },
+  "warnings": [
+    "Synthetic fixture; not a scientific release."
+  ]
+}

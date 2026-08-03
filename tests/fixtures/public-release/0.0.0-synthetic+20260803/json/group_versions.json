@@ -1,0 +1,177 @@
+[
+  {
+    "algorithm_run_ids": [
+      "ARTEST001"
+    ],
+    "change_explanation": {
+      "en": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Первая синтетическая версия."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      }
+    },
+    "component_ids": [
+      "soil_water"
+    ],
+    "dominant_topic_ids": [
+      "TTEST002"
+    ],
+    "evidence_summary_ids": [
+      "ETEST002"
+    ],
+    "group_id": "GTEST001",
+    "group_version_id": "GVTEST001",
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Water-regime modelling"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Water-regime modelling"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Моделирование водного режима"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Water-regime modelling"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "This is a synthetic working hypothesis."
+      },
+      "es": {
+        "status": "approved",
+        "text": "This is a synthetic working hypothesis."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это синтетическая рабочая гипотеза."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "This is a synthetic working hypothesis."
+      }
+    },
+    "membership_ids": [
+      "MTEST001",
+      "MTEST002",
+      "MTEST003"
+    ],
+    "name_validation": "passed",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "working_hypothesis": true
+  },
+  {
+    "algorithm_run_ids": [
+      "ARTEST001"
+    ],
+    "change_explanation": {
+      "en": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Первая синтетическая версия."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      }
+    },
+    "component_ids": [
+      "soil_water"
+    ],
+    "dominant_topic_ids": [
+      "TTEST002"
+    ],
+    "evidence_summary_ids": [],
+    "group_id": "GTEST002",
+    "group_version_id": "GVTEST002",
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Algorithmic collaboration community"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Algorithmic collaboration community"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Алгоритмическое сообщество сотрудничества"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Algorithmic collaboration community"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Algorithmic signal only."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Algorithmic signal only."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Только алгоритмический сигнал."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Algorithmic signal only."
+      }
+    },
+    "membership_ids": [
+      "MTEST004"
+    ],
+    "name_validation": "passed",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST002"
+    ],
+    "working_hypothesis": true
+  }
+]

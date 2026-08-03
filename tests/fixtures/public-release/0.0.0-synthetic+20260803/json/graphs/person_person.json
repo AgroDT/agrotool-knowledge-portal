@@ -1,0 +1,61 @@
+{
+  "algorithm_version": "synthetic-layout-1.0.0",
+  "edges": [
+    {
+      "directed": false,
+      "id": "RTEST001",
+      "relation_type": "coauthored_with",
+      "source": "PTEST001",
+      "target": "PTEST002",
+      "weight": 1.333333333333,
+      "work_ids": [
+        "WTEST001",
+        "WTEST002"
+      ]
+    }
+  ],
+  "filters": {
+    "peripheral": false
+  },
+  "graph_projection_id": "GPTEST001",
+  "identity_statuses": [
+    "verified"
+  ],
+  "input_sha256": "c4535508bec9319c8a6e3c656b311df1b88b475c17968415dbe705bf55f5536f",
+  "layers": [
+    "A_CORE",
+    "B_COMPONENT"
+  ],
+  "mode": "person_person",
+  "nodes": [
+    {
+      "entity_type": "person",
+      "group_version_ids": [
+        "GVTEST001",
+        "GVTEST002"
+      ],
+      "id": "PTEST001",
+      "label": "Researcher Alpha",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "entity_type": "person",
+      "group_version_ids": [
+        "GVTEST001"
+      ],
+      "id": "PTEST002",
+      "label": "Researcher Beta",
+      "position": {
+        "x": 120,
+        "y": 0
+      }
+    }
+  ],
+  "period": {
+    "from": 2005,
+    "to": 2010
+  }
+}

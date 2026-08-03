@@ -1,0 +1,174 @@
+import {
+  cp,
+  mkdir,
+  readFile,
+  readdir,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
+import { join, relative, resolve, sep } from "node:path";
+
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import {
+  buildSyntheticRelease,
+  syntheticReleaseDirectory,
+} from "../scripts/build-synthetic-release.mjs";
+import { validateRelease } from "../scripts/lib/release-validation.mjs";
+import { sha256, stableJson } from "../scripts/lib/stable-json.mjs";
+
+const workingRoot = resolve(".cache", "release-validation-tests");
+
+async function copyFixture(name) {
+  const target = join(workingRoot, name);
+  await rm(target, { recursive: true, force: true });
+  await cp(syntheticReleaseDirectory, target, { recursive: true });
+  return target;
+}
+
+async function mutateJson(root, relativePath, mutation) {
+  const path = join(root, relativePath);
+  const value = JSON.parse(await readFile(path, "utf8"));
+  mutation(value);
+  await writeFile(path, stableJson(value), "utf8");
+}
+
+async function hashTree(root) {
+  const result = new Map();
+  async function visit(directory) {
+    for (const name of (await readdir(directory)).sort()) {
+      const path = join(directory, name);
+      if ((await stat(path)).isDirectory()) await visit(path);
+      else
+        result.set(
+          relative(root, path).split(sep).join("/"),
+          sha256(await readFile(path)),
+        );
+    }
+  }
+  await visit(root);
+  return result;
+}
+
+beforeAll(async () => {
+  await mkdir(workingRoot, { recursive: true });
+});
+
+afterAll(async () => {
+  await rm(workingRoot, { recursive: true, force: true });
+});
+
+describe("public release contract", () => {
+  it("accepts the committed safe synthetic release", async () => {
+    const result = await validateRelease(syntheticReleaseDirectory);
+    expect(result.errors).toEqual([]);
+    expect(result.valid).toBe(true);
+  });
+
+  it("builds byte-identical releases from identical input", async () => {
+    const first = join(workingRoot, "deterministic-a");
+    const second = join(workingRoot, "deterministic-b");
+    await buildSyntheticRelease(first);
+    await buildSyntheticRelease(second);
+    expect(await hashTree(first)).toEqual(await hashTree(second));
+  });
+
+  it.each([
+    [
+      "email",
+      "json/persons.json",
+      (rows) => {
+        rows[0].email = "private@example.org";
+      },
+      "forbidden key",
+    ],
+    [
+      "unresolved identity",
+      "json/persons.json",
+      (rows) => {
+        rows[0].identity_status = "unresolved";
+      },
+      "identity_status",
+    ],
+    [
+      "local path",
+      "json/persons.json",
+      (rows) => {
+        rows[0].aliases.push("C:\\private\\note.txt");
+      },
+      "local path is forbidden",
+    ],
+    [
+      "secret-like key",
+      "json/sources.json",
+      (rows) => {
+        rows[0].access_token = "synthetic-secret";
+      },
+      "forbidden key",
+    ],
+    [
+      "non-redistributable record",
+      "json/works.json",
+      (rows) => {
+        rows[0].license_class = "not_redistributable";
+      },
+      "not_redistributable payload is forbidden",
+    ],
+    [
+      "overlong quote",
+      "json/evidence_summaries.json",
+      (rows) => {
+        rows[0].short_quote = Array.from(
+          { length: 26 },
+          (_, index) => `word${index}`,
+        ).join(" ");
+        rows[0].quote_license_class = "short_quote_permitted";
+      },
+      "short_quote exceeds 25 words",
+    ],
+    [
+      "dangling identity",
+      "json/works.json",
+      (rows) => {
+        rows[0].person_ids.push("PTEST999");
+      },
+      "dangling reference PTEST999",
+    ],
+    [
+      "primary group",
+      "json/memberships.json",
+      (rows) => {
+        rows[0].primary_group = true;
+      },
+      "unevaluated properties",
+    ],
+    [
+      "directed relation without evidence",
+      "json/person_relations.json",
+      (rows) => {
+        rows[1].evidence_summary_ids = [];
+      },
+      "directed relation lacks evidence",
+    ],
+  ])("rejects %s", async (name, relativePath, mutation, expectedError) => {
+    const target = await copyFixture(`negative-${name.replaceAll(" ", "-")}`);
+    await mutateJson(target, relativePath, mutation);
+    const result = await validateRelease(target);
+    expect(result.valid).toBe(false);
+    expect(result.errors.join("\n")).toContain(expectedError);
+  });
+
+  it("rejects undeclared files even when declared artifacts remain valid", async () => {
+    const target = await copyFixture("negative-undeclared-file");
+    await writeFile(
+      join(target, "private-notes.txt"),
+      "must never publish\n",
+      "utf8",
+    );
+    const result = await validateRelease(target);
+    expect(result.errors.join("\n")).toContain(
+      "undeclared file private-notes.txt",
+    );
+  });
+});

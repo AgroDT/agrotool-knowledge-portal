@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/group_versions.schema.json",
+  "title": "PublicGroupVersions",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "allOf": [
+      { "$ref": "common.schema.json#/$defs/recordMetadata" },
+      {
+        "type": "object",
+        "required": [
+          "group_version_id",
+          "group_id",
+          "period",
+          "labels",
+          "working_hypothesis",
+          "name_validation",
+          "dominant_topic_ids",
+          "component_ids",
+          "membership_ids",
+          "evidence_summary_ids",
+          "algorithm_run_ids",
+          "limitations",
+          "change_explanation",
+          "source_ids"
+        ],
+        "properties": {
+          "group_version_id": {
+            "type": "string",
+            "pattern": "^GV[A-Z0-9_-]{2,62}$"
+          },
+          "group_id": { "type": "string", "pattern": "^G[A-Z0-9_-]{3,63}$" },
+          "period": { "$ref": "common.schema.json#/$defs/period" },
+          "labels": { "$ref": "common.schema.json#/$defs/localizedText" },
+          "working_hypothesis": { "type": "boolean" },
+          "name_validation": { "enum": ["passed", "failed", "not_applicable"] },
+          "dominant_topic_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^T[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "component_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+            "uniqueItems": true
+          },
+          "membership_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^M[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "evidence_summary_ids": {
+            "$ref": "common.schema.json#/$defs/evidenceIds"
+          },
+          "algorithm_run_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "limitations": { "$ref": "common.schema.json#/$defs/localizedText" },
+          "change_explanation": {
+            "$ref": "common.schema.json#/$defs/localizedText"
+          },
+          "source_ids": { "$ref": "common.schema.json#/$defs/sourceIds" }
+        }
+      }
+    ],
+    "unevaluatedProperties": false
+  }
+}

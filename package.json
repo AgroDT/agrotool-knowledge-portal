@@ -14,19 +14,30 @@
     "preview": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "fixture:build": "node scripts/build-synthetic-release.mjs",
+    "fixture:check": "node scripts/check-synthetic-release.mjs",
+    "generate:types": "node scripts/generate-public-types.mjs",
+    "generate:types:check": "node scripts/generate-public-types.mjs --check",
     "lint": "eslint .",
     "typecheck": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
     "test": "vitest run",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+    "validate:fixture": "node scripts/validate-release.mjs tests/fixtures/public-release/0.0.0-synthetic+20260803",
+    "validate:release": "node scripts/validate-release.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run validate:fixture && npm test && npm run build"
   },
   "dependencies": {
     "astro": "7.1.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "cross-env": "10.1.0",
+    "csv-parse": "7.0.2",
     "eslint": "10.8.0",
     "eslint-plugin-astro": "3.1.0",
+    "fast-xml-parser": "5.10.1",
+    "json-schema-to-typescript": "15.0.4",
     "prettier": "3.9.6",
     "prettier-plugin-astro": "0.14.1",
     "typescript": "6.0.3",

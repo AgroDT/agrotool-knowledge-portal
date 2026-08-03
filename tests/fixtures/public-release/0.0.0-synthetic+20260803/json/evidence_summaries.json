@@ -1,0 +1,76 @@
+[
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "supervised_by",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST001",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "section 1",
+    "object_id": "PTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-primary",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "PTEST002",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "The synthetic source explicitly names the directed role."
+      },
+      "es": {
+        "status": "approved",
+        "text": "The synthetic source explicitly names the directed role."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетический источник явно называет направленную роль."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "The synthetic source explicitly names the directed role."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "group_topic",
+    "confidence": "medium",
+    "evidence_summary_id": "ETEST002",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "records 1-2",
+    "object_id": "TTEST002",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-metadata",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": "No source body is included.",
+    "short_quote": null,
+    "source_id": "STEST002",
+    "subject_id": "GVTEST001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "Two synthetic works support the shared topic."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Two synthetic works support the shared topic."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Две синтетические работы поддерживают общую тему."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Two synthetic works support the shared topic."
+      }
+    }
+  }
+]

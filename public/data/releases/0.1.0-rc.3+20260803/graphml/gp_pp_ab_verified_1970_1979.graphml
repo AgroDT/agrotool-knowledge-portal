@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph id="GP_PP_AB_VERIFIED_1970_1979" edgedefault="undirected">
+    <node id="P000001"/>
+    <node id="P000002"/>
+    <node id="P000427"/>
+    <node id="P000633"/>
+    <node id="P000636"/>
+    <edge id="ECOA7D1DB57CE703458" source="P000001" target="P000002"/>
+    <edge id="ECOC8026685CE93639B" source="P000001" target="P000633"/>
+    <edge id="ECO2B58872D097219A4" source="P000001" target="P000636"/>
+    <edge id="ECO909FBF481ECFFA88" source="P000002" target="P000633"/>
+  </graph>
+</graphml>

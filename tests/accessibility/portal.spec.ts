@@ -176,7 +176,9 @@ for (const { label, width } of [
         document.documentElement.scrollWidth -
         document.documentElement.clientWidth,
       offenders: [...document.querySelectorAll<HTMLElement>("body *")]
-        .filter((element) => element.getBoundingClientRect().right > innerWidth + 1)
+        .filter(
+          (element) => element.getBoundingClientRect().right > innerWidth + 1,
+        )
         .slice(0, 8)
         .map((element) => ({
           tag: element.tagName,

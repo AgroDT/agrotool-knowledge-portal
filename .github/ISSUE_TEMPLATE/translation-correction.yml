@@ -1,0 +1,48 @@
+name: Исправление перевода
+description: Предложить исправление интерфейса, темы, группы, периода или описания.
+title: "[Translation] "
+labels: ["translation", "needs-triage"]
+body:
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Язык
+      options:
+        - ru
+        - en
+        - es
+        - zh-Hans
+    validations:
+      required: true
+  - type: input
+    id: key_or_url
+    attributes:
+      label: Ключ перевода, ID или URL страницы
+    validations:
+      required: true
+  - type: textarea
+    id: current_text
+    attributes:
+      label: Текущий текст
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_text
+    attributes:
+      label: Предлагаемый текст
+    validations:
+      required: true
+  - type: textarea
+    id: terminology
+    attributes:
+      label: Обоснование и терминология
+      description: Укажите профильный термин или источник, если это научное понятие.
+    validations:
+      required: true
+  - type: checkboxes
+    id: original_title
+    attributes:
+      label: Библиографическая граница
+      options:
+        - label: Предложение не подменяет оригинальное название публикации переводом.
+          required: true

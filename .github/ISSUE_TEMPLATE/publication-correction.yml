@@ -1,0 +1,58 @@
+name: Исправление публикации
+description: Сообщить об ошибке в библиографической записи, статусе или связи публикации.
+title: "[Publication correction] "
+labels: ["correction", "publication", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Предоставляйте только публичные ссылки и короткие допустимые фрагменты. Не загружайте закрытый полный текст.
+  - type: input
+    id: work_id
+    attributes:
+      label: Work ID
+      placeholder: W000001
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Тип исправления
+      options:
+        - Название или язык
+        - Авторство
+        - Год, издание, выпуск или страницы
+        - DOI, ISBN или URL
+        - A–D уровень или тематика
+        - Статус релевантности/тела/доступа
+        - Дубликат или версия работы
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: current_value
+    attributes:
+      label: Текущее значение
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_value
+    attributes:
+      label: Предлагаемое значение
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Публичные источники и локаторы
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Доказательные границы
+      options:
+        - label: Я различаю собственный текст работы и вторичное библиографическое свидетельство.
+          required: true
+        - label: Я не публикую закрытый полный текст или токены.
+          required: true

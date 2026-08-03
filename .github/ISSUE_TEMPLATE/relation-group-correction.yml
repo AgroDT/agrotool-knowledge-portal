@@ -1,0 +1,54 @@
+name: Исправление связи или научной группы
+description: Предложить изменение связи, членства, периода, названия или статуса группы.
+title: "[Relation/group correction] "
+labels: ["correction", "research-graph", "needs-triage"]
+body:
+  - type: input
+    id: entity_ids
+    attributes:
+      label: ID затронутых сущностей
+      description: Person, group, membership, relation или work IDs.
+    validations:
+      required: true
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: Тип исправления
+      options:
+        - Связь между исследователями
+        - Членство в группе
+        - Период группы или членства
+        - Тематическое название группы
+        - Тип или статус группы
+        - Предшественник/продолжатель
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предложение
+      description: Не используйте фамилии в рабочем тематическом названии группы.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Доказательства
+      description: Укажите независимые признаки и публичные источники.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Неопределённость и альтернативное объяснение
+      description: Например, большая многоавторская статья или временный проект вместо устойчивой школы.
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Я понимаю, что алгоритмическое сообщество не является автоматически научной школой.
+          required: true

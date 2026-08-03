@@ -1,0 +1,128 @@
+# Выпуски, лицензирование и исправления
+
+## 1. Роли процесса
+
+- редактор корпуса проверяет научные исправления и меняет private canonical;
+- разработчик портала меняет код, UI и документацию public repository;
+- release pipeline создаёт проверенный public package;
+- public CI независимо проверяет и публикует package.
+
+Один человек может исполнять несколько ролей, но этапы и доказательства не
+сливаются.
+
+## 2. GitHub Issues
+
+Предусмотрены шаблоны:
+
+- исправление персоны;
+- исправление публикации;
+- исправление связи/группы;
+- исправление перевода.
+
+Issue должно запросить stable IDs, текущее и предлагаемое значение, источник,
+обоснование и сведения о возможном конфликте идентичности/прав.
+
+## 3. Жизненный цикл исправления
+
+```text
+submitted
+  -> triaged
+  -> needs_evidence | accepted_for_private_review | rejected
+  -> applied_in_private
+  -> included_in_public_release
+  -> closed_with_release_link
+```
+
+Автоматическое принятие DOI/ORCID запрещено: даже устойчивый идентификатор может
+быть привязан к однофамильцу или другому bibliographic object.
+
+## 4. Изменение групп
+
+При изменении group name, period, membership или status сохраняются:
+
+- предыдущая версия;
+- причина;
+- supporting/rejecting evidence;
+- algorithm version;
+- editor decision, если применимо;
+- release, в котором изменение стало публичным.
+
+## 5. Лицензионная карта
+
+- code/scripts/workflows: Apache-2.0;
+- project-authored narratives, classifications, routes and translations:
+  CC BY 4.0;
+- third-party metadata: source-specific terms;
+- link-only records: no redistribution claim;
+- full text: excluded unless отдельный файл имеет явную совместимую лицензию и
+  его публикация специально утверждена; default — не публиковать.
+
+В public release record-level `license_class` имеет приоритет над общей
+документацией.
+
+## 6. Атрибуция CC BY 4.0
+
+Рекомендуемая форма:
+
+```text
+AgroTool Knowledge Portal contributors, <release version>,
+https://github.com/AgroDT/agrotool-knowledge-portal, CC BY 4.0.
+```
+
+Сторонние источники атрибутируются отдельно по provenance.
+
+## 7. Семантические версии
+
+- major: несовместимая schema/meaning change;
+- minor: новый совместимый материал или функция;
+- patch: исправление.
+
+Build metadata содержит snapshot date. Git tag рекомендуется оформлять как
+`v<semver>-<YYYYMMDD>`, если `+` неудобен для automation; canonical release ID
+в manifest сохраняет `+YYYYMMDD`.
+
+## 8. Release notes
+
+Обязательны:
+
+- source/private commit;
+- public commit;
+- counts и изменения counts;
+- schema/algorithm versions;
+- новые/изменённые группы;
+- identity corrections;
+- translation completeness;
+- known limitations;
+- checksums;
+- ссылки на Issues.
+
+## 9. Critical gates
+
+Критические ошибки перечислены в ТЗ и public data contract. Override критической
+ошибки запрещён без нового явного решения пользователя и публичного объяснения.
+
+## 10. GitHub Releases
+
+Stable release содержит:
+
+- source archive автоматически от GitHub;
+- JSON/CSV/GraphML package или ссылку на immutable directory;
+- checksums;
+- release manifest;
+- changelog;
+- краткую recommended citation как repository/release URL.
+
+Регистрация DOI не входит в текущий объём.
+
+## 11. Privacy
+
+Публичные Issues сами являются публичными. Шаблоны должны предупреждать не
+публиковать закрытые документы, персональные контакты и tokens. Если такое
+содержимое появилось, редактор использует механизмы удаления/редактирования
+GitHub и не копирует его в corpus.
+
+## 12. Analytics
+
+В код сайта не добавляются trackers. Решения о содержании принимаются по
+научной ценности, accessibility review и Issues, а не по профилированию
+пользователей.

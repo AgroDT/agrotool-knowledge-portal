@@ -1,0 +1,313 @@
+# Контракт безопасного публичного экспорта
+
+## 1. Назначение
+
+Контракт определяет единственный допустимый способ передачи научных данных из
+приватного корпуса в публичный портал. Неописанное поле запрещено по умолчанию.
+
+## 2. Release layout
+
+Предлагаемая структура версии:
+
+```text
+public/releases/<version>/
+  release.json
+  schemas/
+  json/
+    works.json
+    persons.json
+    organizations.json
+    topics.json
+    groups.json
+    group_versions.json
+    memberships.json
+    person_relations.json
+    evidence_summaries.json
+    routes.json
+    metrics.json
+    graphs/
+  csv/
+  graphml/
+  static/
+  checksums.sha256
+  CHANGELOG.md
+```
+
+`current.json` может указывать на стабильную версию, но не заменяет immutable
+release directory.
+
+## 3. Release manifest
+
+Обязательные поля `release.json`:
+
+```json
+{
+  "release_id": "1.0.0+20260803",
+  "snapshot_date": "2026-08-03",
+  "source_private_commit": "<40 hex>",
+  "public_commit": "<40 hex or null before commit>",
+  "schema_versions": {},
+  "algorithm_versions": {},
+  "locales": ["ru", "en", "es", "zh-Hans"],
+  "counts": {},
+  "filters": {},
+  "translation_completeness": {},
+  "license_summary": {},
+  "artifacts": [],
+  "warnings": []
+}
+```
+
+Artifact содержит path, media type, bytes, SHA-256 и schema ID.
+
+## 4. Общие поля
+
+Каждая сущность имеет:
+
+- стабильный ID;
+- `record_version`;
+- `public_status`;
+- `source_ids` или evidence links;
+- `provenance_class`;
+- `license_class`;
+- `last_verified_at`;
+- при необходимости `valid_from`/`valid_to`.
+
+## 5. Person
+
+Разрешённые поля:
+
+- `person_id`;
+- `display_name`;
+- безопасные aliases;
+- `identity_status` (`verified` или opt-in `provisional`);
+- доказанные roles;
+- публичные ORCID/OpenAlex ID, если уже присутствуют в корпусе;
+- связанные work/group/topic/organization ID;
+- публичные metrics с graph context;
+- source/evidence references;
+- warning для provisional.
+
+Запрещены:
+
+- unresolved person;
+- email;
+- внутренние notes;
+- локальные пути;
+- непроверенные варианты биографии;
+- внешнее обогащение, отсутствующее в корпусе.
+
+## 6. Work
+
+Разрешённые поля:
+
+- `work_id`;
+- `title_original`;
+- отдельный существующий `title_translated_ru`;
+- год, тип, языки;
+- публичные person IDs;
+- venue, volume, issue, pages;
+- DOI/ISBN;
+- допустимые URLs;
+- A–D layer;
+- relation types/confidence;
+- topics/modules, crops, locations;
+- verification, relevance, body, DOI/access statuses;
+- публичные source IDs.
+
+Raw artifact paths и закрытые URL исключаются.
+
+## 7. Organization
+
+Поля:
+
+- `organization_id`;
+- names/translations/aliases;
+- organization type;
+- country/location при наличии в корпусе;
+- predecessor/successor ID;
+- source IDs;
+- status и период.
+
+Организация не выводится из домена email.
+
+## 8. Topic
+
+Поля:
+
+- `topic_id`;
+- `parent_topic_id`;
+- labels по локалям и translation status;
+- aliases;
+- definition;
+- relation to AgroTool component;
+- evidence/source IDs;
+- taxonomy version.
+
+## 9. Group и GroupVersion
+
+`Group`:
+
+- `group_id`;
+- `group_type`;
+- current status;
+- predecessor/successor group IDs;
+- version IDs.
+
+`GroupVersion`:
+
+- `group_version_id`;
+- `group_id`;
+- period;
+- thematic labels по локалям;
+- `working_hypothesis`;
+- name-validation result;
+- dominant topics/components;
+- membership IDs;
+- evidence summaries;
+- algorithm run IDs;
+- limitations;
+- change explanation.
+
+Фамилии в generated thematic label запрещены.
+
+## 10. Membership
+
+Поля:
+
+- `membership_id`;
+- `person_id`;
+- `group_version_id`;
+- `membership_status`;
+- period;
+- доказанные role labels;
+- supporting layer IDs;
+- evidence summary IDs;
+- algorithmic score и version, если применимо;
+- limitations.
+
+Поля `primary_group` и `is_primary` запрещены.
+
+## 11. PersonRelation
+
+Поля:
+
+- `relation_id`;
+- `source_person_id`;
+- `target_person_id`;
+- `relation_type`;
+- `directed`;
+- period;
+- work IDs;
+- project/component/organization IDs;
+- evidence summary IDs;
+- confidence/status;
+- derivation method/version.
+
+Для coauthorship дополнительно:
+
+- `joint_work_count`;
+- `fractional_weight`;
+- work IDs;
+- A–D distribution.
+
+## 12. EvidenceSummary
+
+Поля:
+
+- `evidence_summary_id`;
+- claim type;
+- subject/object IDs;
+- paraphrased summary;
+- source ID и public URL;
+- locator;
+- confidence;
+- checked date;
+- short quote только при допустимости;
+- quote/license class;
+- redaction note.
+
+Полный внутренний evidence-текст не переносится автоматически.
+
+## 13. Translation object
+
+Локализуемые значения хранятся структурно:
+
+```json
+{
+  "ru": {"text": "...", "status": "source"},
+  "en": {"text": "...", "status": "machine_draft"},
+  "es": {"text": "...", "status": "machine_draft"},
+  "zh-Hans": {"text": "...", "status": "machine_draft"}
+}
+```
+
+Дата, модель/процесс перевода и reviewer хранятся в provenance, но внутреннее
+имя редактора не обязано публиковаться.
+
+## 14. CSV
+
+Каждая сущность получает отдельную CSV. Массивы кодируются либо отдельной
+join-таблицей, либо документированным JSON string; неоднозначный delimiter
+запрещён. UTF-8 и заголовок обязательны.
+
+## 15. GraphML
+
+GraphML выпускается отдельно для каждого режима и проекции. Атрибуты узлов и
+рёбер имеют явные `<key>` definitions. ID совпадают с JSON. Длинные evidence
+summary могут заменяться evidence ID и URL.
+
+## 16. Allowlist и denylist
+
+Экспортёр строит объект только из allowlist. Дополнительный denylist блокирует:
+
+- `raw_artifacts`;
+- локальные абсолютные пути и `file://`;
+- поля с `token`, `secret`, `password`, `cookie`, `authorization`;
+- email;
+- внутренние notes;
+- raw HTML/PDF/text bodies;
+- unresolved identities;
+- закрытые/временные URLs;
+- неразрешённые длинные цитаты.
+
+Проверка выполняется рекурсивно по ключам и значениям.
+
+## 17. Лицензия и происхождение
+
+`license_class` не наследуется автоматически от проекта. Минимальные классы:
+
+- `project_cc_by_4_0`;
+- `third_party_metadata_source_terms`;
+- `public_domain`;
+- `link_only`;
+- `not_redistributable` — такой payload не экспортируется.
+
+## 18. Детерминированность
+
+- JSON сериализуется с фиксированным UTF-8, порядком ключей/сущностей и без
+  runtime timestamps вне manifest;
+- CSV сортируется по stable ID;
+- GraphML сортирует nodes/edges;
+- hashes вычисляются после формирования;
+- повторный экспорт одинакового commit/config сравнивается byte-for-byte.
+
+## 19. Release gates
+
+Обязательные проверки:
+
+- schema validation;
+- unique ID;
+- referential integrity;
+- allowlist/denylist;
+- unresolved exclusion;
+- no local paths/secrets/email;
+- public URL classification;
+- license class coverage;
+- evidence coverage для strong claims;
+- graph/JSON/CSV cross-format counts;
+- deterministic rebuild;
+- checksum manifest;
+- translation status completeness report.
+
+Любая критическая ошибка останавливает передачу в GitHub.

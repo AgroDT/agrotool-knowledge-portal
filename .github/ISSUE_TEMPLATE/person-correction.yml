@@ -1,0 +1,51 @@
+name: Исправление сведений об исследователе
+description: Предложить проверяемое исправление имени, идентичности, роли или связи персоны.
+title: "[Person correction] "
+labels: ["correction", "person", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue является публичным. Не прикладывайте закрытые документы, персональные контакты, пароли или токены. Исправление будет проверено и внесено в приватный канонический корпус, а не непосредственно в публичные данные.
+  - type: input
+    id: person_id
+    attributes:
+      label: Person ID
+      description: Стабильный идентификатор из портала, если известен.
+      placeholder: P000001
+    validations:
+      required: false
+  - type: input
+    id: current_name
+    attributes:
+      label: Текущее отображаемое имя
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Предлагаемое исправление
+      description: Укажите точное изменение и не расширяйте инициалы без источника.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Публичные источники и локаторы
+      description: URL, DOI, страница, раздел или иной проверяемый локатор.
+    validations:
+      required: true
+  - type: textarea
+    id: namesake_risk
+    attributes:
+      label: Риск однофамильца или ошибочного объединения
+      description: Опишите, как источник связывает запись именно с этой персоной.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Я не публикую закрытые материалы или персональные контакты.
+          required: true

@@ -2,7 +2,13 @@
 import type { PublicGraphProjection } from "../types/graphs.generated";
 import type { Locale } from "../i18n/config";
 import { pageCopy } from "../i18n/page-copy";
-import { RELEASE_ID } from "../lib/release-data";
+import {
+  getGraph,
+  getGraphProjectionIds,
+  getTable,
+  RELEASE_ID,
+} from "../lib/release-data";
+import { buildGraphFacets, projectionDescriptor } from "../lib/graph-state";
 import { withBase } from "../lib/paths";
 
 interface Props {
@@ -28,6 +34,7 @@ const graphMlUrl = withBase(
 const projectionUrl = withBase(
   `/${locale}/graphs/${graph.graph_projection_id}/`,
 );
+const graphRoot = withBase(`/${locale}/graphs/`);
 const collectionByType = {
   person: "persons",
   work: "works",
@@ -36,16 +43,72 @@ const collectionByType = {
 } as const;
 const entityUrl = (type: keyof typeof collectionByType, id: string) =>
   withBase(`/${locale}/catalog/${collectionByType[type]}/${id}/`);
+
+const data = {
+  works: getTable("works"),
+  persons: getTable("persons"),
+  groups: getTable("groups"),
+  group_versions: getTable("group_versions"),
+  memberships: getTable("memberships"),
+  person_relations: getTable("person_relations"),
+};
+const facets = buildGraphFacets(graph, data);
+const projectionCatalog = getGraphProjectionIds().map((projectionId) =>
+  projectionDescriptor(getGraph(projectionId)),
+);
+const unique = (values: Iterable<string>) =>
+  [...new Set(values)].sort((left, right) => left.localeCompare(right, "en"));
+const facetRows = Object.values(facets.nodes);
+const groupOptions = unique(facetRows.flatMap((row) => row.groups));
+const topicOptions = unique(facetRows.flatMap((row) => row.topics));
+const organizationOptions = unique(
+  facetRows.flatMap((row) => row.organizations),
+);
+const relationOptions = unique(graph.edges.map((edge) => edge.relation_type));
+const groupStatusOptions = unique(
+  facetRows.flatMap((row) => row.groupStatuses),
+);
+const membershipStatusOptions = unique(
+  facetRows.flatMap((row) => row.membershipStatuses),
+);
+const identityValue = graph.identity_statuses.includes("provisional")
+  ? "verified,provisional"
+  : "verified";
+const layerValue = graph.layers.join(",");
+const isAllPeriod = graph.graph_projection_id.includes("_ALL");
+const stageValue = isAllPeriod
+  ? "all"
+  : `${graph.period.from ?? ""}-${graph.period.to ?? ""}`;
+const periodOptions = unique(
+  projectionCatalog
+    .filter(
+      (item) =>
+        item.mode === "person_person" &&
+        item.period.from !== null &&
+        item.period.to !== null,
+    )
+    .map((item) => `${item.period.from}-${item.period.to}`),
+);
 ---
 
 <section
   class="graph-projection"
   data-graph-island
   data-graph-url={graphUrl}
+  data-graph-root={graphRoot}
+  data-current-projection={graph.graph_projection_id}
+  data-projection-catalog={JSON.stringify(projectionCatalog)}
+  data-graph-facets={JSON.stringify(facets)}
   data-loading-label={page.loading}
   data-loaded-label={page.graphLoaded}
   data-unavailable-label={page.graphUnavailable}
+  data-core-label={page.coreOnly}
   data-core-peripheral-label={page.coreAndPeripheral}
+  data-visible-nodes-label={page.visibleNodes}
+  data-visible-edges-label={page.visibleEdges}
+  data-selected-nodes-label={page.selectedNodes}
+  data-release-id={RELEASE_ID}
+  data-edge-count={graph.edges.length}
 >
   <p class="warning">
     {page.graphWarning}
@@ -92,41 +155,261 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
       > · <a href={graphMlUrl}>{page.downloadGraphMl}</a>
     </figcaption>
   </figure>
-  <form class="graph-controls" method="get" action={projectionUrl}>
-    <label>
-      <input
-        type="checkbox"
-        name="include_peripheral"
-        value="1"
-        data-peripheral-toggle
-      />
-      {page.includePeripheral}
-    </label>
-    <button type="submit">{page.applyShareable}</button>
+
+  <form
+    class="graph-controls"
+    method="get"
+    action={projectionUrl}
+    data-graph-controls
+  >
+    <fieldset>
+      <legend>{page.graphFilters}</legend>
+      <div class="graph-control-grid">
+        <label>
+          <span>{page.graphMode}</span>
+          <select name="mode" data-projection-control>
+            <option
+              value="person_person"
+              selected={graph.mode === "person_person"}
+              >{page.graphModePerson}</option
+            >
+            <option value="person_work" selected={graph.mode === "person_work"}
+              >{page.graphModeWork}</option
+            >
+            <option
+              value="person_component"
+              selected={graph.mode === "person_component"}
+              >{page.graphModeComponent}</option
+            >
+            <option
+              value="person_organization"
+              selected={graph.mode === "person_organization"}
+              >{page.graphModeOrganization}</option
+            >
+          </select>
+        </label>
+        <label>
+          <span>{page.graphLayers}</span>
+          <select name="layers" data-projection-control>
+            <option value="A_CORE" selected={layerValue === "A_CORE"}>A</option>
+            <option
+              value="A_CORE,B_COMPONENT"
+              selected={layerValue === "A_CORE,B_COMPONENT"}>A+B</option
+            >
+            <option
+              value="A_CORE,B_COMPONENT,C_ECOSYSTEM"
+              selected={layerValue === "A_CORE,B_COMPONENT,C_ECOSYSTEM"}
+              >A+B+C</option
+            >
+            <option
+              value="A_CORE,B_COMPONENT,D_CONTEXT"
+              selected={layerValue === "A_CORE,B_COMPONENT,D_CONTEXT"}
+              >A+B+D</option
+            >
+            <option
+              value="A_CORE,B_COMPONENT,C_ECOSYSTEM,D_CONTEXT"
+              selected={layerValue ===
+                "A_CORE,B_COMPONENT,C_ECOSYSTEM,D_CONTEXT"}>A+B+C+D</option
+            >
+          </select>
+        </label>
+        <label>
+          <span>{page.graphIdentity}</span>
+          <select name="identity" data-projection-control>
+            <option value="verified" selected={identityValue === "verified"}
+              >{page.verifiedOnly}</option
+            >
+            <option
+              value="verified,provisional"
+              selected={identityValue.includes("provisional")}
+              >{page.provisionalOptIn}</option
+            >
+          </select>
+        </label>
+        <label>
+          <span>{page.graphStage}</span>
+          <select name="stage" data-stage-control>
+            <option value="all" selected={stageValue === "all"}
+              >{page.allPeriod}</option
+            >
+            {
+              periodOptions.map((period) => (
+                <option value={period} selected={stageValue === period}>
+                  {period}
+                </option>
+              ))
+            }
+            <option value="custom">{page.graphCustomPeriod}</option>
+          </select>
+        </label>
+        <label>
+          <span>{page.graphFrom}</span>
+          <input
+            type="number"
+            name="from"
+            min="1900"
+            max="2100"
+            value={graph.period.from ?? ""}
+            data-period-control
+          />
+        </label>
+        <label>
+          <span>{page.graphTo}</span>
+          <input
+            type="number"
+            name="to"
+            min="1900"
+            max="2100"
+            value={graph.period.to ?? ""}
+            data-period-control
+          />
+        </label>
+        <label>
+          <span>{page.graphGroup}</span>
+          <select name="group" multiple size="4" data-list-control>
+            {
+              groupOptions.map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphGroupStatus}</span>
+          <select name="group_status" multiple size="3" data-list-control>
+            {
+              groupStatusOptions.map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphMembershipStatus}</span>
+          <select name="membership_status" multiple size="3" data-list-control>
+            {
+              membershipStatusOptions.map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphTopics}</span>
+          <select name="topics" multiple size="4" data-list-control>
+            {
+              topicOptions.map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphRelationTypes}</span>
+          <select name="relation_types" multiple size="4" data-list-control>
+            {
+              relationOptions.map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphOrganizations}</span>
+          <select name="organizations" multiple size="4" data-list-control>
+            {
+              organizationOptions.map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphEvidenceLevel}</span>
+          <select name="evidence" multiple size="3" data-list-control>
+            {
+              (["low", "medium", "high"] as const).map((value) => (
+                <option value={value}>{value}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <span>{page.graphWorks}</span>
+          <input
+            type="text"
+            name="works"
+            inputmode="text"
+            aria-describedby="graph-id-hint"
+          />
+        </label>
+      </div>
+      <p id="graph-id-hint" class="visually-muted">{page.graphIdsHint}</p>
+      <label class="graph-checkbox">
+        <input
+          type="checkbox"
+          name="include_peripheral"
+          value="1"
+          data-peripheral-toggle
+        />
+        {page.includePeripheral}
+      </label>
+      <div class="graph-actions">
+        <button type="submit">{page.applyShareable}</button>
+        <a href={projectionUrl}>{page.resetFilters}</a>
+      </div>
+    </fieldset>
   </form>
   <p class="visually-muted" data-membership-summary aria-live="polite">
     {page.coreOnly}
   </p>
+  <p class="visually-muted" data-filter-summary aria-live="polite">
+    {graph.nodes.length}
+    {page.visibleNodes}; {graph.edges.length}
+    {page.visibleEdges}; 0 {page.selectedNodes}.
+  </p>
   <button class="button-link load-graph" type="button">{page.loadGraph}</button>
+  <div class="graph-export-actions" hidden data-graph-export-actions>
+    <button type="button" data-export-svg>{page.downloadFilteredSvg}</button>
+    <button type="button" data-export-png>{page.downloadFilteredPng}</button>
+  </div>
   <div class="graph-view" hidden aria-label={page.graphProjection}></div>
   <h2 id="node-table">{page.accessibleTable}</h2>
   <p>
     {graph.nodes.length}
     {page.graphNodeSummary}
   </p>
-  <table>
-    <thead
-      ><tr
-        ><th>{page.id}</th><th>{page.entityType}</th><th>{page.label}</th><th
-          >{page.groupVersions}</th
-        ><th>{page.position}</th></tr
-      ></thead
-    >
-    <tbody
-      >{
-        graph.nodes.map((node) => (
-          <tr>
-            <>
+  <div
+    class="table-scroll"
+    tabindex="0"
+    role="region"
+    aria-labelledby="node-table"
+  >
+    <table>
+      <thead>
+        <tr>
+          <th>{page.selectNode}</th><th>{page.id}</th><th>{page.entityType}</th
+          ><th>{page.label}</th><th>{page.groupVersions}</th><th
+            >{page.position}</th
+          >
+        </tr>
+      </thead>
+      <tbody>
+        {
+          graph.nodes.map((node) => (
+            <tr
+              data-node-row
+              data-node-id={node.id}
+              data-node-facets={JSON.stringify(facets.nodes[node.id])}
+            >
+              <td>
+                <input
+                  type="checkbox"
+                  value={node.id}
+                  data-node-selection
+                  aria-label={`${page.selectNode}: ${node.label}`}
+                />
+              </td>
               <td>
                 <code>{node.id}</code>
               </td>
@@ -142,177 +425,21 @@ const entityUrl = (type: keyof typeof collectionByType, id: string) =>
                   : "—"}
                 {(node.peripheral_group_version_ids ?? []).length > 0 && (
                   <span data-peripheral-memberships hidden>
-                    {` · ${page.peripheral}: ${(
-                      node.peripheral_group_version_ids ?? []
-                    ).join(", ")}`}
+                    {` · ${page.peripheral}: ${(node.peripheral_group_version_ids ?? []).join(", ")}`}
                   </span>
                 )}
               </td>
               <td>
                 {node.position.x.toFixed(3)}, {node.position.y.toFixed(3)}
               </td>
-            </>
-          </tr>
-        ))
-      }</tbody
-    >
-  </table>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <script>
-  type GraphNode = {
-    id: string;
-    label: string;
-    entity_type: string;
-    group_version_ids: string[];
-    core_group_version_ids?: string[];
-    peripheral_group_version_ids?: string[];
-    position: { x: number; y: number };
-  };
-  type GraphEdge = {
-    id: string;
-    source: string;
-    target: string;
-    weight?: number;
-  };
-
-  for (const island of document.querySelectorAll<HTMLElement>(
-    "[data-graph-island]",
-  )) {
-    const query = new URLSearchParams(window.location.search);
-    const includePeripheral = query.get("include_peripheral") === "1";
-    const peripheralToggle = island.querySelector<HTMLInputElement>(
-      "[data-peripheral-toggle]",
-    );
-    const membershipSummary = island.querySelector<HTMLElement>(
-      "[data-membership-summary]",
-    );
-    if (peripheralToggle) peripheralToggle.checked = includePeripheral;
-    for (const value of island.querySelectorAll<HTMLElement>(
-      "[data-peripheral-memberships]",
-    )) {
-      value.hidden = !includePeripheral;
-    }
-    if (membershipSummary && includePeripheral) {
-      membershipSummary.textContent = island.dataset.corePeripheralLabel ?? "";
-    }
-    const button = island.querySelector<HTMLButtonElement>(".load-graph");
-    const view = island.querySelector<HTMLElement>(".graph-view");
-    button?.addEventListener("click", async () => {
-      if (!view || island.dataset.loaded === "true") return;
-      button.disabled = true;
-      button.textContent = island.dataset.loadingLabel ?? "";
-      try {
-        const [{ default: cytoscape }, response] = await Promise.all([
-          import("cytoscape"),
-          fetch(island.dataset.graphUrl ?? ""),
-        ]);
-        if (!response.ok) throw new Error(`Graph HTTP ${response.status}`);
-        const graph = (await response.json()) as {
-          nodes: GraphNode[];
-          edges: GraphEdge[];
-        };
-        const elements = [
-          ...graph.nodes.map((node) => ({
-            data: {
-              id: node.id,
-              label: node.label,
-              type: node.entity_type,
-              groups: includePeripheral
-                ? node.group_version_ids.length
-                : (node.core_group_version_ids ?? node.group_version_ids)
-                    .length,
-            },
-            position: node.position,
-          })),
-          ...graph.edges.map((edge) => ({
-            data: {
-              id: edge.id,
-              source: edge.source,
-              target: edge.target,
-              weight: edge.weight ?? 1,
-            },
-          })),
-        ];
-        const cy = cytoscape({
-          container: view,
-          elements,
-          layout: { name: "preset", fit: true, padding: 30 },
-          minZoom: 0.08,
-          maxZoom: 4,
-          style: [
-            {
-              selector: "node",
-              style: {
-                label: "data(label)",
-                "font-size": 8,
-                width: 14,
-                height: 14,
-                "background-color": "#275c3e",
-                "border-width": 2,
-                "border-color": "#fff",
-              },
-            },
-            {
-              selector: "node[type = 'work']",
-              style: { shape: "rectangle", "background-color": "#557fb2" },
-            },
-            {
-              selector: "node[type = 'topic']",
-              style: { shape: "diamond", "background-color": "#d18b24" },
-            },
-            {
-              selector: "node[type = 'organization']",
-              style: {
-                shape: "round-rectangle",
-                "background-color": "#9b4d6f",
-              },
-            },
-            {
-              selector: "node[groups > 1]",
-              style: { "border-style": "double", "border-width": 5 },
-            },
-            {
-              selector: "edge",
-              style: {
-                width: "mapData(weight, 0, 5, 0.3, 3)",
-                "line-color": "#9aa99f",
-                opacity: 0.45,
-                "curve-style": "haystack",
-              },
-            },
-            {
-              selector: ":selected",
-              style: { "border-color": "#a13e00", "border-width": 5 },
-            },
-          ],
-        });
-        const selected = new Set(
-          (query.get("selected") ?? "").split(",").filter(Boolean),
-        );
-        cy.nodes().forEach((node) => {
-          if (selected.has(node.id())) node.select();
-        });
-        cy.on("select unselect", "node", () => {
-          const next = new URL(window.location.href);
-          const identifiers = cy
-            .nodes(":selected")
-            .map((node) => node.id())
-            .sort((left, right) => left.localeCompare(right, "en"));
-          if (identifiers.length) {
-            next.searchParams.set("selected", identifiers.join(","));
-          } else {
-            next.searchParams.delete("selected");
-          }
-          window.history.replaceState(null, "", next);
-        });
-        view.hidden = false;
-        island.dataset.loaded = "true";
-        button.textContent = island.dataset.loadedLabel ?? "";
-      } catch (error) {
-        button.disabled = false;
-        button.textContent = `${island.dataset.unavailableLabel}: ${String(error)}`;
-      }
-    });
-  }
+  import "../scripts/graph-island";
 </script>

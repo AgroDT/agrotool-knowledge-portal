@@ -125,3 +125,115 @@ test("interactive graph is optional, lazy and keeps its table alternative", asyn
   ).toBeVisible();
   await expect(page.locator("#node-table")).toBeVisible();
 });
+
+test("graph controls round-trip projection and facet state through the URL", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await expect(page).toHaveURL(/locale=en/);
+  await expect(page).toHaveURL(/mode=person_person/);
+  await page
+    .locator('select[name="layers"]')
+    .selectOption("A_CORE,B_COMPONENT,C_ECOSYSTEM");
+  await page
+    .locator('select[name="topics"]')
+    .selectOption(["T_SYSTEM_ARCHITECTURE"]);
+  await page
+    .getByRole("button", { name: "Apply and update shareable URL" })
+    .click();
+  await expect(page).toHaveURL(/GP_PP_ABC_VERIFIED_ALL/);
+  await expect(page).toHaveURL(/topics=T_SYSTEM_ARCHITECTURE/);
+  await expect(page.locator('select[name="topics"]')).toHaveValues([
+    "T_SYSTEM_ARCHITECTURE",
+  ]);
+  await expect(page.locator("[data-node-row]:visible")).not.toHaveCount(0);
+});
+
+test("keyboard table selection synchronizes the selected node URL state", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  const firstSelection = page.locator("[data-node-selection]").first();
+  const selectedId = await firstSelection.getAttribute("value");
+  await firstSelection.focus();
+  await page.keyboard.press("Space");
+  await expect(firstSelection).toBeChecked();
+  await expect(page).toHaveURL(new RegExp(`selected=${selectedId}`));
+});
+
+for (const { label, width } of [
+  { label: "200%", width: 640 },
+  { label: "400%", width: 320 },
+]) {
+  test(`graph content reflows without page-level horizontal loss at ${label} zoom equivalent`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+    await expect(page.locator("main")).toBeVisible();
+    const reflow = await page.evaluate(() => ({
+      overflow:
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+      offenders: [...document.querySelectorAll<HTMLElement>("body *")]
+        .filter((element) => element.getBoundingClientRect().right > innerWidth + 1)
+        .slice(0, 8)
+        .map((element) => ({
+          tag: element.tagName,
+          className: element.className,
+          right: Math.round(element.getBoundingClientRect().right),
+          scrollWidth: element.scrollWidth,
+        })),
+      tableAncestors: (() => {
+        const result = [];
+        let element: HTMLElement | null = document.querySelector("table");
+        while (element) {
+          result.push({
+            tag: element.tagName,
+            className: element.className,
+            width: Math.round(element.getBoundingClientRect().width),
+            clientWidth: element.clientWidth,
+            scrollWidth: element.scrollWidth,
+            overflowX: getComputedStyle(element).overflowX,
+          });
+          element = element.parentElement;
+        }
+        return result;
+      })(),
+      scrollContainers: [...document.querySelectorAll<HTMLElement>("body *")]
+        .filter(
+          (element) =>
+            element.scrollWidth > element.clientWidth + 1 &&
+            getComputedStyle(element).overflowX === "visible",
+        )
+        .slice(0, 12)
+        .map((element) => ({
+          tag: element.tagName,
+          className: element.className,
+          clientWidth: element.clientWidth,
+          scrollWidth: element.scrollWidth,
+          text: element.textContent?.trim().slice(0, 80),
+        })),
+    }));
+    expect(
+      reflow.overflow,
+      JSON.stringify({
+        offenders: reflow.offenders,
+        tableAncestors: reflow.tableAncestors,
+        scrollContainers: reflow.scrollContainers,
+      }),
+    ).toBeLessThanOrEqual(1);
+    await expect(page.locator(".table-scroll")).toBeVisible();
+  });
+}
+
+test("graph exposes a coherent screen-reader accessibility tree", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  const snapshot = await page.locator("main").ariaSnapshot();
+  expect(snapshot).toContain('heading "GP_PP_AB_VERIFIED_ALL" [level=1]');
+  expect(snapshot).toContain('group "Filters and reproducible URL"');
+  expect(snapshot).toContain('region "Accessible node table"');
+  expect(snapshot).toContain('checkbox "Select:');
+});

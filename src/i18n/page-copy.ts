@@ -50,8 +50,36 @@ type PageCopy = {
   downloadPng: string;
   downloadGraphMl: string;
   downloadJson: string;
+  downloadFilteredSvg: string;
+  downloadFilteredPng: string;
   includePeripheral: string;
   applyShareable: string;
+  graphFilters: string;
+  graphMode: string;
+  graphLayers: string;
+  graphIdentity: string;
+  graphStage: string;
+  graphCustomPeriod: string;
+  graphFrom: string;
+  graphTo: string;
+  graphGroup: string;
+  graphGroupStatus: string;
+  graphMembershipStatus: string;
+  graphTopics: string;
+  graphRelationTypes: string;
+  graphOrganizations: string;
+  graphEvidenceLevel: string;
+  graphWorks: string;
+  graphIdsHint: string;
+  resetFilters: string;
+  allValues: string;
+  allPeriod: string;
+  verifiedOnly: string;
+  provisionalOptIn: string;
+  selectNode: string;
+  visibleNodes: string;
+  visibleEdges: string;
+  selectedNodes: string;
   coreOnly: string;
   coreAndPeripheral: string;
   loadGraph: string;
@@ -140,8 +168,36 @@ export const pageCopy: Record<Locale, PageCopy> = {
     downloadPng: "Скачать PNG",
     downloadGraphMl: "Скачать GraphML",
     downloadJson: "Скачать эту проекцию в JSON",
+    downloadFilteredSvg: "Экспортировать текущий отфильтрованный SVG",
+    downloadFilteredPng: "Экспортировать текущий отфильтрованный PNG",
     includePeripheral: "Включить периферийные членства (явный выбор)",
     applyShareable: "Применить и обновить общий URL",
+    graphFilters: "Фильтры и воспроизводимый URL",
+    graphMode: "Режим",
+    graphLayers: "Слои",
+    graphIdentity: "Статус идентичности",
+    graphStage: "Именованный этап",
+    graphCustomPeriod: "Произвольный точный диапазон",
+    graphFrom: "С года",
+    graphTo: "По год",
+    graphGroup: "Версия группы",
+    graphGroupStatus: "Статус группы",
+    graphMembershipStatus: "Статус членства",
+    graphTopics: "Темы или компоненты",
+    graphRelationTypes: "Типы отношений",
+    graphOrganizations: "Организации",
+    graphEvidenceLevel: "Уровень доказательности",
+    graphWorks: "Публикации",
+    graphIdsHint: "Несколько стабильных ID разделяются запятыми.",
+    resetFilters: "Сбросить фильтры",
+    allValues: "Все",
+    allPeriod: "Весь период выпуска",
+    verifiedOnly: "Только подтверждённые",
+    provisionalOptIn: "Подтверждённые и предварительные (явное включение)",
+    selectNode: "Выбрать",
+    visibleNodes: "видимых узлов",
+    visibleEdges: "видимых связей",
+    selectedNodes: "выбрано узлов",
     coreOnly:
       "Показаны только основные членства. Статический SVG использует этот режим.",
     coreAndPeripheral:
@@ -232,8 +288,36 @@ export const pageCopy: Record<Locale, PageCopy> = {
     downloadPng: "Download PNG",
     downloadGraphMl: "Download GraphML",
     downloadJson: "Download this projection as JSON",
+    downloadFilteredSvg: "Export current filtered SVG",
+    downloadFilteredPng: "Export current filtered PNG",
     includePeripheral: "Include peripheral memberships (explicit opt-in)",
     applyShareable: "Apply and update shareable URL",
+    graphFilters: "Filters and reproducible URL",
+    graphMode: "Mode",
+    graphLayers: "Layers",
+    graphIdentity: "Identity status",
+    graphStage: "Named stage",
+    graphCustomPeriod: "Custom exact range",
+    graphFrom: "From year",
+    graphTo: "To year",
+    graphGroup: "Group version",
+    graphGroupStatus: "Group status",
+    graphMembershipStatus: "Membership status",
+    graphTopics: "Topics or components",
+    graphRelationTypes: "Relation types",
+    graphOrganizations: "Organizations",
+    graphEvidenceLevel: "Evidence level",
+    graphWorks: "Works",
+    graphIdsHint: "Separate multiple stable IDs with commas.",
+    resetFilters: "Reset filters",
+    allValues: "All",
+    allPeriod: "Full release period",
+    verifiedOnly: "Verified only",
+    provisionalOptIn: "Verified and provisional (explicit opt-in)",
+    selectNode: "Select",
+    visibleNodes: "visible nodes",
+    visibleEdges: "visible edges",
+    selectedNodes: "selected nodes",
     coreOnly: "Core memberships only. The static SVG uses this default.",
     coreAndPeripheral:
       "Core and peripheral memberships are visible. The URL records this explicit opt-in.",
@@ -323,8 +407,36 @@ export const pageCopy: Record<Locale, PageCopy> = {
     downloadPng: "Descargar PNG",
     downloadGraphMl: "Descargar GraphML",
     downloadJson: "Descargar esta proyección en JSON",
+    downloadFilteredSvg: "Exportar el SVG filtrado actual",
+    downloadFilteredPng: "Exportar el PNG filtrado actual",
     includePeripheral: "Incluir pertenencias periféricas (elección explícita)",
     applyShareable: "Aplicar y actualizar la URL compartible",
+    graphFilters: "Filtros y URL reproducible",
+    graphMode: "Modo",
+    graphLayers: "Capas",
+    graphIdentity: "Estado de identidad",
+    graphStage: "Etapa nombrada",
+    graphCustomPeriod: "Intervalo exacto personalizado",
+    graphFrom: "Año inicial",
+    graphTo: "Año final",
+    graphGroup: "Versión del grupo",
+    graphGroupStatus: "Estado del grupo",
+    graphMembershipStatus: "Estado de pertenencia",
+    graphTopics: "Temas o componentes",
+    graphRelationTypes: "Tipos de relación",
+    graphOrganizations: "Organizaciones",
+    graphEvidenceLevel: "Nivel de evidencia",
+    graphWorks: "Publicaciones",
+    graphIdsHint: "Separe varios ID estables con comas.",
+    resetFilters: "Restablecer filtros",
+    allValues: "Todos",
+    allPeriod: "Periodo completo de la versión",
+    verifiedOnly: "Solo verificadas",
+    provisionalOptIn: "Verificadas y provisionales (inclusión explícita)",
+    selectNode: "Seleccionar",
+    visibleNodes: "nodos visibles",
+    visibleEdges: "relaciones visibles",
+    selectedNodes: "nodos seleccionados",
     coreOnly: "Solo pertenencias centrales. El SVG estático usa este valor.",
     coreAndPeripheral:
       "Se muestran pertenencias centrales y periféricas. La elección queda en la URL.",
@@ -412,8 +524,36 @@ export const pageCopy: Record<Locale, PageCopy> = {
     downloadPng: "下载 PNG",
     downloadGraphMl: "下载 GraphML",
     downloadJson: "下载此投影的 JSON",
+    downloadFilteredSvg: "导出当前筛选后的 SVG",
+    downloadFilteredPng: "导出当前筛选后的 PNG",
     includePeripheral: "包含外围成员关系（明确选择）",
     applyShareable: "应用并更新可共享 URL",
+    graphFilters: "筛选器和可复现 URL",
+    graphMode: "模式",
+    graphLayers: "证据层",
+    graphIdentity: "身份状态",
+    graphStage: "命名阶段",
+    graphCustomPeriod: "自定义精确年份范围",
+    graphFrom: "起始年份",
+    graphTo: "结束年份",
+    graphGroup: "群组版本",
+    graphGroupStatus: "群组状态",
+    graphMembershipStatus: "成员关系状态",
+    graphTopics: "主题或组件",
+    graphRelationTypes: "关系类型",
+    graphOrganizations: "机构",
+    graphEvidenceLevel: "证据等级",
+    graphWorks: "出版物",
+    graphIdsHint: "多个稳定 ID 请用逗号分隔。",
+    resetFilters: "重置筛选器",
+    allValues: "全部",
+    allPeriod: "此版本的完整时期",
+    verifiedOnly: "仅已验证",
+    provisionalOptIn: "已验证和暂定（明确选择加入）",
+    selectNode: "选择",
+    visibleNodes: "个可见节点",
+    visibleEdges: "条可见关系",
+    selectedNodes: "个已选节点",
     coreOnly: "仅显示核心成员关系；静态 SVG 使用此默认值。",
     coreAndPeripheral: "已显示核心和外围成员关系；此选择已记录在 URL 中。",
     loadGraph: "加载交互式图谱",

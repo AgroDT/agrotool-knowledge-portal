@@ -124,6 +124,7 @@ h3 {
 }
 
 h1 {
+  overflow-wrap: anywhere;
   max-width: 18ch;
   margin: 0;
   font-size: clamp(2.5rem, 7vw, 5.7rem);
@@ -402,20 +403,75 @@ button {
 }
 
 .graph-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
   margin-block: 1.5rem 0.5rem;
   padding: 1rem;
   border: 1px solid var(--line);
   background: var(--surface);
 }
 
-.graph-controls label {
+.graph-controls fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.graph-controls legend {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.graph-control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.graph-control-grid label {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.graph-control-grid select,
+.graph-control-grid input {
+  width: 100%;
+}
+
+.graph-checkbox,
+.graph-actions,
+.graph-export-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.graph-actions {
+  margin-top: 1rem;
+}
+
+.graph-export-actions {
+  margin-block: 0.75rem;
+}
+
+.table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  max-width: 100%;
+}
+
+.table-scroll table {
+  display: table;
+  width: max-content;
+  min-width: 100%;
+  overflow: visible;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .visually-muted {

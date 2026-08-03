@@ -49,6 +49,8 @@ export interface PublicGraphProjection {
       y: number;
     };
     group_version_ids: string[];
+    core_group_version_ids?: string[];
+    peripheral_group_version_ids?: string[];
   }[];
   edges: {
     id: string;

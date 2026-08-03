@@ -2063,6 +2063,9 @@
   "mode": "person_person",
   "nodes": [
     {
+      "core_group_version_ids": [
+        "GVTEST001"
+      ],
       "entity_type": "person",
       "group_version_ids": [
         "GVTEST001",
@@ -2070,18 +2073,25 @@
       ],
       "id": "PTEST001",
       "label": "Researcher Alpha",
+      "peripheral_group_version_ids": [
+        "GVTEST002"
+      ],
       "position": {
         "x": 0,
         "y": 0
       }
     },
     {
+      "core_group_version_ids": [
+        "GVTEST001"
+      ],
       "entity_type": "person",
       "group_version_ids": [
         "GVTEST001"
       ],
       "id": "PTEST002",
       "label": "Researcher Beta",
+      "peripheral_group_version_ids": [],
       "position": {
         "x": 120,
         "y": 0

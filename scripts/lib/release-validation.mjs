@@ -756,6 +756,45 @@ function validateReferentialIntegrity(bundle, graphs, communityRunIds, errors) {
         node.group_version_ids,
         sets.group_versions,
       );
+      const coreGroupIds = node.core_group_version_ids;
+      const peripheralGroupIds = node.peripheral_group_version_ids;
+      if (coreGroupIds || peripheralGroupIds) {
+        if (!coreGroupIds || !peripheralGroupIds) {
+          errors.push(
+            `${graph.graph_projection_id}.${node.id}: core and peripheral memberships must be published together`,
+          );
+        } else {
+          requireReferences(
+            errors,
+            `${graph.graph_projection_id}.${node.id}.core_group_version_ids`,
+            coreGroupIds,
+            sets.group_versions,
+          );
+          requireReferences(
+            errors,
+            `${graph.graph_projection_id}.${node.id}.peripheral_group_version_ids`,
+            peripheralGroupIds,
+            sets.group_versions,
+          );
+          const core = new Set(coreGroupIds);
+          if (peripheralGroupIds.some((id) => core.has(id))) {
+            errors.push(
+              `${graph.graph_projection_id}.${node.id}: core and peripheral memberships overlap`,
+            );
+          }
+          const partition = [
+            ...new Set([...coreGroupIds, ...peripheralGroupIds]),
+          ].sort();
+          if (
+            JSON.stringify(partition) !==
+            JSON.stringify([...node.group_version_ids].sort())
+          ) {
+            errors.push(
+              `${graph.graph_projection_id}.${node.id}: membership partition differs from group_version_ids`,
+            );
+          }
+        }
+      }
       if (
         graph.identity_statuses.length === 1 &&
         graph.identity_statuses[0] === "verified" &&

@@ -585,6 +585,8 @@ export function syntheticData() {
         label: "Researcher Alpha",
         position: { x: 0, y: 0 },
         group_version_ids: ["GVTEST001", "GVTEST002"],
+        core_group_version_ids: ["GVTEST001"],
+        peripheral_group_version_ids: ["GVTEST002"],
       },
       {
         id: "PTEST002",
@@ -592,6 +594,8 @@ export function syntheticData() {
         label: "Researcher Beta",
         position: { x: 120, y: 0 },
         group_version_ids: ["GVTEST001"],
+        core_group_version_ids: ["GVTEST001"],
+        peripheral_group_version_ids: [],
       },
     ],
     edges: [

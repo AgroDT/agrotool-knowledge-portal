@@ -194,6 +194,16 @@
             "type": "array",
             "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
             "uniqueItems": true
+          },
+          "core_group_version_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
+            "uniqueItems": true
+          },
+          "peripheral_group_version_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
+            "uniqueItems": true
           }
         }
       }

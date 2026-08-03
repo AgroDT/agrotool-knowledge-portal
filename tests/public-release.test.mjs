@@ -175,6 +175,14 @@ describe("public release contract", () => {
       },
       "coassignment rate mismatch",
     ],
+    [
+      "overlapping core and peripheral membership",
+      "json/graphs/person_person.json",
+      (graph) => {
+        graph.nodes[0].peripheral_group_version_ids.push("GVTEST001");
+      },
+      "core and peripheral memberships overlap",
+    ],
   ])("rejects %s", async (name, relativePath, mutation, expectedError) => {
     const target = await copyFixture(`negative-${name.replaceAll(" ", "-")}`);
     await mutateJson(target, relativePath, mutation);

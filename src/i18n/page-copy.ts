@@ -62,6 +62,8 @@ type PageCopy = {
   graphCustomPeriod: string;
   graphFrom: string;
   graphTo: string;
+  graphTimeline: string;
+  graphTimelineHint: string;
   graphGroup: string;
   graphGroupStatus: string;
   graphMembershipStatus: string;
@@ -102,6 +104,9 @@ type PageCopy = {
   graphNodeNotFound: string;
   graphLegend: string;
   graphNodeTypes: string;
+  graphMembershipOutline: string;
+  graphMembershipCoreSegment: string;
+  graphMembershipPeripheralSegment: string;
   accessibleTable: string;
   graphNodeSummary: string;
   id: string;
@@ -194,10 +199,13 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphMode: "Режим",
     graphLayers: "Слои",
     graphIdentity: "Статус идентичности",
-    graphStage: "Именованный этап",
+    graphStage: "Опубликованная проекция периода",
     graphCustomPeriod: "Произвольный точный диапазон",
     graphFrom: "С года",
     graphTo: "По год",
+    graphTimeline: "Быстрый выбор временного диапазона",
+    graphTimelineHint:
+      "Ползунки изменяют те же начальный и конечный годы. Для применения фильтра и обновления общего URL нажмите кнопку ниже.",
     graphGroup: "Версия группы",
     graphGroupStatus: "Статус группы",
     graphMembershipStatus: "Статус членства",
@@ -225,7 +233,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphLoaded: "Интерактивный граф загружен",
     graphNavigation: "Навигация по интерактивному графу",
     graphNavigationHelp:
-      "Найдите узел по названию или ID, выберите его и сфокусируйтесь на ближайших связях. Перетаскивайте поле для панорамирования. На полотне: плюс и минус меняют масштаб, 0 показывает весь граф, F фокусирует выбор, Escape очищает выбор.",
+      "Найдите узел по названию или ID, выберите его и сфокусируйтесь на ближайших связях. В крупных графах подпись появляется при наведении или выборе. Перетаскивайте поле для панорамирования. На полотне: плюс и минус меняют масштаб, 0 показывает весь граф, F фокусирует выбор, Escape очищает выбор.",
     graphFindNode: "Найти узел по названию или ID",
     graphFind: "Найти и выбрать",
     graphZoomIn: "Увеличить",
@@ -241,6 +249,11 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphNodeNotFound: "Видимый узел с таким названием или ID не найден.",
     graphLegend: "Условные обозначения",
     graphNodeTypes: "Типы узлов",
+    graphMembershipOutline:
+      "Сегменты показывают множественное членство; точные версии групп перечислены в таблице.",
+    graphMembershipCoreSegment: "Сплошной сегмент — основное членство.",
+    graphMembershipPeripheralSegment:
+      "Штриховой сегмент — периферийное членство.",
     accessibleTable: "Доступная таблица узлов",
     graphNodeSummary:
       "узлов; множественное членство сохранено, основная группа не назначается принудительно.",
@@ -333,10 +346,13 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphMode: "Mode",
     graphLayers: "Layers",
     graphIdentity: "Identity status",
-    graphStage: "Named stage",
+    graphStage: "Published period projection",
     graphCustomPeriod: "Custom exact range",
     graphFrom: "From year",
     graphTo: "To year",
+    graphTimeline: "Quick time-range selection",
+    graphTimelineHint:
+      "The sliders update the same start and end years. Use the button below to apply the filter and update the shareable URL.",
     graphGroup: "Group version",
     graphGroupStatus: "Group status",
     graphMembershipStatus: "Membership status",
@@ -363,7 +379,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphLoaded: "Interactive graph loaded",
     graphNavigation: "Interactive graph navigation",
     graphNavigationHelp:
-      "Find a node by label or ID, select it, and focus on its immediate connections. Drag the canvas to pan. On the canvas: plus and minus zoom, 0 fits the graph, F focuses the selection, and Escape clears it.",
+      "Find a node by label or ID, select it, and focus on its immediate connections. In large graphs, labels appear on hover or selection. Drag the canvas to pan. On the canvas: plus and minus zoom, 0 fits the graph, F focuses the selection, and Escape clears it.",
     graphFindNode: "Find a node by label or ID",
     graphFind: "Find and select",
     graphZoomIn: "Zoom in",
@@ -379,6 +395,10 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphNodeNotFound: "No visible node matches that label or ID.",
     graphLegend: "Legend",
     graphNodeTypes: "Node types",
+    graphMembershipOutline:
+      "Segments show multiple memberships; the table lists the exact group versions.",
+    graphMembershipCoreSegment: "Solid segment: core membership.",
+    graphMembershipPeripheralSegment: "Dashed segment: peripheral membership.",
     accessibleTable: "Accessible node table",
     graphNodeSummary:
       "nodes; multi-membership is preserved and no primary group is forced.",
@@ -471,10 +491,13 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphMode: "Modo",
     graphLayers: "Capas",
     graphIdentity: "Estado de identidad",
-    graphStage: "Etapa nombrada",
+    graphStage: "Proyección de periodo publicada",
     graphCustomPeriod: "Intervalo exacto personalizado",
     graphFrom: "Año inicial",
     graphTo: "Año final",
+    graphTimeline: "Selección rápida del intervalo temporal",
+    graphTimelineHint:
+      "Los controles deslizantes actualizan los mismos años inicial y final. Use el botón inferior para aplicar el filtro y actualizar la URL compartible.",
     graphGroup: "Versión del grupo",
     graphGroupStatus: "Estado del grupo",
     graphMembershipStatus: "Estado de pertenencia",
@@ -501,7 +524,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphLoaded: "Grafo interactivo cargado",
     graphNavigation: "Navegación del grafo interactivo",
     graphNavigationHelp:
-      "Busque un nodo por etiqueta o ID, selecciónelo y enfoque sus conexiones inmediatas. Arrastre el lienzo para desplazarse. En el lienzo: más y menos cambian el zoom, 0 muestra todo el grafo, F enfoca la selección y Escape la borra.",
+      "Busque un nodo por etiqueta o ID, selecciónelo y enfoque sus conexiones inmediatas. En grafos grandes, las etiquetas aparecen al pasar el puntero o seleccionar. Arrastre el lienzo para desplazarse. En el lienzo: más y menos cambian el zoom, 0 muestra todo el grafo, F enfoca la selección y Escape la borra.",
     graphFindNode: "Buscar un nodo por etiqueta o ID",
     graphFind: "Buscar y seleccionar",
     graphZoomIn: "Acercar",
@@ -517,6 +540,11 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphNodeNotFound: "No se encontró un nodo visible con esa etiqueta o ID.",
     graphLegend: "Leyenda",
     graphNodeTypes: "Tipos de nodo",
+    graphMembershipOutline:
+      "Los segmentos muestran pertenencias múltiples; la tabla enumera las versiones exactas de los grupos.",
+    graphMembershipCoreSegment: "Segmento continuo: pertenencia central.",
+    graphMembershipPeripheralSegment:
+      "Segmento discontinuo: pertenencia periférica.",
     accessibleTable: "Tabla accesible de nodos",
     graphNodeSummary:
       "nodos; se conserva la pertenencia múltiple y no se fuerza un grupo principal.",
@@ -607,10 +635,13 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphMode: "模式",
     graphLayers: "证据层",
     graphIdentity: "身份状态",
-    graphStage: "命名阶段",
+    graphStage: "已发布的时期投影",
     graphCustomPeriod: "自定义精确年份范围",
     graphFrom: "起始年份",
     graphTo: "结束年份",
+    graphTimeline: "快速选择时间范围",
+    graphTimelineHint:
+      "滑块会更新相同的起始和结束年份。请使用下方按钮应用筛选并更新可共享 URL。",
     graphGroup: "群组版本",
     graphGroupStatus: "群组状态",
     graphMembershipStatus: "成员关系状态",
@@ -636,7 +667,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphLoaded: "交互式图谱已加载",
     graphNavigation: "交互式图谱导航",
     graphNavigationHelp:
-      "按标签或 ID 查找并选择节点，然后聚焦其直接连接。拖动画布可平移。在画布上：加号和减号缩放，0 显示完整图谱，F 聚焦所选内容，Escape 清除选择。",
+      "按标签或 ID 查找并选择节点，然后聚焦其直接连接。在大型图谱中，标签会在悬停或选择时显示。拖动画布可平移。在画布上：加号和减号缩放，0 显示完整图谱，F 聚焦所选内容，Escape 清除选择。",
     graphFindNode: "按标签或 ID 查找节点",
     graphFind: "查找并选择",
     graphZoomIn: "放大",
@@ -652,6 +683,9 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphNodeNotFound: "未找到与该标签或 ID 匹配的可见节点。",
     graphLegend: "图例",
     graphNodeTypes: "节点类型",
+    graphMembershipOutline: "分段表示多重成员关系；表格列出确切的群组版本。",
+    graphMembershipCoreSegment: "实线分段：核心成员关系。",
+    graphMembershipPeripheralSegment: "虚线分段：外围成员关系。",
     accessibleTable: "可访问的节点表",
     graphNodeSummary: "个节点；保留多重成员关系且不强制指定主群组。",
     id: "ID",

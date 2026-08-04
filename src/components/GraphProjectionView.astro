@@ -90,6 +90,15 @@ const periodOptions = unique(
     )
     .map((item) => `${item.period.from}-${item.period.to}`),
 );
+const periodYears = projectionCatalog.flatMap((item) =>
+  [item.period.from, item.period.to].filter(
+    (year): year is number => typeof year === "number",
+  ),
+);
+const periodMin = Math.min(...periodYears);
+const periodMax = Math.max(...periodYears);
+const selectedPeriodFrom = graph.period.from ?? periodMin;
+const selectedPeriodTo = graph.period.to ?? periodMax;
 ---
 
 <section
@@ -148,6 +157,14 @@ const periodOptions = unique(
         </ul>
       </div>
     </div>
+    <p class="graph-membership-key">
+      <span class="graph-membership-segment is-core" aria-hidden="true"></span>
+      {page.graphMembershipCoreSegment}
+      <span class="graph-membership-segment is-peripheral" aria-hidden="true"
+      ></span>
+      {page.graphMembershipPeripheralSegment}
+      {page.graphMembershipOutline}
+    </p>
   </details>
   <dl class="metadata-grid">
     <div><dt>mode</dt><dd>{graph.mode}</dd></div>
@@ -379,6 +396,49 @@ const periodOptions = unique(
             aria-describedby="graph-id-hint"
           />
         </label>
+      </div>
+      <div
+        class="graph-timeline"
+        role="group"
+        aria-labelledby={`graph-timeline-${artifactName}`}
+        aria-describedby={`graph-timeline-hint-${artifactName}`}
+      >
+        <p id={`graph-timeline-${artifactName}`} class="graph-timeline-title">
+          {page.graphTimeline}
+        </p>
+        <p id={`graph-timeline-hint-${artifactName}`} class="visually-muted">
+          {page.graphTimelineHint}
+        </p>
+        <div class="graph-timeline-controls">
+          <label>
+            <span>
+              {page.graphFrom}:
+              <output data-from-range-output>{selectedPeriodFrom}</output>
+            </span>
+            <input
+              type="range"
+              min={periodMin}
+              max={periodMax}
+              value={selectedPeriodFrom}
+              step="1"
+              data-from-range
+            />
+          </label>
+          <label>
+            <span>
+              {page.graphTo}:
+              <output data-to-range-output>{selectedPeriodTo}</output>
+            </span>
+            <input
+              type="range"
+              min={periodMin}
+              max={periodMax}
+              value={selectedPeriodTo}
+              step="1"
+              data-to-range
+            />
+          </label>
+        </div>
       </div>
       <p id="graph-id-hint" class="visually-muted">{page.graphIdsHint}</p>
       <label class="graph-checkbox">

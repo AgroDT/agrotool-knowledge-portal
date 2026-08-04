@@ -126,6 +126,57 @@ test("interactive graph is optional, lazy and keeps its table alternative", asyn
   await expect(page.locator("#node-table")).toBeVisible();
 });
 
+test("multiple memberships use deterministic segmented outlines with a text equivalent", async ({
+  page,
+}) => {
+  await page.goto(
+    `${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/?include_peripheral=1`,
+  );
+  await expect(page.getByText("Solid segment: core membership.")).toBeVisible();
+  await expect(
+    page.getByText("Dashed segment: peripheral membership."),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-node-row][data-node-id="P000007"]'),
+  ).toContainText(/GV[^,]+, GV/u);
+
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+  await expect(page.locator("[data-graph-island]")).toHaveAttribute(
+    "data-segmented-membership-nodes",
+    /^[1-9]\d*$/u,
+  );
+  await expect(page.locator("[data-graph-island]")).toHaveAttribute(
+    "data-label-policy",
+    "on-demand",
+  );
+});
+
+test("time-range sliders synchronize canonical year fields and the shareable URL", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  const timeline = page.getByRole("group", {
+    name: "Quick time-range selection",
+  });
+  const fromRange = timeline.locator("[data-from-range]");
+  const toRange = timeline.locator("[data-to-range]");
+
+  await fromRange.fill("2000");
+  await toRange.fill("2020");
+  await expect(page.locator('input[name="from"]')).toHaveValue("2000");
+  await expect(page.locator('input[name="to"]')).toHaveValue("2020");
+  await expect(page.locator('select[name="stage"]')).toHaveValue("custom");
+  await expect(timeline.locator("[data-from-range-output]")).toHaveText("2000");
+  await expect(timeline.locator("[data-to-range-output]")).toHaveText("2020");
+
+  await page
+    .getByRole("button", { name: "Apply and update shareable URL" })
+    .click();
+  await expect(page).toHaveURL(/stage=custom/u);
+  await expect(page).toHaveURL(/from=2000/u);
+  await expect(page).toHaveURL(/to=2020/u);
+});
+
 test("interactive graph navigation finds, focuses and clears a node", async ({
   page,
 }) => {

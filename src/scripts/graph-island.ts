@@ -15,6 +15,7 @@ type GraphEdge = {
   source: string;
   target: string;
   relation_type: string;
+  directed: boolean;
   weight?: number;
   work_ids: string[];
 };
@@ -149,12 +150,58 @@ for (const island of document.querySelectorAll<HTMLElement>(
   );
   const button = island.querySelector<HTMLButtonElement>(".load-graph");
   const view = island.querySelector<HTMLElement>(".graph-view");
+  const navigation = island.querySelector<HTMLElement>(
+    "[data-graph-navigation]",
+  );
+  const navigationStatus = island.querySelector<HTMLElement>(
+    "[data-navigation-status]",
+  );
+  const searchInput =
+    island.querySelector<HTMLInputElement>("[data-node-search]");
+  const findNodeButton =
+    island.querySelector<HTMLButtonElement>("[data-find-node]");
+  const zoomInButton =
+    island.querySelector<HTMLButtonElement>("[data-zoom-in]");
+  const zoomOutButton =
+    island.querySelector<HTMLButtonElement>("[data-zoom-out]");
+  const fitGraphButton =
+    island.querySelector<HTMLButtonElement>("[data-fit-graph]");
+  const focusSelectionButton = island.querySelector<HTMLButtonElement>(
+    "[data-focus-selection]",
+  );
+  const showAllButton =
+    island.querySelector<HTMLButtonElement>("[data-show-all]");
+  const clearSelectionButton = island.querySelector<HTMLButtonElement>(
+    "[data-clear-selection]",
+  );
+  const nodeDetails = island.querySelector<HTMLElement>("[data-node-details]");
+  const nodeDetailLabel = island.querySelector<HTMLElement>(
+    "[data-node-detail-label]",
+  );
+  const nodeDetailId = island.querySelector<HTMLElement>(
+    "[data-node-detail-id]",
+  );
+  const nodeDetailType = island.querySelector<HTMLElement>(
+    "[data-node-detail-type]",
+  );
+  const nodeDetailConnections = island.querySelector<HTMLElement>(
+    "[data-node-detail-connections]",
+  );
+  const nodeDetailRelations = island.querySelector<HTMLElement>(
+    "[data-node-detail-relations]",
+  );
+  const nodeDetailLink = island.querySelector<HTMLAnchorElement>(
+    "[data-node-detail-link]",
+  );
   const exportActions = island.querySelector<HTMLElement>(
     "[data-graph-export-actions]",
   );
+  const rowsById = new Map(rows.map((row) => [row.dataset.nodeId ?? "", row]));
   let graphData: GraphData | null = null;
   let graphPromise: Promise<GraphData> | null = null;
   let cy: Core | null = null;
+  let activeNodeId: string | null = null;
+  let suppressCySelectionEvents = false;
   let filterResult: FilterResult = {
     nodeIds: new Set(rows.map((row) => row.dataset.nodeId ?? "")),
     edgeIds: new Set(),
@@ -279,6 +326,7 @@ for (const island of document.querySelectorAll<HTMLElement>(
   const syncSelectionInputs = (): void => {
     for (const input of selectionInputs) {
       input.checked = selectedIds.has(input.value);
+      rowsById.get(input.value)?.classList.toggle("is-selected", input.checked);
     }
   };
   syncSelectionInputs();
@@ -373,6 +421,9 @@ for (const island of document.querySelectorAll<HTMLElement>(
     }
     filterResult = { nodeIds, edgeIds };
     if (cy) {
+      cy.elements().removeClass("context-muted");
+      island.dataset.focused = "false";
+      if (showAllButton) showAllButton.disabled = true;
       cy.batch(() => {
         cy?.nodes().forEach((node) => {
           node.style(
@@ -388,7 +439,9 @@ for (const island of document.querySelectorAll<HTMLElement>(
         });
       });
       cy.fit(cy.elements(":visible"), 30);
+      updateZoomState();
     }
+    if (graphData) updateNodeDetails();
     updateSummary();
   };
 
@@ -428,18 +481,231 @@ for (const island of document.querySelectorAll<HTMLElement>(
     updateSummary();
   };
 
+  const announce = (message: string): void => {
+    if (navigationStatus) navigationStatus.textContent = message;
+  };
+
+  const updateZoomState = (): void => {
+    if (view && cy) view.dataset.zoom = cy.zoom().toFixed(3);
+  };
+
+  const updateNodeDetails = (): void => {
+    if (!graphData || !nodeDetails) return;
+    const selectedId =
+      activeNodeId && selectedIds.has(activeNodeId)
+        ? activeNodeId
+        : (sorted(selectedIds)[0] ?? null);
+    const node = selectedId
+      ? graphData.nodes.find((candidate) => candidate.id === selectedId)
+      : undefined;
+    if (!node) {
+      nodeDetails.hidden = true;
+      return;
+    }
+    const adjacentEdges = graphData.edges.filter(
+      (edge) =>
+        filterResult.edgeIds.has(edge.id) &&
+        (edge.source === node.id || edge.target === node.id),
+    );
+    const relationTypes = sorted(
+      adjacentEdges.map((edge) => edge.relation_type),
+    );
+    if (nodeDetailLabel) nodeDetailLabel.textContent = node.label;
+    if (nodeDetailId) nodeDetailId.textContent = node.id;
+    if (nodeDetailType) nodeDetailType.textContent = node.entity_type;
+    if (nodeDetailConnections) {
+      nodeDetailConnections.textContent = String(adjacentEdges.length);
+    }
+    if (nodeDetailRelations) {
+      nodeDetailRelations.textContent = relationTypes.join(", ") || "—";
+    }
+    const row = rowsById.get(node.id);
+    if (nodeDetailLink && row?.dataset.entityUrl) {
+      nodeDetailLink.href = row.dataset.entityUrl;
+    }
+    nodeDetails.hidden = false;
+  };
+
+  const refreshSelectionUi = (): void => {
+    syncSelectionInputs();
+    const hasSelection = selectedIds.size > 0;
+    if (focusSelectionButton) focusSelectionButton.disabled = !hasSelection;
+    if (clearSelectionButton) clearSelectionButton.disabled = !hasSelection;
+    updateNodeDetails();
+    updateSummary();
+  };
+
+  const syncCySelection = (): void => {
+    if (!cy) return;
+    suppressCySelectionEvents = true;
+    cy.nodes().unselect();
+    for (const nodeId of selectedIds) {
+      cy.getElementById(nodeId).select();
+    }
+    suppressCySelectionEvents = false;
+  };
+
+  const clearGraphFocus = (fit = false): void => {
+    if (!cy) return;
+    cy.elements().removeClass("context-muted");
+    island.dataset.focused = "false";
+    if (showAllButton) showAllButton.disabled = true;
+    if (fit) cy.fit(cy.elements(":visible"), 36);
+    updateZoomState();
+  };
+
+  const fitVisibleGraph = (): void => {
+    if (!cy) return;
+    clearGraphFocus(false);
+    cy.fit(cy.elements(":visible"), 36);
+    updateZoomState();
+  };
+
+  const focusSelection = (): void => {
+    if (!cy || selectedIds.size === 0) return;
+    let context = cy.collection();
+    for (const nodeId of selectedIds) {
+      const node = cy.getElementById(nodeId);
+      if (node.nonempty() && node.visible()) {
+        context = context.union(node.closedNeighborhood());
+      }
+    }
+    const visibleContext = context.filter((element) => element.visible());
+    if (visibleContext.empty()) return;
+    cy.elements().removeClass("context-muted");
+    cy.elements(":visible").not(visibleContext).addClass("context-muted");
+    cy.fit(visibleContext, 72);
+    island.dataset.focused = "true";
+    if (showAllButton) showAllButton.disabled = false;
+    updateZoomState();
+  };
+
+  const zoomGraph = (factor: number): void => {
+    if (!cy || !view) return;
+    const level = Math.min(4, Math.max(0.08, cy.zoom() * factor));
+    cy.zoom({
+      level,
+      renderedPosition: { x: view.clientWidth / 2, y: view.clientHeight / 2 },
+    });
+    updateZoomState();
+  };
+
+  const setSingleSelection = (
+    nodeId: string,
+    options: { center?: boolean } = {},
+  ): void => {
+    if (!filterResult.nodeIds.has(nodeId)) {
+      announce(island.dataset.nodeNotFoundLabel ?? "");
+      return;
+    }
+    selectedIds.clear();
+    selectedIds.add(nodeId);
+    activeNodeId = nodeId;
+    syncCySelection();
+    refreshSelectionUi();
+    updateSelectedUrl();
+    if (options.center && cy) {
+      const node = cy.getElementById(nodeId);
+      if (node.nonempty()) {
+        clearGraphFocus(false);
+        cy.animate(
+          { center: { eles: node }, zoom: Math.max(cy.zoom(), 1.1) },
+          { duration: 220 },
+        );
+        updateZoomState();
+      }
+    }
+    const row = rowsById.get(nodeId);
+    announce(`${row?.dataset.nodeLabel ?? nodeId} (${nodeId})`);
+  };
+
+  const clearSelection = (): void => {
+    selectedIds.clear();
+    activeNodeId = null;
+    syncCySelection();
+    clearGraphFocus(false);
+    refreshSelectionUi();
+    updateSelectedUrl();
+    announce("");
+  };
+
+  const findAndSelectNode = (): void => {
+    if (!graphData || !searchInput) return;
+    const needle = searchInput.value
+      .trim()
+      .normalize("NFKC")
+      .toLocaleLowerCase();
+    if (!needle) return;
+    const visibleNodes = graphData.nodes.filter((node) =>
+      filterResult.nodeIds.has(node.id),
+    );
+    const normalized = (value: string) =>
+      value.normalize("NFKC").toLocaleLowerCase();
+    const match =
+      visibleNodes.find(
+        (node) =>
+          normalized(node.id) === needle || normalized(node.label) === needle,
+      ) ??
+      visibleNodes.find(
+        (node) =>
+          normalized(node.id).includes(needle) ||
+          normalized(node.label).includes(needle),
+      );
+    if (!match) {
+      announce(island.dataset.nodeNotFoundLabel ?? "");
+      searchInput.setAttribute("aria-invalid", "true");
+      return;
+    }
+    searchInput.removeAttribute("aria-invalid");
+    searchInput.value = match.id;
+    setSingleSelection(match.id, { center: true });
+  };
+
   for (const input of selectionInputs) {
     input.addEventListener("change", () => {
       if (input.checked) selectedIds.add(input.value);
       else selectedIds.delete(input.value);
-      if (cy) {
-        const node = cy.getElementById(input.value);
-        if (input.checked) node.select();
-        else node.unselect();
-      }
+      activeNodeId = input.checked
+        ? input.value
+        : (sorted(selectedIds)[0] ?? null);
+      syncCySelection();
+      refreshSelectionUi();
       updateSelectedUrl();
     });
   }
+
+  findNodeButton?.addEventListener("click", findAndSelectNode);
+  searchInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      findAndSelectNode();
+    }
+  });
+  zoomInButton?.addEventListener("click", () => zoomGraph(1.25));
+  zoomOutButton?.addEventListener("click", () => zoomGraph(0.8));
+  fitGraphButton?.addEventListener("click", fitVisibleGraph);
+  focusSelectionButton?.addEventListener("click", focusSelection);
+  showAllButton?.addEventListener("click", () => clearGraphFocus(true));
+  clearSelectionButton?.addEventListener("click", clearSelection);
+
+  view?.addEventListener("keydown", (event) => {
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      zoomGraph(1.25);
+    } else if (event.key === "-" || event.key === "_") {
+      event.preventDefault();
+      zoomGraph(0.8);
+    } else if (event.key === "0") {
+      event.preventDefault();
+      fitVisibleGraph();
+    } else if (event.key.toLocaleLowerCase() === "f") {
+      event.preventDefault();
+      focusSelection();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      clearSelection();
+    }
+  });
 
   const stageControl = form?.elements.namedItem("stage");
   const fromControl = form?.elements.namedItem("from");
@@ -539,9 +805,13 @@ for (const island of document.querySelectorAll<HTMLElement>(
             source: edge.source,
             target: edge.target,
             weight: edge.weight ?? 1,
+            relationType: edge.relation_type,
+            directed: edge.directed ? 1 : 0,
+            workCount: edge.work_ids.length,
           },
         })),
       ];
+      view.hidden = false;
       cy = cytoscape({
         container: view,
         elements,
@@ -554,6 +824,7 @@ for (const island of document.querySelectorAll<HTMLElement>(
             style: {
               label: "data(label)",
               "font-size": 8,
+              "min-zoomed-font-size": 7,
               width: 14,
               height: 14,
               "background-color": "#275c3e",
@@ -586,32 +857,75 @@ for (const island of document.querySelectorAll<HTMLElement>(
               width: "mapData(weight, 0, 5, 0.3, 3)",
               "line-color": "#9aa99f",
               opacity: 0.45,
-              "curve-style": "haystack",
+              "curve-style": "bezier",
+              "target-arrow-color": "#67766d",
             },
           },
           {
-            selector: ":selected",
+            selector: "edge[directed = 1]",
+            style: { "target-arrow-shape": "triangle" },
+          },
+          {
+            selector: "edge[relationType = 'supervised_by']",
+            style: { "line-color": "#8b3a3a", "target-arrow-color": "#8b3a3a" },
+          },
+          {
+            selector: "edge[relationType = 'academic_descendant_of']",
+            style: { "line-color": "#6e4d91", "target-arrow-color": "#6e4d91" },
+          },
+          {
+            selector: "edge[relationType = 'same_project_as']",
+            style: { "line-style": "dashed", "line-color": "#376a8f" },
+          },
+          {
+            selector: "edge[relationType = 'continued_work_of'][directed = 1]",
+            style: { "line-style": "dashed", "target-arrow-shape": "triangle" },
+          },
+          {
+            selector: ".context-muted",
+            style: { opacity: 0.08 },
+          },
+          {
+            selector: "node:selected",
             style: { "border-color": "#a13e00", "border-width": 5 },
+          },
+          {
+            selector: "edge:selected",
+            style: { "line-color": "#a13e00", opacity: 1, width: 4 },
           },
         ],
       });
       applyFilters(loadedGraph);
-      cy.nodes().forEach((node) => {
-        if (selectedIds.has(node.id())) node.select();
-      });
-      cy.on("select unselect", "node", () => {
+      activeNodeId = sorted(selectedIds)[0] ?? null;
+      syncCySelection();
+      cy.on("select unselect", "node", (event) => {
+        if (suppressCySelectionEvents) return;
         selectedIds.clear();
         cy?.nodes(":selected").forEach((node) => {
           selectedIds.add(node.id());
         });
-        syncSelectionInputs();
+        activeNodeId = event.target.selected()
+          ? event.target.id()
+          : (sorted(selectedIds)[0] ?? null);
+        refreshSelectionUi();
         updateSelectedUrl();
       });
-      view.hidden = false;
+      cy.on("tap", "edge", (event) => {
+        const edge = event.target;
+        announce(
+          `${String(edge.data("relationType"))}: ${edge.source().id()} → ${edge.target().id()}`,
+        );
+      });
+      cy.on("zoom", updateZoomState);
+      new ResizeObserver(() => cy?.resize()).observe(view);
+      refreshSelectionUi();
+      updateZoomState();
+      if (navigation) navigation.hidden = false;
       if (exportActions) exportActions.hidden = false;
       island.dataset.loaded = "true";
       button.textContent = island.dataset.loadedLabel ?? "";
     } catch (error) {
+      if (view) view.hidden = true;
       button.disabled = false;
       button.textContent = `${island.dataset.unavailableLabel}: ${String(error)}`;
     }

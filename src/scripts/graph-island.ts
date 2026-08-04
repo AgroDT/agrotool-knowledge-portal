@@ -1,5 +1,10 @@
 import type { Core } from "cytoscape";
 
+import {
+  membershipRingDataUri,
+  type MembershipSegment,
+} from "../lib/graph-membership";
+
 type GraphNode = {
   id: string;
   label: string;
@@ -147,6 +152,14 @@ for (const island of document.querySelectorAll<HTMLElement>(
   );
   const peripheralToggle = island.querySelector<HTMLInputElement>(
     "[data-peripheral-toggle]",
+  );
+  const fromRange = island.querySelector<HTMLInputElement>("[data-from-range]");
+  const toRange = island.querySelector<HTMLInputElement>("[data-to-range]");
+  const fromRangeOutput = island.querySelector<HTMLOutputElement>(
+    "[data-from-range-output]",
+  );
+  const toRangeOutput = island.querySelector<HTMLOutputElement>(
+    "[data-to-range-output]",
   );
   const button = island.querySelector<HTMLButtonElement>(".load-graph");
   const view = island.querySelector<HTMLElement>(".graph-view");
@@ -710,6 +723,62 @@ for (const island of document.querySelectorAll<HTMLElement>(
   const stageControl = form?.elements.namedItem("stage");
   const fromControl = form?.elements.namedItem("from");
   const toControl = form?.elements.namedItem("to");
+  const syncTimeline = (): void => {
+    if (
+      !(fromControl instanceof HTMLInputElement) ||
+      !(toControl instanceof HTMLInputElement) ||
+      !fromRange ||
+      !toRange
+    )
+      return;
+    const fromValue = fromControl.value || fromRange.min;
+    const toValue = toControl.value || toRange.max;
+    fromRange.value = fromValue;
+    toRange.value = toValue;
+    fromRange.max = toValue;
+    toRange.min = fromValue;
+    if (fromRangeOutput) fromRangeOutput.textContent = fromValue;
+    if (toRangeOutput) toRangeOutput.textContent = toValue;
+  };
+
+  const markCustomPeriod = (): void => {
+    if (stageControl instanceof HTMLSelectElement) {
+      stageControl.value = "custom";
+    }
+  };
+
+  fromRange?.addEventListener("input", () => {
+    if (
+      !(fromControl instanceof HTMLInputElement) ||
+      !(toControl instanceof HTMLInputElement) ||
+      !toRange
+    )
+      return;
+    if (Number(fromRange.value) > Number(toRange.value)) {
+      toRange.value = fromRange.value;
+      toControl.value = fromRange.value;
+    }
+    fromControl.value = fromRange.value;
+    markCustomPeriod();
+    syncTimeline();
+  });
+
+  toRange?.addEventListener("input", () => {
+    if (
+      !(fromControl instanceof HTMLInputElement) ||
+      !(toControl instanceof HTMLInputElement) ||
+      !fromRange
+    )
+      return;
+    if (Number(toRange.value) < Number(fromRange.value)) {
+      fromRange.value = toRange.value;
+      fromControl.value = toRange.value;
+    }
+    toControl.value = toRange.value;
+    markCustomPeriod();
+    syncTimeline();
+  });
+
   if (stageControl instanceof HTMLSelectElement) {
     stageControl.addEventListener("change", () => {
       if (
@@ -736,16 +805,18 @@ for (const island of document.querySelectorAll<HTMLElement>(
         fromControl.value = from;
         toControl.value = to;
       }
+      syncTimeline();
     });
   }
   for (const control of [fromControl, toControl]) {
     if (control instanceof HTMLInputElement) {
       control.addEventListener("input", () => {
-        if (stageControl instanceof HTMLSelectElement)
-          stageControl.value = "custom";
+        markCustomPeriod();
+        syncTimeline();
       });
     }
   }
+  syncTimeline();
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -787,18 +858,44 @@ for (const island of document.querySelectorAll<HTMLElement>(
         import("cytoscape"),
         loadGraphData(),
       ]);
-      const elements = [
-        ...loadedGraph.nodes.map((node) => ({
+      const nodeElements = loadedGraph.nodes.map((node) => {
+        const peripheralIds = new Set(node.peripheral_group_version_ids ?? []);
+        const coreIds =
+          node.core_group_version_ids ??
+          node.group_version_ids.filter((id) => !peripheralIds.has(id));
+        const memberships: MembershipSegment[] = [
+          ...coreIds.map((groupVersionId) => ({
+            groupVersionId,
+            kind: "core" as const,
+          })),
+          ...(includePeripheral
+            ? [...peripheralIds].map((groupVersionId) => ({
+                groupVersionId,
+                kind: "peripheral" as const,
+              }))
+            : []),
+        ];
+        return {
           data: {
             id: node.id,
             label: node.label,
+            displayLabel: loadedGraph.nodes.length <= 60 ? node.label : "",
             type: node.entity_type,
-            groups: includePeripheral
-              ? node.group_version_ids.length
-              : (node.core_group_version_ids ?? node.group_version_ids).length,
+            groups: memberships.length,
+            membershipSegmentCount: memberships.length,
+            membershipRing: membershipRingDataUri(memberships),
           },
           position: node.position,
-        })),
+        };
+      });
+      island.dataset.segmentedMembershipNodes = String(
+        nodeElements.filter((node) => node.data.membershipSegmentCount > 1)
+          .length,
+      );
+      island.dataset.labelPolicy =
+        loadedGraph.nodes.length <= 60 ? "always" : "on-demand";
+      const elements = [
+        ...nodeElements,
         ...loadedGraph.edges.map((edge) => ({
           data: {
             id: edge.id,
@@ -822,7 +919,7 @@ for (const island of document.querySelectorAll<HTMLElement>(
           {
             selector: "node",
             style: {
-              label: "data(label)",
+              label: "data(displayLabel)",
               "font-size": 8,
               "min-zoomed-font-size": 7,
               width: 14,
@@ -848,8 +945,15 @@ for (const island of document.querySelectorAll<HTMLElement>(
             },
           },
           {
-            selector: "node[groups > 1]",
-            style: { "border-style": "double", "border-width": 5 },
+            selector: "node[membershipSegmentCount > 1]",
+            style: {
+              "background-image": "data(membershipRing)",
+              "background-fit": "cover",
+              "background-clip": "none",
+              "background-image-containment": "over",
+              "background-repeat": "no-repeat",
+              "bounds-expansion": 3,
+            },
           },
           {
             selector: "edge",
@@ -886,8 +990,25 @@ for (const island of document.querySelectorAll<HTMLElement>(
             style: { opacity: 0.08 },
           },
           {
+            selector: "node.label-visible",
+            style: {
+              label: "data(label)",
+              "text-background-color": "#fffdf7",
+              "text-background-opacity": 0.92,
+              "text-background-padding": "2px",
+            },
+          },
+          {
             selector: "node:selected",
-            style: { "border-color": "#a13e00", "border-width": 5 },
+            style: {
+              label: "data(label)",
+              "text-background-color": "#fffdf7",
+              "text-background-opacity": 0.92,
+              "text-background-padding": "2px",
+              "outline-color": "#a13e00",
+              "outline-width": 4,
+              "outline-offset": 3,
+            },
           },
           {
             selector: "edge:selected",
@@ -915,6 +1036,12 @@ for (const island of document.querySelectorAll<HTMLElement>(
         announce(
           `${String(edge.data("relationType"))}: ${edge.source().id()} → ${edge.target().id()}`,
         );
+      });
+      cy.on("mouseover", "node", (event) => {
+        event.target.addClass("label-visible");
+      });
+      cy.on("mouseout", "node", (event) => {
+        event.target.removeClass("label-visible");
       });
       cy.on("zoom", updateZoomState);
       new ResizeObserver(() => cy?.resize()).observe(view);

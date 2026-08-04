@@ -215,8 +215,9 @@ Raw artifact paths и закрытые URL исключаются.
 Этап без evidence summary, source ID или конечного периода не допускается.
 Связанные сущности должны существовать в том же публичном release. Контракт v1
 остаётся неизменным; новая таблица и graph projections с узлами этапов имеют
-schema version `2.0.0`. До принятия ADR-0003 эта часть контракта имеет статус
-proposed и не разрешает выпуск реальных данных.
+schema version `2.0.0`. ADR-0003 принят; выпуск реальных данных всё равно
+требует producer-generated allowlist release, provenance и прохождения всех
+public release gates.
 
 ## 11. Membership
 

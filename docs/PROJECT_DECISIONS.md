@@ -127,5 +127,6 @@
 59. Исключение из GitHub-only границы требует отдельного явного указания
     пользователя в текущей задаче с названием private-системы и точного
     разрешённого действия.
-60. Proposed ADR-0003 разделяет `HistoricalStage` и `GroupVersion`; реализация
-    контракта v2 остаётся в feature-ветке до явного утверждения владельцем.
+60. Accepted ADR-0003 разделяет `HistoricalStage` и `GroupVersion`; реализация
+    контракта v2 остаётся в feature-ветке до отдельного review и producer-
+    generated release.

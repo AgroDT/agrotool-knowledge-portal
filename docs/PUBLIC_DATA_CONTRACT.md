@@ -21,6 +21,7 @@ public/data/releases/<version>/
     topics.json
     groups.json
     group_versions.json
+    historical_stages.json       # начиная с public bundle v2
     memberships.json
     person_relations.json
     evidence_summaries.json
@@ -197,7 +198,27 @@ Raw artifact paths и закрытые URL исключаются.
 
 Фамилии в generated thematic label запрещены.
 
-## 10. Membership
+## 10. HistoricalStage (public bundle v2)
+
+`HistoricalStage` не является `GroupVersion` и не создаётся автоматически из
+дат или кластеризации. Поля:
+
+- `historical_stage_id`;
+- period;
+- локализованные labels, descriptions и limitations;
+- `working_hypothesis` и validation status;
+- group, group-version, person, work и topic IDs;
+- predecessor/successor stage IDs;
+- evidence summary и source IDs;
+- derivation method/version.
+
+Этап без evidence summary, source ID или конечного периода не допускается.
+Связанные сущности должны существовать в том же публичном release. Контракт v1
+остаётся неизменным; новая таблица и graph projections с узлами этапов имеют
+schema version `2.0.0`. До принятия ADR-0003 эта часть контракта имеет статус
+proposed и не разрешает выпуск реальных данных.
+
+## 11. Membership
 
 Поля:
 
@@ -214,7 +235,7 @@ Raw artifact paths и закрытые URL исключаются.
 
 Поля `primary_group` и `is_primary` запрещены.
 
-## 11. PersonRelation
+## 12. PersonRelation
 
 Поля:
 
@@ -237,7 +258,7 @@ Raw artifact paths и закрытые URL исключаются.
 - work IDs;
 - A–D distribution.
 
-## 12. EvidenceSummary
+## 13. EvidenceSummary
 
 Поля:
 
@@ -255,7 +276,7 @@ Raw artifact paths и закрытые URL исключаются.
 
 Полный внутренний evidence-текст не переносится автоматически.
 
-## 13. Translation object
+## 14. Translation object
 
 Локализуемые значения хранятся структурно:
 

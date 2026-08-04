@@ -25,7 +25,8 @@ gates. Оставшиеся реализуемые в public repository треб
 
 | Поле | Значение |
 | --- | --- |
-| Base public `main` | `1e968946d3b24cd9599c814fb68b260c10313412` |
+| Audited product baseline | `b2e69edd52b9aa23f3866c625782067c25837ed6` |
+| Previous graph-navigation base | `1e968946d3b24cd9599c814fb68b260c10313412` |
 | Graph UX implementation | `6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0` |
 | Stable release | `1.0.0+20260803` |
 | Payload commit A | `1524196705a8cf408ae9930265236a07762d4fde` |
@@ -138,3 +139,104 @@ screen-reader PASS. Сценарий приёмки записан в
 rebuild и фактический outbound PR должны подтверждаться во внешнем producer
 контуре. По той же причине correction cycle считается завершённым только после
 реального private review и нового producer-generated public release.
+
+## 7. Операционная актуализация
+
+Проверка выполнена 2026-08-04 после merge PR #7 и подготовки отдельного draft
+PR #9. Она не меняет вердикт раздела 1 и не объявляет внешние условия
+выполненными.
+
+### 7.1 GitHub и опубликованный сайт
+
+- Product/code/data baseline проверки — merge commit
+  `b2e69edd52b9aa23f3866c625782067c25837ed6`; последующий docs-only PR #10
+  опубликовал актуализацию аудита как
+  `ac6b900c8abff67e2634242dc4547af7c73ef3da` без изменения product code или
+  public data.
+- GitHub Release `AgroTool Knowledge Portal 1.0.0+20260803` опубликован по tag
+  `v1.0.0-20260803` и не является draft или prerelease.
+- Главная страница, русская локаль и correction page на GitHub Pages отвечают
+  HTTP `200`.
+- Проекция
+  `https://agrodt.github.io/agrotool-knowledge-portal/ru/graphs/GP_PP_AB_VERIFIED_ALL/`
+  отвечает HTTP `200`; её HTML содержит доступные навигационные controls и
+  синхронизированную таблицу. Это smoke evidence доступности опубликованного
+  route, а не замена browser interaction и manual screen-reader acceptance.
+
+### 7.2 Proposed historical-stage contract
+
+Draft PR #9, head
+`d731e69bf4c7ce5d37cc2075d3cf00e6be2c490c`, предлагает ADR-0003 и v2-контракт
+для first-class `group_version` и `historical_stage` nodes. Оба public quality
+gate run — `30914359422` (`push`) и `30914387919` (`pull_request`) — завершились
+с `success`.
+
+ADR-0003 остаётся в статусе `proposed`, PR остаётся draft и не входит в
+`main`. Следовательно:
+
+- stable release и `public/data/current.json` не изменены;
+- v2 fixture доказывает consumer contract только на синтетических данных;
+- evidence-backed historical stages по-прежнему требуют явного принятия ADR и
+  нового producer-generated release.
+
+### 7.3 Correction intake rehearsal
+
+Issue templates, links, canonical labels и close reasons статически проверены.
+Дополнительно выполнена публичная test-only репетиция
+[Issue #11](https://github.com/AgroDT/agrotool-knowledge-portal/issues/11):
+
+- использованы только явно вымышленные IDs `PTEST001`, `GVTEST001` и
+  `HSTEST001`;
+- начальные labels: `correction`, `research-graph`, `needs-triage`;
+- после публичного triage status label изменён с `needs-triage` на `rejected`;
+- Issue закрыта в состоянии `CLOSED / NOT_PLANNED` с каноническим обоснованием
+  `not planned — out of scope`;
+- в комментарии явно зафиксировано, что payload не меняется и private review не
+  заявляется.
+
+Репетиция подтверждает public intake, triage и close-reason handling. Она не
+удовлетворяет полному критерию этапа 10: для него всё ещё нужен реальный путь
+Issue -> private review -> exporter -> новый immutable public release без
+ручной правки public data.
+
+### 7.4 Manual screen-reader gate
+
+Повторная проверка окружения не обнаружила команды, процессы, стандартные
+install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue #6
+остаётся открытой, а automated axe, keyboard, accessibility-tree и no-JS tests
+не переименовываются в manual NVDA/JAWS PASS.
+
+### 7.5 GitHub App outbound
+
+Без App JWT или App-authorized installation token публичный GitHub API не
+позволяет достоверно подтвердить installation и repository selection. Ошибка
+авторизации пользовательского GitHub CLI также не является доказательством
+отсутствия App. Issue #8 должна оставаться открытой до появления следующих
+проверяемых артефактов внешнего producer runtime:
+
+1. App slug/ID, selected repository и минимальные permissions;
+2. deterministic double-build одного allowlist package;
+3. App-authenticated push отдельной release branch;
+4. успешные public CI gates и PR без private credentials в GitHub;
+5. позднейший immutable release, связанный с реальной correction Issue.
+
+### 7.6 Repository guardrails
+
+После выявления отсутствующей branch protection GitHub repository settings
+приведены к fail-closed профилю:
+
+- `main` защищён строгими required checks
+  `Node 24.18 / ubuntu-latest` и `Node 24.18 / windows-latest`, привязанными к
+  GitHub Actions App;
+- protection применяется к administrators; force push и branch deletion
+  запрещены, требуется разрешить review conversations;
+- default `GITHUB_TOKEN` имеет `read`, approval pull requests из workflow
+  запрещён;
+- разрешены только GitHub-owned Actions, для `uses:` требуется полный commit
+  SHA;
+- environment `github-pages` принимает deployments только из branch `main`
+  или tags `v*`.
+
+Эти настройки защищают public consumer и Pages, но не доказывают наличие
+producer GitHub App: installation endpoints по-прежнему требуют App JWT или
+App-authorized user token.

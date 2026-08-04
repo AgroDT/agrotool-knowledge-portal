@@ -126,6 +126,129 @@ test("interactive graph is optional, lazy and keeps its table alternative", asyn
   await expect(page.locator("#node-table")).toBeVisible();
 });
 
+test("interactive graph navigation finds, focuses and clears a node", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+
+  const navigation = page.getByRole("region", {
+    name: "Graph projection",
+  });
+  await expect(navigation).toBeVisible();
+  await page.getByLabel("Find a node by label or ID").fill("Полуэктов");
+  await page.getByRole("button", { name: "Find and select" }).click();
+
+  await expect(page).toHaveURL(/selected=P000001/);
+  await expect(
+    page.locator('[data-node-selection][value="P000001"]'),
+  ).toBeChecked();
+  await expect(page.locator("[data-node-details]")).toContainText("P000001");
+  await expect(
+    page.getByRole("link", { name: "Open entity profile" }),
+  ).toHaveAttribute("href", /\/catalog\/persons\/P000001\/$/);
+
+  await page
+    .getByRole("button", { name: "Show selection and neighbours" })
+    .click();
+  await expect(page.locator("[data-graph-island]")).toHaveAttribute(
+    "data-focused",
+    "true",
+  );
+  await expect(page.getByRole("button", { name: "Clear focus" })).toBeEnabled();
+
+  await navigation.focus();
+  await page.keyboard.press("Escape");
+  await expect(page).not.toHaveURL(/selected=/);
+  await expect(page.locator("[data-node-details]")).toBeHidden();
+});
+
+test("interactive graph restores a selected node from a shared URL", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/?selected=P000001`);
+  await expect(
+    page.locator('[data-node-selection][value="P000001"]'),
+  ).toBeChecked();
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+  await expect(page.locator("[data-node-details]")).toContainText("P000001");
+  await expect(
+    page.getByRole("button", { name: "Show selection and neighbours" }),
+  ).toBeEnabled();
+});
+
+test("interactive graph toolbar and canvas shortcuts control the viewport", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+  const view = page.locator("[data-graph-view]");
+  await expect(view).toHaveAttribute("data-zoom", /\d/u);
+  const initialZoom = Number(await view.getAttribute("data-zoom"));
+
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await expect
+    .poll(async () => Number(await view.getAttribute("data-zoom")))
+    .toBeGreaterThan(initialZoom);
+
+  await view.focus();
+  await page.keyboard.press("0");
+  await expect(view).toBeFocused();
+  await page.getByRole("button", { name: "Fit the full graph" }).click();
+});
+
+test("interactive graph navigation controls meet WCAG A/AA after loading", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+  await expect(page.locator("[data-graph-navigation]")).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(wcagTags)
+    .include("[data-graph-navigation]")
+    .include("[data-graph-view]")
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+for (const { projection, nodeId, collection } of [
+  {
+    projection: "GP_PP_AB_VERIFIED_ALL",
+    nodeId: "P000001",
+    collection: "persons",
+  },
+  {
+    projection: "GP_PW_AB_VERIFIED_ALL",
+    nodeId: "W000001",
+    collection: "works",
+  },
+  {
+    projection: "GP_PC_AB_VERIFIED_ALL",
+    nodeId: "T_AGROMETEOROLOGY",
+    collection: "topics",
+  },
+  {
+    projection: "GP_PO_ABCD_VERIFIED_ALL",
+    nodeId: "O2715E54281EFCCBB",
+    collection: "organizations",
+  },
+]) {
+  test(`${projection} supports interactive entity navigation`, async ({
+    page,
+  }) => {
+    await page.goto(`${base}/en/graphs/${projection}/`);
+    await page.getByRole("button", { name: "Load interactive graph" }).click();
+    await page.getByLabel("Find a node by label or ID").fill(nodeId);
+    await page.getByRole("button", { name: "Find and select" }).click();
+
+    await expect(page).toHaveURL(new RegExp(`selected=${nodeId}`));
+    await expect(page.locator("[data-node-details]")).toContainText(nodeId);
+    await expect(
+      page.getByRole("link", { name: "Open entity profile" }),
+    ).toHaveAttribute("href", new RegExp(`/${collection}/${nodeId}/$`));
+  });
+}
+
 test("graph controls round-trip projection and facet state through the URL", async ({
   page,
 }) => {

@@ -40,12 +40,16 @@ describe("locale contract", () => {
       "graphWarning",
       "staticCaption",
       "coreAndPeripheral",
+      "graphNavigationHelp",
+      "graphFindNode",
+      "graphFocusSelection",
+      "graphNodeNotFound",
     ] as const;
     for (const locale of locales) {
       for (const key of requiredKeys) {
         expect(pageCopy[locale][key].trim()).not.toBe("");
       }
-      expect(pageCopy[locale].limitationItems).toHaveLength(6);
+      expect(pageCopy[locale].limitationItems).toHaveLength(7);
     }
   });
 

@@ -85,6 +85,23 @@ type PageCopy = {
   loadGraph: string;
   loading: string;
   graphLoaded: string;
+  graphNavigation: string;
+  graphNavigationHelp: string;
+  graphFindNode: string;
+  graphFind: string;
+  graphZoomIn: string;
+  graphZoomOut: string;
+  graphFit: string;
+  graphFocusSelection: string;
+  graphShowAll: string;
+  graphClearSelection: string;
+  graphNodeDetails: string;
+  graphConnections: string;
+  graphRelations: string;
+  graphOpenEntity: string;
+  graphNodeNotFound: string;
+  graphLegend: string;
+  graphNodeTypes: string;
   accessibleTable: string;
   graphNodeSummary: string;
   id: string;
@@ -135,6 +152,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "Персона может входить в несколько групп; принудительной основной группы нет.",
       "Отсутствующие переводы являются предупреждениями и показываются со статусом fallback.",
       "Центральность — описательная сетевая метрика, её нельзя использовать для рейтингов исследователей.",
+      "Текущий выпуск визуализирует соавторство, авторство, работу над компонентами и принадлежность к организациям. Связи руководства и общего проекта присутствуют в person_relations, но пока не входят в графовые проекции.",
     ],
     releaseWarnings: "Предупреждения выпуска",
     artifactInventory: "Реестр артефактов",
@@ -161,7 +179,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphStableUrl:
       "Этот URL фиксирует режим, слои свидетельств, политику идентичности, период, версию алгоритма и хеш входа.",
     graphWarning:
-      "Сетевая центральность не измеряет научное качество, вклад, руководство или наставничество. Алгоритмические сообщества — рабочие гипотезы.",
+      "Сетевая центральность не измеряет научное качество, вклад, руководство или наставничество. Алгоритмические сообщества — рабочие гипотезы. Легенда перечисляет только фактические типы связей выбранной проекции.",
     staticAlternative: "Статическая альтернатива графа",
     staticCaption:
       "Статический SVG создан из того же выпуска, фильтров и заранее рассчитанных позиций; периферийные членства по умолчанию исключены.",
@@ -205,6 +223,24 @@ export const pageCopy: Record<Locale, PageCopy> = {
     loadGraph: "Загрузить интерактивный граф",
     loading: "Загрузка…",
     graphLoaded: "Интерактивный граф загружен",
+    graphNavigation: "Навигация по интерактивному графу",
+    graphNavigationHelp:
+      "Найдите узел по названию или ID, выберите его и сфокусируйтесь на ближайших связях. Перетаскивайте поле для панорамирования. На полотне: плюс и минус меняют масштаб, 0 показывает весь граф, F фокусирует выбор, Escape очищает выбор.",
+    graphFindNode: "Найти узел по названию или ID",
+    graphFind: "Найти и выбрать",
+    graphZoomIn: "Увеличить",
+    graphZoomOut: "Уменьшить",
+    graphFit: "Показать весь граф",
+    graphFocusSelection: "Показать выбор и соседей",
+    graphShowAll: "Снять фокус",
+    graphClearSelection: "Очистить выбор",
+    graphNodeDetails: "Выбранный узел",
+    graphConnections: "Видимые соседние связи",
+    graphRelations: "Типы связей",
+    graphOpenEntity: "Открыть карточку сущности",
+    graphNodeNotFound: "Видимый узел с таким названием или ID не найден.",
+    graphLegend: "Условные обозначения",
+    graphNodeTypes: "Типы узлов",
     accessibleTable: "Доступная таблица узлов",
     graphNodeSummary:
       "узлов; множественное членство сохранено, основная группа не назначается принудительно.",
@@ -255,6 +291,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "A person can belong to multiple groups; no primary group is forced.",
       "Missing translations are warnings and display their fallback status.",
       "Centrality is descriptive and must not be used for researcher rankings.",
+      "The current release visualizes co-authorship, authorship, component work and organization affiliation. Supervision and shared-project relations exist in person_relations but are not yet included in graph projections.",
     ],
     releaseWarnings: "Release warnings",
     artifactInventory: "Artifact inventory",
@@ -281,7 +318,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphStableUrl:
       "This URL fixes the mode, evidence layers, identity policy, period, algorithm version and input hash.",
     graphWarning:
-      "Network centrality is not scientific quality, contribution, supervision or leadership. Algorithmic communities are working hypotheses.",
+      "Network centrality is not scientific quality, contribution, supervision or leadership. Algorithmic communities are working hypotheses. The legend lists only relation types actually present in the selected projection.",
     staticAlternative: "Static graph alternative",
     staticCaption:
       "The static SVG uses the same release, filters and precomputed positions; peripheral memberships are excluded by default.",
@@ -324,6 +361,24 @@ export const pageCopy: Record<Locale, PageCopy> = {
     loadGraph: "Load interactive graph",
     loading: "Loading…",
     graphLoaded: "Interactive graph loaded",
+    graphNavigation: "Interactive graph navigation",
+    graphNavigationHelp:
+      "Find a node by label or ID, select it, and focus on its immediate connections. Drag the canvas to pan. On the canvas: plus and minus zoom, 0 fits the graph, F focuses the selection, and Escape clears it.",
+    graphFindNode: "Find a node by label or ID",
+    graphFind: "Find and select",
+    graphZoomIn: "Zoom in",
+    graphZoomOut: "Zoom out",
+    graphFit: "Fit the full graph",
+    graphFocusSelection: "Show selection and neighbours",
+    graphShowAll: "Clear focus",
+    graphClearSelection: "Clear selection",
+    graphNodeDetails: "Selected node",
+    graphConnections: "Visible adjacent connections",
+    graphRelations: "Relation types",
+    graphOpenEntity: "Open entity profile",
+    graphNodeNotFound: "No visible node matches that label or ID.",
+    graphLegend: "Legend",
+    graphNodeTypes: "Node types",
     accessibleTable: "Accessible node table",
     graphNodeSummary:
       "nodes; multi-membership is preserved and no primary group is forced.",
@@ -374,6 +429,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "Una persona puede pertenecer a varios grupos; no se fuerza un grupo principal.",
       "Las traducciones ausentes son advertencias y muestran su estado fallback.",
       "La centralidad es descriptiva y no debe usarse para clasificar investigadores.",
+      "La versión actual visualiza coautoría, autoría, trabajo en componentes y afiliación institucional. Las relaciones de supervisión y proyecto común existen en person_relations, pero aún no forman parte de las proyecciones.",
     ],
     releaseWarnings: "Advertencias de la versión",
     artifactInventory: "Inventario de artefactos",
@@ -400,7 +456,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphStableUrl:
       "Esta URL fija modo, capas de evidencia, política de identidad, periodo, versión del algoritmo y hash de entrada.",
     graphWarning:
-      "La centralidad no mide calidad, contribución, supervisión ni liderazgo científicos. Las comunidades algorítmicas son hipótesis de trabajo.",
+      "La centralidad no mide calidad, contribución, supervisión ni liderazgo científicos. Las comunidades algorítmicas son hipótesis de trabajo. La leyenda enumera solo los tipos de relación presentes en la proyección elegida.",
     staticAlternative: "Alternativa estática del grafo",
     staticCaption:
       "El SVG estático usa la misma versión, filtros y posiciones; las pertenencias periféricas se excluyen por defecto.",
@@ -443,6 +499,24 @@ export const pageCopy: Record<Locale, PageCopy> = {
     loadGraph: "Cargar grafo interactivo",
     loading: "Cargando…",
     graphLoaded: "Grafo interactivo cargado",
+    graphNavigation: "Navegación del grafo interactivo",
+    graphNavigationHelp:
+      "Busque un nodo por etiqueta o ID, selecciónelo y enfoque sus conexiones inmediatas. Arrastre el lienzo para desplazarse. En el lienzo: más y menos cambian el zoom, 0 muestra todo el grafo, F enfoca la selección y Escape la borra.",
+    graphFindNode: "Buscar un nodo por etiqueta o ID",
+    graphFind: "Buscar y seleccionar",
+    graphZoomIn: "Acercar",
+    graphZoomOut: "Alejar",
+    graphFit: "Ajustar el grafo completo",
+    graphFocusSelection: "Mostrar selección y vecinos",
+    graphShowAll: "Quitar enfoque",
+    graphClearSelection: "Borrar selección",
+    graphNodeDetails: "Nodo seleccionado",
+    graphConnections: "Conexiones adyacentes visibles",
+    graphRelations: "Tipos de relación",
+    graphOpenEntity: "Abrir ficha de la entidad",
+    graphNodeNotFound: "No se encontró un nodo visible con esa etiqueta o ID.",
+    graphLegend: "Leyenda",
+    graphNodeTypes: "Tipos de nodo",
     accessibleTable: "Tabla accesible de nodos",
     graphNodeSummary:
       "nodos; se conserva la pertenencia múltiple y no se fuerza un grupo principal.",
@@ -491,6 +565,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "同一人物可属于多个群组；系统不强制指定主群组。",
       "缺失翻译属于警告，并显示其 fallback 状态。",
       "中心性仅为描述性网络指标，不得用于研究者排名。",
+      "当前版本可视化合著、作者关系、组件工作和机构隶属关系。指导关系与共同项目关系虽存在于 person_relations 中，但尚未进入图谱投影。",
     ],
     releaseWarnings: "版本警告",
     artifactInventory: "制品清单",
@@ -517,7 +592,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphStableUrl:
       "此 URL 固定模式、证据层、身份策略、时期、算法版本和输入哈希。",
     graphWarning:
-      "网络中心性不衡量科学质量、贡献、指导或领导力。算法社区仅为工作假设。",
+      "网络中心性不衡量科学质量、贡献、指导或领导力。算法社区仅为工作假设。图例仅列出所选投影中实际存在的关系类型。",
     staticAlternative: "静态图谱替代视图",
     staticCaption:
       "静态 SVG 使用相同版本、筛选器和预计算位置；默认不含外围成员关系。",
@@ -559,6 +634,24 @@ export const pageCopy: Record<Locale, PageCopy> = {
     loadGraph: "加载交互式图谱",
     loading: "加载中…",
     graphLoaded: "交互式图谱已加载",
+    graphNavigation: "交互式图谱导航",
+    graphNavigationHelp:
+      "按标签或 ID 查找并选择节点，然后聚焦其直接连接。拖动画布可平移。在画布上：加号和减号缩放，0 显示完整图谱，F 聚焦所选内容，Escape 清除选择。",
+    graphFindNode: "按标签或 ID 查找节点",
+    graphFind: "查找并选择",
+    graphZoomIn: "放大",
+    graphZoomOut: "缩小",
+    graphFit: "显示完整图谱",
+    graphFocusSelection: "显示所选节点及邻居",
+    graphShowAll: "取消聚焦",
+    graphClearSelection: "清除选择",
+    graphNodeDetails: "所选节点",
+    graphConnections: "可见的相邻连接",
+    graphRelations: "关系类型",
+    graphOpenEntity: "打开实体页面",
+    graphNodeNotFound: "未找到与该标签或 ID 匹配的可见节点。",
+    graphLegend: "图例",
+    graphNodeTypes: "节点类型",
     accessibleTable: "可访问的节点表",
     graphNodeSummary: "个节点；保留多重成员关系且不强制指定主群组。",
     id: "ID",

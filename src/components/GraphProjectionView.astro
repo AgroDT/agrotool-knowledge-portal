@@ -65,6 +65,7 @@ const organizationOptions = unique(
   facetRows.flatMap((row) => row.organizations),
 );
 const relationOptions = unique(graph.edges.map((edge) => edge.relation_type));
+const nodeTypes = unique(graph.nodes.map((node) => node.entity_type));
 const groupStatusOptions = unique(
   facetRows.flatMap((row) => row.groupStatuses),
 );
@@ -107,12 +108,47 @@ const periodOptions = unique(
   data-visible-nodes-label={page.visibleNodes}
   data-visible-edges-label={page.visibleEdges}
   data-selected-nodes-label={page.selectedNodes}
+  data-node-not-found-label={page.graphNodeNotFound}
   data-release-id={RELEASE_ID}
   data-edge-count={graph.edges.length}
 >
   <p class="warning">
     {page.graphWarning}
   </p>
+  <details class="graph-legend" open>
+    <summary>{page.graphLegend}</summary>
+    <div class="graph-legend-groups">
+      <div>
+        <h2>{page.graphNodeTypes}</h2>
+        <ul>
+          {
+            nodeTypes.map((nodeType) => (
+              <li>
+                <span class="graph-legend-node" data-node-type={nodeType} />
+                <code>{nodeType}</code>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2>{page.graphRelations}</h2>
+        <ul>
+          {
+            relationOptions.map((relationType) => (
+              <li>
+                <span
+                  class="graph-legend-edge"
+                  data-relation-type={relationType}
+                />
+                <code>{relationType}</code>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </details>
   <dl class="metadata-grid">
     <div><dt>mode</dt><dd>{graph.mode}</dd></div>
     <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div>
@@ -368,12 +404,94 @@ const periodOptions = unique(
     {page.visibleNodes}; {graph.edges.length}
     {page.visibleEdges}; 0 {page.selectedNodes}.
   </p>
-  <button class="button-link load-graph" type="button">{page.loadGraph}</button>
+  <button
+    class="button-link load-graph"
+    type="button"
+    aria-controls={`graph-view-${artifactName}`}>{page.loadGraph}</button
+  >
+  <div
+    class="graph-navigation"
+    hidden
+    data-graph-navigation
+    aria-label={page.graphNavigation}
+  >
+    <h2>{page.graphNavigation}</h2>
+    <p id={`graph-navigation-help-${artifactName}`}>
+      {page.graphNavigationHelp}
+    </p>
+    <div class="graph-toolbar" role="group" aria-label={page.graphNavigation}>
+      <label class="graph-node-search">
+        <span>{page.graphFindNode}</span>
+        <input
+          type="search"
+          list={`graph-node-options-${artifactName}`}
+          autocomplete="off"
+          spellcheck="false"
+          data-node-search
+        />
+        <datalist id={`graph-node-options-${artifactName}`}>
+          {
+            graph.nodes.map((node) => (
+              <option value={node.id}>{node.label}</option>
+            ))
+          }
+        </datalist>
+      </label>
+      <button type="button" data-find-node>{page.graphFind}</button>
+      <button type="button" data-zoom-in aria-keyshortcuts="+ =">
+        {page.graphZoomIn}
+      </button>
+      <button type="button" data-zoom-out aria-keyshortcuts="-">
+        {page.graphZoomOut}
+      </button>
+      <button type="button" data-fit-graph aria-keyshortcuts="0">
+        {page.graphFit}
+      </button>
+      <button type="button" data-focus-selection aria-keyshortcuts="F" disabled>
+        {page.graphFocusSelection}
+      </button>
+      <button type="button" data-show-all disabled>{page.graphShowAll}</button>
+      <button
+        type="button"
+        data-clear-selection
+        aria-keyshortcuts="Escape"
+        disabled>{page.graphClearSelection}</button
+      >
+    </div>
+    <p class="visually-muted" data-navigation-status aria-live="polite"></p>
+  </div>
   <div class="graph-export-actions" hidden data-graph-export-actions>
     <button type="button" data-export-svg>{page.downloadFilteredSvg}</button>
     <button type="button" data-export-png>{page.downloadFilteredPng}</button>
   </div>
-  <div class="graph-view" hidden aria-label={page.graphProjection}></div>
+  <div
+    id={`graph-view-${artifactName}`}
+    class="graph-view"
+    hidden
+    tabindex="0"
+    role="region"
+    aria-label={page.graphProjection}
+    aria-describedby={`graph-navigation-help-${artifactName}`}
+    data-graph-view
+  >
+  </div>
+  <aside class="graph-node-details" hidden data-node-details aria-live="polite">
+    <h2>{page.graphNodeDetails}</h2>
+    <p>
+      <strong data-node-detail-label></strong>
+      <code data-node-detail-id></code>
+    </p>
+    <dl class="metadata-grid">
+      <div><dt>{page.entityType}</dt><dd data-node-detail-type></dd></div>
+      <div>
+        <dt>{page.graphConnections}</dt><dd data-node-detail-connections></dd>
+      </div>
+      <div>
+        <dt>{page.graphRelations}</dt><dd data-node-detail-relations></dd>
+      </div>
+    </dl>
+    <p><a data-node-detail-link>{page.graphOpenEntity}</a></p>
+  </aside>
   <h2 id="node-table">{page.accessibleTable}</h2>
   <p>
     {graph.nodes.length}
@@ -400,6 +518,9 @@ const periodOptions = unique(
             <tr
               data-node-row
               data-node-id={node.id}
+              data-node-label={node.label}
+              data-node-type={node.entity_type}
+              data-entity-url={entityUrl(node.entity_type, node.id)}
               data-node-facets={JSON.stringify(facets.nodes[node.id])}
             >
               <td>

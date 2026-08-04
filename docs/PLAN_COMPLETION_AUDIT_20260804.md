@@ -257,3 +257,15 @@ Issue -> private review -> exporter -> новый immutable public release бе�
 Эти настройки защищают public consumer и Pages, но не доказывают наличие
 producer GitHub App: installation endpoints по-прежнему требуют App JWT или
 App-authorized user token.
+
+### 7.7 Temporary manual outbound mode
+
+Владелец проекта 2026-08-04 решил временно работать без GitHub App, поскольку
+администратор не может выдать необходимые installation permissions. До нового
+решения допускается только manual bounded release branch/PR: авторизованный
+человек передаёт детерминированный allowlist package, public CI независимо
+проверяет его, а merge и Pages остаются защищёнными branch rules. Public
+workflow не получает private credentials и не выполняет pull из private corpus.
+
+Это operational deferral, а не evidence успешной App installation; Issue #8
+остаётся открытой для будущего producer runtime.

@@ -105,7 +105,7 @@
     {
       "bytes": 1396,
       "media_type": "application/graphml+xml",
-      "path": "graphml/person_person.graphml",
+      "path": "graphml/gptest001.graphml",
       "schema_id": null,
       "sha256": "227cf373641c4889546850076751bdc9b633370c1f32bdc8669aad286432c371"
     },
@@ -119,7 +119,7 @@
     {
       "bytes": 61002,
       "media_type": "application/json",
-      "path": "json/graphs/person_person.json",
+      "path": "json/graphs/gptest001.json",
       "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v2/graphs.schema.json",
       "sha256": "d6d991d8f5a406029e7407832ee1f5e1104595c426ac594e7824609bf75e2d1a"
     },
@@ -336,14 +336,14 @@
     {
       "bytes": 206,
       "media_type": "image/png",
-      "path": "static/person_person.png",
+      "path": "static/gptest001.png",
       "schema_id": null,
       "sha256": "7e159081a1e3237581adef8c1b1359d5b455d38a331ee6d86cbf01c515b14026"
     },
     {
       "bytes": 1091,
       "media_type": "image/svg+xml",
-      "path": "static/person_person.svg",
+      "path": "static/gptest001.svg",
       "schema_id": null,
       "sha256": "c2e5f178f1a66874bfffa694a8f86fb5a30de77545c0b96455fe97d2584e6239"
     }

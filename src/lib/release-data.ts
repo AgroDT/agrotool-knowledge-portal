@@ -18,9 +18,18 @@ type ReleasePointer = {
   release_manifest_sha256: string;
 };
 
-const pointer = JSON.parse(
-  readFileSync(resolve("public", "data", "current.json"), "utf8"),
-) as ReleasePointer;
+const v2ContractFixture = process.env.AGROTOOL_V2_CONTRACT_FIXTURE === "1";
+const v2FixtureReleaseId = "0.0.0-synthetic+20260803";
+const pointer = v2ContractFixture
+  ? ({
+      release_id: v2FixtureReleaseId,
+      release_path: `releases/${v2FixtureReleaseId}`,
+      channel: "preview",
+      release_manifest_sha256: "test-only-fixed-fixture",
+    } satisfies ReleasePointer)
+  : (JSON.parse(
+      readFileSync(resolve("public", "data", "current.json"), "utf8"),
+    ) as ReleasePointer);
 export const RELEASE_ID = pointer.release_id;
 export const PAGE_SIZE = 50;
 
@@ -29,7 +38,9 @@ export type PublicTableBundle = PublicDataBundle & {
   historical_stages: PublicHistoricalStages;
 };
 
-const releaseRoot = resolve("public", "data", pointer.release_path);
+const releaseRoot = v2ContractFixture
+  ? resolve("tests", "fixtures", "public-release", v2FixtureReleaseId)
+  : resolve("public", "data", pointer.release_path);
 const cache = new Map<string, unknown>();
 
 export type ReleaseManifest = {

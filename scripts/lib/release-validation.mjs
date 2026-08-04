@@ -1307,7 +1307,13 @@ export async function validateRelease(releaseDirectory, options = {}) {
     } else if (!validator(graph)) {
       errors.push(...formatAjvErrors(`json/graphs/${name}`, validator.errors));
     }
-    graphs[basename(name, ".json")] = graph;
+    const artifactId = basename(name, ".json");
+    if (artifactId !== graph.graph_projection_id?.toLocaleLowerCase("en")) {
+      errors.push(
+        `json/graphs/${name}: artifact filename does not match graph_projection_id ${graph.graph_projection_id}`,
+      );
+    }
+    graphs[artifactId] = graph;
   }
   const graphProjectionIds = Object.values(graphs).map(
     (graph) => graph.graph_projection_id,

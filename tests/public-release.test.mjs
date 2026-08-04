@@ -76,7 +76,7 @@ describe("public release contract", () => {
         "utf8",
       ).then(JSON.parse),
       readFile(
-        join(syntheticReleaseDirectory, "json", "graphs", "person_person.json"),
+        join(syntheticReleaseDirectory, "json", "graphs", "gptest001.json"),
         "utf8",
       ).then(JSON.parse),
     ]);
@@ -208,7 +208,7 @@ describe("public release contract", () => {
     ],
     [
       "community seed drift",
-      "json/graphs/person_person.json",
+      "json/graphs/gptest001.json",
       (graph) => {
         graph.community_analysis.seeds[0] = 12;
       },
@@ -216,7 +216,7 @@ describe("public release contract", () => {
     ],
     [
       "community assignment gap",
-      "json/graphs/person_person.json",
+      "json/graphs/gptest001.json",
       (graph) => {
         graph.community_analysis.runs[0].assignments.pop();
       },
@@ -224,7 +224,7 @@ describe("public release contract", () => {
     ],
     [
       "coassignment rate drift",
-      "json/graphs/person_person.json",
+      "json/graphs/gptest001.json",
       (graph) => {
         graph.community_analysis.coassignment[0].coassignment_rate = 0.5;
       },
@@ -232,7 +232,7 @@ describe("public release contract", () => {
     ],
     [
       "overlapping core and peripheral membership",
-      "json/graphs/person_person.json",
+      "json/graphs/gptest001.json",
       (graph) => {
         graph.nodes[0].peripheral_group_version_ids.push("GVTEST001");
       },
@@ -256,7 +256,7 @@ describe("public release contract", () => {
     ],
     [
       "dangling named historical stage",
-      "json/graphs/person_person.json",
+      "json/graphs/gptest001.json",
       (graph) => {
         graph.named_stage_ids.push("HSTEST999");
       },
@@ -264,7 +264,7 @@ describe("public release contract", () => {
     ],
     [
       "graph node entity type mismatch",
-      "json/graphs/person_person.json",
+      "json/graphs/gptest001.json",
       (graph) => {
         graph.nodes[0].entity_type = "historical_stage";
       },
@@ -276,6 +276,18 @@ describe("public release contract", () => {
     const result = await validateRelease(target);
     expect(result.valid).toBe(false);
     expect(result.errors.join("\n")).toContain(expectedError);
+  });
+
+  it("rejects a graph artifact whose filename differs from its projection ID", async () => {
+    const target = await copyFixture("negative-graph-artifact-id");
+    await mutateJson(target, "json/graphs/gptest001.json", (graph) => {
+      graph.graph_projection_id = "GPTEST999";
+    });
+    const result = await validateRelease(target);
+    expect(result.valid).toBe(false);
+    expect(result.errors.join("\n")).toContain(
+      "json/graphs/gptest001.json: artifact filename does not match graph_projection_id GPTEST999",
+    );
   });
 
   it("rejects undeclared files even when declared artifacts remain valid", async () => {
@@ -293,12 +305,9 @@ describe("public release contract", () => {
 
   it("rejects a static SVG whose graph counts differ from JSON", async () => {
     const target = await copyFixture("negative-static-svg-count");
-    const relativePath = join("static", "person_person.svg");
+    const relativePath = join("static", "gptest001.svg");
     const graph = JSON.parse(
-      await readFile(
-        join(target, "json", "graphs", "person_person.json"),
-        "utf8",
-      ),
+      await readFile(join(target, "json", "graphs", "gptest001.json"), "utf8"),
     );
     const svg = await readFile(join(target, relativePath), "utf8");
     await writeFile(
@@ -309,7 +318,7 @@ describe("public release contract", () => {
     const result = await validateRelease(target);
     expect(result.valid).toBe(false);
     expect(result.errors.join("\n")).toContain(
-      `static/person_person.svg: missing data-node-count="${graph.nodes.length}"`,
+      `static/gptest001.svg: missing data-node-count="${graph.nodes.length}"`,
     );
   });
 });

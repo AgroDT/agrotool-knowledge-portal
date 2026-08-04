@@ -756,7 +756,7 @@ export function syntheticData() {
     input_sha256: graphInputSha256,
   };
 
-  return { bundle, graphs: { person_person: graph } };
+  return { bundle, graphs: { gptest001: graph } };
 }
 
 const idFieldByTable = {
@@ -965,11 +965,13 @@ export async function buildSyntheticRelease(
   for (const path of artifactFiles) {
     const bytes = await readFile(path);
     const artifactPath = relative(output, path).split(sep).join("/");
+    const graphArtifact = artifactPath.startsWith("json/graphs/");
     const jsonName = artifactPath.match(
       /^json\/(?:graphs\/)?([^/]+)\.json$/,
     )?.[1];
-    const schemaId = jsonName
-      ? `https://agrodt.github.io/agrotool-knowledge-portal/schemas/v${jsonName === "person_person" || jsonName === "historical_stages" ? "2" : "1"}/${jsonName === "person_person" ? "graphs" : jsonName}.schema.json`
+    const schemaName = graphArtifact ? "graphs" : jsonName;
+    const schemaId = schemaName
+      ? `https://agrodt.github.io/agrotool-knowledge-portal/schemas/v${graphArtifact || schemaName === "historical_stages" ? "2" : "1"}/${schemaName}.schema.json`
       : null;
     artifacts.push({
       path: artifactPath,

@@ -166,10 +166,10 @@ PR #9. Она не меняет вердикт раздела 1 и не объя
 ### 7.2 Proposed historical-stage contract
 
 Draft PR #9, head
-`d731e69bf4c7ce5d37cc2075d3cf00e6be2c490c`, предлагает ADR-0003 и v2-контракт
+`b2d5b7177db3a4f6e01738943c482b837dfcd641`, предлагает ADR-0003 и v2-контракт
 для first-class `group_version` и `historical_stage` nodes. Оба public quality
-gate run — `30914359422` (`push`) и `30914387919` (`pull_request`) — завершились
-с `success`.
+workflow run — `30919872870` и `30919876160` — завершились с `success`; каждый
+содержит успешные Ubuntu и Windows jobs.
 
 ADR-0003 остаётся в статусе `proposed`, PR остаётся draft и не входит в
 `main`. Следовательно:
@@ -178,6 +178,22 @@ ADR-0003 остаётся в статусе `proposed`, PR остаётся draf
 - v2 fixture доказывает consumer contract только на синтетических данных;
 - evidence-backed historical stages по-прежнему требуют явного принятия ADR и
   нового producer-generated release.
+
+### 7.2.1 Current v2 consumer-contract verification
+
+После синхронизации PR #9 с `main` добавлена изолированная synthetic-v2
+portal-сборка, которая не подменяет production `public/data`. На head
+`b2d5b71` локальный `npm run check` завершён с exit code `0`; отдельный
+Playwright contract suite прошёл `7/7` сценариев. Проверены WCAG axe для
+каталога этапов, карточки этапа, версии группы и графа, static evidence и
+linked entities, выбор именованного этапа в таблице, lazy-загрузка
+интерактивного графа, поиск узла по ID, URL selection state и переход к
+карточке сущности.
+
+Validator дополнительно fail-closed при несовпадении имени graph artifact с
+`graph_projection_id`, чтобы producer release не мог сгенерировать рабочий
+JSON, но нерабочий graph URL. Stable release, `public/data` и ADR-0003 остаются
+без изменений; PR #9 остаётся draft.
 
 ### 7.3 Correction intake rehearsal
 

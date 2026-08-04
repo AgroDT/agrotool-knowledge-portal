@@ -142,9 +142,9 @@ rebuild и фактический outbound PR должны подтвержда�
 
 ## 7. Операционная актуализация
 
-Проверка выполнена 2026-08-04 после merge PR #7 и подготовки отдельного draft
-PR #9. Она не меняет вердикт раздела 1 и не объявляет внешние условия
-выполненными.
+Проверка выполнена 2026-08-04 после merge PR #7 и обновления PR #9 до
+готового к review состояния. Она не меняет вердикт раздела 1 и не объявляет
+внешние условия выполненными.
 
 ### 7.1 GitHub и опубликованный сайт
 
@@ -165,13 +165,13 @@ PR #9. Она не меняет вердикт раздела 1 и не объя
 
 ### 7.2 Accepted historical-stage contract
 
-Draft PR #9, head
-`b2d5b7177db3a4f6e01738943c482b837dfcd641`, реализует принятый ADR-0003 и v2-контракт
+PR #9, head
+`6d45d5ec4880f61141f06feb9d9d20410ac5b6aa`, реализует принятый ADR-0003 и v2-контракт
 для first-class `group_version` и `historical_stage` nodes. Оба public quality
-workflow run — `30919872870` и `30919876160` — завершились с `success`; каждый
-содержит успешные Ubuntu и Windows jobs.
+workflow run для актуального head — `30929952011` и `30929959588` — завершились
+с `success`; каждый содержит успешные Ubuntu и Windows jobs.
 
-ADR-0003 принят владельцем проекта, но PR остаётся draft и не входит в
+ADR-0003 принят владельцем проекта, PR открыт и готов к review, но не входит в
 `main`. Следовательно:
 
 - stable release и `public/data/current.json` не изменены;
@@ -183,8 +183,9 @@ ADR-0003 принят владельцем проекта, но PR остаёт�
 
 После синхронизации PR #9 с `main` добавлена изолированная synthetic-v2
 portal-сборка, которая не подменяет production `public/data`. На head
-`b2d5b71` локальный `npm run check` завершён с exit code `0`; отдельный
-Playwright contract suite прошёл `7/7` сценариев. Проверены WCAG axe для
+`b2d5b71` локальный `npm run check` завершён с exit code `0`; на актуальном
+документальном head `6d45d5e` public quality checks также завершились успешно.
+Отдельный Playwright contract suite прошёл `7/7` сценариев. Проверены WCAG axe для
 каталога этапов, карточки этапа, версии группы и графа, static evidence и
 linked entities, выбор именованного этапа в таблице, lazy-загрузка
 интерактивного графа, поиск узла по ID, URL selection state и переход к
@@ -193,7 +194,7 @@ linked entities, выбор именованного этапа в таблиц�
 Validator дополнительно fail-closed при несовпадении имени graph artifact с
 `graph_projection_id`, чтобы producer release не мог сгенерировать рабочий
 JSON, но нерабочий graph URL. Stable release, `public/data` и ADR-0003 остаются
-без изменений; PR #9 остаётся draft.
+без изменений; PR #9 остаётся открытым и не слитым в `main`.
 
 ### 7.3 Correction intake rehearsal
 

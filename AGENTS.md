@@ -21,13 +21,27 @@ documentation disagree, stop publication and reconcile the discrepancy.
 ## Repository boundary
 
 - This repository is public. Treat every committed byte as publicly visible.
+- Automated contributors governed by this file may operate only in this local
+  checkout and in the GitHub repository
+  `https://github.com/AgroDT/agrotool-knowledge-portal`, including its branches,
+  pull requests, Actions, Pages, Issues and Releases.
+- References to a sibling private checkout, private corpus, GitLab project or
+  private pipeline are architectural and provenance context only. They do not
+  authorize reading, inspecting, modifying or invoking those systems.
+- Do not run commands against a sibling checkout, use GitLab APIs or CLI, push
+  or delete GitLab refs, create or close GitLab merge requests, trigger or
+  delete GitLab pipelines, or manage private CI variables. An exception
+  requires a separate explicit user instruction that names the private system
+  and the authorized action in the current task.
 - Do not copy raw files, PDFs, full internal evidence cards, local paths,
   credentials, email addresses, private notes, or unapproved fields from the
   sibling private corpus.
 - Scientific data enter this repository only as a deterministic release that
   passes the allowlist and release gates in `docs/PUBLIC_DATA_CONTRACT.md`.
 - Never make the public GitHub workflow pull from the private corpus. Transfer
-  is outbound from the private project to this repository.
+  is an external outbound responsibility of the private project. Work in this
+  repository may receive and validate an allowlist package or release PR, but
+  must not configure or execute the private producer.
 - Do not add scheduled harvest, scheduled corpus maintenance, or automatic
   research cycles. CI may run on explicit commits, tags, releases or manual
   dispatches only.

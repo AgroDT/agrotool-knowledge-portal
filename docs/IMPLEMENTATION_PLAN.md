@@ -202,7 +202,8 @@ canvas interaction.
 - protected release environment;
 - secret and dependency checks;
 - проверить project base URL;
-- настроить private outbound transfer отдельно.
+- документировать внешний private outbound contract, не настраивая и не
+  вызывая private repository или GitLab из public-задачи.
 
 Результат: воспроизводимая публикация по явному commit/release.
 
@@ -230,6 +231,8 @@ credential.
 ## Порядок репозиторных изменений
 
 - Код портала и public validators коммитятся в GitHub repository.
-- Научные схемы, exporter и analysis коммитятся в private corpus repository.
+- Научные схемы, exporter и analysis принадлежат внешнему private corpus
+  workflow; автоматизированный участник public repository не читает и не
+  изменяет его без отдельного явного поручения пользователя.
 - Commits не смешиваются и взаимно ссылаются через release manifest.
 - Generated public release обновляется отдельным bounded commit/PR.

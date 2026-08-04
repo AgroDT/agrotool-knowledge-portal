@@ -179,16 +179,22 @@ ADR-0003 остаётся в статусе `proposed`, PR остаётся draf
 ### 7.3 Correction intake rehearsal
 
 Issue templates, links, canonical labels и close reasons статически проверены.
-Публичная тестовая Issue в этой сессии не создавалась: активный credential
-GitHub CLI признан GitHub недействительным, а browser automation не запустился
-из-за ошибки окружения Orca CLI с одновременно заданными `Path` и `PATH`.
+Дополнительно выполнена публичная test-only репетиция
+[Issue #11](https://github.com/AgroDT/agrotool-knowledge-portal/issues/11):
 
-Это ограничение доступа, а не результат correction workflow. Статическая
-проверка не удовлетворяет критерию этапа 10. После восстановления GitHub
-авторизации требуется явно синтетическая Issue с тестовыми IDs, переходом
-`needs-triage -> rejected` и закрытием `not planned — out of scope`; она не
-должна менять public payload и не заменяет полный путь через private review и
-новый release.
+- использованы только явно вымышленные IDs `PTEST001`, `GVTEST001` и
+  `HSTEST001`;
+- начальные labels: `correction`, `research-graph`, `needs-triage`;
+- после публичного triage status label изменён с `needs-triage` на `rejected`;
+- Issue закрыта в состоянии `CLOSED / NOT_PLANNED` с каноническим обоснованием
+  `not planned — out of scope`;
+- в комментарии явно зафиксировано, что payload не меняется и private review не
+  заявляется.
+
+Репетиция подтверждает public intake, triage и close-reason handling. Она не
+удовлетворяет полному критерию этапа 10: для него всё ещё нужен реальный путь
+Issue -> private review -> exporter -> новый immutable public release без
+ручной правки public data.
 
 ### 7.4 Manual screen-reader gate
 

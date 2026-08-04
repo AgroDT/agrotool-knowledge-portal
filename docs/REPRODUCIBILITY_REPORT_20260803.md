@@ -88,10 +88,11 @@ npx --yes --package node@24.18.0 --package npm@11.18.0 --call `
 Результат:
 
 - `npm ci`: 412 packages, 0 vulnerabilities;
+- `npm audit` точной npm `11.18.0`: 0 vulnerabilities;
 - Prettier, ESLint и Astro typecheck: 0 errors;
 - generated types, synthetic fixture и search index актуальны;
 - public fixture и stable current release валидны;
-- secret scan: `SECRET_SCAN_OK 1963 files`;
+- secret scan: `SECRET_SCAN_OK 1964 files`;
 - dependency/workflow policy: `PUBLIC_POLICY_OK 512 dependencies, 2 workflows`;
 - unit tests: 5 files, 34 tests passed;
 - статическая сборка и внутренняя проверка ссылок прошли;

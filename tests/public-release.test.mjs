@@ -66,6 +66,37 @@ describe("public release contract", () => {
     expect(result.valid).toBe(true);
   });
 
+  it("publishes historical stages as evidence-backed graph entities in v2", async () => {
+    const [manifest, stages, graph] = await Promise.all([
+      readFile(join(syntheticReleaseDirectory, "release.json"), "utf8").then(
+        JSON.parse,
+      ),
+      readFile(
+        join(syntheticReleaseDirectory, "json", "historical_stages.json"),
+        "utf8",
+      ).then(JSON.parse),
+      readFile(
+        join(syntheticReleaseDirectory, "json", "graphs", "person_person.json"),
+        "utf8",
+      ).then(JSON.parse),
+    ]);
+    expect(manifest.schema_versions).toMatchObject({
+      graphs: "2.0.0",
+      historical_stages: "2.0.0",
+      public_data: "2.0.0",
+    });
+    expect(stages[0]).toMatchObject({
+      historical_stage_id: "HSTEST001",
+      working_hypothesis: true,
+      validation_status: "working_hypothesis",
+    });
+    expect(stages[0].evidence_summary_ids.length).toBeGreaterThan(0);
+    expect(graph.named_stage_ids).toEqual(["HSTEST001"]);
+    expect(graph.nodes.map((node) => node.entity_type)).toEqual(
+      expect.arrayContaining(["group", "group_version", "historical_stage"]),
+    );
+  });
+
   it("builds byte-identical releases from identical input", async () => {
     const first = join(workingRoot, "deterministic-a");
     const second = join(workingRoot, "deterministic-b");
@@ -207,6 +238,38 @@ describe("public release contract", () => {
       },
       "core and peripheral memberships overlap",
     ],
+    [
+      "historical stage without evidence",
+      "json/historical_stages.json",
+      (rows) => {
+        rows[0].evidence_summary_ids = [];
+      },
+      "must NOT have fewer than 1 items",
+    ],
+    [
+      "historical stage status contradiction",
+      "json/historical_stages.json",
+      (rows) => {
+        rows[0].validation_status = "curated";
+      },
+      "working_hypothesis and validation_status disagree",
+    ],
+    [
+      "dangling named historical stage",
+      "json/graphs/person_person.json",
+      (graph) => {
+        graph.named_stage_ids.push("HSTEST999");
+      },
+      "dangling reference HSTEST999",
+    ],
+    [
+      "graph node entity type mismatch",
+      "json/graphs/person_person.json",
+      (graph) => {
+        graph.nodes[0].entity_type = "historical_stage";
+      },
+      "dangling reference PTEST001",
+    ],
   ])("rejects %s", async (name, relativePath, mutation, expectedError) => {
     const target = await copyFixture(`negative-${name.replaceAll(" ", "-")}`);
     await mutateJson(target, relativePath, mutation);
@@ -231,6 +294,12 @@ describe("public release contract", () => {
   it("rejects a static SVG whose graph counts differ from JSON", async () => {
     const target = await copyFixture("negative-static-svg-count");
     const relativePath = join("static", "person_person.svg");
+    const graph = JSON.parse(
+      await readFile(
+        join(target, "json", "graphs", "person_person.json"),
+        "utf8",
+      ),
+    );
     const svg = await readFile(join(target, relativePath), "utf8");
     await writeFile(
       join(target, relativePath),
@@ -240,7 +309,7 @@ describe("public release contract", () => {
     const result = await validateRelease(target);
     expect(result.valid).toBe(false);
     expect(result.errors.join("\n")).toContain(
-      'static/person_person.svg: missing data-node-count="2"',
+      `static/person_person.svg: missing data-node-count="${graph.nodes.length}"`,
     );
   });
 });

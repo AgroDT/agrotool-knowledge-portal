@@ -22,7 +22,7 @@ export const syntheticReleaseDirectory = join(
   "0.0.0-synthetic+20260803",
 );
 
-const schemaDirectory = join(repositoryRoot, "schemas", "v1");
+const schemaRoot = join(repositoryRoot, "schemas");
 const snapshotDate = "2026-08-03";
 const syntheticCommit = "0000000000000000000000000000000000000000";
 const syntheticReleaseId = "0.0.0-synthetic+20260803";
@@ -294,6 +294,25 @@ export function syntheticData() {
       quote_license_class: "none",
       redaction_note: "No source body is included.",
     },
+    {
+      ...metadata(),
+      evidence_summary_id: "ETEST003",
+      claim_type: "historical_stage",
+      subject_id: "HSTEST001",
+      object_id: "GVTEST001",
+      summary: localized(
+        "Синтетические источники поддерживают границы и тему этапа.",
+        "Synthetic sources support the stage boundaries and theme.",
+      ),
+      source_id: "STEST001",
+      public_url: "https://example.org/synthetic-primary",
+      locator: "section 2",
+      confidence: "medium",
+      checked_at: snapshotDate,
+      short_quote: null,
+      quote_license_class: "none",
+      redaction_note: null,
+    },
   ];
 
   const groups = [
@@ -371,6 +390,39 @@ export function syntheticData() {
         "Initial synthetic version.",
       ),
       source_ids: ["STEST002"],
+    },
+  ];
+
+  const historicalStages = [
+    {
+      ...metadata(),
+      historical_stage_id: "HSTEST001",
+      period: { from: 2005, to: 2010 },
+      labels: localized(
+        "Этап моделирования водного режима",
+        "Water-regime modelling stage",
+      ),
+      descriptions: localized(
+        "Синтетический этап связывает группу, исследователей, работы и тему.",
+        "A synthetic stage connecting a group, researchers, works and a topic.",
+      ),
+      working_hypothesis: true,
+      validation_status: "working_hypothesis",
+      group_ids: ["GTEST001"],
+      group_version_ids: ["GVTEST001"],
+      person_ids: ["PTEST001", "PTEST002"],
+      work_ids: ["WTEST001", "WTEST002"],
+      topic_ids: ["TTEST002"],
+      predecessor_stage_ids: [],
+      successor_stage_ids: [],
+      evidence_summary_ids: ["ETEST003"],
+      derivation_method: "curated_change_point_review",
+      derivation_version: "2.0.0-synthetic",
+      limitations: localized(
+        "Рабочая гипотеза только для проверки публичного контракта.",
+        "Working hypothesis used only to validate the public contract.",
+      ),
+      source_ids: ["STEST001", "STEST002"],
     },
   ];
 
@@ -489,7 +541,7 @@ export function syntheticData() {
         {
           step_id: "STEPTEST001",
           order: 1,
-          entity_ids: ["WTEST001", "TTEST002", "GVTEST001"],
+          entity_ids: ["WTEST001", "TTEST002", "GVTEST001", "HSTEST001"],
           explanation: localized(
             "От работы к теме и группе.",
             "From a work to a topic and group.",
@@ -529,6 +581,7 @@ export function syntheticData() {
     topics,
     groups,
     group_versions: groupVersions,
+    historical_stages: historicalStages,
     memberships,
     person_relations: personRelations,
     evidence_summaries: evidenceSummaries,
@@ -537,7 +590,13 @@ export function syntheticData() {
   };
 
   const graphInputSha256 = sha256(
-    stableJson({ works, persons, personRelations }),
+    stableJson({
+      works,
+      persons,
+      personRelations,
+      groupVersions,
+      historicalStages,
+    }),
   );
   const communityRuns = ["louvain", "leiden"].flatMap((algorithm) =>
     communityResolutions.flatMap((resolution) =>
@@ -563,7 +622,8 @@ export function syntheticData() {
     layers: ["A_CORE", "B_COMPONENT"],
     identity_statuses: ["verified"],
     period: { from: 2005, to: 2010 },
-    filters: { peripheral: false },
+    named_stage_ids: ["HSTEST001"],
+    filters: { include_peripheral: false },
     community_analysis: {
       analysis_version: "1.0.0",
       seeds: communitySeeds,
@@ -589,6 +649,7 @@ export function syntheticData() {
         group_version_ids: ["GVTEST001", "GVTEST002"],
         core_group_version_ids: ["GVTEST001"],
         peripheral_group_version_ids: ["GVTEST002"],
+        historical_stage_ids: ["HSTEST001"],
       },
       {
         id: "PTEST002",
@@ -598,6 +659,31 @@ export function syntheticData() {
         group_version_ids: ["GVTEST001"],
         core_group_version_ids: ["GVTEST001"],
         peripheral_group_version_ids: [],
+        historical_stage_ids: ["HSTEST001"],
+      },
+      {
+        id: "GTEST001",
+        entity_type: "group",
+        label: "Water-regime modelling",
+        position: { x: 60, y: 85 },
+        group_version_ids: ["GVTEST001"],
+        historical_stage_ids: ["HSTEST001"],
+      },
+      {
+        id: "GVTEST001",
+        entity_type: "group_version",
+        label: "Water-regime modelling (2005-2010)",
+        position: { x: 120, y: 85 },
+        group_version_ids: ["GVTEST001"],
+        historical_stage_ids: ["HSTEST001"],
+      },
+      {
+        id: "HSTEST001",
+        entity_type: "historical_stage",
+        label: "Water-regime modelling stage",
+        position: { x: 180, y: 85 },
+        group_version_ids: ["GVTEST001"],
+        historical_stage_ids: ["HSTEST001"],
       },
     ],
     edges: [
@@ -608,7 +694,62 @@ export function syntheticData() {
         relation_type: "coauthored_with",
         directed: false,
         weight: 1.333333333333,
+        period: { from: 2005, to: 2010 },
         work_ids: ["WTEST001", "WTEST002"],
+        evidence_summary_ids: [],
+        source_ids: ["STEST001", "STEST002"],
+        confidence: "high",
+        status: "confirmed",
+        derivation_method: "fractional_coauthorship",
+        derivation_version: "1.0.0",
+      },
+      {
+        id: "EGTEST001",
+        source: "PTEST001",
+        target: "GVTEST001",
+        relation_type: "member_of_group_version",
+        directed: true,
+        weight: 1,
+        period: { from: 2005, to: 2010 },
+        work_ids: ["WTEST001", "WTEST002"],
+        evidence_summary_ids: ["ETEST002"],
+        source_ids: ["STEST001", "STEST002"],
+        confidence: "high",
+        status: "confirmed",
+        derivation_method: "public_membership_projection",
+        derivation_version: "2.0.0-synthetic",
+      },
+      {
+        id: "EGTEST002",
+        source: "GVTEST001",
+        target: "GTEST001",
+        relation_type: "version_of_group",
+        directed: true,
+        weight: 1,
+        period: { from: 2005, to: 2010 },
+        work_ids: [],
+        evidence_summary_ids: ["ETEST002"],
+        source_ids: ["STEST001", "STEST002"],
+        confidence: "high",
+        status: "confirmed",
+        derivation_method: "public_group_version_projection",
+        derivation_version: "2.0.0-synthetic",
+      },
+      {
+        id: "EGTEST003",
+        source: "GVTEST001",
+        target: "HSTEST001",
+        relation_type: "active_during_stage",
+        directed: true,
+        weight: 1,
+        period: { from: 2005, to: 2010 },
+        work_ids: ["WTEST001", "WTEST002"],
+        evidence_summary_ids: ["ETEST003"],
+        source_ids: ["STEST001", "STEST002"],
+        confidence: "medium",
+        status: "probable",
+        derivation_method: "curated_change_point_review",
+        derivation_version: "2.0.0-synthetic",
       },
     ],
     algorithm_version: "synthetic-layout-1.0.0",
@@ -626,6 +767,7 @@ const idFieldByTable = {
   topics: "topic_id",
   groups: "group_id",
   group_versions: "group_version_id",
+  historical_stages: "historical_stage_id",
   memberships: "membership_id",
   person_relations: "relation_id",
   evidence_summaries: "evidence_summary_id",
@@ -792,10 +934,21 @@ export async function buildSyntheticRelease(
     );
   }
 
-  for (const name of (await readdir(schemaDirectory))
-    .filter((name) => name.endsWith(".json"))
+  for (const name of (await readdir(join(schemaRoot, "v1")))
+    .filter(
+      (name) =>
+        name.endsWith(".json") &&
+        !["graphs.schema.json", "public-data.schema.json"].includes(name),
+    )
     .sort()) {
-    await copyFile(join(schemaDirectory, name), join(output, "schemas", name));
+    await copyFile(join(schemaRoot, "v1", name), join(output, "schemas", name));
+  }
+  for (const name of [
+    "graphs.schema.json",
+    "historical_stages.schema.json",
+    "public-data.schema.json",
+  ]) {
+    await copyFile(join(schemaRoot, "v2", name), join(output, "schemas", name));
   }
   await writeFile(
     join(output, "CHANGELOG.md"),
@@ -816,7 +969,7 @@ export async function buildSyntheticRelease(
       /^json\/(?:graphs\/)?([^/]+)\.json$/,
     )?.[1];
     const schemaId = jsonName
-      ? `https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/${jsonName === "person_person" ? "graphs" : jsonName}.schema.json`
+      ? `https://agrodt.github.io/agrotool-knowledge-portal/schemas/v${jsonName === "person_person" || jsonName === "historical_stages" ? "2" : "1"}/${jsonName === "person_person" ? "graphs" : jsonName}.schema.json`
       : null;
     artifacts.push({
       path: artifactPath,
@@ -842,9 +995,14 @@ export async function buildSyntheticRelease(
     source_private_commit: syntheticCommit,
     public_commit: null,
     schema_versions: Object.fromEntries(
-      ["release", "graphs", ...Object.keys(bundle)]
+      ["release", "graphs", "public_data", ...Object.keys(bundle)]
         .sort()
-        .map((name) => [name, "1.0.0"]),
+        .map((name) => [
+          name,
+          ["graphs", "historical_stages", "public_data"].includes(name)
+            ? "2.0.0"
+            : "1.0.0",
+        ]),
     ),
     algorithm_versions: {
       graph_projection: "synthetic-layout-1.0.0",

@@ -14,39 +14,58 @@ const repositoryRoot = resolve(
   "..",
   "..",
 );
-const authoritativeSchemaDirectory = join(repositoryRoot, "schemas", "v1");
+const authoritativeSchemaRoot = join(repositoryRoot, "schemas");
+const schemaBaseUrl =
+  "https://agrodt.github.io/agrotool-knowledge-portal/schemas";
 
 export const tableDefinitions = {
-  works: { schema: "works.schema.json", id: "work_id" },
-  persons: { schema: "persons.schema.json", id: "person_id" },
-  sources: { schema: "sources.schema.json", id: "source_id" },
-  organizations: { schema: "organizations.schema.json", id: "organization_id" },
-  topics: { schema: "topics.schema.json", id: "topic_id" },
-  groups: { schema: "groups.schema.json", id: "group_id" },
+  works: { schema: "works.schema.json", id: "work_id", version: "1.0.0" },
+  persons: {
+    schema: "persons.schema.json",
+    id: "person_id",
+    version: "1.0.0",
+  },
+  sources: {
+    schema: "sources.schema.json",
+    id: "source_id",
+    version: "1.0.0",
+  },
+  organizations: {
+    schema: "organizations.schema.json",
+    id: "organization_id",
+    version: "1.0.0",
+  },
+  topics: { schema: "topics.schema.json", id: "topic_id", version: "1.0.0" },
+  groups: { schema: "groups.schema.json", id: "group_id", version: "1.0.0" },
   group_versions: {
     schema: "group_versions.schema.json",
     id: "group_version_id",
+    version: "1.0.0",
   },
-  memberships: { schema: "memberships.schema.json", id: "membership_id" },
+  memberships: {
+    schema: "memberships.schema.json",
+    id: "membership_id",
+    version: "1.0.0",
+  },
   person_relations: {
     schema: "person_relations.schema.json",
     id: "relation_id",
+    version: "1.0.0",
   },
   evidence_summaries: {
     schema: "evidence_summaries.schema.json",
     id: "evidence_summary_id",
+    version: "1.0.0",
   },
-  routes: { schema: "routes.schema.json", id: "route_id" },
-  metrics: { schema: "metrics.schema.json", id: "metric_id" },
+  routes: { schema: "routes.schema.json", id: "route_id", version: "1.0.0" },
+  metrics: { schema: "metrics.schema.json", id: "metric_id", version: "1.0.0" },
 };
 
-const requiredSchemas = [
-  "common.schema.json",
-  "release.schema.json",
-  "graphs.schema.json",
-  "public-data.schema.json",
-  ...Object.values(tableDefinitions).map(({ schema }) => schema),
-];
+const historicalStageDefinition = {
+  schema: "historical_stages.schema.json",
+  id: "historical_stage_id",
+  version: "2.0.0",
+};
 
 const communitySeeds = [11, 23, 37, 53, 71, 89, 107, 131, 151, 181];
 const communityResolutions = [0.5, 0.75, 1, 1.25, 1.5];
@@ -55,15 +74,52 @@ async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
 }
 
-async function buildAjv(schemaDirectory = authoritativeSchemaDirectory) {
+function schemaMajor(version) {
+  return String(version).split(".")[0];
+}
+
+function schemaId(version, name) {
+  return `${schemaBaseUrl}/v${schemaMajor(version)}/${name}`;
+}
+
+function definitionsForManifest(manifest) {
+  return Object.hasOwn(manifest.schema_versions, "historical_stages")
+    ? { ...tableDefinitions, historical_stages: historicalStageDefinition }
+    : tableDefinitions;
+}
+
+function schemaSources(manifest, definitions) {
+  const hasHistoricalStages = Object.hasOwn(definitions, "historical_stages");
+  return [
+    { name: "common", file: "common.schema.json", version: "1.0.0" },
+    { name: "release", file: "release.schema.json", version: "1.0.0" },
+    {
+      name: "graphs",
+      file: "graphs.schema.json",
+      version: manifest.schema_versions.graphs,
+    },
+    {
+      name: "public_data",
+      file: "public-data.schema.json",
+      version: hasHistoricalStages ? "2.0.0" : "1.0.0",
+    },
+    ...Object.entries(definitions).map(([name, definition]) => ({
+      name,
+      file: definition.schema,
+      version: definition.version,
+    })),
+  ];
+}
+
+async function buildAjv(schemaRoot = authoritativeSchemaRoot) {
   const ajv = new Ajv2020({
     allErrors: true,
     strict: true,
     allowUnionTypes: true,
   });
   addFormats(ajv);
-  for (const name of [...new Set(requiredSchemas)].sort()) {
-    ajv.addSchema(await readJson(join(schemaDirectory, name)));
+  for (const path of await filesRecursively(schemaRoot)) {
+    if (path.endsWith(".json")) ajv.addSchema(await readJson(path));
   }
   return ajv;
 }
@@ -324,7 +380,11 @@ function validateCommunityAnalyses(graphs, errors) {
         `${graph.graph_projection_id}: consensus thresholds must be 0.8/0.6 for algorithm v1`,
       );
     }
-    const nodeIds = new Set(graph.nodes.map((node) => node.id));
+    const nodeIds = new Set(
+      graph.nodes
+        .filter((node) => node.entity_type === "person")
+        .map((node) => node.id),
+    );
     const combinations = new Set();
     const coassignmentCounts = new Map();
     for (const run of analysis.runs) {
@@ -445,9 +505,15 @@ function validateCommunityAnalyses(graphs, errors) {
   return allRunIds;
 }
 
-function validateReferentialIntegrity(bundle, graphs, communityRunIds, errors) {
+function validateReferentialIntegrity(
+  bundle,
+  graphs,
+  communityRunIds,
+  definitions,
+  errors,
+) {
   const sets = Object.fromEntries(
-    Object.entries(tableDefinitions).map(([name, definition]) => [
+    Object.entries(definitions).map(([name, definition]) => [
       name,
       idSet(bundle[name], definition.id),
     ]),
@@ -614,6 +680,70 @@ function validateReferentialIntegrity(bundle, graphs, communityRunIds, errors) {
       communityRunIds,
     );
   }
+  for (const stage of bundle.historical_stages ?? []) {
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.group_ids`,
+      stage.group_ids,
+      sets.groups,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.group_version_ids`,
+      stage.group_version_ids,
+      sets.group_versions,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.person_ids`,
+      stage.person_ids,
+      sets.persons,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.work_ids`,
+      stage.work_ids,
+      sets.works,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.topic_ids`,
+      stage.topic_ids,
+      sets.topics,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.predecessor_stage_ids`,
+      stage.predecessor_stage_ids,
+      sets.historical_stages,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.successor_stage_ids`,
+      stage.successor_stage_ids,
+      sets.historical_stages,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.evidence_summary_ids`,
+      stage.evidence_summary_ids,
+      sets.evidence_summaries,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.source_ids`,
+      stage.source_ids,
+      sets.sources,
+    );
+    if (
+      stage.working_hypothesis !==
+      (stage.validation_status === "working_hypothesis")
+    ) {
+      errors.push(
+        `${stage.historical_stage_id}: working_hypothesis and validation_status disagree`,
+      );
+    }
+  }
   for (const membership of bundle.memberships) {
     requireReferences(
       errors,
@@ -743,18 +873,39 @@ function validateReferentialIntegrity(bundle, graphs, communityRunIds, errors) {
   }
   for (const graph of Object.values(graphs)) {
     const nodeIds = new Set(graph.nodes.map((node) => node.id));
+    requireReferences(
+      errors,
+      `${graph.graph_projection_id}.named_stage_ids`,
+      graph.named_stage_ids,
+      sets.historical_stages ?? new Set(),
+    );
+    const entitySets = {
+      person: sets.persons,
+      work: sets.works,
+      topic: sets.topics,
+      organization: sets.organizations,
+      group: sets.groups,
+      group_version: sets.group_versions,
+      historical_stage: sets.historical_stages,
+    };
     for (const node of graph.nodes) {
       requireReferences(
         errors,
         `${graph.graph_projection_id}.nodes`,
         [node.id],
-        allEntityIds,
+        entitySets[node.entity_type] ?? new Set(),
       );
       requireReferences(
         errors,
         `${graph.graph_projection_id}.${node.id}.group_version_ids`,
         node.group_version_ids,
         sets.group_versions,
+      );
+      requireReferences(
+        errors,
+        `${graph.graph_projection_id}.${node.id}.historical_stage_ids`,
+        node.historical_stage_ids,
+        sets.historical_stages ?? new Set(),
       );
       const coreGroupIds = node.core_group_version_ids;
       const peripheralGroupIds = node.peripheral_group_version_ids;
@@ -826,6 +977,18 @@ function validateReferentialIntegrity(bundle, graphs, communityRunIds, errors) {
         edge.work_ids,
         sets.works,
       );
+      requireReferences(
+        errors,
+        `${graph.graph_projection_id}.${edge.id}.evidence_summary_ids`,
+        edge.evidence_summary_ids,
+        sets.evidence_summaries,
+      );
+      requireReferences(
+        errors,
+        `${graph.graph_projection_id}.${edge.id}.source_ids`,
+        edge.source_ids,
+        sets.sources,
+      );
     }
   }
 }
@@ -856,7 +1019,9 @@ function isAllowedArtifactPath(path) {
 async function validateArtifacts(
   releaseDirectory,
   manifest,
-  schemaDirectory,
+  schemaRoot,
+  definitions,
+  schemas,
   errors,
 ) {
   const artifactPaths = new Set();
@@ -876,10 +1041,11 @@ async function validateArtifacts(
     }
     const graphMatch = artifact.path.match(/^json\/graphs\/[a-z0-9_]+\.json$/u);
     const tableMatch = artifact.path.match(/^json\/([a-z0-9_]+)\.json$/u);
+    const tableDefinition = tableMatch ? definitions[tableMatch[1]] : undefined;
     const expectedSchemaId = graphMatch
-      ? "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/graphs.schema.json"
-      : tableMatch
-        ? `https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/${tableMatch[1]}.schema.json`
+      ? schemaId(manifest.schema_versions.graphs, "graphs.schema.json")
+      : tableDefinition
+        ? schemaId(tableDefinition.version, tableDefinition.schema)
         : null;
     if (artifact.schema_id !== expectedSchemaId) {
       errors.push(`${artifact.path}: schema_id mismatch`);
@@ -907,19 +1073,21 @@ async function validateArtifacts(
     if (!declaredFiles.has(path))
       errors.push(`release: undeclared file ${path}`);
   }
-  for (const path of requiredSchemas) {
-    const releaseSchema = join(releaseDirectory, "schemas", path);
+  for (const { file, version } of schemas) {
+    const releaseSchema = join(releaseDirectory, "schemas", file);
     try {
       if (
         sha256(await readFile(releaseSchema)) !==
-        sha256(await readFile(join(schemaDirectory, path)))
+        sha256(
+          await readFile(join(schemaRoot, `v${schemaMajor(version)}`, file)),
+        )
       ) {
         errors.push(
-          `schemas/${path}: differs from the authoritative public schema`,
+          `schemas/${file}: differs from the authoritative public schema`,
         );
       }
     } catch {
-      errors.push(`schemas/${path}: required schema missing`);
+      errors.push(`schemas/${file}: required schema missing`);
     }
   }
 
@@ -961,8 +1129,13 @@ async function validateArtifacts(
   }
 }
 
-async function validateCsvParity(releaseDirectory, bundle, errors) {
-  for (const [name, definition] of Object.entries(tableDefinitions)) {
+async function validateCsvParity(
+  releaseDirectory,
+  bundle,
+  definitions,
+  errors,
+) {
+  for (const [name, definition] of Object.entries(definitions)) {
     const path = join(releaseDirectory, "csv", `${name}.csv`);
     let rows;
     try {
@@ -1091,11 +1264,12 @@ async function validateStaticGraphParity(
 
 export async function validateRelease(releaseDirectory, options = {}) {
   const root = resolve(releaseDirectory);
-  const schemaDirectory =
-    options.schemaDirectory ?? authoritativeSchemaDirectory;
+  const schemaRoot = options.schemaRoot ?? authoritativeSchemaRoot;
   const errors = [];
-  const ajv = await buildAjv(schemaDirectory);
   const manifest = await readJson(join(root, "release.json"));
+  const definitions = definitionsForManifest(manifest);
+  const schemas = schemaSources(manifest, definitions);
+  const ajv = await buildAjv(schemaRoot);
   const manifestValidator = ajv.getSchema(
     "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/release.schema.json",
   );
@@ -1103,13 +1277,17 @@ export async function validateRelease(releaseDirectory, options = {}) {
     errors.push(...formatAjvErrors("release.json", manifestValidator.errors));
 
   const bundle = {};
-  for (const [name, definition] of Object.entries(tableDefinitions)) {
+  for (const [name, definition] of Object.entries(definitions)) {
     const data = await readJson(join(root, "json", `${name}.json`));
     bundle[name] = data;
-    const schemaId = `https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/${definition.schema}`;
-    const validator = ajv.getSchema(schemaId);
-    if (!validator(data))
+    const validator = ajv.getSchema(
+      schemaId(definition.version, definition.schema),
+    );
+    if (!validator) {
+      errors.push(`json/${name}.json: authoritative schema is unavailable`);
+    } else if (!validator(data)) {
       errors.push(...formatAjvErrors(`json/${name}.json`, validator.errors));
+    }
     const ids = data.map((row) => row[definition.id]);
     if (new Set(ids).size !== ids.length)
       errors.push(`json/${name}.json: duplicate stable ID`);
@@ -1122,10 +1300,13 @@ export async function validateRelease(releaseDirectory, options = {}) {
     .sort()) {
     const graph = await readJson(join(graphDirectory, name));
     const validator = ajv.getSchema(
-      "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/graphs.schema.json",
+      schemaId(manifest.schema_versions.graphs, "graphs.schema.json"),
     );
-    if (!validator(graph))
+    if (!validator) {
+      errors.push(`json/graphs/${name}: unsupported graph schema version`);
+    } else if (!validator(graph)) {
       errors.push(...formatAjvErrors(`json/graphs/${name}`, validator.errors));
+    }
     graphs[basename(name, ".json")] = graph;
   }
   const graphProjectionIds = Object.values(graphs).map(
@@ -1142,7 +1323,13 @@ export async function validateRelease(releaseDirectory, options = {}) {
   validatePeriods(graphs, errors, "$.graphs");
   validateUrls(bundle, errors);
   const communityRunIds = validateCommunityAnalyses(graphs, errors);
-  validateReferentialIntegrity(bundle, graphs, communityRunIds, errors);
+  validateReferentialIntegrity(
+    bundle,
+    graphs,
+    communityRunIds,
+    definitions,
+    errors,
+  );
   validateEvidenceRules(bundle, errors);
   validateCoauthorship(bundle, errors);
 
@@ -1153,10 +1340,48 @@ export async function validateRelease(releaseDirectory, options = {}) {
   if (manifest.counts.graph_projections !== Object.keys(graphs).length) {
     errors.push("release.counts.graph_projections: count mismatch");
   }
-  for (const schemaName of ["release", "graphs", ...Object.keys(bundle)]) {
-    if (manifest.schema_versions[schemaName] !== "1.0.0") {
-      errors.push(`release.schema_versions.${schemaName}: expected 1.0.0`);
+  if (manifest.schema_versions.release !== "1.0.0") {
+    errors.push("release.schema_versions.release: expected 1.0.0");
+  }
+  if (!["1.0.0", "2.0.0"].includes(manifest.schema_versions.graphs)) {
+    errors.push("release.schema_versions.graphs: expected 1.0.0 or 2.0.0");
+  }
+  for (const [schemaName, definition] of Object.entries(definitions)) {
+    if (manifest.schema_versions[schemaName] !== definition.version) {
+      errors.push(
+        `release.schema_versions.${schemaName}: expected ${definition.version}`,
+      );
     }
+  }
+  const expectedPublicDataVersion = Object.hasOwn(
+    definitions,
+    "historical_stages",
+  )
+    ? "2.0.0"
+    : "1.0.0";
+  if (
+    Object.hasOwn(manifest.schema_versions, "public_data") &&
+    manifest.schema_versions.public_data !== expectedPublicDataVersion
+  ) {
+    errors.push(
+      `release.schema_versions.public_data: expected ${expectedPublicDataVersion}`,
+    );
+  }
+  if (
+    expectedPublicDataVersion === "2.0.0" &&
+    manifest.schema_versions.public_data !== "2.0.0"
+  ) {
+    errors.push("release.schema_versions.public_data: expected 2.0.0");
+  }
+  const bundleValidator = ajv.getSchema(
+    schemaId(expectedPublicDataVersion, "public-data.schema.json"),
+  );
+  if (!bundleValidator) {
+    errors.push("public data bundle: authoritative schema is unavailable");
+  } else if (!bundleValidator(bundle)) {
+    errors.push(
+      ...formatAjvErrors("public data bundle", bundleValidator.errors),
+    );
   }
   const actualLicenses = {};
   for (const row of Object.values(bundle).flat()) {
@@ -1176,8 +1401,15 @@ export async function validateRelease(releaseDirectory, options = {}) {
     }
   }
 
-  await validateArtifacts(root, manifest, schemaDirectory, errors);
-  await validateCsvParity(root, bundle, errors);
+  await validateArtifacts(
+    root,
+    manifest,
+    schemaRoot,
+    definitions,
+    schemas,
+    errors,
+  );
+  await validateCsvParity(root, bundle, definitions, errors);
   await validateGraphMlParity(root, graphs, errors);
   await validateStaticGraphParity(root, manifest, graphs, errors);
 

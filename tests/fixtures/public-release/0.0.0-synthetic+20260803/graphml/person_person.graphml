@@ -6,6 +6,12 @@
   <graph id="GPTEST001" edgedefault="undirected">
     <node id="PTEST001"><data key="label">Researcher Alpha</data></node>
     <node id="PTEST002"><data key="label">Researcher Beta</data></node>
+    <node id="GTEST001"><data key="label">Water-regime modelling</data></node>
+    <node id="GVTEST001"><data key="label">Water-regime modelling (2005-2010)</data></node>
+    <node id="HSTEST001"><data key="label">Water-regime modelling stage</data></node>
     <edge id="RTEST001" source="PTEST001" target="PTEST002"><data key="relation_type">coauthored_with</data><data key="weight">1.333333333333</data></edge>
+    <edge id="EGTEST001" source="PTEST001" target="GVTEST001"><data key="relation_type">member_of_group_version</data><data key="weight">1</data></edge>
+    <edge id="EGTEST002" source="GVTEST001" target="GTEST001"><data key="relation_type">version_of_group</data><data key="weight">1</data></edge>
+    <edge id="EGTEST003" source="GVTEST001" target="HSTEST001"><data key="relation_type">active_during_stage</data><data key="weight">1</data></edge>
   </graph>
 </graphml>

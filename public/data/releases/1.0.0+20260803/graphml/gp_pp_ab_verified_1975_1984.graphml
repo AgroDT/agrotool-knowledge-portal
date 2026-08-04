@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph id="GP_PP_AB_VERIFIED_1975_1984" edgedefault="undirected">
+    <node id="P000001"/>
+    <node id="P000002"/>
+    <node id="P000014"/>
+    <node id="P000222"/>
+    <node id="P000364"/>
+    <node id="P000427"/>
+    <node id="P000633"/>
+    <node id="P000634"/>
+    <node id="P000636"/>
+    <node id="P000646"/>
+    <node id="P000658"/>
+    <node id="P000659"/>
+    <node id="P000740"/>
+    <node id="P000760"/>
+    <node id="P000761"/>
+    <edge id="ECO3B24ED535B75150B" source="P000001" target="P000002"/>
+    <edge id="ECO6CF07E633A5721D2" source="P000001" target="P000364"/>
+    <edge id="ECO888754176FBFA303" source="P000001" target="P000633"/>
+    <edge id="ECO6423518FB9E640F4" source="P000001" target="P000634"/>
+    <edge id="ECOC97BEC04D80422E5" source="P000001" target="P000636"/>
+    <edge id="ECO50B90D712367EB44" source="P000002" target="P000633"/>
+    <edge id="ECO7EED89B77A3C0A6C" source="P000364" target="P000646"/>
+    <edge id="ECO9800D518C02855FE" source="P000658" target="P000659"/>
+    <edge id="ECO4C95AA5DF18C8F04" source="P000740" target="P000760"/>
+    <edge id="ECO53B521F82F426420" source="P000740" target="P000761"/>
+    <edge id="ECO12BFCF1F46BAC675" source="P000760" target="P000761"/>
+  </graph>
+</graphml>

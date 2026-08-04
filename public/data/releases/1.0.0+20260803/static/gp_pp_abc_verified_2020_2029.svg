@@ -1,0 +1,1133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PP_ABC_VERIFIED_2020_2029" data-release-id="1.0.0+20260803" data-node-count="118" data-edge-count="700">
+  <title>GP_PP_ABC_VERIFIED_2020_2029 in public release 1.0.0+20260803</title>
+  <desc>Static person_person projection with 118 nodes and 700 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"excluded_large_team_work_ids":[],"identity_mode":"verified","identity_statuses":["verified"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT","C_ECOSYSTEM"],"max_unique_authors_per_work":null,"period":{"from":2020,"to":2029},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="ECOB4C80B483B8A90E2" x1="571.169" y1="434.01" x2="568.865" y2="412.726"/>
+    <line data-edge-id="ECOECBAC37104171AA7" x1="571.169" y1="434.01" x2="567.866" y2="417.399"/>
+    <line data-edge-id="ECO1C55459CFE5D4A5C" x1="571.169" y1="434.01" x2="561.834" y2="406.642"/>
+    <line data-edge-id="ECOC24F5774A8AA6A1D" x1="571.169" y1="434.01" x2="583.188" y2="443.865"/>
+    <line data-edge-id="ECOD84D780AC5D4BD92" x1="571.169" y1="434.01" x2="559.863" y2="466.592"/>
+    <line data-edge-id="ECOFFA0BDA98A7708B8" x1="571.169" y1="434.01" x2="591.025" y2="441.958"/>
+    <line data-edge-id="ECO0418DCFE6397D200" x1="571.169" y1="434.01" x2="598.855" y2="447.23"/>
+    <line data-edge-id="ECO5155E163E4A9583F" x1="571.169" y1="434.01" x2="548.837" y2="428.111"/>
+    <line data-edge-id="ECO2EA0989A73BD9AD6" x1="571.169" y1="434.01" x2="574.158" y2="435.505"/>
+    <line data-edge-id="ECO3163ADDEE1F2000D" x1="571.169" y1="434.01" x2="576.075" y2="456.144"/>
+    <line data-edge-id="ECO421EAF9C6ADCD955" x1="571.169" y1="434.01" x2="583.059" y2="454.145"/>
+    <line data-edge-id="ECO77AA3DA41E9FECC6" x1="571.169" y1="434.01" x2="581.044" y2="467.668"/>
+    <line data-edge-id="ECOF8F583819032458B" x1="571.169" y1="434.01" x2="596.845" y2="467.045"/>
+    <line data-edge-id="ECO18D4FB3BBB43D3BB" x1="571.169" y1="434.01" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECO9D765446F9D3C140" x1="571.169" y1="434.01" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECO3D1E041BFCF9ED20" x1="571.169" y1="434.01" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO37E69812A9686FE4" x1="571.169" y1="434.01" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECO2EFBE7CD39AE9EA1" x1="571.169" y1="434.01" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECOBE991AD786536977" x1="571.169" y1="434.01" x2="560.257" y2="452.145"/>
+    <line data-edge-id="ECOEDC26A63A5508039" x1="571.169" y1="434.01" x2="585.336" y2="483.149"/>
+    <line data-edge-id="ECO82CA3C4195B192FF" x1="571.169" y1="434.01" x2="572.373" y2="446.616"/>
+    <line data-edge-id="ECO67B1AB44333AA6D8" x1="571.169" y1="434.01" x2="584.866" y2="431.814"/>
+    <line data-edge-id="ECO8636F41F4CDD72FD" x1="568.865" y1="412.726" x2="567.866" y2="417.399"/>
+    <line data-edge-id="ECOB961CF506E4B2A0F" x1="568.865" y1="412.726" x2="576.903" y2="404.243"/>
+    <line data-edge-id="ECO842A51BB061FC375" x1="568.865" y1="412.726" x2="561.834" y2="406.642"/>
+    <line data-edge-id="ECO401569AC2118276B" x1="568.865" y1="412.726" x2="574.158" y2="435.505"/>
+    <line data-edge-id="ECO0FDB04378ABB225F" x1="568.865" y1="412.726" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECO1A49F05E89371D4B" x1="568.865" y1="412.726" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECOA013A0CC18DD43B9" x1="568.865" y1="412.726" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO1CEC97D3C95E2613" x1="568.865" y1="412.726" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECO8B7E124C7161154F" x1="568.865" y1="412.726" x2="568.895" y2="404.0"/>
+    <line data-edge-id="ECO2F7AA828DD33CC87" x1="567.866" y1="417.399" x2="576.903" y2="404.243"/>
+    <line data-edge-id="ECOD9C786C0CE1EB3D6" x1="567.866" y1="417.399" x2="561.834" y2="406.642"/>
+    <line data-edge-id="ECO442A3E35811ECC8B" x1="567.866" y1="417.399" x2="583.188" y2="443.865"/>
+    <line data-edge-id="ECODBF5E8221F47398A" x1="567.866" y1="417.399" x2="495.981" y2="274.195"/>
+    <line data-edge-id="ECO0795176898BBC76B" x1="567.866" y1="417.399" x2="559.863" y2="466.592"/>
+    <line data-edge-id="ECO4C61C9993BA98AF2" x1="567.866" y1="417.399" x2="591.025" y2="441.958"/>
+    <line data-edge-id="ECOF141529DC74D6524" x1="567.866" y1="417.399" x2="598.855" y2="447.23"/>
+    <line data-edge-id="ECOA670983D166E2017" x1="567.866" y1="417.399" x2="507.465" y2="283.658"/>
+    <line data-edge-id="ECO4D7C944264AEC655" x1="567.866" y1="417.399" x2="551.079" y2="302.61"/>
+    <line data-edge-id="ECO06F6F5822030EC2B" x1="567.866" y1="417.399" x2="428.783" y2="289.204"/>
+    <line data-edge-id="ECO929B87D6DECE2B2E" x1="567.866" y1="417.399" x2="517.954" y2="328.253"/>
+    <line data-edge-id="ECOF98D2F9B99789F19" x1="567.866" y1="417.399" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECOC1BA03A9FBECEBEE" x1="567.866" y1="417.399" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO1A9D4ADE98BD88E9" x1="567.866" y1="417.399" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECO2F3CFBF98D839A96" x1="567.866" y1="417.399" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO4FAA2D14D5FAF27F" x1="567.866" y1="417.399" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO1F0157AE41932691" x1="567.866" y1="417.399" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO4E6931F1FD7C0C07" x1="567.866" y1="417.399" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO0782028752D4E828" x1="567.866" y1="417.399" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO2322B899F29AA5FC" x1="567.866" y1="417.399" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECOE3DD32B32EED6ABA" x1="567.866" y1="417.399" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOBC28ADB7A09891ED" x1="567.866" y1="417.399" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOA9C511871E224CE2" x1="567.866" y1="417.399" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOF72E53EFE06A12A0" x1="567.866" y1="417.399" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO04B5F6BAEB829258" x1="567.866" y1="417.399" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO336715B9A0C745ED" x1="567.866" y1="417.399" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO642936FABDF5DBFF" x1="567.866" y1="417.399" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECOB89FF2A5FA90AA18" x1="567.866" y1="417.399" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO0C53B2140E4F25E4" x1="567.866" y1="417.399" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECODFE4FC664698692A" x1="567.866" y1="417.399" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO756B9E33FB3BBA40" x1="567.866" y1="417.399" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO3D959D6650288F14" x1="567.866" y1="417.399" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO398624E5932678D2" x1="567.866" y1="417.399" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO7D592587BF81B215" x1="567.866" y1="417.399" x2="574.158" y2="435.505"/>
+    <line data-edge-id="ECO671DD835B79FBAE1" x1="567.866" y1="417.399" x2="576.075" y2="456.144"/>
+    <line data-edge-id="ECO6D30754609A95F18" x1="567.866" y1="417.399" x2="583.059" y2="454.145"/>
+    <line data-edge-id="ECO68625D62A10BA56B" x1="567.866" y1="417.399" x2="581.044" y2="467.668"/>
+    <line data-edge-id="ECOBAE5EDE710C5E0BC" x1="567.866" y1="417.399" x2="596.845" y2="467.045"/>
+    <line data-edge-id="ECOB4C69CD7E2111692" x1="567.866" y1="417.399" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECOCAC9A71CE5FD522E" x1="567.866" y1="417.399" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECO0684A51D008B2D5B" x1="567.866" y1="417.399" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECOB76FA29070F66701" x1="567.866" y1="417.399" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECO784AC7554ECEEEAE" x1="567.866" y1="417.399" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECO2DF3008AFBE9351E" x1="567.866" y1="417.399" x2="568.895" y2="404.0"/>
+    <line data-edge-id="ECOB767BD3951B1EBC9" x1="567.866" y1="417.399" x2="585.781" y2="399.856"/>
+    <line data-edge-id="ECO68874CED8BD16D43" x1="567.866" y1="417.399" x2="584.866" y2="431.814"/>
+    <line data-edge-id="ECOE82AE3231E3E1EFD" x1="576.903" y1="404.243" x2="561.834" y2="406.642"/>
+    <line data-edge-id="ECO9F1A6AA2B9459BAD" x1="576.903" y1="404.243" x2="534.222" y2="401.034"/>
+    <line data-edge-id="ECODDBD319A99A033E7" x1="576.903" y1="404.243" x2="538.295" y2="405.533"/>
+    <line data-edge-id="ECO39714BAFBEBE5683" x1="576.903" y1="404.243" x2="534.836" y2="410.417"/>
+    <line data-edge-id="ECOC8124FF7DACB29AD" x1="576.903" y1="404.243" x2="548.321" y2="393.899"/>
+    <line data-edge-id="ECO01A6A1AC0D74CFED" x1="576.903" y1="404.243" x2="620.196" y2="394.621"/>
+    <line data-edge-id="ECOEC37E11F00F584E7" x1="576.903" y1="404.243" x2="612.406" y2="399.303"/>
+    <line data-edge-id="ECODD814579A57E6F95" x1="576.903" y1="404.243" x2="612.623" y2="389.026"/>
+    <line data-edge-id="ECO5E8DD21CF5909AE9" x1="576.903" y1="404.243" x2="619.049" y2="405.074"/>
+    <line data-edge-id="ECOE81E63FE30073EEA" x1="576.903" y1="404.243" x2="574.158" y2="435.505"/>
+    <line data-edge-id="ECO2C725185D621F41D" x1="576.903" y1="404.243" x2="568.895" y2="404.0"/>
+    <line data-edge-id="ECOD4BC8BA3B28F2772" x1="576.903" y1="404.243" x2="585.781" y2="399.856"/>
+    <line data-edge-id="ECO1A59B89B753C280D" x1="561.834" y1="406.642" x2="495.981" y2="274.195"/>
+    <line data-edge-id="ECOC65C4679E36058FD" x1="561.834" y1="406.642" x2="507.465" y2="283.658"/>
+    <line data-edge-id="ECOF60A510D7F2045DD" x1="561.834" y1="406.642" x2="551.079" y2="302.61"/>
+    <line data-edge-id="ECO0370C168A843C362" x1="561.834" y1="406.642" x2="428.783" y2="289.204"/>
+    <line data-edge-id="ECOC0F717E56C290978" x1="561.834" y1="406.642" x2="517.954" y2="328.253"/>
+    <line data-edge-id="ECOC6A8D826183C9D4B" x1="561.834" y1="406.642" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECO8E5198B254B8F566" x1="561.834" y1="406.642" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO9D2A99ACEF4454E1" x1="561.834" y1="406.642" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECODA33DD8EB9B6C2F8" x1="561.834" y1="406.642" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO7F4C7DFADDE86838" x1="561.834" y1="406.642" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO1B6803303579245C" x1="561.834" y1="406.642" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO65BC7B09136DC48B" x1="561.834" y1="406.642" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO990754C994C157A4" x1="561.834" y1="406.642" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECOC06CADB69DE11C66" x1="561.834" y1="406.642" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO6B10C2DBB875D140" x1="561.834" y1="406.642" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECO164814D309C54940" x1="561.834" y1="406.642" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO514D6B6572B4F2EA" x1="561.834" y1="406.642" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOF49C339EC064F5AA" x1="561.834" y1="406.642" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO1973D03B8D4ABBAE" x1="561.834" y1="406.642" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO99952D09BBB0B027" x1="561.834" y1="406.642" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECOAE5693C956A00634" x1="561.834" y1="406.642" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO74A62DB43F5C94CA" x1="561.834" y1="406.642" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOF2501EE829AB140B" x1="561.834" y1="406.642" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO4F7870AD225DEA10" x1="561.834" y1="406.642" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOEFA7C4A1F322180C" x1="561.834" y1="406.642" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOAFB808C6228954B6" x1="561.834" y1="406.642" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO1B26F9E9B780FC67" x1="561.834" y1="406.642" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOF156BE237E5E29B7" x1="561.834" y1="406.642" x2="548.837" y2="428.111"/>
+    <line data-edge-id="ECOFE879377157ADB43" x1="561.834" y1="406.642" x2="574.158" y2="435.505"/>
+    <line data-edge-id="ECO2499E9607A5D011C" x1="561.834" y1="406.642" x2="568.895" y2="404.0"/>
+    <line data-edge-id="ECOB80BDD16A00D6675" x1="534.222" y1="401.034" x2="538.295" y2="405.533"/>
+    <line data-edge-id="ECOE461BCE89A8805CF" x1="534.222" y1="401.034" x2="534.836" y2="410.417"/>
+    <line data-edge-id="ECO16E8B95F9B324045" x1="534.222" y1="401.034" x2="548.321" y2="393.899"/>
+    <line data-edge-id="ECOB761D1A4CA2BE1DF" x1="534.222" y1="401.034" x2="513.978" y2="407.976"/>
+    <line data-edge-id="ECOAF940549538FD6FE" x1="534.222" y1="401.034" x2="515.447" y2="417.064"/>
+    <line data-edge-id="ECOAA29A31AE61241C3" x1="538.295" y1="405.533" x2="534.836" y2="410.417"/>
+    <line data-edge-id="ECO8295D09AD1BCF89D" x1="538.295" y1="405.533" x2="548.321" y2="393.899"/>
+    <line data-edge-id="ECOFAB6C4CD4CFC5164" x1="538.295" y1="405.533" x2="513.978" y2="407.976"/>
+    <line data-edge-id="ECOAE1A4DCC02A0F8CC" x1="538.295" y1="405.533" x2="515.447" y2="417.064"/>
+    <line data-edge-id="ECOE30E3454EFDF9157" x1="583.188" y1="443.865" x2="559.863" y2="466.592"/>
+    <line data-edge-id="ECOEE7D781FAFCAAACF" x1="583.188" y1="443.865" x2="591.025" y2="441.958"/>
+    <line data-edge-id="ECO7E28686117A589B0" x1="583.188" y1="443.865" x2="598.855" y2="447.23"/>
+    <line data-edge-id="ECO6BB805819F874188" x1="583.188" y1="443.865" x2="574.158" y2="435.505"/>
+    <line data-edge-id="ECOB0200B73C7E57189" x1="583.188" y1="443.865" x2="576.075" y2="456.144"/>
+    <line data-edge-id="ECOFC1BC36FA1408241" x1="583.188" y1="443.865" x2="583.059" y2="454.145"/>
+    <line data-edge-id="ECOF3B4C528B740B25D" x1="583.188" y1="443.865" x2="581.044" y2="467.668"/>
+    <line data-edge-id="ECOEDEA90EF5F3A0D93" x1="583.188" y1="443.865" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECO813D5C39E6B65D4B" x1="583.188" y1="443.865" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECO1A9B970AA6EEFACB" x1="583.188" y1="443.865" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO33AC2E325B673056" x1="583.188" y1="443.865" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECOE3A2036E814EA6EC" x1="583.188" y1="443.865" x2="585.336" y2="483.149"/>
+    <line data-edge-id="ECO5107E87A629B7387" x1="495.981" y1="274.195" x2="507.465" y2="283.658"/>
+    <line data-edge-id="ECO55C509764F8C3F82" x1="495.981" y1="274.195" x2="551.079" y2="302.61"/>
+    <line data-edge-id="ECO38041CCE6E2E09DD" x1="495.981" y1="274.195" x2="428.783" y2="289.204"/>
+    <line data-edge-id="ECOBEB8C7E9387DBAD3" x1="495.981" y1="274.195" x2="517.954" y2="328.253"/>
+    <line data-edge-id="ECO1DAE678CCA07533F" x1="495.981" y1="274.195" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECO5B11AFD1F790A919" x1="495.981" y1="274.195" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO4E1DE20083C3D73D" x1="495.981" y1="274.195" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECOFB6C44F11F4E335B" x1="495.981" y1="274.195" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO2E3A86B00367558D" x1="495.981" y1="274.195" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO31D18247808D1372" x1="495.981" y1="274.195" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECOADAF82E063169A1F" x1="495.981" y1="274.195" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO471CC9F6CC3BD174" x1="495.981" y1="274.195" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO6E6D9F0ABA58568E" x1="495.981" y1="274.195" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO286F6A0C1B6F3800" x1="495.981" y1="274.195" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECO5210F3207487F3D6" x1="495.981" y1="274.195" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOBBF757ECF29AA4B3" x1="495.981" y1="274.195" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOB2DDBF9A55FADA9F" x1="495.981" y1="274.195" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOF26BC6DBF2DC314D" x1="495.981" y1="274.195" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECOE9D5A8A7F9698F1B" x1="495.981" y1="274.195" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO58F2222EB5306F06" x1="495.981" y1="274.195" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO5C204423F85AD661" x1="495.981" y1="274.195" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO54E50E5550DBDA65" x1="495.981" y1="274.195" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO6E18D5D1416E792E" x1="495.981" y1="274.195" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOEE9377E881EB7016" x1="495.981" y1="274.195" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOBDCEEE95785C4CB1" x1="495.981" y1="274.195" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO2C5679E7523D4864" x1="495.981" y1="274.195" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO1EAA8B564403C3F5" x1="534.836" y1="410.417" x2="548.321" y2="393.899"/>
+    <line data-edge-id="ECOE57B50F641042A6D" x1="534.836" y1="410.417" x2="513.978" y2="407.976"/>
+    <line data-edge-id="ECOC17ADB958E46158A" x1="534.836" y1="410.417" x2="515.447" y2="417.064"/>
+    <line data-edge-id="ECO78D203BC6697DFA1" x1="559.863" y1="466.592" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECODA592816A5938D4B" x1="559.863" y1="466.592" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECO0AA300BB08E81B8F" x1="559.863" y1="466.592" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO8D018E00012295EF" x1="559.863" y1="466.592" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECO27F39EAADBD21631" x1="591.025" y1="441.958" x2="598.855" y2="447.23"/>
+    <line data-edge-id="ECO24361B215E881538" x1="507.465" y1="283.658" x2="551.079" y2="302.61"/>
+    <line data-edge-id="ECO69A6F9619DFDF4A3" x1="507.465" y1="283.658" x2="428.783" y2="289.204"/>
+    <line data-edge-id="ECO539474DD66C79BC4" x1="507.465" y1="283.658" x2="517.954" y2="328.253"/>
+    <line data-edge-id="ECO278B374AB9911844" x1="507.465" y1="283.658" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECO4D914F676BFCC48D" x1="507.465" y1="283.658" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO18EAB284F93D508B" x1="507.465" y1="283.658" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECOCF7061AD317289D5" x1="507.465" y1="283.658" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO5287BC8D1D4C1922" x1="507.465" y1="283.658" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO44EC4A83A3E42081" x1="507.465" y1="283.658" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECODF442FA5E6ECEE0C" x1="507.465" y1="283.658" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO469C4D886980CB61" x1="507.465" y1="283.658" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECOD45FAB816E3F3B6F" x1="507.465" y1="283.658" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO0BCFFB8BC9B038E7" x1="507.465" y1="283.658" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECO20559A4CD88C0192" x1="507.465" y1="283.658" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOA710209F1B6894BA" x1="507.465" y1="283.658" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOED9B3ADDBDB44C50" x1="507.465" y1="283.658" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO936959DFA56E4DFC" x1="507.465" y1="283.658" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECOD4A65C7FD0C5FCAA" x1="507.465" y1="283.658" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECODDEAD3CB4F9C4C06" x1="507.465" y1="283.658" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO8EE663E0885C0EE8" x1="507.465" y1="283.658" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOADBE83C476E2759E" x1="507.465" y1="283.658" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO48ABE2E4E141D01B" x1="507.465" y1="283.658" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO7208E4C09C30BEAE" x1="507.465" y1="283.658" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOBCEFEE543E6AC78F" x1="507.465" y1="283.658" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOE550108718833CD0" x1="507.465" y1="283.658" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO797048387FC7EC59" x1="551.079" y1="302.61" x2="428.783" y2="289.204"/>
+    <line data-edge-id="ECOEF95FAA4FEC1F91C" x1="551.079" y1="302.61" x2="517.954" y2="328.253"/>
+    <line data-edge-id="ECO331A766C9A8D71E5" x1="551.079" y1="302.61" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECOBF71B81F115D3F00" x1="551.079" y1="302.61" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO829F2FA4248C9BBE" x1="551.079" y1="302.61" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECOD0B510CDCA544198" x1="551.079" y1="302.61" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECOAC93ABAD86939AD1" x1="551.079" y1="302.61" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO4171394A34309721" x1="551.079" y1="302.61" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO2FD5B406F47EEA1F" x1="551.079" y1="302.61" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO76D35083425689AE" x1="551.079" y1="302.61" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO294B12F32B6DEEFD" x1="551.079" y1="302.61" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECOA3C79657C5DF46C2" x1="551.079" y1="302.61" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECO0AC419FC4C987E00" x1="551.079" y1="302.61" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO3B6AF707459222C7" x1="551.079" y1="302.61" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOADCA71D6DDED2E2D" x1="551.079" y1="302.61" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOA7783303A9466EA4" x1="551.079" y1="302.61" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO68F164533B23A5D3" x1="551.079" y1="302.61" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO8EA9B296D9EB6C8A" x1="551.079" y1="302.61" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECOF4C642171DA39D26" x1="551.079" y1="302.61" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO2C0D1EFD0B90CAE0" x1="551.079" y1="302.61" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO425BFAC70BDAB2A4" x1="551.079" y1="302.61" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO114E8DD0B60F7E70" x1="551.079" y1="302.61" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO9C1E1730794EC238" x1="551.079" y1="302.61" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO2BB56C22C811DF68" x1="551.079" y1="302.61" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO9CB8688D8B3C05C8" x1="428.783" y1="289.204" x2="517.954" y2="328.253"/>
+    <line data-edge-id="ECO13C087DDCB474FB2" x1="428.783" y1="289.204" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECOEC080476A5371FCF" x1="428.783" y1="289.204" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO53FB4D48B5074A2B" x1="428.783" y1="289.204" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECOB03341F07309A158" x1="428.783" y1="289.204" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECOD973A79C9A086D3D" x1="428.783" y1="289.204" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECOC133FEFB0BB5A3E7" x1="428.783" y1="289.204" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO710F39AE7FA43CE5" x1="428.783" y1="289.204" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO6A7467D78B7469A7" x1="428.783" y1="289.204" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECOB4BEA08E6A2EEA33" x1="428.783" y1="289.204" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO42297CC592346163" x1="428.783" y1="289.204" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECO6A92025918E61B04" x1="428.783" y1="289.204" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO787FEEBAEF52B75F" x1="428.783" y1="289.204" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECODAA2EB93CE9A5EE2" x1="428.783" y1="289.204" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOE9AE1435E64744B1" x1="428.783" y1="289.204" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO431C44E8B8D83984" x1="428.783" y1="289.204" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO87AB44F9A6658E18" x1="428.783" y1="289.204" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO3160DD2357117744" x1="428.783" y1="289.204" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO0A588D73AFFBCB36" x1="428.783" y1="289.204" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECOEA8161260613E993" x1="428.783" y1="289.204" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO4FE71A3F72999AD3" x1="428.783" y1="289.204" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOCCEADB20803BB0FF" x1="428.783" y1="289.204" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOE5BDBB7A1BC5ACA8" x1="428.783" y1="289.204" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOAACD42781DB55193" x1="428.783" y1="289.204" x2="380.217" y2="288.445"/>
+    <line data-edge-id="ECO038907C2575C40AA" x1="428.783" y1="289.204" x2="390.543" y2="290.938"/>
+    <line data-edge-id="ECOE4F1D6357488D75F" x1="428.783" y1="289.204" x2="390.033" y2="267.098"/>
+    <line data-edge-id="ECO1F6450A872A95668" x1="428.783" y1="289.204" x2="396.372" y2="276.331"/>
+    <line data-edge-id="ECO43959EF79BC5DBD6" x1="428.783" y1="289.204" x2="380.616" y2="273.972"/>
+    <line data-edge-id="ECO1B56B7F668C58F88" x1="428.783" y1="289.204" x2="387.293" y2="280.965"/>
+    <line data-edge-id="ECO1C5CCEA01B3B2019" x1="517.954" y1="328.253" x2="545.836" y2="277.086"/>
+    <line data-edge-id="ECOF067C947F3D9242B" x1="517.954" y1="328.253" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO59251A1C9E698228" x1="517.954" y1="328.253" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECO990B0D250E6F1A81" x1="517.954" y1="328.253" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECOF6716CAEEA1736BC" x1="517.954" y1="328.253" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO3158ACF22DC3B031" x1="517.954" y1="328.253" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO76B8D48F89AF5C00" x1="517.954" y1="328.253" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO4991BF1B7E647F31" x1="517.954" y1="328.253" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECOCA9EEE97E9B921E5" x1="517.954" y1="328.253" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECOC2DF36155C3B4452" x1="517.954" y1="328.253" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOCE04AD0C058611D5" x1="517.954" y1="328.253" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO6F06AA4D0DE42470" x1="517.954" y1="328.253" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECO0F51DFC6C667DBD3" x1="517.954" y1="328.253" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO9BB82CCB639E97A1" x1="517.954" y1="328.253" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECODBE49A403326777D" x1="517.954" y1="328.253" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO8A8EEABA6BCBF722" x1="517.954" y1="328.253" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECODA5CDB931D4222B9" x1="517.954" y1="328.253" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO3D00E9FB186D8CD1" x1="517.954" y1="328.253" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO226696FDAA52CE56" x1="517.954" y1="328.253" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO6C9D90E0909011FE" x1="517.954" y1="328.253" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO08B08116655390B1" x1="517.954" y1="328.253" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO535E6F35DBA77918" x1="517.954" y1="328.253" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOF1972CB7A74AABAC" x1="545.836" y1="277.086" x2="505.948" y2="317.676"/>
+    <line data-edge-id="ECO6B9538AC73726F4A" x1="545.836" y1="277.086" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECOC10B50B0C3C4B07E" x1="545.836" y1="277.086" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO01A040AE105C0901" x1="545.836" y1="277.086" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECOB7D22BF4FDCCDC8E" x1="545.836" y1="277.086" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO48A4BBF23DDB80F8" x1="545.836" y1="277.086" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO0E8B8CA6C7C57C8C" x1="545.836" y1="277.086" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO10BDA37B0396FE3D" x1="545.836" y1="277.086" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO65BFB959D16C9360" x1="545.836" y1="277.086" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOCC67C65FA90D5C16" x1="545.836" y1="277.086" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO3FCA20E526EE374F" x1="545.836" y1="277.086" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECODEE59198562932A0" x1="545.836" y1="277.086" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOFAEF210902991304" x1="545.836" y1="277.086" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECOF31B166B5A148370" x1="545.836" y1="277.086" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO33E36F3331AC89C1" x1="545.836" y1="277.086" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECOA29F37BCC2925619" x1="545.836" y1="277.086" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOF96EBEAEC6781D98" x1="545.836" y1="277.086" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO7906AC81CB325C3D" x1="545.836" y1="277.086" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOE37E1F73F0EE7FA0" x1="545.836" y1="277.086" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOBE62AFCC570E2762" x1="545.836" y1="277.086" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO0D697B2F9FC078A0" x1="545.836" y1="277.086" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOCF7AFD275188547A" x1="505.948" y1="317.676" x2="508.054" y2="267.87"/>
+    <line data-edge-id="ECOCFF6149A302D7E17" x1="505.948" y1="317.676" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO8FBB992D86D17827" x1="505.948" y1="317.676" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECOD82C94D01479DBA9" x1="505.948" y1="317.676" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO6FD5B02E6D2A3D17" x1="505.948" y1="317.676" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO40294BA238BB913C" x1="505.948" y1="317.676" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO626B1B423368ECCF" x1="505.948" y1="317.676" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECOFD92AFCB068637FF" x1="505.948" y1="317.676" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOB496743A4648B9C8" x1="505.948" y1="317.676" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOACB7B3960A65F140" x1="505.948" y1="317.676" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOAB158CE58CA54992" x1="505.948" y1="317.676" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO404429872A9D12DF" x1="505.948" y1="317.676" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO75DA9C44E5893EEA" x1="505.948" y1="317.676" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECOA7353ADF0DA6A073" x1="505.948" y1="317.676" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECOE7E59A52D646EC15" x1="505.948" y1="317.676" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO7DB739D0117CAE3C" x1="505.948" y1="317.676" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO376D9C0D73CD9714" x1="505.948" y1="317.676" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOA6246212010FDA4E" x1="505.948" y1="317.676" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO387A78E987B9925D" x1="505.948" y1="317.676" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOFE48FEEB045A9C11" x1="505.948" y1="317.676" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOA7239A64E7092EC3" x1="508.054" y1="267.87" x2="534.632" y2="269.675"/>
+    <line data-edge-id="ECO55AEA68C72FD993B" x1="508.054" y1="267.87" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECOEB148F9F1F1653FC" x1="508.054" y1="267.87" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECOB41B07C154C39074" x1="508.054" y1="267.87" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO488B7DE579CE8A07" x1="508.054" y1="267.87" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO97081D6717881E52" x1="508.054" y1="267.87" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO241C4DE1430E230E" x1="508.054" y1="267.87" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOA3978EE9F7A8AE09" x1="508.054" y1="267.87" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOC802811C19FC4F66" x1="508.054" y1="267.87" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOB5FE7F7036BE4DDE" x1="508.054" y1="267.87" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOC58D242BBD764F0B" x1="508.054" y1="267.87" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECOE3C4986034811603" x1="508.054" y1="267.87" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO013475A0EF1D1EFA" x1="508.054" y1="267.87" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO42A582DCEA4DD830" x1="508.054" y1="267.87" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO8E7F0A8541CA9368" x1="508.054" y1="267.87" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO02DB6A0748D9C1DE" x1="508.054" y1="267.87" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO268B27A6A20B7A59" x1="508.054" y1="267.87" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOFE07A424FB5369FE" x1="508.054" y1="267.87" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO858A1B4FCF984027" x1="508.054" y1="267.87" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO708F91F3DB7ABE13" x1="534.632" y1="269.675" x2="508.36" y2="301.555"/>
+    <line data-edge-id="ECO6A27A0563BEC8CF8" x1="534.632" y1="269.675" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECOB412FD6A45351EB8" x1="534.632" y1="269.675" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECOE0833A10B602155F" x1="534.632" y1="269.675" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECOBC996CB9396FE037" x1="534.632" y1="269.675" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO9F01786CC13C4CCE" x1="534.632" y1="269.675" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOB5F79A717442E472" x1="534.632" y1="269.675" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOE582BAD82C550ED7" x1="534.632" y1="269.675" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECO3A428D62D19BB5F1" x1="534.632" y1="269.675" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO6F20EBD4AB9004CE" x1="534.632" y1="269.675" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO5360E87845107D30" x1="534.632" y1="269.675" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO1084E5B1192062EF" x1="534.632" y1="269.675" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO99E26919DB1BA3BC" x1="534.632" y1="269.675" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOD11861A7FD3B30B5" x1="534.632" y1="269.675" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECOD06744802F323C55" x1="534.632" y1="269.675" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO5C3C52119A7EEBB5" x1="534.632" y1="269.675" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO3BE4C5CC07E051AA" x1="534.632" y1="269.675" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO133AC6994B60863B" x1="534.632" y1="269.675" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOBCF32C83715C89D5" x1="508.36" y1="301.555" x2="492.999" y2="312.239"/>
+    <line data-edge-id="ECO4A97353C7ECAC045" x1="508.36" y1="301.555" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO36C1BF28E2473D9F" x1="508.36" y1="301.555" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO026E35E75FCE7888" x1="508.36" y1="301.555" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO9A8576ABA158D0B4" x1="508.36" y1="301.555" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOC4E1CFA4C711C726" x1="508.36" y1="301.555" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOE58771DAC515FFB3" x1="508.36" y1="301.555" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECO7FA7B000B62709EE" x1="508.36" y1="301.555" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO477D3D228CFCF4D0" x1="508.36" y1="301.555" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO322B2DB0C8270FE8" x1="508.36" y1="301.555" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO0D48DE5E1A60A853" x1="508.36" y1="301.555" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO71214CC88593A168" x1="508.36" y1="301.555" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOD18A85CCB1DE1B00" x1="508.36" y1="301.555" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECOF9732704DC44C61A" x1="508.36" y1="301.555" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO3CC0E0A7EC3EE81B" x1="508.36" y1="301.555" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO9F2005F42441CE0F" x1="508.36" y1="301.555" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO730247543299B672" x1="508.36" y1="301.555" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOC6B659AF4210AC7B" x1="492.999" y1="312.239" x2="521.398" y2="265.306"/>
+    <line data-edge-id="ECO1B17A3641B261BCC" x1="492.999" y1="312.239" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO0CD367F6AFFDDE11" x1="492.999" y1="312.239" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO9921A0572EDAB749" x1="492.999" y1="312.239" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOCFCEA9A3E22EE29F" x1="492.999" y1="312.239" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOB06ADFDD7E371A12" x1="492.999" y1="312.239" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOE4D80327BC27CCC1" x1="492.999" y1="312.239" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO643CDC5DDB3FAFD0" x1="492.999" y1="312.239" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO9A8F43EDE576811C" x1="492.999" y1="312.239" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO2603D378DDA2D12D" x1="492.999" y1="312.239" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO93053BEA13A7B2FE" x1="492.999" y1="312.239" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOD7D13BC5440324CC" x1="492.999" y1="312.239" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO2DAF3BD10CAE7088" x1="492.999" y1="312.239" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOFF86B09B23D36A51" x1="492.999" y1="312.239" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOFF31AD9243C3932B" x1="492.999" y1="312.239" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO87C5B62F51DC33ED" x1="492.999" y1="312.239" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO5CAA35E417147505" x1="521.398" y1="265.306" x2="486.597" y2="284.199"/>
+    <line data-edge-id="ECO5B24FC322C6EBA74" x1="521.398" y1="265.306" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECO9493DAE2CEDE9592" x1="521.398" y1="265.306" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECO8F62F10B054C44CF" x1="521.398" y1="265.306" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO84B422796E393497" x1="521.398" y1="265.306" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOE9434E0359B513DD" x1="521.398" y1="265.306" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO6719D1F608C7C074" x1="521.398" y1="265.306" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO7E8366453479AE74" x1="521.398" y1="265.306" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO96AFCBD91BECCE61" x1="521.398" y1="265.306" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECOE0484855310C3C65" x1="521.398" y1="265.306" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOD4EFC01C178C5D91" x1="521.398" y1="265.306" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECOA31F1D0C9742F09F" x1="521.398" y1="265.306" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO12C72353A0BEC1E5" x1="521.398" y1="265.306" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOE96EAEF1B819FF22" x1="521.398" y1="265.306" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO13EF203ACCF56CEE" x1="521.398" y1="265.306" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOBDE31238B33A3D8F" x1="486.597" y1="284.199" x2="521.99" y2="311.145"/>
+    <line data-edge-id="ECOD7273945A6EDB1A6" x1="486.597" y1="284.199" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOB0571E164CDD39CA" x1="486.597" y1="284.199" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO21D4320CD811504F" x1="486.597" y1="284.199" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECO175EA6029AF6A6BD" x1="486.597" y1="284.199" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO27499B3B397F94E7" x1="486.597" y1="284.199" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO6AAAD7251C0E8976" x1="486.597" y1="284.199" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO031031DDFD0B34A3" x1="486.597" y1="284.199" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO983116C326226E7B" x1="486.597" y1="284.199" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECOE5866A28B4ECF39F" x1="486.597" y1="284.199" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO7B51FCB37D1734DE" x1="486.597" y1="284.199" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO31F0D01804EA3D58" x1="486.597" y1="284.199" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOED577978AF603CD4" x1="486.597" y1="284.199" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOE217942D809934F3" x1="486.597" y1="284.199" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECODF073846089F5D97" x1="521.99" y1="311.145" x2="491.806" y2="331.628"/>
+    <line data-edge-id="ECOB978307CE0B2C349" x1="521.99" y1="311.145" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECO6D2A3FD9F1523F86" x1="521.99" y1="311.145" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOFED86C4D1FEE1877" x1="521.99" y1="311.145" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOE95FE2AA274EF9F2" x1="521.99" y1="311.145" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECOF6EDE285B59CF205" x1="521.99" y1="311.145" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECOD296AB3A90CE2254" x1="521.99" y1="311.145" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO9225C1584B2A7CED" x1="521.99" y1="311.145" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO18BF934BC47A1DC1" x1="521.99" y1="311.145" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO2D44B014F8A125BA" x1="521.99" y1="311.145" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOCA4CD5CC03202071" x1="521.99" y1="311.145" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOB95D669798DCD0C2" x1="521.99" y1="311.145" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOB2D2866DC3666DA1" x1="521.99" y1="311.145" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO36F90D357468F79C" x1="491.806" y1="331.628" x2="482.26" y2="324.199"/>
+    <line data-edge-id="ECOFA62E2F9E8D4E093" x1="491.806" y1="331.628" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECOA602758309673988" x1="491.806" y1="331.628" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOF37E0AF289F50E43" x1="491.806" y1="331.628" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO4238811E4EEC5306" x1="491.806" y1="331.628" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECOEB5BAB8ACF5485D7" x1="491.806" y1="331.628" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO05F228F7567D5F12" x1="491.806" y1="331.628" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO329ADC58AC039931" x1="491.806" y1="331.628" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO922605FAB46B2293" x1="491.806" y1="331.628" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO84EA65CB741C63B2" x1="491.806" y1="331.628" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO48BC7E95E43755C9" x1="491.806" y1="331.628" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO4D45177AB3410293" x1="491.806" y1="331.628" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO9599EBA8C2B9925E" x1="482.26" y1="324.199" x2="531.254" y2="322.458"/>
+    <line data-edge-id="ECO25499E71CCFA2AA0" x1="482.26" y1="324.199" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECOCD9863442A35E2DD" x1="482.26" y1="324.199" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO84D36B0E9B55349E" x1="482.26" y1="324.199" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO960822F58BA47F28" x1="482.26" y1="324.199" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO2BBC93CDF57654E2" x1="482.26" y1="324.199" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO51D96EC2676D8B6B" x1="482.26" y1="324.199" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO86709C5FFD7DF89A" x1="482.26" y1="324.199" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOCE05BC88C32BA46D" x1="482.26" y1="324.199" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO2F1135613CE6D179" x1="482.26" y1="324.199" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOAB900E1CC1D6E95F" x1="482.26" y1="324.199" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO63BD1CD6976B5C90" x1="531.254" y1="322.458" x2="478.901" y2="311.45"/>
+    <line data-edge-id="ECO4CE643A516928A4F" x1="531.254" y1="322.458" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO63D387F4044CF120" x1="531.254" y1="322.458" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECOAC53AD86C1780814" x1="531.254" y1="322.458" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECOA07AADD14275D457" x1="531.254" y1="322.458" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO631C385FC35921C2" x1="531.254" y1="322.458" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO663688EDD88D65E8" x1="531.254" y1="322.458" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOBF1E58835719C8B8" x1="531.254" y1="322.458" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOCBD25BEE91976237" x1="531.254" y1="322.458" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO0227EDC58B2822BA" x1="531.254" y1="322.458" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOE92BFE5535FDB59F" x1="478.901" y1="311.45" x2="522.134" y2="294.134"/>
+    <line data-edge-id="ECO1539962853A5CF9A" x1="478.901" y1="311.45" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO7A05B46F8BEAEFB9" x1="478.901" y1="311.45" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO98DC8AF8C6803649" x1="478.901" y1="311.45" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO1D4EDB32B8FE3C31" x1="478.901" y1="311.45" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO425F5AC9D36F7F04" x1="478.901" y1="311.45" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOE90E97917DA4A655" x1="478.901" y1="311.45" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO0ABD2933DAB173D1" x1="478.901" y1="311.45" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOEC4A53DCAAA0C683" x1="478.901" y1="311.45" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOB25A62512236EE2A" x1="522.134" y1="294.134" x2="504.408" y2="332.401"/>
+    <line data-edge-id="ECO9710E56A4036A69B" x1="522.134" y1="294.134" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO2705E724B152B5EE" x1="522.134" y1="294.134" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO4708FD69E7EFBCC2" x1="522.134" y1="294.134" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO1ECC91619A5DC5AB" x1="522.134" y1="294.134" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO35F4A1F193456195" x1="522.134" y1="294.134" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO4712942190C6CB40" x1="522.134" y1="294.134" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO9E983FC423F4859C" x1="522.134" y1="294.134" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO1FCC42C88DA3FA09" x1="504.408" y1="332.401" x2="536.18" y2="301.949"/>
+    <line data-edge-id="ECO5F0F04D427D2CD60" x1="504.408" y1="332.401" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO30A71D17B67B7E94" x1="504.408" y1="332.401" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO93CFA8F460022796" x1="504.408" y1="332.401" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO9F2D34B7A54D106C" x1="504.408" y1="332.401" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOFB02D25FB09AF6AC" x1="504.408" y1="332.401" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO798B7A68950FBF23" x1="504.408" y1="332.401" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOCCE6123AC1BE6122" x1="536.18" y1="301.949" x2="522.367" y2="278.984"/>
+    <line data-edge-id="ECO18034188B0BE5EB9" x1="536.18" y1="301.949" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO225C727B51900C11" x1="536.18" y1="301.949" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECOD45104D38A809974" x1="536.18" y1="301.949" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO66278F4B456FCE5D" x1="536.18" y1="301.949" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOB4F36A60EA1E280B" x1="536.18" y1="301.949" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOE6C91786B32F2443" x1="522.367" y1="278.984" x2="551.395" y2="289.628"/>
+    <line data-edge-id="ECO38C4F1EF71BE2737" x1="522.367" y1="278.984" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO4688AD46A23D7714" x1="522.367" y1="278.984" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECOACD9997D93267D41" x1="522.367" y1="278.984" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOEAC458222D720B53" x1="522.367" y1="278.984" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO938168E5F2AE79F4" x1="551.395" y1="289.628" x2="495.558" y2="295.132"/>
+    <line data-edge-id="ECO9BDBB2F4D21DE2D3" x1="551.395" y1="289.628" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO12632A110CA02884" x1="551.395" y1="289.628" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO65CED545FE00F001" x1="551.395" y1="289.628" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO75CB0A53493A7EC0" x1="495.558" y1="295.132" x2="536.421" y2="286.871"/>
+    <line data-edge-id="ECO076A66304795063E" x1="495.558" y1="295.132" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECOC99C485E49FB7BA3" x1="495.558" y1="295.132" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECOED883050E04678C8" x1="536.421" y1="286.871" x2="543.032" y2="314.497"/>
+    <line data-edge-id="ECO4F21B766DA19ACA2" x1="536.421" y1="286.871" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO3FC282EBD2038722" x1="543.032" y1="314.497" x2="481.256" y2="298.086"/>
+    <line data-edge-id="ECO73ED64B53BF0B4C8" x1="380.217" y1="288.445" x2="390.543" y2="290.938"/>
+    <line data-edge-id="ECO9962D8303849D355" x1="380.217" y1="288.445" x2="390.033" y2="267.098"/>
+    <line data-edge-id="ECO4591197979D6EDA0" x1="380.217" y1="288.445" x2="396.372" y2="276.331"/>
+    <line data-edge-id="ECOE4DFB5CA290358B3" x1="380.217" y1="288.445" x2="380.616" y2="273.972"/>
+    <line data-edge-id="ECOAA2C4747397C373C" x1="380.217" y1="288.445" x2="387.293" y2="280.965"/>
+    <line data-edge-id="ECO5460CD90A802F24B" x1="390.543" y1="290.938" x2="390.033" y2="267.098"/>
+    <line data-edge-id="ECO7EC7603AED387F77" x1="390.543" y1="290.938" x2="396.372" y2="276.331"/>
+    <line data-edge-id="ECODB38A78142116A06" x1="390.543" y1="290.938" x2="380.616" y2="273.972"/>
+    <line data-edge-id="ECO81E58EFCF87C11B5" x1="390.543" y1="290.938" x2="387.293" y2="280.965"/>
+    <line data-edge-id="ECO11E1EA5E3EA211AA" x1="390.033" y1="267.098" x2="396.372" y2="276.331"/>
+    <line data-edge-id="ECO11A790F9CCC54223" x1="390.033" y1="267.098" x2="380.616" y2="273.972"/>
+    <line data-edge-id="ECO55182D426816005A" x1="390.033" y1="267.098" x2="387.293" y2="280.965"/>
+    <line data-edge-id="ECOB397BA3B33B3215C" x1="396.372" y1="276.331" x2="380.616" y2="273.972"/>
+    <line data-edge-id="ECOF5F6AF974923A0F9" x1="396.372" y1="276.331" x2="387.293" y2="280.965"/>
+    <line data-edge-id="ECO0CB1A54AC45EA7F1" x1="380.616" y1="273.972" x2="387.293" y2="280.965"/>
+    <line data-edge-id="ECO359D1916ABDF53AA" x1="869.799" y1="220.611" x2="871.284" y2="225.492"/>
+    <line data-edge-id="ECO1D6173A246051B34" x1="869.799" y1="220.611" x2="881.988" y2="221.847"/>
+    <line data-edge-id="ECOB1207B68757519EC" x1="869.799" y1="220.611" x2="872.306" y2="215.665"/>
+    <line data-edge-id="ECO5FC8C1D66A93D89E" x1="869.799" y1="220.611" x2="876.509" y2="223.2"/>
+    <line data-edge-id="ECOE2099E1951C9BEE6" x1="869.799" y1="220.611" x2="877.857" y2="206.893"/>
+    <line data-edge-id="ECO50BB2B4E39768BC2" x1="869.799" y1="220.611" x2="863.837" y2="212.693"/>
+    <line data-edge-id="ECOECBE6FF3F7B2D42D" x1="869.799" y1="220.611" x2="862.466" y2="223.944"/>
+    <line data-edge-id="ECO48AC2F450D5A4753" x1="869.799" y1="220.611" x2="862.104" y2="239.482"/>
+    <line data-edge-id="ECOF1CF0D717F8AEA78" x1="869.799" y1="220.611" x2="888.751" y2="227.933"/>
+    <line data-edge-id="ECOE82342C97F445F26" x1="869.799" y1="220.611" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECO375434B59032FFD0" x1="869.799" y1="220.611" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECO056DF7AF50EF69EF" x1="869.799" y1="220.611" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECOF12485EED030F22F" x1="869.799" y1="220.611" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECO7CB64921C2051BB8" x1="869.799" y1="220.611" x2="853.844" y2="208.471"/>
+    <line data-edge-id="ECOE34E27AE322DAFB6" x1="871.284" y1="225.492" x2="881.988" y2="221.847"/>
+    <line data-edge-id="ECO47156FD3A7093DDC" x1="871.284" y1="225.492" x2="872.306" y2="215.665"/>
+    <line data-edge-id="ECO317467BEED40CB10" x1="871.284" y1="225.492" x2="876.509" y2="223.2"/>
+    <line data-edge-id="ECOF20987ED8CBFEE8E" x1="871.284" y1="225.492" x2="877.857" y2="206.893"/>
+    <line data-edge-id="ECO25402A85A447A8A4" x1="871.284" y1="225.492" x2="863.837" y2="212.693"/>
+    <line data-edge-id="ECOD1F542AC0B75BD61" x1="871.284" y1="225.492" x2="862.466" y2="223.944"/>
+    <line data-edge-id="ECO6FECC92A04701C8F" x1="871.284" y1="225.492" x2="862.104" y2="239.482"/>
+    <line data-edge-id="ECODAE4DCD6F27C135C" x1="871.284" y1="225.492" x2="888.751" y2="227.933"/>
+    <line data-edge-id="ECO217239123EC694E6" x1="871.284" y1="225.492" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECO4BD8AED46B3FD1A9" x1="871.284" y1="225.492" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECOD83628A4D4988C74" x1="871.284" y1="225.492" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO979EC5CC72397E96" x1="871.284" y1="225.492" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECOF6F06743279C1C03" x1="881.988" y1="221.847" x2="872.306" y2="215.665"/>
+    <line data-edge-id="ECO6C24FE2E13555F43" x1="881.988" y1="221.847" x2="876.509" y2="223.2"/>
+    <line data-edge-id="ECOD20F5C054C29D6B4" x1="881.988" y1="221.847" x2="877.857" y2="206.893"/>
+    <line data-edge-id="ECOA9BA8DF92D5073D5" x1="881.988" y1="221.847" x2="863.837" y2="212.693"/>
+    <line data-edge-id="ECOD60899446824C743" x1="881.988" y1="221.847" x2="888.751" y2="227.933"/>
+    <line data-edge-id="ECO0D83C80450460714" x1="881.988" y1="221.847" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECO5246C8D88A9DB166" x1="881.988" y1="221.847" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECO73181B524A8CCD25" x1="881.988" y1="221.847" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO8D83C569810EF76A" x1="881.988" y1="221.847" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECO91527B63BD9AD69B" x1="872.306" y1="215.665" x2="876.509" y2="223.2"/>
+    <line data-edge-id="ECO68DAF13C15F4B241" x1="872.306" y1="215.665" x2="863.837" y2="212.693"/>
+    <line data-edge-id="ECO6B31147C716DB71B" x1="872.306" y1="215.665" x2="888.751" y2="227.933"/>
+    <line data-edge-id="ECO16027E61F93DDA82" x1="872.306" y1="215.665" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECO82ED49E65FFF4869" x1="872.306" y1="215.665" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECO1BCD113B9185B183" x1="872.306" y1="215.665" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO7850CB545F1B43D0" x1="872.306" y1="215.665" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECOE0D487C74E13E625" x1="876.509" y1="223.2" x2="877.857" y2="206.893"/>
+    <line data-edge-id="ECOFFF33E8782BB2FDC" x1="876.509" y1="223.2" x2="863.837" y2="212.693"/>
+    <line data-edge-id="ECOC0EC77C12C2E34A8" x1="876.509" y1="223.2" x2="862.466" y2="223.944"/>
+    <line data-edge-id="ECO63EC2E4A0CD97208" x1="876.509" y1="223.2" x2="862.104" y2="239.482"/>
+    <line data-edge-id="ECO8EEE78656736A65B" x1="876.509" y1="223.2" x2="888.751" y2="227.933"/>
+    <line data-edge-id="ECO62D6FFF4CAC2DD01" x1="876.509" y1="223.2" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECO1F81B2CC52E5DDC6" x1="876.509" y1="223.2" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECO16A5F7F58FDE17A6" x1="876.509" y1="223.2" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO8149A8BB7AF0812D" x1="876.509" y1="223.2" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECOE2A2BE862A6634D6" x1="620.196" y1="394.621" x2="612.406" y2="399.303"/>
+    <line data-edge-id="ECO9943697857F8DC9C" x1="620.196" y1="394.621" x2="612.623" y2="389.026"/>
+    <line data-edge-id="ECOBEA2CDC340B05237" x1="620.196" y1="394.621" x2="619.049" y2="405.074"/>
+    <line data-edge-id="ECOC8267C5E37564021" x1="612.406" y1="399.303" x2="612.623" y2="389.026"/>
+    <line data-edge-id="ECOB18C1F3DBE76BBF5" x1="612.406" y1="399.303" x2="619.049" y2="405.074"/>
+    <line data-edge-id="ECO3E4A3C8BC6C091BA" x1="612.623" y1="389.026" x2="619.049" y2="405.074"/>
+    <line data-edge-id="ECO73D34648819B24B8" x1="513.978" y1="407.976" x2="515.447" y2="417.064"/>
+    <line data-edge-id="ECO7AB2702B4F7E13F5" x1="478.726" y1="746.983" x2="476.178" y2="756.009"/>
+    <line data-edge-id="ECOA9DF0088E900CAF6" x1="877.857" y1="206.893" x2="863.837" y2="212.693"/>
+    <line data-edge-id="ECOAB09A9D7259609DC" x1="877.857" y1="206.893" x2="888.751" y2="227.933"/>
+    <line data-edge-id="ECO79BF576688FAAAA2" x1="877.857" y1="206.893" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECOFF91E48FFD78A4FE" x1="863.837" y1="212.693" x2="862.466" y2="223.944"/>
+    <line data-edge-id="ECOBD9B2B6692967B36" x1="863.837" y1="212.693" x2="853.844" y2="208.471"/>
+    <line data-edge-id="ECO3A85D80C0BFDA907" x1="862.466" y1="223.944" x2="862.104" y2="239.482"/>
+    <line data-edge-id="ECOD1B7939408C3D8C9" x1="862.466" y1="223.944" x2="853.844" y2="208.471"/>
+    <line data-edge-id="ECO3756B0C977264D70" x1="574.158" y1="435.505" x2="576.075" y2="456.144"/>
+    <line data-edge-id="ECO4A53E01BF30C21A3" x1="574.158" y1="435.505" x2="583.059" y2="454.145"/>
+    <line data-edge-id="ECOB171489E9F04C0F4" x1="574.158" y1="435.505" x2="581.044" y2="467.668"/>
+    <line data-edge-id="ECO760E26F95BC17878" x1="574.158" y1="435.505" x2="596.845" y2="467.045"/>
+    <line data-edge-id="ECOE05AC7980E3FB598" x1="574.158" y1="435.505" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECOA2EA709E71159D4C" x1="574.158" y1="435.505" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECO8A5346C07C0CA945" x1="574.158" y1="435.505" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO11148983D608E7FE" x1="574.158" y1="435.505" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECODE2377ABA4F2B5DC" x1="574.158" y1="435.505" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECOA65560BE5A707F56" x1="574.158" y1="435.505" x2="585.336" y2="483.149"/>
+    <line data-edge-id="ECO091766B4036DF864" x1="574.158" y1="435.505" x2="572.373" y2="446.616"/>
+    <line data-edge-id="ECO8E999D0D5545F9C4" x1="574.158" y1="435.505" x2="584.866" y2="431.814"/>
+    <line data-edge-id="ECO6CCB2F2AD305B042" x1="576.075" y1="456.144" x2="583.059" y2="454.145"/>
+    <line data-edge-id="ECO4BF103624690BF1B" x1="576.075" y1="456.144" x2="581.044" y2="467.668"/>
+    <line data-edge-id="ECO698F001BB91E84D6" x1="576.075" y1="456.144" x2="596.845" y2="467.045"/>
+    <line data-edge-id="ECOB852F886EEA9EA27" x1="576.075" y1="456.144" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECO7A13DB83C391324B" x1="576.075" y1="456.144" x2="585.336" y2="483.149"/>
+    <line data-edge-id="ECO5B576E167083111F" x1="583.059" y1="454.145" x2="581.044" y2="467.668"/>
+    <line data-edge-id="ECOC3D91C71E284D2B8" x1="583.059" y1="454.145" x2="596.845" y2="467.045"/>
+    <line data-edge-id="ECOBB9AAEEDEE60D350" x1="583.059" y1="454.145" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECO5F35FA4B047049BB" x1="583.059" y1="454.145" x2="585.336" y2="483.149"/>
+    <line data-edge-id="ECO8A3561BCFD5C376E" x1="581.044" y1="467.668" x2="596.845" y2="467.045"/>
+    <line data-edge-id="ECO0A35C0D169AB3D78" x1="581.044" y1="467.668" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECO70AEBA81F8E15DB3" x1="581.044" y1="467.668" x2="585.336" y2="483.149"/>
+    <line data-edge-id="ECODDC513234DA0E1E0" x1="596.845" y1="467.045" x2="573.661" y2="440.739"/>
+    <line data-edge-id="ECODAA97C6EA8EE8457" x1="573.661" y1="440.739" x2="570.288" y2="428.998"/>
+    <line data-edge-id="ECO306B3B38685DDABB" x1="573.661" y1="440.739" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO3287F06765A6FC0F" x1="573.661" y1="440.739" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECO7B8C49FC8E6DD127" x1="573.661" y1="440.739" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECO6D3F12E2B31FC78F" x1="570.288" y1="428.998" x2="567.147" y2="432.158"/>
+    <line data-edge-id="ECO134C867438E0D353" x1="570.288" y1="428.998" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECO6A24621881783ED6" x1="570.288" y1="428.998" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECO133F68728353B81E" x1="567.147" y1="432.158" x2="546.457" y2="451.269"/>
+    <line data-edge-id="ECOEB9CBF1DD4A3C2A4" x1="567.147" y1="432.158" x2="567.921" y2="439.273"/>
+    <line data-edge-id="ECOE4BED4207E444515" x1="253.986" y1="484.457" x2="247.207" y2="488.234"/>
+    <line data-edge-id="ECO5B439D5AA8AD409F" x1="253.986" y1="484.457" x2="239.2" y2="492.645"/>
+    <line data-edge-id="ECOB554F7D683B3D358" x1="271.145" y1="230.757" x2="247.883" y2="203.487"/>
+    <line data-edge-id="ECO585CA2E7AAF20A00" x1="271.145" y1="230.757" x2="279.869" y2="239.197"/>
+    <line data-edge-id="ECOCA9E841E237BDDEE" x1="271.145" y1="230.757" x2="276.658" y2="209.882"/>
+    <line data-edge-id="ECO7FAC80B5712CEC26" x1="271.145" y1="230.757" x2="271.653" y2="216.987"/>
+    <line data-edge-id="ECO1F949D085A763152" x1="271.145" y1="230.757" x2="251.26" y2="212.906"/>
+    <line data-edge-id="ECO7A4BB1BC41C98B77" x1="271.145" y1="230.757" x2="255.099" y2="196.133"/>
+    <line data-edge-id="ECO57009BCB36DF6849" x1="271.145" y1="230.757" x2="265.173" y2="193.636"/>
+    <line data-edge-id="ECODA8F6D8ADE540A3B" x1="271.145" y1="230.757" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECO1416C9685C56B43E" x1="271.145" y1="230.757" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECO19F821FBCA4D3E35" x1="271.145" y1="230.757" x2="260.056" y2="239.583"/>
+    <line data-edge-id="ECO0AF65720AB2A1CCF" x1="271.145" y1="230.757" x2="254.909" y2="242.101"/>
+    <line data-edge-id="ECOE118FE8E09C52549" x1="247.883" y1="203.487" x2="276.658" y2="209.882"/>
+    <line data-edge-id="ECOF7FCBF0C62D88698" x1="247.883" y1="203.487" x2="271.653" y2="216.987"/>
+    <line data-edge-id="ECO7528F5C3BBD399A4" x1="247.883" y1="203.487" x2="251.26" y2="212.906"/>
+    <line data-edge-id="ECOAD87584EA91B1229" x1="247.883" y1="203.487" x2="255.099" y2="196.133"/>
+    <line data-edge-id="ECOE4B796E0EF5E46A0" x1="247.883" y1="203.487" x2="265.173" y2="193.636"/>
+    <line data-edge-id="ECO737610FEBBD517F9" x1="247.883" y1="203.487" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECOB0DDFA5802D040FD" x1="247.883" y1="203.487" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECO28199A14AD6B38A4" x1="276.658" y1="209.882" x2="271.653" y2="216.987"/>
+    <line data-edge-id="ECO48F9A761FC02F609" x1="276.658" y1="209.882" x2="251.26" y2="212.906"/>
+    <line data-edge-id="ECOE5337D9D4204F956" x1="276.658" y1="209.882" x2="255.099" y2="196.133"/>
+    <line data-edge-id="ECO301787DFDA39A447" x1="276.658" y1="209.882" x2="265.173" y2="193.636"/>
+    <line data-edge-id="ECOF74AA9AC0620AA4A" x1="276.658" y1="209.882" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECO2778D559A9767446" x1="276.658" y1="209.882" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECOF5A94C1CBEBA1E6E" x1="271.653" y1="216.987" x2="251.26" y2="212.906"/>
+    <line data-edge-id="ECO79B7C666298FDCB0" x1="271.653" y1="216.987" x2="255.099" y2="196.133"/>
+    <line data-edge-id="ECO9E6A5BE536AB23B5" x1="271.653" y1="216.987" x2="265.173" y2="193.636"/>
+    <line data-edge-id="ECO7F8C7A5EAEA9FDCB" x1="271.653" y1="216.987" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECOFED6120E2DB9935F" x1="271.653" y1="216.987" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECO8E46A4465239C872" x1="251.26" y1="212.906" x2="255.099" y2="196.133"/>
+    <line data-edge-id="ECO3A31807BC3CD5B52" x1="251.26" y1="212.906" x2="265.173" y2="193.636"/>
+    <line data-edge-id="ECO9533E62AAA60837A" x1="251.26" y1="212.906" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECO6E4F21AAB6CD90F3" x1="251.26" y1="212.906" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECO28744D79710B8AD3" x1="255.099" y1="196.133" x2="265.173" y2="193.636"/>
+    <line data-edge-id="ECO3BA53BC960362EC0" x1="255.099" y1="196.133" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECO0B8D2D7993797540" x1="255.099" y1="196.133" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECO99DACB7E40516086" x1="265.173" y1="193.636" x2="268.483" y2="211.09"/>
+    <line data-edge-id="ECO5AED3A98FFCF8BE6" x1="265.173" y1="193.636" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECO5BF9F15FA905706D" x1="268.483" y1="211.09" x2="295.845" y2="224.433"/>
+    <line data-edge-id="ECOD0248802658C441D" x1="260.056" y1="239.583" x2="254.909" y2="242.101"/>
+    <line data-edge-id="ECO40B3AA6648A23B3E" x1="695.005" y1="43.777" x2="698.671" y2="40.0"/>
+    <line data-edge-id="ECO0B3CC8DFB4BE9945" x1="567.921" y1="439.273" x2="560.257" y2="452.145"/>
+    <line data-edge-id="ECOABD49AEAFB37B2A2" x1="567.921" y1="439.273" x2="584.866" y2="431.814"/>
+    <line data-edge-id="ECO82BFC1D13F5217B0" x1="421.9" y1="88.609" x2="422.319" y2="92.467"/>
+    <line data-edge-id="ECOF9AF88C5572A52E2" x1="568.895" y1="404.0" x2="585.781" y2="399.856"/>
+    <line data-edge-id="ECO272C9D45C56A2F57" x1="960.8" y1="395.861" x2="951.164" y2="394.073"/>
+    <line data-edge-id="ECOF8BF7E9BB1797A55" x1="247.207" y1="488.234" x2="239.2" y2="492.645"/>
+    <line data-edge-id="ECOA59FD31E093FC460" x1="888.751" y1="227.933" x2="884.281" y2="216.802"/>
+    <line data-edge-id="ECO684BFD039DAAEE2D" x1="888.751" y1="227.933" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECOD0B617570BB42B39" x1="888.751" y1="227.933" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO3BC58B2E6118A741" x1="888.751" y1="227.933" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECO2BBE694CAA7904B1" x1="884.281" y1="216.802" x2="892.176" y2="207.604"/>
+    <line data-edge-id="ECO74AB9EFE4FA7ED0A" x1="884.281" y1="216.802" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO0B9730AA4B218641" x1="884.281" y1="216.802" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECO4A3A0F3975824C07" x1="892.176" y1="207.604" x2="896.394" y2="219.285"/>
+    <line data-edge-id="ECO0FF60C88289968CB" x1="892.176" y1="207.604" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECO64DF9BAF241E9C6D" x1="896.394" y1="219.285" x2="907.977" y2="210.524"/>
+    <line data-edge-id="ECOD125A94C486D6B97" x1="838.694" y1="641.47" x2="838.389" y2="636.252"/>
+    <line data-edge-id="ECO6D68DF70F3828FE1" x1="838.694" y1="641.47" x2="832.709" y2="644.964"/>
+    <line data-edge-id="ECO8C3607E23543B097" x1="838.694" y1="641.47" x2="835.134" y2="618.332"/>
+    <line data-edge-id="ECOE2E7CB7658A26B03" x1="838.694" y1="641.47" x2="835.624" y2="627.952"/>
+    <line data-edge-id="ECO285BB2164AC25379" x1="838.694" y1="641.47" x2="827.038" y2="634.921"/>
+    <line data-edge-id="ECO697C4E1E3B501BDE" x1="838.694" y1="641.47" x2="823.133" y2="628.22"/>
+    <line data-edge-id="ECO500A8511B540B8F0" x1="838.389" y1="636.252" x2="832.709" y2="644.964"/>
+    <line data-edge-id="ECO3D662E77974682A8" x1="838.389" y1="636.252" x2="835.134" y2="618.332"/>
+    <line data-edge-id="ECOAA8E0F8B9FA4A668" x1="838.389" y1="636.252" x2="835.624" y2="627.952"/>
+    <line data-edge-id="ECO2816007B7D93AD4A" x1="838.389" y1="636.252" x2="827.038" y2="634.921"/>
+    <line data-edge-id="ECO61B1ABEFAA43C3AC" x1="838.389" y1="636.252" x2="823.133" y2="628.22"/>
+    <line data-edge-id="ECOC4B6AD4E3D03C4C6" x1="832.709" y1="644.964" x2="835.134" y2="618.332"/>
+    <line data-edge-id="ECO5ED4CC8044004D12" x1="832.709" y1="644.964" x2="835.624" y2="627.952"/>
+    <line data-edge-id="ECOC5960DA42497516B" x1="832.709" y1="644.964" x2="827.038" y2="634.921"/>
+    <line data-edge-id="ECO4B5C71B1793C2C72" x1="832.709" y1="644.964" x2="823.133" y2="628.22"/>
+    <line data-edge-id="ECOC897CB0EEDC11DFF" x1="835.134" y1="618.332" x2="835.624" y2="627.952"/>
+    <line data-edge-id="ECO4DC976E5CC8FF2A4" x1="835.134" y1="618.332" x2="827.038" y2="634.921"/>
+    <line data-edge-id="ECOAC3127CAFB258138" x1="835.134" y1="618.332" x2="823.133" y2="628.22"/>
+    <line data-edge-id="ECOA24E0086CBE122D0" x1="835.624" y1="627.952" x2="827.038" y2="634.921"/>
+    <line data-edge-id="ECO5341E1F85BFED622" x1="835.624" y1="627.952" x2="823.133" y2="628.22"/>
+    <line data-edge-id="ECO8D6B3AD1313E5575" x1="827.038" y1="634.921" x2="823.133" y2="628.22"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000005" data-entity-type="person"><title>Терлеев Виталий Викторович</title>
+      <circle cx="571.169" cy="434.01" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="571.808,426.036 573.800,426.455 575.622,427.364 577.155,428.703 578.301,430.385 578.985,432.302 579.163,434.330 578.823,436.337 577.988,438.193 576.712,439.779 575.076,440.991 573.188,441.751 571.169,442.010 569.150,441.751 567.262,440.991 565.626,439.779 564.350,438.193 563.515,436.337 563.175,434.330 563.353,432.302 564.037,430.385 565.183,428.703 566.716,427.364 568.538,426.455 570.530,426.036" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000006" data-entity-type="person"><title>Захарова Елена Тихоновна</title>
+      <circle cx="568.865" cy="412.726" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVF71A6ECEF2AEEA3E" points="569.504,404.752 571.496,405.171 573.318,406.080 574.851,407.419 575.997,409.101 576.681,411.018 576.859,413.046 576.519,415.053 575.684,416.909 574.408,418.495 572.772,419.707 570.884,420.467 568.865,420.726 566.846,420.467 564.958,419.707 563.322,418.495 562.046,416.909 561.211,415.053 560.871,413.046 561.049,411.018 561.733,409.101 562.879,407.419 564.412,406.080 566.234,405.171 568.226,404.752" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000007" data-entity-type="person"><title>Топаж Александр Григорьевич</title>
+      <circle cx="567.866" cy="417.399" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVA840D21A1C377A7F" points="568.505,409.425 570.497,409.844 572.319,410.753 573.852,412.092 574.998,413.774 575.682,415.691 575.860,417.719 575.520,419.726 574.685,421.582 573.409,423.168 571.773,424.380 569.885,425.140 567.866,425.399 565.847,425.140 563.959,424.380 562.323,423.168 561.047,421.582 560.212,419.726 559.872,417.719 560.050,415.691 560.734,413.774 561.880,412.092 563.413,410.753 565.235,409.844 567.227,409.425" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000009" data-entity-type="person"><title>Баденко Владимир Львович</title>
+      <circle cx="576.903" cy="404.243" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV964BD269387156A5" points="577.542,396.269 579.534,396.688 581.356,397.597 582.889,398.936 584.035,400.618 584.719,402.535 584.897,404.563 584.557,406.570 583.722,408.426 582.446,410.012 580.810,411.224 578.922,411.984 576.903,412.243 574.884,411.984 572.996,411.224 571.360,410.012 570.084,408.426 569.249,406.570 568.909,404.563 569.087,402.535 569.771,400.618 570.917,398.936 572.450,397.597 574.272,396.688 576.264,396.269" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000010" data-entity-type="person"><title>Медведев Сергей Алексеевич</title>
+      <circle cx="561.834" cy="406.642" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVF71A6ECEF2AEEA3E" points="562.473,398.668 564.465,399.087 566.287,399.996 567.820,401.335 568.966,403.017 569.650,404.934 569.828,406.962 569.488,408.969 568.653,410.825 567.377,412.411 565.741,413.623 563.853,414.383 561.834,414.642 559.815,414.383 557.927,413.623 556.291,412.411 555.015,410.825 554.180,408.969 553.840,406.962 554.018,404.934 554.702,403.017 555.848,401.335 557.381,399.996 559.203,399.087 561.195,398.668" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000014" data-entity-type="person"><title>Якушев Виктор Петрович</title>
+      <circle cx="534.222" cy="401.034" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5AA8ADDC96249A16" points="534.861,393.060 536.853,393.479 538.675,394.388 540.208,395.727 541.354,397.409 542.038,399.326 542.216,401.354 541.876,403.361 541.041,405.217 539.765,406.803 538.129,408.015 536.241,408.775 534.222,409.034 532.203,408.775 530.315,408.015 528.679,406.803 527.403,405.217 526.568,403.361 526.228,401.354 526.406,399.326 527.090,397.409 528.236,395.727 529.769,394.388 531.591,393.479 533.583,393.060" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000015" data-entity-type="person"><title>Якушев Виктор Викторович</title>
+      <circle cx="538.295" cy="405.533" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV77D4D49A24529029" points="538.934,397.559 540.926,397.978 542.748,398.887 544.281,400.226 545.427,401.908 546.111,403.825 546.289,405.853 545.949,407.860 545.114,409.716 543.838,411.302 542.202,412.514 540.314,413.274 538.295,413.533 536.276,413.274 534.388,412.514 532.752,411.302 531.476,409.716 530.641,407.860 530.301,405.853 530.479,403.825 531.163,401.908 532.309,400.226 533.842,398.887 535.664,397.978 537.656,397.559" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000016" data-entity-type="person"><title>Миршель Вильфрид</title>
+      <circle cx="583.188" cy="443.865" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="583.827,435.891 585.819,436.310 587.641,437.219 589.174,438.558 590.320,440.240 591.004,442.157 591.182,444.185 590.842,446.192 590.007,448.048 588.731,449.634 587.095,450.846 585.207,451.606 583.188,451.865 581.169,451.606 579.281,450.846 577.645,449.634 576.369,448.048 575.534,446.192 575.194,444.185 575.372,442.157 576.056,440.240 577.202,438.558 578.735,437.219 580.557,436.310 582.549,435.891" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000017" data-entity-type="person"><title>Нендель Клаас</title>
+      <circle cx="495.981" cy="274.195" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV77D4D49A24529029" points="496.620,266.221 498.612,266.640 500.434,267.549 501.967,268.888 503.113,270.570 503.797,272.487 503.975,274.515 503.635,276.522 502.800,278.378 501.524,279.964 499.888,281.176 498.000,281.936 495.981,282.195 493.962,281.936 492.074,281.176 490.438,279.964 489.162,278.378 488.327,276.522 487.987,274.515 488.165,272.487 488.849,270.570 489.995,268.888 491.528,267.549 493.350,266.640 495.342,266.221" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000018" data-entity-type="person"><title>Матвеенко Дмитрий Александрович</title>
+      <circle cx="534.836" cy="410.417" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000019" data-entity-type="person"><title>Чесноков Юрий Валентинович</title>
+      <circle cx="548.321" cy="393.899" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000025" data-entity-type="person"><title>Волкова Юлия Валерьевна</title>
+      <circle cx="559.863" cy="466.592" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="560.502,458.618 562.494,459.037 564.316,459.946 565.849,461.285 566.995,462.967 567.679,464.884 567.857,466.912 567.517,468.919 566.682,470.775 565.406,472.361 563.770,473.573 561.882,474.333 559.863,474.592 557.844,474.333 555.956,473.573 554.320,472.361 553.044,470.775 552.209,468.919 551.869,466.912 552.047,464.884 552.731,462.967 553.877,461.285 555.410,459.946 557.232,459.037 559.224,458.618" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000037" data-entity-type="person"><title>Венкель Карл-Отто</title>
+      <circle cx="591.025" cy="441.958" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="591.664,433.984 593.656,434.403 595.478,435.312 597.011,436.651 598.157,438.333 598.841,440.250 599.019,442.278 598.679,444.285 597.844,446.141 596.568,447.727 594.932,448.939 593.044,449.699 591.025,449.958 589.006,449.699 587.118,448.939 585.482,447.727 584.206,446.141 583.371,444.285 583.031,442.278 583.209,440.250 583.893,438.333 585.039,436.651 586.572,435.312 588.394,434.403 590.386,433.984" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000038" data-entity-type="person"><title>Виланд Ральф</title>
+      <circle cx="598.855" cy="447.23" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000040" data-entity-type="person"><title>Petr Hlavinka</title>
+      <circle cx="507.465" cy="283.658" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVF71A6ECEF2AEEA3E" points="508.104,275.684 510.096,276.103 511.918,277.012 513.451,278.351 514.597,280.033 515.281,281.950 515.459,283.978 515.119,285.985 514.284,287.841 513.008,289.427 511.372,290.639 509.484,291.399 507.465,291.658 505.446,291.399 503.558,290.639 501.922,289.427 500.646,287.841 499.811,285.985 499.471,283.978 499.649,281.950 500.333,280.033 501.479,278.351 503.012,277.012 504.834,276.103 506.826,275.684" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000041" data-entity-type="person"><title>Eva Pohanková</title>
+      <circle cx="551.079" cy="302.61" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="551.718,294.636 553.710,295.055 555.532,295.964 557.065,297.303 558.211,298.985 558.895,300.902 559.073,302.930 558.733,304.937 557.898,306.793 556.622,308.379 554.986,309.591 553.098,310.351 551.079,310.610 549.060,310.351 547.172,309.591 545.536,308.379 544.260,306.793 543.425,304.937 543.085,302.930 543.263,300.902 543.947,298.985 545.093,297.303 546.626,295.964 548.448,295.055 550.440,294.636" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000042" data-entity-type="person"><title>Kurt Christian Kersebaum</title>
+      <circle cx="428.783" cy="289.204" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="429.422,281.230 431.414,281.649 433.236,282.558 434.769,283.897 435.915,285.579 436.599,287.496 436.777,289.524 436.437,291.531 435.602,293.387 434.326,294.973 432.690,296.185 430.802,296.945 428.783,297.204 426.764,296.945 424.876,296.185 423.240,294.973 421.964,293.387 421.129,291.531 420.789,289.524 420.967,287.496 421.651,285.579 422.797,283.897 424.330,282.558 426.152,281.649 428.144,281.230" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000043" data-entity-type="person"><title>Anne Gobin</title>
+      <circle cx="517.954" cy="328.253" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="518.593,320.279 520.585,320.698 522.407,321.607 523.940,322.946 525.086,324.628 525.770,326.545 525.948,328.573 525.608,330.580 524.773,332.436 523.497,334.022 521.861,335.234 519.973,335.994 517.954,336.253 515.935,335.994 514.047,335.234 512.411,334.022 511.135,332.436 510.300,330.580 509.960,328.573 510.138,326.545 510.822,324.628 511.968,322.946 513.501,321.607 515.323,320.698 517.315,320.279" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000044" data-entity-type="person"><title>Jørgen E. Olesen</title>
+      <circle cx="545.836" cy="277.086" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="546.475,269.112 548.467,269.531 550.289,270.440 551.822,271.779 552.968,273.461 553.652,275.378 553.830,277.406 553.490,279.413 552.655,281.269 551.379,282.855 549.743,284.067 547.855,284.827 545.836,285.086 543.817,284.827 541.929,284.067 540.293,282.855 539.017,281.269 538.182,279.413 537.842,277.406 538.020,275.378 538.704,273.461 539.850,271.779 541.383,270.440 543.205,269.531 545.197,269.112" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000045" data-entity-type="person"><title>Roberto Ferrise</title>
+      <circle cx="505.948" cy="317.676" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="506.587,309.702 508.579,310.121 510.401,311.030 511.934,312.369 513.080,314.051 513.764,315.968 513.942,317.996 513.602,320.003 512.767,321.859 511.491,323.445 509.855,324.657 507.967,325.417 505.948,325.676 503.929,325.417 502.041,324.657 500.405,323.445 499.129,321.859 498.294,320.003 497.954,317.996 498.132,315.968 498.816,314.051 499.962,312.369 501.495,311.030 503.317,310.121 505.309,309.702" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000046" data-entity-type="person"><title>Camilla Dibari</title>
+      <circle cx="508.054" cy="267.87" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="508.693,259.896 510.685,260.315 512.507,261.224 514.040,262.563 515.186,264.245 515.870,266.162 516.048,268.190 515.708,270.197 514.873,272.053 513.597,273.639 511.961,274.851 510.073,275.611 508.054,275.870 506.035,275.611 504.147,274.851 502.511,273.639 501.235,272.053 500.400,270.197 500.060,268.190 500.238,266.162 500.922,264.245 502.068,262.563 503.601,261.224 505.423,260.315 507.415,259.896" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000047" data-entity-type="person"><title>Jozef Takáč</title>
+      <circle cx="534.632" cy="269.675" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="535.271,261.701 537.263,262.120 539.085,263.029 540.618,264.368 541.764,266.050 542.448,267.967 542.626,269.995 542.286,272.002 541.451,273.858 540.175,275.444 538.539,276.656 536.651,277.416 534.632,277.675 532.613,277.416 530.725,276.656 529.089,275.444 527.813,273.858 526.978,272.002 526.638,269.995 526.816,267.967 527.500,266.050 528.646,264.368 530.179,263.029 532.001,262.120 533.993,261.701" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000048" data-entity-type="person"><title>Munir Hoffmann</title>
+      <circle cx="508.36" cy="301.555" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="508.999,293.581 510.991,294.000 512.813,294.909 514.346,296.248 515.492,297.930 516.176,299.847 516.354,301.875 516.014,303.882 515.179,305.738 513.903,307.324 512.267,308.536 510.379,309.296 508.360,309.555 506.341,309.296 504.453,308.536 502.817,307.324 501.541,305.738 500.706,303.882 500.366,301.875 500.544,299.847 501.228,297.930 502.374,296.248 503.907,294.909 505.729,294.000 507.721,293.581" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000049" data-entity-type="person"><title>Tommaso Stella</title>
+      <circle cx="492.999" cy="312.239" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="493.638,304.265 495.630,304.684 497.452,305.593 498.985,306.932 500.131,308.614 500.815,310.531 500.993,312.559 500.653,314.566 499.818,316.422 498.542,318.008 496.906,319.220 495.018,319.980 492.999,320.239 490.980,319.980 489.092,319.220 487.456,318.008 486.180,316.422 485.345,314.566 485.005,312.559 485.183,310.531 485.867,308.614 487.013,306.932 488.546,305.593 490.368,304.684 492.360,304.265" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000050" data-entity-type="person"><title>Jan Bálek</title>
+      <circle cx="521.398" cy="265.306" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="522.037,257.332 524.029,257.751 525.851,258.660 527.384,259.999 528.530,261.681 529.214,263.598 529.392,265.626 529.052,267.633 528.217,269.489 526.941,271.075 525.305,272.287 523.417,273.047 521.398,273.306 519.379,273.047 517.491,272.287 515.855,271.075 514.579,269.489 513.744,267.633 513.404,265.626 513.582,263.598 514.266,261.681 515.412,259.999 516.945,258.660 518.767,257.751 520.759,257.332" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000051" data-entity-type="person"><title>Margarita Ruiz-Ramos</title>
+      <circle cx="486.597" cy="284.199" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="487.236,276.225 489.228,276.644 491.050,277.553 492.583,278.892 493.729,280.574 494.413,282.491 494.591,284.519 494.251,286.526 493.416,288.382 492.140,289.968 490.504,291.180 488.616,291.940 486.597,292.199 484.578,291.940 482.690,291.180 481.054,289.968 479.778,288.382 478.943,286.526 478.603,284.519 478.781,282.491 479.465,280.574 480.611,278.892 482.144,277.553 483.966,276.644 485.958,276.225" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000052" data-entity-type="person"><title>Alfredo Rodríguez</title>
+      <circle cx="521.99" cy="311.145" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="522.629,303.171 524.621,303.590 526.443,304.499 527.976,305.838 529.122,307.520 529.806,309.437 529.984,311.465 529.644,313.472 528.809,315.328 527.533,316.914 525.897,318.126 524.009,318.886 521.990,319.145 519.971,318.886 518.083,318.126 516.447,316.914 515.171,315.328 514.336,313.472 513.996,311.465 514.174,309.437 514.858,307.520 516.004,305.838 517.537,304.499 519.359,303.590 521.351,303.171" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000053" data-entity-type="person"><title>Gerrit Hoogenboom</title>
+      <circle cx="491.806" cy="331.628" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="492.445,323.654 494.437,324.073 496.259,324.982 497.792,326.321 498.938,328.003 499.622,329.920 499.800,331.948 499.460,333.955 498.625,335.811 497.349,337.397 495.713,338.609 493.825,339.369 491.806,339.628 489.787,339.369 487.899,338.609 486.263,337.397 484.987,335.811 484.152,333.955 483.812,331.948 483.990,329.920 484.674,328.003 485.820,326.321 487.353,324.982 489.175,324.073 491.167,323.654" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000054" data-entity-type="person"><title>Vakhtang Shelia</title>
+      <circle cx="482.26" cy="324.199" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="482.899,316.225 484.891,316.644 486.713,317.553 488.246,318.892 489.392,320.574 490.076,322.491 490.254,324.519 489.914,326.526 489.079,328.382 487.803,329.968 486.167,331.180 484.279,331.940 482.260,332.199 480.241,331.940 478.353,331.180 476.717,329.968 475.441,328.382 474.606,326.526 474.266,324.519 474.444,322.491 475.128,320.574 476.274,318.892 477.807,317.553 479.629,316.644 481.621,316.225" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000055" data-entity-type="person"><title>Domenico Ventrella</title>
+      <circle cx="531.254" cy="322.458" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="531.893,314.484 533.885,314.903 535.707,315.812 537.240,317.151 538.386,318.833 539.070,320.750 539.248,322.778 538.908,324.785 538.073,326.641 536.797,328.227 535.161,329.439 533.273,330.199 531.254,330.458 529.235,330.199 527.347,329.439 525.711,328.227 524.435,326.641 523.600,324.785 523.260,322.778 523.438,320.750 524.122,318.833 525.268,317.151 526.801,315.812 528.623,314.903 530.615,314.484" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000056" data-entity-type="person"><title>Luisa Giglio</title>
+      <circle cx="478.901" cy="311.45" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="479.540,303.476 481.532,303.895 483.354,304.804 484.887,306.143 486.033,307.825 486.717,309.742 486.895,311.770 486.555,313.777 485.720,315.633 484.444,317.219 482.808,318.431 480.920,319.191 478.901,319.450 476.882,319.191 474.994,318.431 473.358,317.219 472.082,315.633 471.247,313.777 470.907,311.770 471.085,309.742 471.769,307.825 472.915,306.143 474.448,304.804 476.270,303.895 478.262,303.476" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000057" data-entity-type="person"><title>Behzad Sharif</title>
+      <circle cx="522.134" cy="294.134" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="522.773,286.160 524.765,286.579 526.587,287.488 528.120,288.827 529.266,290.509 529.950,292.426 530.128,294.454 529.788,296.461 528.953,298.317 527.677,299.903 526.041,301.115 524.153,301.875 522.134,302.134 520.115,301.875 518.227,301.115 516.591,299.903 515.315,298.317 514.480,296.461 514.140,294.454 514.318,292.426 515.002,290.509 516.148,288.827 517.681,287.488 519.503,286.579 521.495,286.160" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000058" data-entity-type="person"><title>İ. Çetin Öztürk</title>
+      <circle cx="504.408" cy="332.401" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="505.047,324.427 507.039,324.846 508.861,325.755 510.394,327.094 511.540,328.776 512.224,330.693 512.402,332.721 512.062,334.728 511.227,336.584 509.951,338.170 508.315,339.382 506.427,340.142 504.408,340.401 502.389,340.142 500.501,339.382 498.865,338.170 497.589,336.584 496.754,334.728 496.414,332.721 496.592,330.693 497.276,328.776 498.422,327.094 499.955,325.755 501.777,324.846 503.769,324.427" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000059" data-entity-type="person"><title>Reimund P. Rötter</title>
+      <circle cx="536.18" cy="301.949" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="536.819,293.975 538.811,294.394 540.633,295.303 542.166,296.642 543.312,298.324 543.996,300.241 544.174,302.269 543.834,304.276 542.999,306.132 541.723,307.718 540.087,308.930 538.199,309.690 536.180,309.949 534.161,309.690 532.273,308.930 530.637,307.718 529.361,306.132 528.526,304.276 528.186,302.269 528.364,300.241 529.048,298.324 530.194,296.642 531.727,295.303 533.549,294.394 535.541,293.975" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000060" data-entity-type="person"><title>Juraj Balkovič</title>
+      <circle cx="522.367" cy="278.984" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="523.006,271.010 524.998,271.429 526.820,272.338 528.353,273.677 529.499,275.359 530.183,277.276 530.361,279.304 530.021,281.311 529.186,283.167 527.910,284.753 526.274,285.965 524.386,286.725 522.367,286.984 520.348,286.725 518.460,285.965 516.824,284.753 515.548,283.167 514.713,281.311 514.373,279.304 514.551,277.276 515.235,275.359 516.381,273.677 517.914,272.338 519.736,271.429 521.728,271.010" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000061" data-entity-type="person"><title>Rastislav Skalský</title>
+      <circle cx="551.395" cy="289.628" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="552.034,281.654 554.026,282.073 555.848,282.982 557.381,284.321 558.527,286.003 559.211,287.920 559.389,289.948 559.049,291.955 558.214,293.811 556.938,295.397 555.302,296.609 553.414,297.369 551.395,297.628 549.376,297.369 547.488,296.609 545.852,295.397 544.576,293.811 543.741,291.955 543.401,289.948 543.579,287.920 544.263,286.003 545.409,284.321 546.942,282.982 548.764,282.073 550.756,281.654" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000062" data-entity-type="person"><title>Marco Moriondo</title>
+      <circle cx="495.558" cy="295.132" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="496.197,287.158 498.189,287.577 500.011,288.486 501.544,289.825 502.690,291.507 503.374,293.424 503.552,295.452 503.212,297.459 502.377,299.315 501.101,300.901 499.465,302.113 497.577,302.873 495.558,303.132 493.539,302.873 491.651,302.113 490.015,300.901 488.739,299.315 487.904,297.459 487.564,295.452 487.742,293.424 488.426,291.507 489.572,289.825 491.105,288.486 492.927,287.577 494.919,287.158" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000063" data-entity-type="person"><title>Sabina Thaler</title>
+      <circle cx="536.421" cy="286.871" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="537.060,278.897 539.052,279.316 540.874,280.225 542.407,281.564 543.553,283.246 544.237,285.163 544.415,287.191 544.075,289.198 543.240,291.054 541.964,292.640 540.328,293.852 538.440,294.612 536.421,294.871 534.402,294.612 532.514,293.852 530.878,292.640 529.602,291.054 528.767,289.198 528.427,287.191 528.605,285.163 529.289,283.246 530.435,281.564 531.968,280.225 533.790,279.316 535.782,278.897" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000064" data-entity-type="person"><title>Zdeněk Žalud</title>
+      <circle cx="543.032" cy="314.497" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="543.671,306.523 545.663,306.942 547.485,307.851 549.018,309.190 550.164,310.872 550.848,312.789 551.026,314.817 550.686,316.824 549.851,318.680 548.575,320.266 546.939,321.478 545.051,322.238 543.032,322.497 541.013,322.238 539.125,321.478 537.489,320.266 536.213,318.680 535.378,316.824 535.038,314.817 535.216,312.789 535.900,310.872 537.046,309.190 538.579,307.851 540.401,306.942 542.393,306.523" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000065" data-entity-type="person"><title>Miroslav Trnka</title>
+      <circle cx="481.256" cy="298.086" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV31B5D88521798A7D" points="481.895,290.112 483.887,290.531 485.709,291.440 487.242,292.779 488.388,294.461 489.072,296.378 489.250,298.406 488.910,300.413 488.075,302.269 486.799,303.855 485.163,305.067 483.275,305.827 481.256,306.086 479.237,305.827 477.349,305.067 475.713,303.855 474.437,302.269 473.602,300.413 473.262,298.406 473.440,296.378 474.124,294.461 475.270,292.779 476.803,291.440 478.625,290.531 480.617,290.112" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000066" data-entity-type="person"><title>Ixchel M. Hernández-Ochoa</title>
+      <circle cx="380.217" cy="288.445" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000067" data-entity-type="person"><title>Thomas Gaiser</title>
+      <circle cx="390.543" cy="290.938" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000068" data-entity-type="person"><title>Heidi Webber</title>
+      <circle cx="390.033" cy="267.098" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000069" data-entity-type="person"><title>Sabine J. Seidel</title>
+      <circle cx="396.372" cy="276.331" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000070" data-entity-type="person"><title>Kathrin Grahmann</title>
+      <circle cx="380.616" cy="273.972" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000071" data-entity-type="person"><title>Frank Ewert</title>
+      <circle cx="387.293" cy="280.965" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000072" data-entity-type="person"><title>Valentina Kashintseva</title>
+      <circle cx="548.837" cy="428.111" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000074" data-entity-type="person"><title>Petr Skobelev</title>
+      <circle cx="869.799" cy="220.611" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000075" data-entity-type="person"><title>Aleksey Tabachinskiy</title>
+      <circle cx="871.284" cy="225.492" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000076" data-entity-type="person"><title>Стрижаков Анатолий Олегович</title>
+      <circle cx="881.988" cy="221.847" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000077" data-entity-type="person"><title>Evgeny Kudryakov</title>
+      <circle cx="872.306" cy="215.665" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000078" data-entity-type="person"><title>Elena Simonova</title>
+      <circle cx="876.509" cy="223.2" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000079" data-entity-type="person"><title>Alexander Fedotov</title>
+      <circle cx="620.196" cy="394.621" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000080" data-entity-type="person"><title>Alexander Tarakanov</title>
+      <circle cx="612.406" cy="399.303" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000081" data-entity-type="person"><title>Anton Terentev</title>
+      <circle cx="612.623" cy="389.026" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000082" data-entity-type="person"><title>Rahul Dev Garg</title>
+      <circle cx="619.049" cy="405.074" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000083" data-entity-type="person"><title>Блохина Светлана Юрьевна</title>
+      <circle cx="513.978" cy="407.976" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000084" data-entity-type="person"><title>Блохин Юрий Иванович</title>
+      <circle cx="515.447" cy="417.064" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000086" data-entity-type="person"><title>Ekaterina Yu. Chebykina</title>
+      <circle cx="478.726" cy="746.983" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000087" data-entity-type="person"><title>Evgeny V. Abakumov</title>
+      <circle cx="476.178" cy="756.009" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="476.817,748.035 478.809,748.454 480.631,749.363 482.164,750.702 483.310,752.384 483.994,754.301 484.172,756.329 483.832,758.336 482.997,760.192 481.721,761.778 480.085,762.990 478.197,763.750 476.178,764.009 474.159,763.750 472.271,762.990 470.635,761.778 469.359,760.192 468.524,758.336 468.184,756.329 468.362,754.301 469.046,752.384 470.192,750.702 471.725,749.363 473.547,748.454 475.539,748.035" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000088" data-entity-type="person"><title>Yulia Zhuravel</title>
+      <circle cx="877.857" cy="206.893" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000089" data-entity-type="person"><title>Anastasiya Galitskaya</title>
+      <circle cx="863.837" cy="212.693" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000090" data-entity-type="person"><title>Алексей Андреевич Галузин</title>
+      <circle cx="862.466" cy="223.944" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000091" data-entity-type="person"><title>Табачинский Михаил Сергеевич</title>
+      <circle cx="862.104" cy="239.482" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000092" data-entity-type="person"><title>Дунаева Елизавета Андреевна</title>
+      <circle cx="574.158" cy="435.505" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="574.797,427.531 576.789,427.950 578.611,428.859 580.144,430.198 581.290,431.880 581.974,433.797 582.152,435.825 581.812,437.832 580.977,439.688 579.701,441.274 578.065,442.486 576.177,443.246 574.158,443.505 572.139,443.246 570.251,442.486 568.615,441.274 567.339,439.688 566.504,437.832 566.164,435.825 566.342,433.797 567.026,431.880 568.172,430.198 569.705,428.859 571.527,427.950 573.519,427.531" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000093" data-entity-type="person"><title>Valentina Popovych</title>
+      <circle cx="576.075" cy="456.144" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="576.714,448.170 578.706,448.589 580.528,449.498 582.061,450.837 583.207,452.519 583.891,454.436 584.069,456.464 583.729,458.471 582.894,460.327 581.618,461.913 579.982,463.125 578.094,463.885 576.075,464.144 574.056,463.885 572.168,463.125 570.532,461.913 569.256,460.327 568.421,458.471 568.081,456.464 568.259,454.436 568.943,452.519 570.089,450.837 571.622,449.498 573.444,448.589 575.436,448.170" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000094" data-entity-type="person"><title>Vladimir Pashtetsky</title>
+      <circle cx="583.059" cy="454.145" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="583.698,446.171 585.690,446.590 587.512,447.499 589.045,448.838 590.191,450.520 590.875,452.437 591.053,454.465 590.713,456.472 589.878,458.328 588.602,459.914 586.966,461.126 585.078,461.886 583.059,462.145 581.040,461.886 579.152,461.126 577.516,459.914 576.240,458.328 575.405,456.472 575.065,454.465 575.243,452.437 575.927,450.520 577.073,448.838 578.606,447.499 580.428,446.590 582.420,446.171" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000096" data-entity-type="person"><title>Valentyn Vecherkov</title>
+      <circle cx="581.044" cy="467.668" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000097" data-entity-type="person"><title>Aleksandr Melnichuk</title>
+      <circle cx="596.845" cy="467.045" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="597.484,459.071 599.476,459.490 601.298,460.399 602.831,461.738 603.977,463.420 604.661,465.337 604.839,467.365 604.499,469.372 603.664,471.228 602.388,472.814 600.752,474.026 598.864,474.786 596.845,475.045 594.826,474.786 592.938,474.026 591.302,472.814 590.026,471.228 589.191,469.372 588.851,467.365 589.029,465.337 589.713,463.420 590.859,461.738 592.392,460.399 594.214,459.490 596.206,459.071" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000098" data-entity-type="person"><title>Aleksandr Nikonorov</title>
+      <circle cx="573.661" cy="440.739" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="574.300,432.765 576.292,433.184 578.114,434.093 579.647,435.432 580.793,437.114 581.477,439.031 581.655,441.059 581.315,443.066 580.480,444.922 579.204,446.508 577.568,447.720 575.680,448.480 573.661,448.739 571.642,448.480 569.754,447.720 568.118,446.508 566.842,444.922 566.007,443.066 565.667,441.059 565.845,439.031 566.529,437.114 567.675,435.432 569.208,434.093 571.030,433.184 573.022,432.765" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000099" data-entity-type="person"><title>Roman Ginevsky</title>
+      <circle cx="570.288" cy="428.998" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="570.927,421.024 572.919,421.443 574.741,422.352 576.274,423.691 577.420,425.373 578.104,427.290 578.282,429.318 577.942,431.325 577.107,433.181 575.831,434.767 574.195,435.979 572.307,436.739 570.288,436.998 568.269,436.739 566.381,435.979 564.745,434.767 563.469,433.181 562.634,431.325 562.294,429.318 562.472,427.290 563.156,425.373 564.302,423.691 565.835,422.352 567.657,421.443 569.649,421.024" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000100" data-entity-type="person"><title>Viktor Lazarev</title>
+      <circle cx="567.147" cy="432.158" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="567.786,424.184 569.778,424.603 571.600,425.512 573.133,426.851 574.279,428.533 574.963,430.450 575.141,432.478 574.801,434.485 573.966,436.341 572.690,437.927 571.054,439.139 569.166,439.899 567.147,440.158 565.128,439.899 563.240,439.139 561.604,437.927 560.328,436.341 559.493,434.485 559.153,432.478 559.331,430.450 560.015,428.533 561.161,426.851 562.694,425.512 564.516,424.603 566.508,424.184" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000108" data-entity-type="person"><title>Нечаев Александр Иванович</title>
+      <circle cx="569.416" cy="760.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000109" data-entity-type="person"><title>Мян Вероника Игоревна</title>
+      <circle cx="329.908" cy="657.859" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000110" data-entity-type="person"><title>Журавлева Вера Владимировна</title>
+      <circle cx="253.986" cy="484.457" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVE0E1A7524ED43AE5" points="254.625,476.483 256.617,476.902 258.439,477.811 259.972,479.150 261.118,480.832 261.802,482.749 261.980,484.777 261.640,486.784 260.805,488.640 259.529,490.226 257.893,491.438 256.005,492.198 253.986,492.457 251.967,492.198 250.079,491.438 248.443,490.226 247.167,488.640 246.332,486.784 245.992,484.777 246.170,482.749 246.854,480.832 248.000,479.150 249.533,477.811 251.355,476.902 253.347,476.483" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000112" data-entity-type="person"><title>Гавриловская Надежда Владимировна</title>
+      <circle cx="271.145" cy="230.757" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="271.784,222.783 273.776,223.202 275.598,224.111 277.131,225.450 278.277,227.132 278.961,229.049 279.139,231.077 278.799,233.084 277.964,234.940 276.688,236.526 275.052,237.738 273.164,238.498 271.145,238.757 269.126,238.498 267.238,237.738 265.602,236.526 264.326,234.940 263.491,233.084 263.151,231.077 263.329,229.049 264.013,227.132 265.159,225.450 266.692,224.111 268.514,223.202 270.506,222.783" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000142" data-entity-type="person"><title>Перминов Алексей Васильевич</title>
+      <circle cx="247.883" cy="203.487" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="248.522,195.513 250.514,195.932 252.336,196.841 253.869,198.180 255.015,199.862 255.699,201.779 255.877,203.807 255.537,205.814 254.702,207.670 253.426,209.256 251.790,210.468 249.902,211.228 247.883,211.487 245.864,211.228 243.976,210.468 242.340,209.256 241.064,207.670 240.229,205.814 239.889,203.807 240.067,201.779 240.751,199.862 241.897,198.180 243.430,196.841 245.252,195.932 247.244,195.513" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000143" data-entity-type="person"><title>Голованова Мария Михайловна</title>
+      <circle cx="279.869" cy="239.197" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="280.508,231.223 282.500,231.642 284.322,232.551 285.855,233.890 287.001,235.572 287.685,237.489 287.863,239.517 287.523,241.524 286.688,243.380 285.412,244.966 283.776,246.178 281.888,246.938 279.869,247.197 277.850,246.938 275.962,246.178 274.326,244.966 273.050,243.380 272.215,241.524 271.875,239.517 272.053,237.489 272.737,235.572 273.883,233.890 275.416,232.551 277.238,231.642 279.230,231.223" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000144" data-entity-type="person"><title>Бенин Дмитрий Михайлович</title>
+      <circle cx="276.658" cy="209.882" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="277.297,201.908 279.289,202.327 281.111,203.236 282.644,204.575 283.790,206.257 284.474,208.174 284.652,210.202 284.312,212.209 283.477,214.065 282.201,215.651 280.565,216.863 278.677,217.623 276.658,217.882 274.639,217.623 272.751,216.863 271.115,215.651 269.839,214.065 269.004,212.209 268.664,210.202 268.842,208.174 269.526,206.257 270.672,204.575 272.205,203.236 274.027,202.327 276.019,201.908" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000145" data-entity-type="person"><title>Мякшин Николай Александрович</title>
+      <circle cx="271.653" cy="216.987" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="272.292,209.013 274.284,209.432 276.106,210.341 277.639,211.680 278.785,213.362 279.469,215.279 279.647,217.307 279.307,219.314 278.472,221.170 277.196,222.756 275.560,223.968 273.672,224.728 271.653,224.987 269.634,224.728 267.746,223.968 266.110,222.756 264.834,221.170 263.999,219.314 263.659,217.307 263.837,215.279 264.521,213.362 265.667,211.680 267.200,210.341 269.022,209.432 271.014,209.013" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000146" data-entity-type="person"><title>Михеев Павел Александрович</title>
+      <circle cx="251.26" cy="212.906" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="251.899,204.932 253.891,205.351 255.713,206.260 257.246,207.599 258.392,209.281 259.076,211.198 259.254,213.226 258.914,215.233 258.079,217.089 256.803,218.675 255.167,219.887 253.279,220.647 251.260,220.906 249.241,220.647 247.353,219.887 245.717,218.675 244.441,217.089 243.606,215.233 243.266,213.226 243.444,211.198 244.128,209.281 245.274,207.599 246.807,206.260 248.629,205.351 250.621,204.932" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000147" data-entity-type="person"><title>Журавлёва Лариса Анатольевна</title>
+      <circle cx="255.099" cy="196.133" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="255.738,188.159 257.730,188.578 259.552,189.487 261.085,190.826 262.231,192.508 262.915,194.425 263.093,196.453 262.753,198.460 261.918,200.316 260.642,201.902 259.006,203.114 257.118,203.874 255.099,204.133 253.080,203.874 251.192,203.114 249.556,201.902 248.280,200.316 247.445,198.460 247.105,196.453 247.283,194.425 247.967,192.508 249.113,190.826 250.646,189.487 252.468,188.578 254.460,188.159" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000148" data-entity-type="person"><title>Али Мунзер Сулейман</title>
+      <circle cx="265.173" cy="193.636" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="265.812,185.662 267.804,186.081 269.626,186.990 271.159,188.329 272.305,190.011 272.989,191.928 273.167,193.956 272.827,195.963 271.992,197.819 270.716,199.405 269.080,200.617 267.192,201.377 265.173,201.636 263.154,201.377 261.266,200.617 259.630,199.405 258.354,197.819 257.519,195.963 257.179,193.956 257.357,191.928 258.041,190.011 259.187,188.329 260.720,186.990 262.542,186.081 264.534,185.662" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000149" data-entity-type="person"><title>Кузина Оксана Михайловна</title>
+      <circle cx="268.483" cy="211.09" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="269.122,203.116 271.114,203.535 272.936,204.444 274.469,205.783 275.615,207.465 276.299,209.382 276.477,211.410 276.137,213.417 275.302,215.273 274.026,216.859 272.390,218.071 270.502,218.831 268.483,219.090 266.464,218.831 264.576,218.071 262.940,216.859 261.664,215.273 260.829,213.417 260.489,211.410 260.667,209.382 261.351,207.465 262.497,205.783 264.030,204.444 265.852,203.535 267.844,203.116" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000150" data-entity-type="person"><title>Мочунова Наталья Александровна</title>
+      <circle cx="295.845" cy="224.433" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5919557667A423D9" points="296.484,216.459 298.476,216.878 300.298,217.787 301.831,219.126 302.977,220.808 303.661,222.725 303.839,224.753 303.499,226.760 302.664,228.616 301.388,230.202 299.752,231.414 297.864,232.174 295.845,232.433 293.826,232.174 291.938,231.414 290.302,230.202 289.026,228.616 288.191,226.760 287.851,224.753 288.029,222.725 288.713,220.808 289.859,219.126 291.392,217.787 293.214,216.878 295.206,216.459" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000151" data-entity-type="person"><title>Ивашова Ольга Николаевна</title>
+      <circle cx="260.056" cy="239.583" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000152" data-entity-type="person"><title>Щедрина Елена Владимировна</title>
+      <circle cx="254.909" cy="242.101" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000180" data-entity-type="person"><title>Петрушин А. Ф.</title>
+      <circle cx="546.457" cy="451.269" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="547.096,443.295 549.088,443.714 550.910,444.623 552.443,445.962 553.589,447.644 554.273,449.561 554.451,451.589 554.111,453.596 553.276,455.452 552.000,457.038 550.364,458.250 548.476,459.010 546.457,459.269 544.438,459.010 542.550,458.250 540.914,457.038 539.638,455.452 538.803,453.596 538.463,451.589 538.641,449.561 539.325,447.644 540.471,445.962 542.004,444.623 543.826,443.714 545.818,443.295" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000186" data-entity-type="person"><title>Веллер Владислав Евгеньевич</title>
+      <circle cx="695.005" cy="43.777" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV7169B6B9ECBD8AF1" points="695.644,35.803 697.636,36.222 699.458,37.131 700.991,38.470 702.137,40.152 702.821,42.069 702.999,44.097 702.659,46.104 701.824,47.960 700.548,49.546 698.912,50.758 697.024,51.518 695.005,51.777 692.986,51.518 691.098,50.758 689.462,49.546 688.186,47.960 687.351,46.104 687.011,44.097 687.189,42.069 687.873,40.152 689.019,38.470 690.552,37.131 692.374,36.222 694.366,35.803" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000213" data-entity-type="person"><title>Моисеев Кирилл Геннадьевич</title>
+      <circle cx="567.921" cy="439.273" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="568.560,431.299 570.552,431.718 572.374,432.627 573.907,433.966 575.053,435.648 575.737,437.565 575.915,439.593 575.575,441.600 574.740,443.456 573.464,445.042 571.828,446.254 569.940,447.014 567.921,447.273 565.902,447.014 564.014,446.254 562.378,445.042 561.102,443.456 560.267,441.600 559.927,439.593 560.105,437.565 560.789,435.648 561.935,433.966 563.468,432.627 565.290,431.718 567.282,431.299" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000223" data-entity-type="person"><title>Доброхотов Алексей Вячеславович</title>
+      <circle cx="421.9" cy="88.609" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5AA8ADDC96249A16" points="422.539,80.635 424.531,81.054 426.353,81.963 427.886,83.302 429.032,84.984 429.716,86.901 429.894,88.929 429.554,90.936 428.719,92.792 427.443,94.378 425.807,95.590 423.919,96.350 421.900,96.609 419.881,96.350 417.993,95.590 416.357,94.378 415.081,92.792 414.246,90.936 413.906,88.929 414.084,86.901 414.768,84.984 415.914,83.302 417.447,81.963 419.269,81.054 421.261,80.635" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000224" data-entity-type="person"><title>Козырева Людмила Владимировна</title>
+      <circle cx="422.319" cy="92.467" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5AA8ADDC96249A16" points="422.958,84.493 424.950,84.912 426.772,85.821 428.305,87.160 429.451,88.842 430.135,90.759 430.313,92.787 429.973,94.794 429.138,96.650 427.862,98.236 426.226,99.448 424.338,100.208 422.319,100.467 420.300,100.208 418.412,99.448 416.776,98.236 415.500,96.650 414.665,94.794 414.325,92.787 414.503,90.759 415.187,88.842 416.333,87.160 417.866,85.821 419.688,84.912 421.680,84.493" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000247" data-entity-type="person"><title>Еременко Данила</title>
+      <circle cx="568.895" cy="404.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVF71A6ECEF2AEEA3E" points="569.534,396.026 571.526,396.445 573.348,397.354 574.881,398.693 576.027,400.375 576.711,402.292 576.889,404.320 576.549,406.327 575.714,408.183 574.438,409.769 572.802,410.981 570.914,411.741 568.895,412.000 566.876,411.741 564.988,410.981 563.352,409.769 562.076,408.183 561.241,406.327 560.901,404.320 561.079,402.292 561.763,400.375 562.909,398.693 564.442,397.354 566.264,396.445 568.256,396.026" fill="none" stroke="#c27a16" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000248" data-entity-type="person"><title>Гасанов Михаил</title>
+      <circle cx="585.781" cy="399.856" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000277" data-entity-type="person"><title>Смирнов Никита Сергеевич</title>
+      <circle cx="560.257" cy="452.145" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="560.896,444.171 562.888,444.590 564.710,445.499 566.243,446.838 567.389,448.520 568.073,450.437 568.251,452.465 567.911,454.472 567.076,456.328 565.800,457.914 564.164,459.126 562.276,459.886 560.257,460.145 558.238,459.886 556.350,459.126 554.714,457.914 553.438,456.328 552.603,454.472 552.263,452.465 552.441,450.437 553.125,448.520 554.271,446.838 555.804,445.499 557.626,444.590 559.618,444.171" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000302" data-entity-type="person"><title>Яна Александровна Филина</title>
+      <circle cx="585.336" cy="483.149" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000311" data-entity-type="person"><title>Victor F. Popovych</title>
+      <circle cx="572.373" cy="446.616" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000463" data-entity-type="person"><title>Лазарев Виктор Андреевич</title>
+      <circle cx="584.866" cy="431.814" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV9B75CA241970A4CD" points="585.505,423.840 587.497,424.259 589.319,425.168 590.852,426.507 591.998,428.189 592.682,430.106 592.860,432.134 592.520,434.141 591.685,435.997 590.409,437.583 588.773,438.795 586.885,439.555 584.866,439.814 582.847,439.555 580.959,438.795 579.323,437.583 578.047,435.997 577.212,434.141 576.872,432.134 577.050,430.106 577.734,428.189 578.880,426.507 580.413,425.168 582.235,424.259 584.227,423.840" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000468" data-entity-type="person"><title>Вардаков Игорь Станиславович</title>
+      <circle cx="960.8" cy="395.861" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000469" data-entity-type="person"><title>Сеитова Алия Айдаровна</title>
+      <circle cx="937.816" cy="472.679" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000530" data-entity-type="person"><title>Мартынова Анна Андреевна</title>
+      <circle cx="247.207" cy="488.234" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVE0E1A7524ED43AE5" points="247.846,480.260 249.838,480.679 251.660,481.588 253.193,482.927 254.339,484.609 255.023,486.526 255.201,488.554 254.861,490.561 254.026,492.417 252.750,494.003 251.114,495.215 249.226,495.975 247.207,496.234 245.188,495.975 243.300,495.215 241.664,494.003 240.388,492.417 239.553,490.561 239.213,488.554 239.391,486.526 240.075,484.609 241.221,482.927 242.754,481.588 244.576,480.679 246.568,480.260" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000531" data-entity-type="person"><title>Маничева Анастасия Станиславовна</title>
+      <circle cx="239.2" cy="492.645" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GVE0E1A7524ED43AE5" points="239.839,484.671 241.831,485.090 243.653,485.999 245.186,487.338 246.332,489.020 247.016,490.937 247.194,492.965 246.854,494.972 246.019,496.828 244.743,498.414 243.107,499.626 241.219,500.386 239.200,500.645 237.181,500.386 235.293,499.626 233.657,498.414 232.381,496.828 231.546,494.972 231.206,492.965 231.384,490.937 232.068,489.020 233.214,487.338 234.747,485.999 236.569,485.090 238.561,484.671" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000625" data-entity-type="person"><title>Агафонова Анастасия Владимировна</title>
+      <circle cx="951.164" cy="394.073" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000645" data-entity-type="person"><title>Ботнарь В. Ф.</title>
+      <circle cx="665.033" cy="759.5" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5631178E504E4BF4" points="665.672,751.526 667.664,751.945 669.486,752.854 671.019,754.193 672.165,755.875 672.849,757.792 673.027,759.820 672.687,761.827 671.852,763.683 670.576,765.269 668.940,766.481 667.052,767.241 665.033,767.500 663.014,767.241 661.126,766.481 659.490,765.269 658.214,763.683 657.379,761.827 657.039,759.820 657.217,757.792 657.901,755.875 659.047,754.193 660.580,752.854 662.402,751.945 664.394,751.526" fill="none" stroke="#416fa2" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000672" data-entity-type="person"><title>Железова Софья Владиславовна</title>
+      <circle cx="698.671" cy="40.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV7169B6B9ECBD8AF1" points="699.310,32.026 701.302,32.445 703.124,33.354 704.657,34.693 705.803,36.375 706.487,38.292 706.665,40.320 706.325,42.327 705.490,44.183 704.214,45.769 702.578,46.981 700.690,47.741 698.671,48.000 696.652,47.741 694.764,46.981 693.128,45.769 691.852,44.183 691.017,42.327 690.677,40.320 690.855,38.292 691.539,36.375 692.685,34.693 694.218,33.354 696.040,32.445 698.032,32.026" fill="none" stroke="#64509d" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000729" data-entity-type="person"><title>Vasiliy Ermakov</title>
+      <circle cx="888.751" cy="227.933" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000730" data-entity-type="person"><title>Oleg Goryanin</title>
+      <circle cx="884.281" cy="216.802" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000731" data-entity-type="person"><title>Yung-Kuan Chan</title>
+      <circle cx="892.176" cy="207.604" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000732" data-entity-type="person"><title>Tzong-Ru Lee</title>
+      <circle cx="896.394" cy="219.285" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000733" data-entity-type="person"><title>Yu Sung</title>
+      <circle cx="907.977" cy="210.524" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000734" data-entity-type="person"><title>Vladimir A. Galuzin</title>
+      <circle cx="853.844" cy="208.471" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000792" data-entity-type="person"><title>Максимович Кирилл Юрьевич</title>
+      <circle cx="838.694" cy="641.47" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000793" data-entity-type="person"><title>Федоров Дмитрий Сергеевич</title>
+      <circle cx="838.389" cy="636.252" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000794" data-entity-type="person"><title>Каличкин Владимир Климентьевич</title>
+      <circle cx="832.709" cy="644.964" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000795" data-entity-type="person"><title>Васильева Надежда Викторовна</title>
+      <circle cx="835.134" cy="618.332" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000796" data-entity-type="person"><title>Галимов Руфан Рамильевич</title>
+      <circle cx="835.624" cy="627.952" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000797" data-entity-type="person"><title>Кизимова Татьяна Алексеевна</title>
+      <circle cx="827.038" cy="634.921" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000798" data-entity-type="person"><title>Риксен Вера Сергеевна</title>
+      <circle cx="823.133" cy="628.22" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

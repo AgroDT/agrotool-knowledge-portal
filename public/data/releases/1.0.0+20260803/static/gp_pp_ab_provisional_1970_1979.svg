@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PP_AB_PROVISIONAL_1970_1979" data-release-id="1.0.0+20260803" data-node-count="6" data-edge-count="6">
+  <title>GP_PP_AB_PROVISIONAL_1970_1979 in public release 1.0.0+20260803</title>
+  <desc>Static person_person projection with 6 nodes and 6 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"excluded_large_team_work_ids":[],"identity_mode":"provisional","identity_statuses":["verified","provisional"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT"],"max_unique_authors_per_work":null,"period":{"from":1970,"to":1979},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="ECO2F72EBA7860D89A8" x1="167.087" y1="487.407" x2="40.0" y2="451.294"/>
+    <line data-edge-id="ECOEEB0583F385A543D" x1="167.087" y1="487.407" x2="295.613" y2="522.005"/>
+    <line data-edge-id="ECO2F5676457B8B294D" x1="167.087" y1="487.407" x2="49.927" y2="549.275"/>
+    <line data-edge-id="ECOD2BDEDEC871C3220" x1="167.087" y1="487.407" x2="282.763" y2="424.436"/>
+    <line data-edge-id="ECO3007DDF981177E67" x1="40.0" y1="451.294" x2="49.927" y2="549.275"/>
+    <line data-edge-id="ECO7AC290D0D93E98C8" x1="295.613" y1="522.005" x2="282.763" y2="424.436"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000001" data-entity-type="person"><title>Полуэктов Ратмир Александрович</title>
+      <circle cx="167.087" cy="487.407" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="167.726,479.433 169.718,479.852 171.540,480.761 173.073,482.100 174.219,483.782 174.903,485.699 175.081,487.727 174.741,489.734 173.906,491.590 172.630,493.176 170.994,494.388 169.106,495.148 167.087,495.407 165.068,495.148 163.180,494.388 161.544,493.176 160.268,491.590 159.433,489.734 159.093,487.727 159.271,485.699 159.955,483.782 161.101,482.100 162.634,480.761 164.456,479.852 166.448,479.433" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000002" data-entity-type="person"><title>Финтушал С. М.</title>
+      <circle cx="40.0" cy="451.294" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="40.639,443.320 42.631,443.739 44.453,444.648 45.986,445.987 47.132,447.669 47.816,449.586 47.994,451.614 47.654,453.621 46.819,455.477 45.543,457.063 43.907,458.275 42.019,459.035 40.000,459.294 37.981,459.035 36.093,458.275 34.457,457.063 33.181,455.477 32.346,453.621 32.006,451.614 32.184,449.586 32.868,447.669 34.014,445.987 35.547,444.648 37.369,443.739 39.361,443.320" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000306" data-entity-type="person"><title>Заславский Б. Г.</title>
+      <circle cx="295.613" cy="522.005" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000427" data-entity-type="person"><title>Yechezkel Mualem</title>
+      <circle cx="1160.0" cy="250.725" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000633" data-entity-type="person"><title>Смысловский А. И.</title>
+      <circle cx="49.927" cy="549.275" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="50.566,541.301 52.558,541.720 54.380,542.629 55.913,543.968 57.059,545.650 57.743,547.567 57.921,549.595 57.581,551.602 56.746,553.458 55.470,555.044 53.834,556.256 51.946,557.016 49.927,557.275 47.908,557.016 46.020,556.256 44.384,555.044 43.108,553.458 42.273,551.602 41.933,549.595 42.111,547.567 42.795,545.650 43.941,543.968 45.474,542.629 47.296,541.720 49.288,541.301" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000636" data-entity-type="person"><title>Неусыпина Т. А.</title>
+      <circle cx="282.763" cy="424.436" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV8094F147D4C2DDD0" points="283.402,416.462 285.394,416.881 287.216,417.790 288.749,419.129 289.895,420.811 290.579,422.728 290.757,424.756 290.417,426.763 289.582,428.619 288.306,430.205 286.670,431.417 284.782,432.177 282.763,432.436 280.744,432.177 278.856,431.417 277.220,430.205 275.944,428.619 275.109,426.763 274.769,424.756 274.947,422.728 275.631,420.811 276.777,419.129 278.310,417.790 280.132,416.881 282.124,416.462" fill="none" stroke="#237d78" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

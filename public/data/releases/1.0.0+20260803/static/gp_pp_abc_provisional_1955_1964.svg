@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PP_ABC_PROVISIONAL_1955_1964" data-release-id="1.0.0+20260803" data-node-count="3" data-edge-count="1">
+  <title>GP_PP_ABC_PROVISIONAL_1955_1964 in public release 1.0.0+20260803</title>
+  <desc>Static person_person projection with 3 nodes and 1 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"excluded_large_team_work_ids":[],"identity_mode":"provisional","identity_statuses":["verified","provisional"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT","C_ECOSYSTEM"],"max_unique_authors_per_work":null,"period":{"from":1955,"to":1964},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="ECO43772051C402C1E9" x1="55.031" y1="248.052" x2="40.0" y2="164.085"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000681" data-entity-type="person"><title>Royal Harvard Brooks</title>
+      <circle cx="55.031" cy="248.052" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5E319468EAB6A6DF" points="55.670,240.078 57.662,240.497 59.484,241.406 61.017,242.745 62.163,244.427 62.847,246.344 63.025,248.372 62.685,250.379 61.850,252.235 60.574,253.821 58.938,255.033 57.050,255.793 55.031,256.052 53.012,255.793 51.124,255.033 49.488,253.821 48.212,252.235 47.377,250.379 47.037,248.372 47.215,246.344 47.899,244.427 49.045,242.745 50.578,241.406 52.400,240.497 54.392,240.078" fill="none" stroke="#24573b" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000682" data-entity-type="person"><title>Arthur Thomas Corey</title>
+      <circle cx="40.0" cy="164.085" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+      <polyline data-group-version-id="GV5E319468EAB6A6DF" points="40.639,156.111 42.631,156.530 44.453,157.439 45.986,158.778 47.132,160.460 47.816,162.377 47.994,164.405 47.654,166.412 46.819,168.268 45.543,169.854 43.907,171.066 42.019,171.826 40.000,172.085 37.981,171.826 36.093,171.066 34.457,169.854 33.181,168.268 32.346,166.412 32.006,164.405 32.184,162.377 32.868,160.460 34.014,158.778 35.547,157.439 37.369,156.530 39.361,156.111" fill="none" stroke="#24573b" stroke-width="3"/>
+    </g>
+    <g data-node-id="P000683" data-entity-type="person"><title>Wilford Ray Gardner</title>
+      <circle cx="1160.0" cy="635.915" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph id="GP_PP_A_VERIFIED_1995_2004" edgedefault="undirected">
+    <node id="P000001"/>
+    <node id="P000002"/>
+    <node id="P000003"/>
+    <node id="P000004"/>
+    <node id="P000005"/>
+    <node id="P000006"/>
+    <node id="P000007"/>
+    <node id="P000016"/>
+    <node id="P000740"/>
+    <node id="P000749"/>
+    <edge id="ECO4CABE408BC0D9A3A" source="P000001" target="P000002"/>
+    <edge id="ECO8296C9A52F021CF2" source="P000001" target="P000003"/>
+    <edge id="ECOD7FFE1827650406E" source="P000001" target="P000004"/>
+    <edge id="ECO43485C5C0CCEB082" source="P000001" target="P000005"/>
+    <edge id="ECO32D2B888783AE8A1" source="P000001" target="P000006"/>
+    <edge id="ECO05A80E825F7D1DC5" source="P000001" target="P000007"/>
+    <edge id="ECOA2F2D35212DD9B0C" source="P000001" target="P000016"/>
+    <edge id="ECO5889C7E692668C4E" source="P000002" target="P000003"/>
+    <edge id="ECO7FCECD21DC0B91B8" source="P000002" target="P000004"/>
+    <edge id="ECO3C9A3484CDAF93AF" source="P000002" target="P000005"/>
+    <edge id="ECOF8FAF975283C8C20" source="P000002" target="P000006"/>
+    <edge id="ECO42DC64024DD6D95C" source="P000002" target="P000007"/>
+    <edge id="ECOC556E1D3FB708D05" source="P000002" target="P000016"/>
+    <edge id="ECO8F74C3F3952E82F9" source="P000003" target="P000004"/>
+    <edge id="ECO92AEE7CD9ABDC252" source="P000003" target="P000005"/>
+    <edge id="ECO400E852DAF30D043" source="P000003" target="P000006"/>
+    <edge id="ECO570D37B231CB3AE5" source="P000003" target="P000007"/>
+    <edge id="ECO2F0C37F91A18D09D" source="P000003" target="P000016"/>
+    <edge id="ECO02CF3E4A7BAD0ADB" source="P000004" target="P000005"/>
+    <edge id="ECOBA49F5A2C5C9A6F0" source="P000004" target="P000006"/>
+    <edge id="ECO44762D24E3DEB88C" source="P000005" target="P000006"/>
+    <edge id="ECOC0A75915562E751B" source="P000007" target="P000016"/>
+    <edge id="ECODB1D8F97717F3C20" source="P000007" target="P000749"/>
+  </graph>
+</graphml>

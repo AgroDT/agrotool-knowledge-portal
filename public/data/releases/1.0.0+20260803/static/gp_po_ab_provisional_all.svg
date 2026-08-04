@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PO_AB_PROVISIONAL_ALL" data-release-id="1.0.0+20260803" data-node-count="0" data-edge-count="0">
+  <title>GP_PO_AB_PROVISIONAL_ALL in public release 1.0.0+20260803</title>
+  <desc>Static person_organization projection with 0 nodes and 0 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"community_analysis":"not_applicable_to_bipartite_projection","edge_weight":"binary corpus affiliation; work_ids delimit selected activity only","identity_mode":"provisional","identity_statuses":["verified","provisional"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT"],"organization_period_alignment":"not_established","period":{"from":1959,"to":2026},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+  </g>
+  <g class="nodes">
+  </g>
+</svg>

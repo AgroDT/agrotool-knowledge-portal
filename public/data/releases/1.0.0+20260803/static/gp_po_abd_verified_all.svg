@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" data-projection-id="GP_PO_ABD_VERIFIED_ALL" data-release-id="1.0.0+20260803" data-node-count="8" data-edge-count="5">
+  <title>GP_PO_ABD_VERIFIED_ALL in public release 1.0.0+20260803</title>
+  <desc>Static person_organization projection with 8 nodes and 5 edges. Positions and filters match the JSON graph. Only core group memberships are outlined; algorithmic periphery is opt-in in the portal. Network position is not a measure of scientific quality or leadership.</desc>
+  <metadata>{"community_analysis":"not_applicable_to_bipartite_projection","edge_weight":"binary corpus affiliation; work_ids delimit selected activity only","identity_mode":"verified","identity_statuses":["verified"],"include_peripheral":false,"layers":["A_CORE","B_COMPONENT","D_CONTEXT"],"organization_period_alignment":"not_established","period":{"from":1959,"to":2026},"screening_status":"included"}</metadata>
+  <rect x="0" y="0" width="1200" height="800" fill="#fffef8"/>
+  <g class="edges" stroke="#9aa99f" stroke-width="1" stroke-opacity="0.55">
+    <line data-edge-id="EBIF81A40BAE8953B0F" x1="420.0" y1="40.0" x2="780.0" y2="40.0"/>
+    <line data-edge-id="EBI0621A02C9ADEADC8" x1="420.0" y1="220.0" x2="780.0" y2="760.0"/>
+    <line data-edge-id="EBI098ECEFD9DE55B3D" x1="420.0" y1="400.0" x2="780.0" y2="400.0"/>
+    <line data-edge-id="EBI5BB963CB9C04FE96" x1="420.0" y1="580.0" x2="780.0" y2="400.0"/>
+    <line data-edge-id="EBIB3580280B6644095" x1="420.0" y1="760.0" x2="780.0" y2="400.0"/>
+  </g>
+  <g class="nodes">
+    <g data-node-id="P000076" data-entity-type="person"><title>Стрижаков Анатолий Олегович</title>
+      <circle cx="420.0" cy="40.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000095" data-entity-type="person"><title>Головастова Екатерина Сергеевна</title>
+      <circle cx="420.0" cy="220.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000737" data-entity-type="person"><title>Ekaterina Antonenko</title>
+      <circle cx="420.0" cy="400.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000738" data-entity-type="person"><title>Ksenia Klimenko</title>
+      <circle cx="420.0" cy="580.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="P000739" data-entity-type="person"><title>Olga Zakalichnaya</title>
+      <circle cx="420.0" cy="760.0" r="5" fill="#275c3e" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="OB2268B375D6E3C43" data-entity-type="organization"><title>Самарский федеральный исследовательский центр РАН, лаборатория цифровых двойников растений</title>
+      <rect x="775.000" y="35.000" width="10" height="10" fill="#9b4d6f" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="ODF5FCE4E79C9D8BF" data-entity-type="organization"><title>V.I. Vernadsky Crimean Federal University</title>
+      <rect x="775.000" y="395.000" width="10" height="10" fill="#9b4d6f" stroke="#ffffff" stroke-width="1"/>
+    </g>
+    <g data-node-id="OF73EF71A3AF47065" data-entity-type="organization"><title>ФГБУН НИИСХ Крыма, лаборатория ГИС-технологий и моделирования агроэкосистем</title>
+      <rect x="775.000" y="755.000" width="10" height="10" fill="#9b4d6f" stroke="#ffffff" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

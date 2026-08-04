@@ -134,3 +134,5 @@ edges опубликованные `supervised_by` и `same_project_as`, а та
 закрывать ручной правкой immutable payload: нужен новый allowlist-first release
 из внешнего producer, проходящий public schemas и release gates.
 
+Критерии такого выпуска вынесены в публичную
+[GitHub Issue #5](https://github.com/AgroDT/agrotool-knowledge-portal/issues/5).

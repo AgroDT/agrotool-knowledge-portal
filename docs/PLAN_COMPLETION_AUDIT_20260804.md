@@ -25,7 +25,7 @@ gates. Оставшиеся реализуемые в public repository треб
 
 | Поле | Значение |
 | --- | --- |
-| Current public `main` | `b2e69edd52b9aa23f3866c625782067c25837ed6` |
+| Audited product baseline | `b2e69edd52b9aa23f3866c625782067c25837ed6` |
 | Previous graph-navigation base | `1e968946d3b24cd9599c814fb68b260c10313412` |
 | Graph UX implementation | `6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0` |
 | Stable release | `1.0.0+20260803` |
@@ -148,8 +148,11 @@ PR #9. Она не меняет вердикт раздела 1 и не объя
 
 ### 7.1 GitHub и опубликованный сайт
 
-- `main` указывает на merge commit
-  `b2e69edd52b9aa23f3866c625782067c25837ed6`.
+- Product/code/data baseline проверки — merge commit
+  `b2e69edd52b9aa23f3866c625782067c25837ed6`; последующий docs-only PR #10
+  опубликовал актуализацию аудита как
+  `ac6b900c8abff67e2634242dc4547af7c73ef3da` без изменения product code или
+  public data.
 - GitHub Release `AgroTool Knowledge Portal 1.0.0+20260803` опубликован по tag
   `v1.0.0-20260803` и не является draft или prerelease.
 - Главная страница, русская локаль и correction page на GitHub Pages отвечают
@@ -216,3 +219,24 @@ install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue 
 3. App-authenticated push отдельной release branch;
 4. успешные public CI gates и PR без private credentials в GitHub;
 5. позднейший immutable release, связанный с реальной correction Issue.
+
+### 7.6 Repository guardrails
+
+После выявления отсутствующей branch protection GitHub repository settings
+приведены к fail-closed профилю:
+
+- `main` защищён строгими required checks
+  `Node 24.18 / ubuntu-latest` и `Node 24.18 / windows-latest`, привязанными к
+  GitHub Actions App;
+- protection применяется к administrators; force push и branch deletion
+  запрещены, требуется разрешить review conversations;
+- default `GITHUB_TOKEN` имеет `read`, approval pull requests из workflow
+  запрещён;
+- разрешены только GitHub-owned Actions, для `uses:` требуется полный commit
+  SHA;
+- environment `github-pages` принимает deployments только из branch `main`
+  или tags `v*`.
+
+Эти настройки защищают public consumer и Pages, но не доказывают наличие
+producer GitHub App: installation endpoints по-прежнему требуют App JWT или
+App-authorized user token.

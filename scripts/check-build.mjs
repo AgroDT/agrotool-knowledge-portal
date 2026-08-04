@@ -47,6 +47,14 @@ await access(
     import.meta.url,
   ),
 );
+for (const path of [
+  "schemas/v1/common.schema.json",
+  "schemas/v1/graphs.schema.json",
+  "schemas/v2/graphs.schema.json",
+  "schemas/v2/historical_stages.schema.json",
+]) {
+  await access(new URL(`../dist/${path}`, import.meta.url));
+}
 
 const root = await readFile(
   new URL("../dist/index.html", import.meta.url),

@@ -7,6 +7,8 @@ import type {
   TranslationEntry,
 } from "../types/public-data.generated";
 import type { PublicGraphProjection } from "../types/graphs.generated";
+import type { PublicGraphProjectionV2 } from "../types/graphs-v2.generated";
+import type { PublicHistoricalStages } from "../types/historical-stages.generated";
 import type { Locale } from "../i18n/config";
 
 type ReleasePointer = {
@@ -22,6 +24,11 @@ const pointer = JSON.parse(
 export const RELEASE_ID = pointer.release_id;
 export const PAGE_SIZE = 50;
 
+export type PublicGraph = PublicGraphProjection | PublicGraphProjectionV2;
+export type PublicTableBundle = PublicDataBundle & {
+  historical_stages: PublicHistoricalStages;
+};
+
 const releaseRoot = resolve("public", "data", pointer.release_path);
 const cache = new Map<string, unknown>();
 
@@ -31,7 +38,7 @@ export type ReleaseManifest = {
   source_private_commit: string;
   public_commit: string | null;
   locales: Locale[];
-  counts: Record<keyof PublicDataBundle | "graph_projections", number>;
+  counts: Record<string, number>;
   schema_versions: Record<string, string>;
   algorithm_versions: Record<string, string>;
   filters: Record<string, string | number>;
@@ -56,10 +63,10 @@ function readJson<T>(relativePath: string): T {
 
 export const manifest = readJson<ReleaseManifest>("release.json");
 
-export function getTable<K extends keyof PublicDataBundle>(
+export function getTable<K extends keyof PublicTableBundle>(
   name: K,
-): PublicDataBundle[K] {
-  return readJson<PublicDataBundle[K]>(`json/${name}.json`);
+): PublicTableBundle[K] {
+  return readJson<PublicTableBundle[K]>(`json/${name}.json`);
 }
 
 export function getVerifiedPersons(): PublicDataBundle["persons"] {
@@ -68,8 +75,8 @@ export function getVerifiedPersons(): PublicDataBundle["persons"] {
   );
 }
 
-export function getGraph(projectionId: string): PublicGraphProjection {
-  return readJson<PublicGraphProjection>(
+export function getGraph(projectionId: string): PublicGraph {
+  return readJson<PublicGraph>(
     `json/graphs/${projectionId.toLocaleLowerCase("en")}.json`,
   );
 }
@@ -101,22 +108,31 @@ export function pickLocalized(
   return { text: "", status: "fallback_ru", usedLocale: "ru" };
 }
 
-export const collectionKeys = [
+const baseCollectionKeys = [
   "works",
   "persons",
   "sources",
   "groups",
+  "group_versions",
   "topics",
   "organizations",
 ] as const;
 
-export type CollectionKey = (typeof collectionKeys)[number];
+export type CollectionKey =
+  (typeof baseCollectionKeys)[number] | "historical_stages";
+
+export const collectionKeys: CollectionKey[] = [
+  ...baseCollectionKeys,
+  ...(manifest.schema_versions.historical_stages === "2.0.0"
+    ? (["historical_stages"] as const)
+    : []),
+];
 
 export function isCollectionKey(value: string): value is CollectionKey {
   return collectionKeys.includes(value as CollectionKey);
 }
 
-export function collectionRecords(collection: CollectionKey) {
+export function collectionRecords(collection: CollectionKey): unknown[] {
   return collection === "persons" ? getVerifiedPersons() : getTable(collection);
 }
 
@@ -144,7 +160,13 @@ export function recordLabel(
       ? pickLocalized(version.labels, locale).text
       : String(row.group_id);
   }
+  if (collection === "group_versions") {
+    return pickLocalized(row.labels as LocalizedText, locale).text;
+  }
   if (collection === "topics") {
+    return pickLocalized(row.labels as LocalizedText, locale).text;
+  }
+  if (collection === "historical_stages") {
     return pickLocalized(row.labels as LocalizedText, locale).text;
   }
   return pickLocalized(row.names as LocalizedText, locale).text;

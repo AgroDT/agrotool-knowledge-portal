@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { buildGraphFacets, projectionDescriptor } from "../src/lib/graph-state";
+import { selectProjection } from "../src/lib/graph-navigation";
 import { getGraph, getTable } from "../src/lib/release-data";
 
 describe("graph URL-state support", () => {
@@ -36,5 +37,22 @@ describe("graph URL-state support", () => {
       identity_statuses: ["verified"],
       period: { from: 1959, to: 2026 },
     });
+  });
+
+  test("selects a named historical stage by stable ID before year fallback", () => {
+    const all = projectionDescriptor(graph);
+    const named = {
+      ...all,
+      graph_projection_id: "GPTEST_NAMED_STAGE",
+      period: { from: 2005, to: 2010 },
+      named_stage_ids: ["HSTEST001"],
+    };
+    expect(
+      selectProjection([all, named], all, {
+        stage: "HSTEST001",
+        from: 1959,
+        to: 2026,
+      }).graph_projection_id,
+    ).toBe("GPTEST_NAMED_STAGE");
   });
 });

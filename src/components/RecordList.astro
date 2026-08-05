@@ -31,6 +31,14 @@ function secondary(record: unknown): string {
     return [row.source_class, row.authority_level].filter(Boolean).join(" · ");
   }
   if (collection === "groups") return String(row.status);
+  if (collection === "group_versions") {
+    const period = row.period as { from: number | null; to: number | null };
+    return `${period.from ?? "…"}–${period.to ?? "…"} · ${String(row.name_validation)}`;
+  }
+  if (collection === "historical_stages") {
+    const period = row.period as { from: number; to: number };
+    return `${period.from}–${period.to} · ${String(row.validation_status)}`;
+  }
   if (collection === "topics") return String(row.status);
   return [row.organization_type, row.status].filter(Boolean).join(" · ");
 }

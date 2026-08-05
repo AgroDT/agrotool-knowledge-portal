@@ -377,6 +377,155 @@ const linkedWorks =
   }
 
   {
+    collection === "group_versions" && (
+      <>
+        {Boolean(row.working_hypothesis) && (
+          <p class="warning" role="note">
+            {page.workingHypothesis}
+          </p>
+        )}
+        <section>
+          <h2>{copy.details}</h2>
+          <dl class="metadata-grid">
+            <div>
+              <dt>period</dt>
+              <dd>
+                {(row.period as { from: number | null; to: number | null })
+                  .from ?? "…"}
+                –
+                {(row.period as { from: number | null; to: number | null })
+                  .to ?? "…"}
+              </dd>
+            </div>
+            <div>
+              <dt>name_validation</dt>
+              <dd>{String(row.name_validation)}</dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>{copy.groups}</h2>
+          <LinkedIds
+            locale={locale}
+            collection="groups"
+            ids={[String(row.group_id)]}
+          />
+        </section>
+        <section>
+          <h2>{copy.topics}</h2>
+          <LinkedIds
+            locale={locale}
+            collection="topics"
+            ids={row.dominant_topic_ids as string[]}
+          />
+        </section>
+        <section>
+          <h2>{copy.sources}</h2>
+          <LinkedIds
+            locale={locale}
+            collection="sources"
+            ids={row.source_ids as string[]}
+          />
+        </section>
+      </>
+    )
+  }
+
+  {
+    collection === "historical_stages" &&
+      (() => {
+        const description = pickLocalized(row.descriptions as never, locale);
+        const period = row.period as { from: number; to: number };
+        return (
+          <>
+            {Boolean(row.working_hypothesis) && (
+              <p class="warning" role="note">
+                {page.workingHypothesis} · {String(row.validation_status)}
+              </p>
+            )}
+            <section>
+              <p>{description.text}</p>
+              {description.status === "fallback_ru" && (
+                <p class="translation-status">{copy.fallbackNotice}</p>
+              )}
+              <dl class="metadata-grid">
+                <div>
+                  <dt>period</dt>
+                  <dd>
+                    {period.from}–{period.to}
+                  </dd>
+                </div>
+                <div>
+                  <dt>validation_status</dt>
+                  <dd>{String(row.validation_status)}</dd>
+                </div>
+                <div>
+                  <dt>derivation</dt>
+                  <dd>
+                    {String(row.derivation_method)} ·{" "}
+                    {String(row.derivation_version)}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+            <section>
+              <h2>{copy.groups}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="groups"
+                ids={row.group_ids as string[]}
+              />
+            </section>
+            <section>
+              <h2>{copy.group_versions}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="group_versions"
+                ids={row.group_version_ids as string[]}
+              />
+            </section>
+            <section>
+              <h2>{copy.persons}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="persons"
+                ids={row.person_ids as string[]}
+              />
+            </section>
+            <section>
+              <h2>{copy.works}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="works"
+                ids={row.work_ids as string[]}
+              />
+            </section>
+            <section>
+              <h2>{copy.topics}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="topics"
+                ids={row.topic_ids as string[]}
+              />
+            </section>
+            <section>
+              <h2>{page.evidence}</h2>
+              <p>{(row.evidence_summary_ids as string[]).join(", ")}</p>
+            </section>
+            <section>
+              <h2>{copy.sources}</h2>
+              <LinkedIds
+                locale={locale}
+                collection="sources"
+                ids={row.source_ids as string[]}
+              />
+            </section>
+          </>
+        );
+      })()
+  }
+
+  {
     collection === "topics" &&
       (() => {
         const localized = pickLocalized(row.definition as never, locale);

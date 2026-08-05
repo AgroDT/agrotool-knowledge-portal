@@ -138,6 +138,8 @@
 - C/D/provisional/peripheral toggles;
 - множественные segmented outlines и focus mode;
 - временной slider и named stages;
+- в рамках принятого ADR-0003 — отдельные evidence-backed узлы исторических этапов,
+  их статические карточки и выбор по стабильному ID;
 - синхронизированную таблицу и keyboard flow;
 - URL state;
 - видимые method/filter/version annotations.
@@ -203,12 +205,14 @@ canvas interaction.
 - secret and dependency checks;
 - проверить project base URL;
 - документировать внешний private outbound contract, не настраивая и не
-  вызывая private repository или GitLab из public-задачи.
+  вызывая private repository или GitLab из public-задачи;
+- принимать package через ручной GitHub-only перенос уполномоченным человеком
+  в bounded branch/PR; GitHub App, PAT и deploy key для producer не применять.
 
 Результат: воспроизводимая публикация по явному commit/release.
 
 Критерий выхода: failing gate не публикует Pages; public CI не имеет private
-credential.
+credential; ручной перенос не обходит branch protection и required checks.
 
 ## Этап 12. Первая стабильная версия
 

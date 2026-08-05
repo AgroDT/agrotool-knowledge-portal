@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/graphs.schema.json",
-  "title": "PublicGraphProjection",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v2/graphs.schema.json",
+  "title": "PublicGraphProjectionV2",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,6 +10,7 @@
     "layers",
     "identity_statuses",
     "period",
+    "named_stage_ids",
     "filters",
     "nodes",
     "edges",
@@ -18,150 +19,59 @@
   ],
   "properties": {
     "graph_projection_id": {
-      "type": "string",
-      "pattern": "^GP[A-Z0-9_-]{2,62}$"
+      "$ref": "../v1/graphs.schema.json#/properties/graph_projection_id"
     },
     "mode": {
-      "enum": [
-        "person_person",
-        "person_work",
-        "person_component",
-        "person_organization"
-      ]
+      "$ref": "../v1/graphs.schema.json#/properties/mode"
     },
     "layers": {
-      "type": "array",
-      "items": {
-        "enum": ["A_CORE", "B_COMPONENT", "C_ECOSYSTEM", "D_CONTEXT"]
-      },
-      "uniqueItems": true
+      "$ref": "../v1/graphs.schema.json#/properties/layers"
     },
     "identity_statuses": {
+      "$ref": "../v1/graphs.schema.json#/properties/identity_statuses"
+    },
+    "period": {
+      "$ref": "../v1/common.schema.json#/$defs/period"
+    },
+    "named_stage_ids": {
       "type": "array",
-      "items": { "enum": ["verified", "provisional"] },
+      "items": { "type": "string", "pattern": "^HS[A-Z0-9_-]{2,62}$" },
       "uniqueItems": true
     },
-    "period": { "$ref": "common.schema.json#/$defs/period" },
-    "filters": { "type": "object" },
-    "community_analysis": {
+    "filters": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "analysis_version",
-        "seeds",
-        "resolutions",
-        "core_threshold",
-        "periphery_threshold",
-        "runs",
-        "coassignment"
-      ],
       "properties": {
-        "analysis_version": {
-          "type": "string",
-          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-        },
-        "seeds": {
+        "include_peripheral": { "type": "boolean" },
+        "group_version_ids": {
           "type": "array",
-          "items": { "type": "integer", "minimum": 0 },
+          "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
           "uniqueItems": true
         },
-        "resolutions": {
+        "topic_ids": {
           "type": "array",
-          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "items": { "type": "string", "pattern": "^T[A-Z0-9_-]{3,63}$" },
           "uniqueItems": true
         },
-        "core_threshold": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "periphery_threshold": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "runs": {
+        "organization_ids": {
           "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "run_id",
-              "algorithm",
-              "implementation",
-              "package_version",
-              "seed",
-              "resolution",
-              "modularity",
-              "assignments",
-              "input_sha256"
-            ],
-            "properties": {
-              "run_id": {
-                "type": "string",
-                "pattern": "^CR[A-Z0-9_-]{2,62}$"
-              },
-              "algorithm": { "enum": ["louvain", "leiden"] },
-              "implementation": { "enum": ["networkx", "igraph"] },
-              "package_version": { "type": "string", "minLength": 1 },
-              "seed": { "type": "integer", "minimum": 0 },
-              "resolution": { "type": "number", "exclusiveMinimum": 0 },
-              "modularity": { "type": "number", "minimum": -1, "maximum": 1 },
-              "assignments": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["person_id", "community_id"],
-                  "properties": {
-                    "person_id": {
-                      "type": "string",
-                      "pattern": "^P[A-Z0-9_-]{3,63}$"
-                    },
-                    "community_id": {
-                      "type": "string",
-                      "pattern": "^C[A-Z0-9_-]{3,63}$"
-                    }
-                  }
-                }
-              },
-              "input_sha256": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              }
-            }
-          }
+          "items": { "type": "string", "pattern": "^O[A-Z0-9_-]{3,63}$" },
+          "uniqueItems": true
         },
-        "coassignment": {
+        "relation_types": {
           "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "source_person_id",
-              "target_person_id",
-              "coassignment_rate",
-              "run_count"
-            ],
-            "properties": {
-              "source_person_id": {
-                "type": "string",
-                "pattern": "^P[A-Z0-9_-]{3,63}$"
-              },
-              "target_person_id": {
-                "type": "string",
-                "pattern": "^P[A-Z0-9_-]{3,63}$"
-              },
-              "coassignment_rate": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1
-              },
-              "run_count": { "type": "integer", "minimum": 1 }
-            }
-          }
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "uniqueItems": true
+        },
+        "work_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^W[A-Z0-9_-]{3,63}$" },
+          "uniqueItems": true
         }
       }
+    },
+    "community_analysis": {
+      "$ref": "../v1/graphs.schema.json#/properties/community_analysis"
     },
     "nodes": {
       "type": "array",
@@ -173,12 +83,23 @@
           "entity_type",
           "label",
           "position",
-          "group_version_ids"
+          "group_version_ids",
+          "historical_stage_ids"
         ],
         "properties": {
-          "id": { "$ref": "common.schema.json#/$defs/stableId" },
+          "id": {
+            "$ref": "../v1/common.schema.json#/$defs/stableId"
+          },
           "entity_type": {
-            "enum": ["person", "work", "topic", "organization"]
+            "enum": [
+              "person",
+              "work",
+              "topic",
+              "organization",
+              "group",
+              "group_version",
+              "historical_stage"
+            ]
           },
           "label": { "type": "string", "minLength": 1 },
           "position": {
@@ -204,6 +125,11 @@
             "type": "array",
             "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
             "uniqueItems": true
+          },
+          "historical_stage_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^HS[A-Z0-9_-]{2,62}$" },
+            "uniqueItems": true
           }
         }
       }
@@ -219,24 +145,70 @@
           "target",
           "relation_type",
           "directed",
-          "work_ids"
+          "period",
+          "work_ids",
+          "evidence_summary_ids",
+          "source_ids",
+          "confidence",
+          "status",
+          "derivation_method",
+          "derivation_version"
         ],
         "properties": {
           "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{3,63}$" },
-          "source": { "$ref": "common.schema.json#/$defs/stableId" },
-          "target": { "$ref": "common.schema.json#/$defs/stableId" },
-          "relation_type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "source": {
+            "$ref": "../v1/common.schema.json#/$defs/stableId"
+          },
+          "target": {
+            "$ref": "../v1/common.schema.json#/$defs/stableId"
+          },
+          "relation_type": {
+            "enum": [
+              "coauthored_with",
+              "authored",
+              "supervised_by",
+              "academic_descendant_of",
+              "worked_on_component",
+              "same_project_as",
+              "affiliated_with",
+              "continued_work_of",
+              "related_by_topic",
+              "member_of_group_version",
+              "version_of_group",
+              "active_during_stage"
+            ]
+          },
           "directed": { "type": "boolean" },
           "weight": { "type": "number" },
+          "period": {
+            "$ref": "../v1/common.schema.json#/$defs/period"
+          },
           "work_ids": {
             "type": "array",
             "items": { "type": "string", "pattern": "^W[A-Z0-9_-]{3,63}$" },
             "uniqueItems": true
-          }
+          },
+          "evidence_summary_ids": {
+            "$ref": "../v1/common.schema.json#/$defs/evidenceIds"
+          },
+          "source_ids": {
+            "$ref": "../v1/common.schema.json#/$defs/sourceIds"
+          },
+          "confidence": { "enum": ["low", "medium", "high"] },
+          "status": { "enum": ["algorithmic", "probable", "confirmed"] },
+          "derivation_method": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "derivation_version": { "type": "string", "minLength": 1 }
         }
       }
     },
-    "algorithm_version": { "type": "string", "minLength": 1 },
-    "input_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+    "algorithm_version": {
+      "$ref": "../v1/graphs.schema.json#/properties/algorithm_version"
+    },
+    "input_sha256": {
+      "$ref": "../v1/graphs.schema.json#/properties/input_sha256"
+    }
   }
 }

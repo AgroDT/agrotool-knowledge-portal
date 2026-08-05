@@ -1,0 +1,98 @@
+[
+  {
+    "derivation_method": "curated_change_point_review",
+    "derivation_version": "2.0.0-synthetic",
+    "descriptions": {
+      "en": {
+        "status": "approved",
+        "text": "A synthetic stage connecting a group, researchers, works and a topic."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A synthetic stage connecting a group, researchers, works and a topic."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетический этап связывает группу, исследователей, работы и тему."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A synthetic stage connecting a group, researchers, works and a topic."
+      }
+    },
+    "evidence_summary_ids": [
+      "ETEST003"
+    ],
+    "group_ids": [
+      "GTEST001"
+    ],
+    "group_version_ids": [
+      "GVTEST001"
+    ],
+    "historical_stage_id": "HSTEST001",
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Water-regime modelling stage"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Water-regime modelling stage"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Этап моделирования водного режима"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Water-regime modelling stage"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Working hypothesis used only to validate the public contract."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Working hypothesis used only to validate the public contract."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Рабочая гипотеза только для проверки публичного контракта."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Working hypothesis used only to validate the public contract."
+      }
+    },
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "person_ids": [
+      "PTEST001",
+      "PTEST002"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "validation_status": "working_hypothesis",
+    "work_ids": [
+      "WTEST001",
+      "WTEST002"
+    ],
+    "working_hypothesis": true
+  }
+]

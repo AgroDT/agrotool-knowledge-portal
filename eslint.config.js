@@ -8,6 +8,7 @@ export default [
       "dist/**",
       "node_modules/**",
       "public/data/releases/**",
+      "tests/.tmp/**",
     ],
   },
   ...tseslint.configs.recommended,

@@ -11,10 +11,10 @@ evidence; факт наличия страницы или файла сам по
 | FR-001 | 5 | Главная объясняет продукт и ведёт во все разделы без графа | build, link test, keyboard review |
 | FR-002 | 6 | Каталог и карточки работ с утверждёнными фильтрами | fixture/UI tests, manifest count parity |
 | FR-003 | 6 | Карточки персон используют только корпусные сведения | schema/privacy tests, content review |
-| FR-004 | 4, 6 | Версионные карточки групп показывают статус, периоды и evidence | graph validator, content review |
+| FR-004 | 4, 6 | Версионные карточки групп показывают статус, периоды и evidence | graph validator, catalogue build, content review |
 | FR-005 | 7 | Default graph содержит verified A+B и скрывает периферию | projection contract test |
 | FR-006 | 7 | Четыре графовых режима разделены | browser integration tests |
-| FR-007 | 4, 7 | Диапазон лет и именованные этапы обновляют все представления | URL/filter parity tests |
+| FR-007 | 4, 7 | Диапазон лет и именованные этапы обновляют все представления | v2 contract fixture, named-ID selection and URL/filter parity tests |
 | FR-008 | 6, 7 | Все фильтры воспроизводимы из URL | URL round-trip tests |
 | FR-009 | 3, 6 | Strong claims раскрывают безопасное public evidence | evidence coverage validator |
 | FR-010 | 8 | Пять версионированных тематических маршрутов | route schema/link tests, review |
@@ -45,7 +45,7 @@ evidence; факт наличия страницы или файла сам по
 | ID | Этап | Проверяемый результат | Evidence при приёмке |
 |---|---:|---|---|
 | DR-001 | 3, 11 | Передача только private → public после gates | pipeline permissions audit |
-| DR-002 | 2, 3 | Все public entities, включая Source, имеют schemas | schema inventory test |
+| DR-002 | 2, 3 | Все public entities, включая Source и HistoricalStage v2, имеют schemas | mixed-version schema inventory test |
 | DR-003 | 3, 9 | IDs не переиспользуются; replacements видимы | release diff validator |
 | DR-004 | 2, 3 | Claims разрешаются к public source/evidence IDs | referential-integrity test |
 | DR-005 | 2–4 | Повторная сборка byte-stable | deterministic rebuild test |
@@ -68,7 +68,7 @@ evidence; факт наличия страницы или файла сам по
 | UI-006 | 8 | Static images имеют caption, filters, version и table link | artifact validator |
 | SEC-001 | 2, 3, 11 | Secrets отсутствуют в repo/logs/artifacts | denylist and secret scan |
 | SEC-002 | 3, 11 | Public CI не имеет private credential | workflow permissions audit |
-| SEC-003 | 11 | Outbound credential минимален и защищён | GitHub App/GitLab variable review |
+| SEC-003 | 11 | Outbound выполняется вручную без producer credential | bounded branch/PR provenance and workflow-permissions audit |
 | SEC-004 | 1–12 | Нет trackers, analytics cookies и ad SDK | dependency/source scan |
 | SEC-005 | 1, 3, 11 | Runtime, dependencies и actions закреплены | lockfiles and workflow SHA audit |
 

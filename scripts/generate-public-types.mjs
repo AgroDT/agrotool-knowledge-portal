@@ -8,18 +8,33 @@ import { format } from "prettier";
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const typeTargets = [
   {
+    version: "v1",
     schema: "public-data.schema.json",
     output: "public-data.generated.d.ts",
   },
-  { schema: "graphs.schema.json", output: "graphs.generated.d.ts" },
+  {
+    version: "v1",
+    schema: "graphs.schema.json",
+    output: "graphs.generated.d.ts",
+  },
+  {
+    version: "v2",
+    schema: "graphs.schema.json",
+    output: "graphs-v2.generated.d.ts",
+  },
+  {
+    version: "v2",
+    schema: "historical_stages.schema.json",
+    output: "historical-stages.generated.d.ts",
+  },
 ];
 
 const outputs = await Promise.all(
-  typeTargets.map(async ({ schema, output }) => {
-    const schemaPath = resolve(repositoryRoot, "schemas", "v1", schema);
+  typeTargets.map(async ({ version, schema, output }) => {
+    const schemaPath = resolve(repositoryRoot, "schemas", version, schema);
     const outputPath = resolve(repositoryRoot, "src", "types", output);
     const compiled = await compileFromFile(schemaPath, {
-      bannerComment: `// Generated from schemas/v1/${schema}. Do not edit manually.\n`,
+      bannerComment: `// Generated from schemas/${version}/${schema}. Do not edit manually.\n`,
       cwd: dirname(schemaPath),
       style: {
         singleQuote: false,

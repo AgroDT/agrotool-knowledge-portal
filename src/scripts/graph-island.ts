@@ -4,6 +4,8 @@ import {
   membershipRingDataUri,
   type MembershipSegment,
 } from "../lib/graph-membership";
+import { selectProjection } from "../lib/graph-navigation";
+import type { ProjectionDescriptor } from "../lib/graph-state";
 
 type GraphNode = {
   id: string;
@@ -22,18 +24,11 @@ type GraphEdge = {
   relation_type: string;
   directed: boolean;
   weight?: number;
+  period?: { from: number | null; to: number | null };
   work_ids: string[];
 };
 
 type GraphData = { nodes: GraphNode[]; edges: GraphEdge[] };
-
-type ProjectionDescriptor = {
-  graph_projection_id: string;
-  mode: string;
-  layers: string[];
-  identity_statuses: string[];
-  period: { from: number | null; to: number | null };
-};
 
 type FacetRecord = {
   groups: string[];
@@ -236,37 +231,14 @@ for (const island of document.querySelectorAll<HTMLElement>(
   };
 
   const findProjection = (params: URLSearchParams): ProjectionDescriptor => {
-    const mode = params.get("mode") ?? currentProjection.mode;
-    const layers = sorted(
-      (params.get("layers") ?? currentProjection.layers.join(","))
-        .split(",")
-        .filter(Boolean),
-    ).join(",");
-    const identities = sorted(
-      (params.get("identity") ?? currentProjection.identity_statuses.join(","))
-        .split(",")
-        .filter(Boolean),
-    ).join(",");
-    const matching = projections.filter(
-      (item) =>
-        item.mode === mode &&
-        sorted(item.layers).join(",") === layers &&
-        sorted(item.identity_statuses).join(",") === identities &&
-        !item.graph_projection_id.endsWith("_MAX9"),
-    );
-    const from = numeric(params, "from");
-    const to = numeric(params, "to");
-    const stage = params.get("stage") ?? "all";
-    if (stage !== "custom" && from !== null && to !== null) {
-      const exact = matching.find(
-        (item) => item.period.from === from && item.period.to === to,
-      );
-      if (exact) return exact;
-    }
-    return (
-      matching.find((item) => item.graph_projection_id.includes("_ALL")) ??
-      currentProjection
-    );
+    return selectProjection(projections, currentProjection, {
+      mode: params.get("mode") ?? undefined,
+      layers: params.get("layers")?.split(",").filter(Boolean),
+      identityStatuses: params.get("identity")?.split(",").filter(Boolean),
+      stage: params.get("stage") ?? undefined,
+      from: numeric(params, "from"),
+      to: numeric(params, "to"),
+    });
   };
 
   const currentIdentity = currentProjection.identity_statuses.join(",");
@@ -275,9 +247,11 @@ for (const island of document.querySelectorAll<HTMLElement>(
     mode: currentProjection.mode,
     layers: currentProjection.layers.join(","),
     identity: currentIdentity,
-    stage: currentProjection.graph_projection_id.includes("_ALL")
-      ? "all"
-      : `${currentProjection.period.from}-${currentProjection.period.to}`,
+    stage:
+      currentProjection.named_stage_ids?.[0] ??
+      (currentProjection.graph_projection_id.includes("_ALL")
+        ? "all"
+        : `${currentProjection.period.from}-${currentProjection.period.to}`),
     from: String(currentProjection.period.from ?? ""),
     to: String(currentProjection.period.to ?? ""),
   };
@@ -391,9 +365,17 @@ for (const island of document.querySelectorAll<HTMLElement>(
     const edgeIds = new Set<string>();
     if (loadedGraph) {
       for (const edge of loadedGraph.edges) {
-        const edgeYears = edge.work_ids
-          .map((workId) => facets.workYears[workId])
-          .filter((year): year is number => typeof year === "number");
+        const edgeYears = [
+          ...edge.work_ids.map((workId) => facets.workYears[workId]),
+          ...(typeof edge.period?.from === "number" &&
+          typeof edge.period.to === "number" &&
+          edge.period.to - edge.period.from <= 400
+            ? Array.from(
+                { length: edge.period.to - edge.period.from + 1 },
+                (_, index) => (edge.period?.from as number) + index,
+              )
+            : []),
+        ].filter((year): year is number => typeof year === "number");
         const inPeriod =
           edgeYears.length === 0 ||
           edgeYears.some(
@@ -801,9 +783,25 @@ for (const island of document.querySelectorAll<HTMLElement>(
         fromControl.value = String(target.period.from ?? "");
         toControl.value = String(target.period.to ?? "");
       } else if (stageControl.value !== "custom") {
-        const [from, to] = stageControl.value.split("-");
-        fromControl.value = from;
-        toControl.value = to;
+        const target = findProjection(
+          new URLSearchParams({
+            mode: (form?.elements.namedItem("mode") as HTMLSelectElement).value,
+            layers: (form?.elements.namedItem("layers") as HTMLSelectElement)
+              .value,
+            identity: (
+              form?.elements.namedItem("identity") as HTMLSelectElement
+            ).value,
+            stage: stageControl.value,
+          }),
+        );
+        if (target.named_stage_ids?.includes(stageControl.value)) {
+          fromControl.value = String(target.period.from ?? "");
+          toControl.value = String(target.period.to ?? "");
+        } else {
+          const [from, to] = stageControl.value.split("-");
+          fromControl.value = from;
+          toControl.value = to;
+        }
       }
       syncTimeline();
     });
@@ -945,6 +943,18 @@ for (const island of document.querySelectorAll<HTMLElement>(
             },
           },
           {
+            selector: "node[type = 'group']",
+            style: { shape: "hexagon", "background-color": "#6b5b95" },
+          },
+          {
+            selector: "node[type = 'group_version']",
+            style: { shape: "round-tag", "background-color": "#176b67" },
+          },
+          {
+            selector: "node[type = 'historical_stage']",
+            style: { shape: "barrel", "background-color": "#a64b3c" },
+          },
+          {
             selector: "node[membershipSegmentCount > 1]",
             style: {
               "background-image": "data(membershipRing)",
@@ -984,6 +994,15 @@ for (const island of document.querySelectorAll<HTMLElement>(
           {
             selector: "edge[relationType = 'continued_work_of'][directed = 1]",
             style: { "line-style": "dashed", "target-arrow-shape": "triangle" },
+          },
+          {
+            selector:
+              "edge[relationType = 'member_of_group_version'], edge[relationType = 'version_of_group'], edge[relationType = 'active_during_stage']",
+            style: {
+              "line-style": "dotted",
+              "line-color": "#5b6570",
+              "target-arrow-color": "#5b6570",
+            },
           },
           {
             selector: ".context-muted",

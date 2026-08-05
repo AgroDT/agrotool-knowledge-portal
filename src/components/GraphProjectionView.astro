@@ -1,11 +1,13 @@
 ---
-import type { PublicGraphProjection } from "../types/graphs.generated";
 import type { Locale } from "../i18n/config";
 import { pageCopy } from "../i18n/page-copy";
 import {
   getGraph,
   getGraphProjectionIds,
   getTable,
+  manifest,
+  pickLocalized,
+  type PublicGraph,
   RELEASE_ID,
 } from "../lib/release-data";
 import { buildGraphFacets, projectionDescriptor } from "../lib/graph-state";
@@ -13,7 +15,7 @@ import { withBase } from "../lib/paths";
 
 interface Props {
   locale: Locale;
-  graph: PublicGraphProjection;
+  graph: PublicGraph;
 }
 
 const { locale, graph } = Astro.props;
@@ -40,9 +42,16 @@ const collectionByType = {
   work: "works",
   topic: "topics",
   organization: "organizations",
+  group: "groups",
+  group_version: "group_versions",
+  historical_stage: "historical_stages",
 } as const;
 const entityUrl = (type: keyof typeof collectionByType, id: string) =>
   withBase(`/${locale}/catalog/${collectionByType[type]}/${id}/`);
+const historicalStages =
+  manifest.schema_versions.historical_stages === "2.0.0"
+    ? getTable("historical_stages")
+    : [];
 
 const data = {
   works: getTable("works"),
@@ -51,6 +60,7 @@ const data = {
   group_versions: getTable("group_versions"),
   memberships: getTable("memberships"),
   person_relations: getTable("person_relations"),
+  historical_stages: historicalStages,
 };
 const facets = buildGraphFacets(graph, data);
 const projectionCatalog = getGraphProjectionIds().map((projectionId) =>
@@ -77,9 +87,17 @@ const identityValue = graph.identity_statuses.includes("provisional")
   : "verified";
 const layerValue = graph.layers.join(",");
 const isAllPeriod = graph.graph_projection_id.includes("_ALL");
-const stageValue = isAllPeriod
-  ? "all"
-  : `${graph.period.from ?? ""}-${graph.period.to ?? ""}`;
+const namedStageIds =
+  "named_stage_ids" in graph ? graph.named_stage_ids : ([] as string[]);
+const stageValue =
+  namedStageIds[0] ??
+  (isAllPeriod ? "all" : `${graph.period.from ?? ""}-${graph.period.to ?? ""}`);
+const namedStageOptions = historicalStages.map((stage) => ({
+  id: stage.historical_stage_id,
+  label: pickLocalized(stage.labels, locale).text,
+  period: stage.period,
+  workingHypothesis: stage.working_hypothesis,
+}));
 const periodOptions = unique(
   projectionCatalog
     .filter(
@@ -291,6 +309,16 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
               <option value="all" selected={stageValue === "all"}
                 >{page.allPeriod}</option
               >
+              {
+                namedStageOptions.map((stage) => (
+                  <option value={stage.id} selected={stageValue === stage.id}>
+                    {stage.label} ({stage.period.from}–{stage.period.to})
+                    {stage.workingHypothesis
+                      ? ` · ${page.workingHypothesis}`
+                      : ""}
+                  </option>
+                ))
+              }
               {
                 periodOptions.map((period) => (
                   <option value={period} selected={stageValue === period}>

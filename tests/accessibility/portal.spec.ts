@@ -53,6 +53,9 @@ const auditPages = [
   })),
   { path: `${base}/ru/catalog/` },
   { path: `${base}/ru/catalog/works/W000001/` },
+  {
+    path: `${base}/ru/catalog/group_versions/GV2D24B75E7A2E4F56/`,
+  },
   { path: `${base}/ru/search/` },
   { path: `${base}/ru/graphs/` },
   { path: `${base}/ru/routes/` },
@@ -69,6 +72,21 @@ for (const { path } of auditPages) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test("canonical v1 and proposed v2 schemas are published at their IDs", async ({
+  page,
+}) => {
+  for (const path of [
+    `${base}/schemas/v1/graphs.schema.json`,
+    `${base}/schemas/v2/historical_stages.schema.json`,
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.ok()).toBe(true);
+    expect(response?.headers()["content-type"]).toContain("json");
+    const schema = JSON.parse((await response?.text()) ?? "{}");
+    expect(schema.$id).toContain(path.slice(base.length));
+  }
+});
 
 for (const { path, contentSelector } of [
   {

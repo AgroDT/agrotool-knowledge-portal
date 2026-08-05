@@ -75,4 +75,22 @@ describe("locale contract", () => {
       );
     }
   });
+
+  it("labels a v2 historical stage from localized public fields", () => {
+    const [stage] = JSON.parse(
+      readFileSync(
+        resolve(
+          "tests/fixtures/public-release/0.0.0-synthetic+20260803/json/historical_stages.json",
+        ),
+        "utf8",
+      ),
+    );
+    for (const locale of locales) {
+      expect(recordLabel("historical_stages", stage, locale)).toBe(
+        stage.labels[locale].text,
+      );
+    }
+  });
 });
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";

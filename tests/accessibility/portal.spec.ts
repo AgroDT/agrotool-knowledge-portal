@@ -262,6 +262,64 @@ test("interactive graph navigation controls meet WCAG A/AA after loading", async
   expect(results.violations).toEqual([]);
 });
 
+test("graph workbench keeps filters, canvas, inspector and equivalents navigable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+
+  const workbench = page.locator(".graph-workbench");
+  await expect(workbench.locator("[data-graph-controls]")).toBeVisible();
+  await expect(workbench.locator("[data-graph-view]")).toBeHidden();
+  await expect(workbench.locator(".graph-workbench__inspector")).toBeVisible();
+  await expect(page.locator(".graph-equivalents #node-table")).toBeVisible();
+  await expect
+    .poll(() =>
+      workbench.evaluate(
+        (element) =>
+          getComputedStyle(element)
+            .gridTemplateColumns.split(" ")
+            .filter(Boolean).length,
+      ),
+    )
+    .toBe(3);
+
+  await page.getByRole("button", { name: "Load interactive graph" }).click();
+  await page.getByLabel("Find a node by label or ID").fill("P000001");
+  await page.getByRole("button", { name: "Find and select" }).click();
+  await expect(workbench.locator("[data-node-details]")).toContainText(
+    "P000001",
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() =>
+      workbench.evaluate(
+        (element) =>
+          getComputedStyle(element)
+            .gridTemplateColumns.split(" ")
+            .filter(Boolean).length,
+      ),
+    )
+    .toBe(1);
+  const mobileFilterRail = await workbench
+    .locator("[data-graph-controls]")
+    .evaluate((element) => ({
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+    }));
+  expect(mobileFilterRail.scrollHeight).toBeGreaterThan(
+    mobileFilterRail.clientHeight,
+  );
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
+});
+
 for (const { projection, nodeId, collection } of [
   {
     projection: "GP_PP_AB_VERIFIED_ALL",

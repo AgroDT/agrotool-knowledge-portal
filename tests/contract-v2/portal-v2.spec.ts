@@ -82,13 +82,31 @@ test("historical stage has a static evidence-bound profile and linked entities",
 test("named stage, graph table and interactive entity navigation share stable IDs", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto(`${base}/ru/graphs/GPTEST001/`);
-  await expect(page.locator('select[name="stage"]')).toHaveValue("HSTEST001");
+  const workbench = page.locator(".graph-workbench");
+  await expect(workbench.locator("[data-graph-controls]")).toBeVisible();
+  await expect(workbench.locator(".graph-workbench__inspector")).toBeVisible();
+  await expect
+    .poll(() =>
+      workbench.evaluate(
+        (element) =>
+          getComputedStyle(element)
+            .gridTemplateColumns.split(" ")
+            .filter(Boolean).length,
+      ),
+    )
+    .toBe(3);
+
+  const stageControl = workbench.locator('select[name="stage"]');
+  await expect(stageControl).toHaveValue("HSTEST001");
+  await expect(stageControl.locator("option:checked")).toContainText(
+    "Этап моделирования водного режима",
+  );
   await expect(
-    page.locator('select[name="stage"] option:checked'),
-  ).toContainText("Этап моделирования водного режима");
-  await expect(
-    page.locator('[data-node-row][data-node-id="HSTEST001"]'),
+    page.locator(
+      '.graph-equivalents [data-node-row][data-node-id="HSTEST001"]',
+    ),
   ).toHaveAttribute("data-node-type", "historical_stage");
   await expect(
     page.locator('[data-node-row][data-node-id="GVTEST001"] a'),
@@ -105,6 +123,26 @@ test("named stage, graph table and interactive entity navigation share stable ID
   await expect(
     page.getByRole("link", { name: "Открыть карточку сущности" }),
   ).toHaveAttribute("href", /\/catalog\/historical_stages\/HSTEST001\/$/u);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() =>
+      workbench.evaluate(
+        (element) =>
+          getComputedStyle(element)
+            .gridTemplateColumns.split(" ")
+            .filter(Boolean).length,
+      ),
+    )
+    .toBe(1);
+  await expect(stageControl).toHaveValue("HSTEST001");
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    ),
+  ).toBeLessThanOrEqual(1);
 });
 
 test("v2 search finds a working-hypothesis stage only after explicit opt-in", async ({

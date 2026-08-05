@@ -2,6 +2,8 @@
 import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { interfaceCopy, type Locale, type NavActive } from "../i18n/config";
+import { manifest } from "../lib/release-data";
+import { withBase } from "../lib/paths";
 import "../styles/global.css";
 
 interface Props {
@@ -28,11 +30,20 @@ const copy = interfaceCopy[locale];
     <a class="skip-link" href="#main-content">{copy.skipToContent}</a>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="brand" href={`${import.meta.env.BASE_URL}${locale}/`}
-          >AgroTool Knowledge Portal</a
-        >
+        <a class="brand" href={`${import.meta.env.BASE_URL}${locale}/`}>
+          <span class="brand__title">AgroTool Knowledge Portal</span>
+          <span class="brand__meta">{copy.eyebrow}</span>
+        </a>
         <SiteNav {locale} {active} />
         <LanguageSwitcher currentLocale={locale} {path} />
+      </div>
+      <div class="release-strip" aria-label={copy.releaseTitle}>
+        <div class="release-strip__inner">
+          <span class="status-mark" aria-hidden="true"></span>
+          <span><strong>{manifest.release_id}</strong></span>
+          <span>{copy.snapshot}: {manifest.snapshot_date}</span>
+          <a href={withBase(`/${locale}/status/`)}>{copy.status}</a>
+        </div>
       </div>
     </header>
     <main id="main-content" tabindex="-1">

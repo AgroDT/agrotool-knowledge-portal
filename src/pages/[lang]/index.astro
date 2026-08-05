@@ -15,6 +15,196 @@ interface Props {
 }
 const { locale } = Astro.props as Props;
 const copy = interfaceCopy[locale];
+const homeCopy: Record<
+  Locale,
+  {
+    releaseEyebrow: string;
+    primaryAction: string;
+    graphAction: string;
+    scopeHeading: string;
+    scopeIntro: string;
+    scopeItems: Array<{ code: string; title: string; text: string }>;
+    questionsHeading: string;
+    questionsIntro: string;
+    catalogueQuestion: string;
+    catalogueText: string;
+    graphQuestion: string;
+    graphText: string;
+    methodQuestion: string;
+    methodText: string;
+    openSection: string;
+  }
+> = {
+  ru: {
+    releaseEyebrow: "Проверяемый публичный индекс",
+    primaryAction: "Исследовать публикации",
+    graphAction: "Открыть интерактивный граф",
+    scopeHeading: "Что именно входит в область исследования",
+    scopeIntro:
+      "Четыре независимых слоя не смешивают ядро модели, прикладные компоненты, исследовательскую экосистему и исторический контекст.",
+    scopeItems: [
+      {
+        code: "A",
+        title: "Ядро AgroTool",
+        text: "Работы, непосредственно описывающие модель, её формулы и версии.",
+      },
+      {
+        code: "B",
+        title: "Компоненты",
+        text: "Методы и модули, встроенные в модель или проверяемые рядом с ней.",
+      },
+      {
+        code: "C",
+        title: "Экосистема",
+        text: "Связанные исследования, коллективы, организации и тематические линии.",
+      },
+      {
+        code: "D",
+        title: "Контекст",
+        text: "Исторические и предметные источники, необходимые для интерпретации.",
+      },
+    ],
+    questionsHeading: "Начните с исследовательского вопроса",
+    questionsIntro:
+      "Портал предлагает несколько равноправных входов в один версионированный набор данных.",
+    catalogueQuestion: "Какие материалы вошли в выпуск?",
+    catalogueText:
+      "Просмотрите публикации, персон, источники, темы и организации со стабильными идентификаторами.",
+    graphQuestion: "Как связаны сущности и этапы?",
+    graphText:
+      "Переключайте проекции, фильтруйте связи и переходите от узла к проверяемой карточке сущности.",
+    methodQuestion: "Почему этим данным можно доверять?",
+    methodText:
+      "Проверьте происхождение, алгоритмы, ограничения и правила воспроизводимого выпуска.",
+    openSection: "Перейти к разделу",
+  },
+  en: {
+    releaseEyebrow: "Auditable public research index",
+    primaryAction: "Explore publications",
+    graphAction: "Open the interactive graph",
+    scopeHeading: "What the research scope contains",
+    scopeIntro:
+      "Four independent layers keep the model core, applied components, research ecosystem, and historical context distinct.",
+    scopeItems: [
+      {
+        code: "A",
+        title: "AgroTool core",
+        text: "Works that directly describe the model, its formulas, and versions.",
+      },
+      {
+        code: "B",
+        title: "Components",
+        text: "Methods and modules integrated into the model or evaluated alongside it.",
+      },
+      {
+        code: "C",
+        title: "Ecosystem",
+        text: "Related research, groups, organizations, and thematic lines.",
+      },
+      {
+        code: "D",
+        title: "Context",
+        text: "Historical and domain sources required for interpretation.",
+      },
+    ],
+    questionsHeading: "Start with a research question",
+    questionsIntro:
+      "The portal offers several equal entry points into one versioned dataset.",
+    catalogueQuestion: "Which materials are in this release?",
+    catalogueText:
+      "Browse works, people, sources, topics, and organizations with stable identifiers.",
+    graphQuestion: "How are entities and stages connected?",
+    graphText:
+      "Switch projections, filter relations, and move from a node to its auditable entity record.",
+    methodQuestion: "Why can these data be trusted?",
+    methodText:
+      "Inspect provenance, algorithms, limitations, and reproducible release rules.",
+    openSection: "Open section",
+  },
+  es: {
+    releaseEyebrow: "Índice público de investigación auditable",
+    primaryAction: "Explorar publicaciones",
+    graphAction: "Abrir el grafo interactivo",
+    scopeHeading: "Qué contiene el ámbito de investigación",
+    scopeIntro:
+      "Cuatro capas independientes mantienen separados el núcleo del modelo, los componentes aplicados, el ecosistema científico y el contexto histórico.",
+    scopeItems: [
+      {
+        code: "A",
+        title: "Núcleo de AgroTool",
+        text: "Trabajos que describen directamente el modelo, sus fórmulas y versiones.",
+      },
+      {
+        code: "B",
+        title: "Componentes",
+        text: "Métodos y módulos integrados en el modelo o evaluados junto a él.",
+      },
+      {
+        code: "C",
+        title: "Ecosistema",
+        text: "Investigaciones, grupos, organizaciones y líneas temáticas relacionadas.",
+      },
+      {
+        code: "D",
+        title: "Contexto",
+        text: "Fuentes históricas y temáticas necesarias para la interpretación.",
+      },
+    ],
+    questionsHeading: "Empiece con una pregunta de investigación",
+    questionsIntro:
+      "El portal ofrece varias entradas equivalentes a un único conjunto de datos versionado.",
+    catalogueQuestion: "¿Qué materiales incluye esta versión?",
+    catalogueText:
+      "Consulte publicaciones, personas, fuentes, temas y organizaciones con identificadores estables.",
+    graphQuestion: "¿Cómo se conectan las entidades y etapas?",
+    graphText:
+      "Cambie proyecciones, filtre relaciones y pase de un nodo a su ficha auditable.",
+    methodQuestion: "¿Por qué se puede confiar en estos datos?",
+    methodText:
+      "Examine la procedencia, los algoritmos, las limitaciones y las reglas de reproducción.",
+    openSection: "Abrir sección",
+  },
+  "zh-Hans": {
+    releaseEyebrow: "可审计的公共研究索引",
+    primaryAction: "浏览出版物",
+    graphAction: "打开交互式图谱",
+    scopeHeading: "研究范围包含什么",
+    scopeIntro:
+      "四个独立层次明确区分模型核心、应用组件、研究生态系统与历史背景。",
+    scopeItems: [
+      {
+        code: "A",
+        title: "AgroTool 核心",
+        text: "直接描述模型、公式及版本的研究成果。",
+      },
+      {
+        code: "B",
+        title: "组件",
+        text: "集成到模型中或与模型共同评估的方法和模块。",
+      },
+      {
+        code: "C",
+        title: "研究生态",
+        text: "相关研究、群组、机构与主题脉络。",
+      },
+      {
+        code: "D",
+        title: "背景",
+        text: "解释研究所需的历史与领域来源。",
+      },
+    ],
+    questionsHeading: "从研究问题开始",
+    questionsIntro: "门户提供多个同等入口，指向同一个版本化数据集。",
+    catalogueQuestion: "本版本收录了哪些材料？",
+    catalogueText: "浏览具有稳定标识符的出版物、人物、来源、主题与机构。",
+    graphQuestion: "实体与阶段如何关联？",
+    graphText: "切换投影、筛选关系，并从节点进入可审计的实体记录。",
+    methodQuestion: "为什么可以信任这些数据？",
+    methodText: "检查来源、算法、限制与可复现发布规则。",
+    openSection: "打开栏目",
+  },
+};
+const home = homeCopy[locale];
 const stats = [
   [copy.works, manifest.counts.works],
   [copy.persons, manifest.counts.persons],
@@ -26,56 +216,112 @@ const stats = [
 ---
 
 <BaseLayout locale={locale} title={copy.pageTitle} active="home">
-  <section class="hero">
+  <section class="hero home-hero">
+    <div class="content-shell home-hero__grid">
+      <div class="home-hero__copy">
+        <p class="eyebrow">{home.releaseEyebrow}</p>
+        <h1>{copy.heading}</h1>
+        <p class="lede">{copy.summary}</p>
+        <p class="home-actions">
+          <a class="button-link" href={withBase(`/${locale}/catalog/works/`)}
+            >{home.primaryAction}</a
+          >
+          <a class="text-link" href={withBase(`/${locale}/graphs/`)}
+            >{home.graphAction}<span aria-hidden="true"> →</span></a
+          >
+        </p>
+      </div>
+      <aside class="scope-ledger" aria-labelledby="scope-heading">
+        <p class="eyebrow">A—D</p>
+        <h2 id="scope-heading">{home.scopeHeading}</h2>
+        <p>{home.scopeIntro}</p>
+        <ol>
+          {
+            home.scopeItems.map((item) => (
+              <li>
+                <span class="scope-ledger__code" aria-hidden="true">
+                  {item.code}
+                </span>
+                <span>
+                  <strong>{item.title}</strong>
+                  <small>{item.text}</small>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </section>
+  <section class="release-metrics" aria-labelledby="release-heading">
     <div class="content-shell">
-      <p class="eyebrow">{copy.eyebrow}</p><h1>{copy.heading}</h1><p
-        class="lede"
-      >
-        {copy.summary}
-      </p><p>
-        <a class="button-link" href={withBase(`/${locale}/catalog/`)}
-          >{copy.openCatalogue}</a
-        >
-      </p>
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">{manifest.release_id}</p>
+          <h2 id="release-heading">{copy.releaseTitle}</h2>
+        </div>
+        <p>{copy.releaseIntro}</p>
+      </header>
+      <dl class="stats-grid">
+        {
+          stats.map(([label, value]) => (
+            <div>
+              <>
+                <dt>{label}</dt>
+                <dd>{value.toLocaleString(locale)}</dd>
+              </>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
   <section
-    class="content-shell release-panel"
-    aria-labelledby="release-heading"
+    class="content-shell question-routes"
+    aria-labelledby="questions-heading"
   >
-    <div>
-      <p class="eyebrow">{manifest.release_id}</p><h2 id="release-heading">
-        {copy.releaseTitle}
-      </h2><p>{copy.releaseIntro}</p><p>
-        <strong>{copy.snapshot}:</strong>
-        {manifest.snapshot_date}
-      </p>
-    </div><dl class="stats-grid">
-      {
-        stats.map(([label, value]) => (
-          <div>
-            <>
-              <dt>{label}</dt>
-              <dd>{value.toLocaleString(locale)}</dd>
-            </>
-          </div>
-        ))
-      }
-    </dl>
+    <header class="section-heading">
+      <div>
+        <p class="eyebrow">01—03</p>
+        <h2 id="questions-heading">{home.questionsHeading}</h2>
+      </div>
+      <p>{home.questionsIntro}</p>
+    </header>
+    <div class="question-routes__grid">
+      <article>
+        <span class="route-number" aria-hidden="true">01</span>
+        <h3>{home.catalogueQuestion}</h3>
+        <p>{home.catalogueText}</p>
+        <a href={withBase(`/${locale}/catalog/`)}
+          >{home.openSection}<span aria-hidden="true"> →</span></a
+        >
+      </article>
+      <article>
+        <span class="route-number" aria-hidden="true">02</span>
+        <h3>{home.graphQuestion}</h3>
+        <p>{home.graphText}</p>
+        <a href={withBase(`/${locale}/graphs/`)}
+          >{home.openSection}<span aria-hidden="true"> →</span></a
+        >
+      </article>
+      <article>
+        <span class="route-number" aria-hidden="true">03</span>
+        <h3>{home.methodQuestion}</h3>
+        <p>{home.methodText}</p>
+        <a href={withBase(`/${locale}/methodology/`)}
+          >{home.openSection}<span aria-hidden="true"> →</span></a
+        >
+      </article>
+    </div>
   </section>
-  <section class="content-shell card-grid">
-    <article>
-      <h2>{copy.methodHeading}</h2><p>{copy.methodIntro}</p><a
-        href={withBase(`/${locale}/methodology/`)}>{copy.methodology}</a
-      >
-    </article><article>
-      <h2>{copy.limitationsHeading}</h2><p>{copy.limitationsIntro}</p><a
-        href={withBase(`/${locale}/limitations/`)}>{copy.limitations}</a
-      >
-    </article><article>
-      <h2>{copy.downloadsHeading}</h2><p>{copy.downloadsIntro}</p><a
-        href={withBase(`/${locale}/downloads/`)}>{copy.downloads}</a
-      >
-    </article>
+  <section class="content-shell integrity-note">
+    <div>
+      <p class="eyebrow">{copy.limitations}</p>
+      <h2>{copy.limitationsHeading}</h2>
+    </div>
+    <div>
+      <p>{copy.limitationsIntro}</p>
+      <a href={withBase(`/${locale}/limitations/`)}>{copy.limitations}</a>
+    </div>
   </section>
 </BaseLayout>

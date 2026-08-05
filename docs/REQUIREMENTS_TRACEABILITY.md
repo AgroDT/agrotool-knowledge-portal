@@ -68,7 +68,7 @@ evidence; факт наличия страницы или файла сам по
 | UI-006 | 8 | Static images имеют caption, filters, version и table link | artifact validator |
 | SEC-001 | 2, 3, 11 | Secrets отсутствуют в repo/logs/artifacts | denylist and secret scan |
 | SEC-002 | 3, 11 | Public CI не имеет private credential | workflow permissions audit |
-| SEC-003 | 11 | Outbound credential минимален и защищён | GitHub App installation and protected-secret review |
+| SEC-003 | 11 | Outbound выполняется вручную без producer credential | bounded branch/PR provenance and workflow-permissions audit |
 | SEC-004 | 1–12 | Нет trackers, analytics cookies и ad SDK | dependency/source scan |
 | SEC-005 | 1, 3, 11 | Runtime, dependencies и actions закреплены | lockfiles and workflow SHA audit |
 

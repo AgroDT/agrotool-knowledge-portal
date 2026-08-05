@@ -14,7 +14,7 @@ gates. Оставшиеся реализуемые в public repository треб
 1. новый producer-generated release с недостающими типами graph entities и
    relations;
 2. ручная screen-reader сессия с NVDA или JAWS;
-3. runtime внешнего private producer и установленной GitHub App для outbound;
+3. runtime внешнего private producer и фактический ручной GitHub-only transfer;
 4. полный correction cycle от Issue через private review до следующего
    exporter release.
 
@@ -51,7 +51,7 @@ manifest, checksums или stable tag.
 | 8. Routes/static graphs | PASS | Пять routes, SVG/PNG, captions, long descriptions и no-JS paths используют release entities |
 | 9. Downloads | PASS | JSON/CSV/GraphML, schemas, dictionary, changelog, hashes и parity gates опубликованы |
 | 10. Corrections | PARTIAL | Templates, entity links, labels и governance есть; реальный Issue → private review → next release cycle ещё не завершён |
-| 11. CI/Pages | PASS для public; OUTBOUND UNVERIFIED | Public Ubuntu/Windows CI и Pages fail closed; public workflow не читает private repo; внешний GitHub App runtime не инспектирован |
+| 11. CI/Pages | PASS для public; OUTBOUND UNVERIFIED | Public Ubuntu/Windows CI и Pages fail closed; public workflow не читает private repo; реальный ручной producer-to-GitHub transfer не проверен |
 | 12. Stable release | PASS WITH EXPLICIT LIMITATIONS | Tag, Release, Pages, commits, assets и 16 formal acceptance criteria проверены; manual NVDA/JAWS остаётся непроведённой |
 
 ## 4. Закрытый разрыв этапа 7
@@ -135,16 +135,18 @@ screen-reader PASS. Сценарий приёмки записан в
 ### 6.3 Outbound и correction cycle
 
 По GitHub-only boundary public repository не обращается к private corpus и не
-хранит private credentials. Установка GitHub App, private deterministic
-rebuild и фактический outbound PR должны подтверждаться во внешнем producer
-контуре. По той же причине correction cycle считается завершённым только после
-реального private review и нового producer-generated public release.
+хранит private credentials. Решением владельца GitHub Apps не используются:
+готовый package переносит уполномоченный человек в bounded GitHub branch/PR.
+Private deterministic rebuild и фактический ручной transfer должны
+подтверждаться внешним producer-контуром. По той же причине correction cycle
+считается завершённым только после реального private review и нового
+producer-generated public release.
 
 ## 7. Операционная актуализация
 
-Проверка выполнена 2026-08-04 после merge PR #7 и подготовки отдельного draft
-PR #9. Она не меняет вердикт раздела 1 и не объявляет внешние условия
-выполненными.
+Проверка выполнена 2026-08-04 после merge PR #7 и обновления PR #9 до
+готового к review состояния. Она не меняет вердикт раздела 1 и не объявляет
+внешние условия выполненными.
 
 ### 7.1 GitHub и опубликованный сайт
 
@@ -163,21 +165,38 @@ PR #9. Она не меняет вердикт раздела 1 и не объя
   синхронизированную таблицу. Это smoke evidence доступности опубликованного
   route, а не замена browser interaction и manual screen-reader acceptance.
 
-### 7.2 Proposed historical-stage contract
+### 7.2 Accepted historical-stage contract
 
-Draft PR #9, head
-`d731e69bf4c7ce5d37cc2075d3cf00e6be2c490c`, предлагает ADR-0003 и v2-контракт
+PR #9, head
+`6d45d5ec4880f61141f06feb9d9d20410ac5b6aa`, реализует принятый ADR-0003 и v2-контракт
 для first-class `group_version` и `historical_stage` nodes. Оба public quality
-gate run — `30914359422` (`push`) и `30914387919` (`pull_request`) — завершились
-с `success`.
+workflow run для актуального head — `30929952011` и `30929959588` — завершились
+с `success`; каждый содержит успешные Ubuntu и Windows jobs.
 
-ADR-0003 остаётся в статусе `proposed`, PR остаётся draft и не входит в
+ADR-0003 принят владельцем проекта, PR открыт и готов к review, но не входит в
 `main`. Следовательно:
 
 - stable release и `public/data/current.json` не изменены;
 - v2 fixture доказывает consumer contract только на синтетических данных;
-- evidence-backed historical stages по-прежнему требуют явного принятия ADR и
-  нового producer-generated release.
+- evidence-backed historical stages по-прежнему требуют нового
+  producer-generated release и всех public gates.
+
+### 7.2.1 Current v2 consumer-contract verification
+
+После синхронизации PR #9 с `main` добавлена изолированная synthetic-v2
+portal-сборка, которая не подменяет production `public/data`. На head
+`b2d5b71` локальный `npm run check` завершён с exit code `0`; на актуальном
+документальном head `6d45d5e` public quality checks также завершились успешно.
+Отдельный Playwright contract suite прошёл `7/7` сценариев. Проверены WCAG axe для
+каталога этапов, карточки этапа, версии группы и графа, static evidence и
+linked entities, выбор именованного этапа в таблице, lazy-загрузка
+интерактивного графа, поиск узла по ID, URL selection state и переход к
+карточке сущности.
+
+Validator дополнительно fail-closed при несовпадении имени graph artifact с
+`graph_projection_id`, чтобы producer release не мог сгенерировать рабочий
+JSON, но нерабочий graph URL. Stable release, `public/data` и ADR-0003 остаются
+без изменений; PR #9 остаётся открытым и не слитым в `main`.
 
 ### 7.3 Correction intake rehearsal
 
@@ -201,23 +220,23 @@ Issue -> private review -> exporter -> новый immutable public release бе�
 
 ### 7.4 Manual screen-reader gate
 
-Повторная проверка окружения не обнаружила команды, процессы, стандартные
-install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue #6
+Владелец проекта отложил этот gate до отдельной ручной сессии. Повторная
+проверка окружения не обнаружила команды, процессы, стандартные install paths
+или uninstall-registry entries NVDA/JAWS. Поэтому Issue #6
 остаётся открытой, а automated axe, keyboard, accessibility-tree и no-JS tests
 не переименовываются в manual NVDA/JAWS PASS.
 
-### 7.5 GitHub App outbound
+### 7.5 Ручной GitHub-only outbound
 
-Без App JWT или App-authorized installation token публичный GitHub API не
-позволяет достоверно подтвердить installation и repository selection. Ошибка
-авторизации пользовательского GitHub CLI также не является доказательством
-отсутствия App. Issue #8 должна оставаться открытой до появления следующих
-проверяемых артефактов внешнего producer runtime:
+Решением владельца от 2026-08-04 GitHub Apps не используются. Текущий режим —
+ручной перенос готового deterministic allowlist package уполномоченным
+человеком в bounded branch/PR этого GitHub-репозитория. Issue #8 должна
+оставаться открытой до появления следующих проверяемых артефактов:
 
-1. App slug/ID, selected repository и минимальные permissions;
-2. deterministic double-build одного allowlist package;
-3. App-authenticated push отдельной release branch;
-4. успешные public CI gates и PR без private credentials в GitHub;
+1. deterministic double-build одного allowlist package;
+2. зафиксированные source commit, release version и совпадающие hashes;
+3. ручной push отдельной release branch без изменения `main` и workflows;
+4. успешные public CI gates и PR без private credentials или private paths;
 5. позднейший immutable release, связанный с реальной correction Issue.
 
 ### 7.6 Repository guardrails
@@ -237,6 +256,6 @@ install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue 
 - environment `github-pages` принимает deployments только из branch `main`
   или tags `v*`.
 
-Эти настройки защищают public consumer и Pages, но не доказывают наличие
-producer GitHub App: installation endpoints по-прежнему требуют App JWT или
-App-authorized user token.
+Эти настройки защищают public consumer и Pages, но не доказывают внешний
+deterministic rebuild, ручной producer-to-GitHub transfer или полный correction
+cycle.

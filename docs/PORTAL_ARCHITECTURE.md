@@ -73,9 +73,10 @@ private pipeline выполняются вне этого repository scope и т
 2. строит release package во временном каталоге;
 3. запускает критические gates;
 4. создаёт checksums и changelog;
-5. с минимальным GitHub credential отправляет release branch в публичный
-   репозиторий; первый bounded commit добавляет immutable payload в
-   `public/data/releases/<version>` с `public_commit: null`;
+5. явно уполномоченный человек переносит готовый package в отдельную release
+   branch или pull request публичного GitHub-репозитория; первый bounded commit
+   добавляет immutable payload в `public/data/releases/<version>` с
+   `public_commit: null`;
 6. metadata-only commit записывает SHA первого commit в manifest, пересчитывает
    checksums и обновляет `public/data/current.json`;
 7. публичный CI повторно валидирует package и оба commit;
@@ -90,24 +91,24 @@ Portal build разрешает release через `public/data/current.json`: J
 Для первого выпуска допустим protected release branch и pull request, чтобы
 сохранить публичный review. Прямая запись в `main` не требуется архитектурой.
 
-## 4. Секрет передачи
+## 4. Ручная GitHub-only передача
 
-Перечень ниже является архитектурным контрактом внешнего producer. Из public
-repository запрещено создавать или извлекать private credentials, менять
-GitLab CI variables либо проверять их наличие. Допустимо настраивать только
-GitHub-сторону именно этого repository, когда пользователь явно поручил такую
-GitHub-операцию.
+Текущий режим не использует GitHub App, PAT, deploy key или иной producer
+credential. После внешней детерминированной сборки явно уполномоченный человек
+переносит allowlist package только в отдельную ветку или pull request
+`AgroDT/agrotool-knowledge-portal`. Public CI повторно выполняет fail-closed
+валидацию до merge.
 
-Приоритет:
+- ручной перенос не разрешает public workflow читать private corpus;
+- package нельзя передавать прямо в `main` или обходить required checks;
+- private credentials, логи и пути не попадают в GitHub;
+- transport не заменяет deterministic rebuild, checksums, allowlist и review;
+- GitHub App или иной автоматизированный outbound допускается только после
+  нового явного решения владельца и отдельного изменения этого контракта.
 
-1. GitHub App с доступом только к Contents данного репозитория;
-2. fine-grained token с минимальным доступом;
-3. deploy key, если выбранный workflow поддерживает необходимую операцию.
-
-Секрет хранится в protected/masked CI variable приватного GitLab-проекта. Он не
-доступен pipeline непроверенной ветки и не появляется в public repo.
-
-Публичному GitHub Actions не выдаётся credential к приватному GitLab.
+Из public repository запрещено создавать или извлекать private credentials,
+менять private CI variables либо проверять их наличие. Публичному GitHub
+Actions не выдаётся credential к private producer.
 
 ## 5. Публичный репозиторий
 
@@ -193,6 +194,11 @@ Cytoscape.js получает уже подготовленные public graph p
 - экспорт текущего SVG/PNG с manifest metadata.
 
 Научные assignments, веса и group versions приходят из offline release.
+
+Контракт v2 дополнительно передаёт allowlisted `historical_stages` и готовые
+контекстные узлы/рёбра. Клиент выбирает этап по стабильному ID, синхронно
+обновляет Cytoscape, таблицу, резюме и URL и открывает статическую карточку
+этапа. Клиент не вычисляет границы или названия исторических этапов.
 
 ## 9. Статические альтернативы
 

@@ -5,7 +5,8 @@ import { stableJson } from "./lib/stable-json.mjs";
 import { readCurrentRelease } from "./lib/current-release.mjs";
 
 const locales = ["ru", "en", "es", "zh-Hans"];
-const { releaseRoot: currentReleaseRoot } = await readCurrentRelease();
+const { manifest, releaseRoot: currentReleaseRoot } =
+  await readCurrentRelease();
 const releaseRoot = resolve(currentReleaseRoot, "json");
 const outputRoot = resolve("public", "search");
 const checkOnly = process.argv.includes("--check");
@@ -39,6 +40,12 @@ const topicsById = new Map(topics.map((topic) => [topic.topic_id, topic]));
 const versionsById = new Map(
   groupVersions.map((version) => [version.group_version_id, version]),
 );
+const historicalStages = Object.hasOwn(
+  manifest.schema_versions,
+  "historical_stages",
+)
+  ? await readTable("historical_stages")
+  : [];
 
 function topicTerms(ids, locale) {
   return ids.flatMap((id) => {
@@ -121,6 +128,37 @@ function makeIndex(locale) {
         ...topicTerms(version?.dominant_topic_ids ?? [], locale),
       ],
       provisional: group.status === "algorithmic_candidate",
+    });
+  }
+  for (const version of groupVersions) {
+    const label = localized(version.labels, locale);
+    entries.push({
+      id: version.group_version_id,
+      type: "group_versions",
+      label: label.text,
+      secondary: `${version.period.from ?? "…"}–${version.period.to ?? "…"} · ${version.name_validation}`,
+      terms: [
+        label.text,
+        localized(version.limitations, locale).text,
+        ...topicTerms(version.dominant_topic_ids, locale),
+      ],
+      provisional: version.working_hypothesis,
+    });
+  }
+  for (const stage of historicalStages) {
+    const label = localized(stage.labels, locale);
+    entries.push({
+      id: stage.historical_stage_id,
+      type: "historical_stages",
+      label: label.text,
+      secondary: `${stage.period.from}–${stage.period.to} · ${stage.validation_status}`,
+      terms: [
+        label.text,
+        localized(stage.descriptions, locale).text,
+        localized(stage.limitations, locale).text,
+        ...topicTerms(stage.topic_ids, locale),
+      ],
+      provisional: stage.working_hypothesis,
     });
   }
   for (const organization of organizations) {

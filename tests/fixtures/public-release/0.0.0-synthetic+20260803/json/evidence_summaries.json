@@ -72,5 +72,42 @@
         "text": "Two synthetic works support the shared topic."
       }
     }
+  },
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "historical_stage",
+    "confidence": "medium",
+    "evidence_summary_id": "ETEST003",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "section 2",
+    "object_id": "GVTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-primary",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "HSTEST001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic sources support the stage boundaries and theme."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic sources support the stage boundaries and theme."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетические источники поддерживают границы и тему этапа."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic sources support the stage boundaries and theme."
+      }
+    }
   }
 ]

@@ -44,6 +44,8 @@ export type Copy = {
   persons: string;
   sources: string;
   groups: string;
+  group_versions: string;
+  historical_stages: string;
   topics: string;
   organizations: string;
   verifiedOnly: string;
@@ -108,6 +110,8 @@ export const interfaceCopy: Record<Locale, Copy> = {
     persons: "Персоны",
     sources: "Источники",
     groups: "Группы и версии",
+    group_versions: "Версии групп",
+    historical_stages: "Исторические этапы",
     topics: "Темы",
     organizations: "Организации",
     verifiedOnly:
@@ -179,6 +183,8 @@ export const interfaceCopy: Record<Locale, Copy> = {
     persons: "People",
     sources: "Sources",
     groups: "Groups and versions",
+    group_versions: "Group versions",
+    historical_stages: "Historical stages",
     topics: "Topics",
     organizations: "Organizations",
     verifiedOnly: "Only people with verified identities are shown by default.",
@@ -249,6 +255,8 @@ export const interfaceCopy: Record<Locale, Copy> = {
     persons: "Personas",
     sources: "Fuentes",
     groups: "Grupos y versiones",
+    group_versions: "Versiones de grupos",
+    historical_stages: "Etapas históricas",
     topics: "Temas",
     organizations: "Organizaciones",
     verifiedOnly: "Por defecto solo se muestran identidades verificadas.",
@@ -318,6 +326,8 @@ export const interfaceCopy: Record<Locale, Copy> = {
     persons: "人物",
     sources: "来源",
     groups: "群组及版本",
+    group_versions: "群组版本",
+    historical_stages: "历史阶段",
     topics: "主题",
     organizations: "机构",
     verifiedOnly: "默认仅显示身份已验证的人物。",

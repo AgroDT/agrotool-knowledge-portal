@@ -131,6 +131,19 @@ Build metadata содержит snapshot date. Git tag рекомендуетс�
 Критические ошибки перечислены в ТЗ и public data contract. Override критической
 ошибки запрещён без нового явного решения пользователя и публичного объяснения.
 
+### 9.1 Ручной transport release package
+
+GitHub Apps и другие producer credentials в текущем процессе не используются.
+Явно уполномоченный человек переносит прошедший внешние gates allowlist package
+в bounded branch или pull request этого GitHub-репозитория. Затем public CI
+независимо проверяет schemas, privacy, provenance, referential integrity,
+checksums и воспроизводимость.
+
+Ручной transport не разрешает прямую запись в `main`, обход required checks,
+изменение immutable payload после приёмки или чтение private corpus публичным
+workflow. Автоматизация outbound возможна только после нового явного решения
+владельца и документированного security review.
+
 ## 10. GitHub Releases
 
 Stable release содержит:

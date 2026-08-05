@@ -14,7 +14,7 @@ gates. Оставшиеся реализуемые в public repository треб
 1. новый producer-generated release с недостающими типами graph entities и
    relations;
 2. ручная screen-reader сессия с NVDA или JAWS;
-3. runtime внешнего private producer и установленной GitHub App для outbound;
+3. runtime внешнего private producer и фактический ручной GitHub-only transfer;
 4. полный correction cycle от Issue через private review до следующего
    exporter release.
 
@@ -51,7 +51,7 @@ manifest, checksums или stable tag.
 | 8. Routes/static graphs | PASS | Пять routes, SVG/PNG, captions, long descriptions и no-JS paths используют release entities |
 | 9. Downloads | PASS | JSON/CSV/GraphML, schemas, dictionary, changelog, hashes и parity gates опубликованы |
 | 10. Corrections | PARTIAL | Templates, entity links, labels и governance есть; реальный Issue → private review → next release cycle ещё не завершён |
-| 11. CI/Pages | PASS для public; OUTBOUND UNVERIFIED | Public Ubuntu/Windows CI и Pages fail closed; public workflow не читает private repo; внешний GitHub App runtime не инспектирован |
+| 11. CI/Pages | PASS для public; OUTBOUND UNVERIFIED | Public Ubuntu/Windows CI и Pages fail closed; public workflow не читает private repo; реальный ручной producer-to-GitHub transfer не проверен |
 | 12. Stable release | PASS WITH EXPLICIT LIMITATIONS | Tag, Release, Pages, commits, assets и 16 formal acceptance criteria проверены; manual NVDA/JAWS остаётся непроведённой |
 
 ## 4. Закрытый разрыв этапа 7
@@ -135,10 +135,12 @@ screen-reader PASS. Сценарий приёмки записан в
 ### 6.3 Outbound и correction cycle
 
 По GitHub-only boundary public repository не обращается к private corpus и не
-хранит private credentials. Установка GitHub App, private deterministic
-rebuild и фактический outbound PR должны подтверждаться во внешнем producer
-контуре. По той же причине correction cycle считается завершённым только после
-реального private review и нового producer-generated public release.
+хранит private credentials. Решением владельца GitHub Apps не используются:
+готовый package переносит уполномоченный человек в bounded GitHub branch/PR.
+Private deterministic rebuild и фактический ручной transfer должны
+подтверждаться внешним producer-контуром. По той же причине correction cycle
+считается завершённым только после реального private review и нового
+producer-generated public release.
 
 ## 7. Операционная актуализация
 
@@ -206,18 +208,17 @@ install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue 
 остаётся открытой, а automated axe, keyboard, accessibility-tree и no-JS tests
 не переименовываются в manual NVDA/JAWS PASS.
 
-### 7.5 GitHub App outbound
+### 7.5 Ручной GitHub-only outbound
 
-Без App JWT или App-authorized installation token публичный GitHub API не
-позволяет достоверно подтвердить installation и repository selection. Ошибка
-авторизации пользовательского GitHub CLI также не является доказательством
-отсутствия App. Issue #8 должна оставаться открытой до появления следующих
-проверяемых артефактов внешнего producer runtime:
+Решением владельца от 2026-08-04 GitHub Apps не используются. Текущий режим —
+ручной перенос готового deterministic allowlist package уполномоченным
+человеком в bounded branch/PR этого GitHub-репозитория. Issue #8 должна
+оставаться открытой до появления следующих проверяемых артефактов:
 
-1. App slug/ID, selected repository и минимальные permissions;
-2. deterministic double-build одного allowlist package;
-3. App-authenticated push отдельной release branch;
-4. успешные public CI gates и PR без private credentials в GitHub;
+1. deterministic double-build одного allowlist package;
+2. зафиксированные source commit, release version и совпадающие hashes;
+3. ручной push отдельной release branch без изменения `main` и workflows;
+4. успешные public CI gates и PR без private credentials или private paths;
 5. позднейший immutable release, связанный с реальной correction Issue.
 
 ### 7.6 Repository guardrails
@@ -237,6 +238,6 @@ install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue 
 - environment `github-pages` принимает deployments только из branch `main`
   или tags `v*`.
 
-Эти настройки защищают public consumer и Pages, но не доказывают наличие
-producer GitHub App: installation endpoints по-прежнему требуют App JWT или
-App-authorized user token.
+Эти настройки защищают public consumer и Pages, но не доказывают внешний
+deterministic rebuild, ручной producer-to-GitHub transfer или полный correction
+cycle.

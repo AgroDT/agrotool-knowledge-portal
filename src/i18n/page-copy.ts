@@ -162,7 +162,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "Стабильная сортировка, закреплённые версии схем и алгоритмов, заданные seed, хеши артефактов и fail-closed валидация обеспечивают воспроизводимость. Выпуск не содержит сырые приватные файлы или полные внутренние карточки свидетельств.",
     graphAnalysisHeading: "Анализ графа",
     graphAnalysisText:
-      "Вес соавторства равен сумме 1/(n-1) по совместным работам. Чувствительность сообществ оценивается по фиксированным алгоритмам, разрешениям и seed; браузер не пересчитывает сообщества.",
+      "Вес соавторства равен сумме 2/(n×(n−1)) по совместным работам. Чувствительность сообществ оценивается по фиксированным алгоритмам, разрешениям и seed; браузер не пересчитывает сообщества.",
     limitationItems: [
       "Граница поиска DOI или сбой провайдера не доказывают отсутствие DOI.",
       "Доступ только к метаданным не означает отсутствия полного текста в другом месте.",
@@ -323,7 +323,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "Stable sorting, pinned schema and algorithm versions, configured seeds, artifact hashes and fail-closed validation make the result reproducible. The release contains no raw private files or unrestricted evidence cards.",
     graphAnalysisHeading: "Graph analysis",
     graphAnalysisText:
-      "Co-author weight is the sum of 1/(n-1) over joint works. Community sensitivity is evaluated across fixed algorithms, resolutions and seeds; browser code does not recompute communities.",
+      "Co-author weight is the sum of 2/(n×(n−1)) over joint works. Community sensitivity is evaluated across fixed algorithms, resolutions and seeds; browser code does not recompute communities.",
     limitationItems: [
       "A DOI search boundary or provider failure is not proof that a DOI does not exist.",
       "Metadata-only access does not imply absence of a full text elsewhere.",
@@ -482,7 +482,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "La ordenación estable, versiones fijadas, semillas configuradas, hashes y validación fail-closed permiten reproducir el resultado. La versión no contiene archivos privados sin procesar ni fichas internas completas.",
     graphAnalysisHeading: "Análisis del grafo",
     graphAnalysisText:
-      "El peso de coautoría es la suma de 1/(n-1) en los trabajos conjuntos. La sensibilidad de comunidades usa algoritmos, resoluciones y semillas fijos; el navegador no recalcula comunidades.",
+      "El peso de coautoría es la suma de 2/(n×(n−1)) en los trabajos conjuntos. La sensibilidad de comunidades usa algoritmos, resoluciones y semillas fijos; el navegador no recalcula comunidades.",
     limitationItems: [
       "El límite de una búsqueda DOI o un fallo del proveedor no prueba que el DOI no exista.",
       "El acceso solo a metadatos no implica que no haya texto completo en otro lugar.",
@@ -640,7 +640,7 @@ export const pageCopy: Record<Locale, PageCopy> = {
       "稳定排序、固定的模式和算法版本、设定的随机种子、制品哈希与 fail-closed 验证共同保证可复现性。版本不包含原始私有文件或完整内部证据卡。",
     graphAnalysisHeading: "图谱分析",
     graphAnalysisText:
-      "合著权重为所有共同作品的 1/(n-1) 之和。社区敏感性使用固定算法、分辨率与随机种子评估；浏览器不重新计算社区。",
+      "合著权重为所有共同作品的 2/(n×(n−1)) 之和。社区敏感性使用固定算法、分辨率与随机种子评估；浏览器不重新计算社区。",
     limitationItems: [
       "DOI 搜索边界或提供方故障不能证明 DOI 不存在。",
       "仅能访问元数据不代表其他位置不存在全文。",

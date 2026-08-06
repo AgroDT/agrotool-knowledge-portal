@@ -27,8 +27,8 @@ evidence; факт наличия страницы или файла сам по
 
 | ID | Этап | Проверяемый результат | Evidence при приёмке |
 |---|---:|---|---|
-| SR-001 | 4 | Дробный вес соавторства и raw counts согласованы | unit/property tests |
-| SR-002 | 4 | Есть large-team sensitivity projection | baseline comparison report |
+| SR-001 | 4 | Дробный вес соавторства и raw counts согласованы | `tests/graph-math.test.mjs`, release-validator negative tests |
+| SR-002 | 4 | Есть large-team sensitivity projection | large-team boundary test and baseline comparison report |
 | SR-003 | 4 | Слои отношений рассчитываются раздельно | layer schemas and tests |
 | SR-004 | 3, 4 | Версионированное topic tree допускает несколько путей | taxonomy validator |
 | SR-005 | 4 | Louvain/Leiden, multi-seed и consensus воспроизводимы | run manifest and deterministic rerun |

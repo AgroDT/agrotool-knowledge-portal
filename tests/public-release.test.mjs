@@ -252,6 +252,38 @@ describe("public release contract", () => {
       "dangling reference PTEST999",
     ],
     [
+      "duplicate author in work",
+      "json/works.json",
+      (rows) => {
+        rows[0].person_ids.push(rows[0].person_ids[0]);
+      },
+      "must NOT have duplicate items",
+    ],
+    [
+      "coauthorship joint work count drift",
+      "json/person_relations.json",
+      (rows) => {
+        rows[0].joint_work_count = 1;
+      },
+      "joint_work_count does not match work_ids",
+    ],
+    [
+      "coauthorship fractional weight drift",
+      "json/person_relations.json",
+      (rows) => {
+        rows[0].fractional_weight = 1;
+      },
+      "fractional_weight does not match work author counts",
+    ],
+    [
+      "coauthorship work missing relation person",
+      "json/works.json",
+      (rows) => {
+        rows[1].person_ids = ["PTEST001"];
+      },
+      "referenced work WTEST002 does not contain both persons",
+    ],
+    [
       "primary group",
       "json/memberships.json",
       (rows) => {

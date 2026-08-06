@@ -7,6 +7,7 @@ import addFormats from "ajv-formats";
 import { parse as parseCsv } from "csv-parse/sync";
 import { XMLParser } from "fast-xml-parser";
 
+import { fractionalPairContribution } from "./graph-math.mjs";
 import { sha256 } from "./stable-json.mjs";
 
 const repositoryRoot = resolve(
@@ -335,9 +336,7 @@ function validateCoauthorship(bundle, errors) {
         );
         continue;
       }
-      if (authors.size >= 2) {
-        expectedWeight += 2 / (authors.size * (authors.size - 1));
-      }
+      expectedWeight += fractionalPairContribution(authors);
     }
     if (!Number.isFinite(relation.fractional_weight)) {
       errors.push(

@@ -32,6 +32,8 @@
 
 Связь требований с этапами, автоматическими проверками и ручными evidence
 описана в [матрице трассируемости](docs/REQUIREMENTS_TRACEABILITY.md).
+Актуальные merge SHA, Pages deployment и live UI evidence сохранены в
+[integration handoff от 2026-08-06](docs/INTEGRATION_HANDOFF_20260806.md).
 
 Требования для Codex и других автоматизированных разработчиков находятся в
 [AGENTS.md](AGENTS.md).

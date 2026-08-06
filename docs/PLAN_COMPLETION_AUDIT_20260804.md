@@ -7,9 +7,10 @@
 gates. Оставшиеся реализуемые в public repository требования этапа 7 к
 интерактивному графу закрыты commit
 `6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0`, а принятый v2 consumer contract
-и Open Design UI/UX интегрированы в `main` через PR #9, #13 и #14. Текущий
-проверенный integration commit —
-`62f106fa6802c60e1baeb0f49ad63c841b0bad7b`.
+и Open Design UI/UX интегрированы в `main` через PR #9, #13 и #14. Relation
+consumer и scientific-integrity gates из PR #17 также находятся в `main`.
+Текущий проверенный integration commit —
+`0efa023df436a25291509e03757299a831504e02`.
 
 Полный исходный план этапов 0–12 при этом **не объявляется полностью
 завершённым**. Не подтверждены или требуют внешнего изменения состояния:
@@ -31,8 +32,8 @@ gates. Оставшиеся реализуемые в public repository треб
 | Audited product baseline | `b2e69edd52b9aa23f3866c625782067c25837ed6` |
 | Previous graph-navigation base | `1e968946d3b24cd9599c814fb68b260c10313412` |
 | Graph UX implementation | `6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0` |
-| Integrated public `main` | `62f106fa6802c60e1baeb0f49ad63c841b0bad7b` |
-| Final Pages workflow | [`31087036372`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31087036372) |
+| Integrated public `main` | `0efa023df436a25291509e03757299a831504e02` |
+| Final Pages workflow | [`31094714934`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31094714934) |
 | Stable release | `1.0.0+20260803` |
 | Payload commit A | `1524196705a8cf408ae9930265236a07762d4fde` |
 | Metadata commit B / tag target | `b43bded5f6cb7836c24a984375830b4004b689d8` |
@@ -49,10 +50,10 @@ manifest, checksums или stable tag.
 | 1. Bootstrap | PASS | Node/npm/Astro закреплены, lockfile committed, четыре locale roots собираются |
 | 2. Схемы и fixture | PASS | Draft 2020-12 schemas, synthetic release и negative fail-closed tests входят в `npm run check` |
 | 3. Private exporter | PUBLIC OUTPUT PASS; RUNTIME UNVERIFIED | Public package проходит validators и имеет provenance; private build/rebuild не инспектировался из GitHub-only checkout |
-| 4. Scientific graph pipeline | PARTIAL | 125 воспроизводимых projections, consensus diagnostics и baseline 164/783 опубликованы; часть relation/entity types отсутствует в graph projections |
+| 4. Scientific graph pipeline | PARTIAL | 125 воспроизводимых projections, consensus diagnostics и baseline 164/783 опубликованы; v2 relation consumer и integrity gates находятся в `main`, но production projections ещё не содержат все relation/entity types |
 | 5. UX shell | PASS | Overview, methodology, limitations, downloads, corrections и четыре локали работают без canvas |
 | 6. Catalogues/search | PASS | Статические каталоги, карточки, locale indexes, fallback и opt-in provisional доступны |
-| 7. Interactive graphs | PASS для опубликованных projections; DATA COVERAGE PARTIAL | Четыре режима, URL state, filters, preset positions, таблица, keyboard flow, segmented memberships и timeline работают; first-class historical stage nodes требуют нового release |
+| 7. Interactive graphs | PASS для опубликованных projections; DATA COVERAGE PARTIAL | Четыре режима, URL state, filters, preset positions, node/relation tables, keyboard flow, segmented memberships и timeline реализованы; v2 stage/relation consumer проверен synthetic contract, а production records требуют нового release |
 | 8. Routes/static graphs | PASS | Пять routes, SVG/PNG, captions, long descriptions и no-JS paths используют release entities |
 | 9. Downloads | PASS | JSON/CSV/GraphML, schemas, dictionary, changelog, hashes и parity gates опубликованы |
 | 10. Corrections | PARTIAL | Templates, entity links, labels и governance есть; реальный Issue → private review → next release cycle ещё не завершён |
@@ -95,14 +96,14 @@ manifest, checksums или stable tag.
 
 ## 5. Проверки точного implementation commit
 
-`npm run check` завершился с exit code `0` за 154,2 секунды:
+Финальный `npm run check` для PR #17 и Pages build завершился с exit code `0`:
 
 - Prettier, ESLint и Astro typecheck: PASS, 0 diagnostics;
-- generated types, synthetic release, current pointer, secret scan и public
-  policy: PASS;
-- unit tests: 6 файлов, 37/37;
-- static build: 14 289 HTML files;
-- link/locale gate: 394 665 local references;
+- generated types, synthetic release, полный immutable current release, secret
+  scan и public policy: PASS;
+- unit/contract tests: 7 файлов, 76/76;
+- synthetic-v2 browser contract: 8/8;
+- static build и link/locale gate: PASS;
 - Playwright accessibility/e2e: 33/33;
 - axe WCAG A/AA, keyboard, 200/400% reflow, accessibility tree и no-JS:
   PASS.
@@ -151,8 +152,8 @@ producer-generated public release.
 
 Исходная проверка выполнена 2026-08-04 после merge PR #7. Операционные
 дополнения ниже актуализированы по состоянию на 2026-08-06 после merge PR #15,
-#9, #13 и #14. Они не меняют вердикт раздела 1 и не объявляют внешние условия
-выполненными.
+#9, #13, #14, #16 и #17. Они не меняют вердикт раздела 1 и не объявляют
+внешние условия выполненными.
 
 ### 7.1 GitHub и опубликованный сайт
 
@@ -162,7 +163,7 @@ producer-generated public release.
   `ac6b900c8abff67e2634242dc4547af7c73ef3da` без изменения product code или
   public data.
 - Текущий интегрированный `main` —
-  `62f106fa6802c60e1baeb0f49ad63c841b0bad7b`; stable pointer по-прежнему
+  `0efa023df436a25291509e03757299a831504e02`; stable pointer по-прежнему
   выбирает immutable release `1.0.0+20260803`.
 - GitHub Release `AgroTool Knowledge Portal 1.0.0+20260803` опубликован по tag
   `v1.0.0-20260803` и не является draft или prerelease.
@@ -192,9 +193,9 @@ ADR-0003 и v2 consumer contract теперь входят в `main`. При э�
 ### 7.2.1 Current v2 consumer-contract verification
 
 Изолированная synthetic-v2 portal-сборка не подменяет production
-`public/data`. Отдельный Playwright contract suite прошёл `7/7` сценариев.
+`public/data`. Отдельный Playwright contract suite прошёл `8/8` сценариев.
 Финальный Pages build для integrated `main` повторно выполнил полный
-`npm run check` в workflow `31087036372` и завершился с `success`. Проверены
+`npm run check` в workflow `31094714934` и завершился с `success`. Проверены
 WCAG axe для каталога этапов, карточки этапа, версии группы и графа, static
 evidence и linked entities, выбор именованного этапа в таблице, lazy-загрузка
 интерактивного графа, поиск узла по ID, URL selection state и переход к
@@ -268,17 +269,26 @@ Issue -> private review -> exporter -> новый immutable public release бе�
 deterministic rebuild, ручной producer-to-GitHub transfer или полный correction
 cycle.
 
-### 7.7 Интеграция Open Design и live Pages — 2026-08-06
+### 7.7 Финальная интеграция public consumer и live Pages — 2026-08-06
 
-PR #15, #9, #13 и #14 объединены последовательно после синхронизации каждой
-следующей ветки с новым `main` и успешных Ubuntu/Windows checks. Итоговый merge
-commit `62f106fa6802c60e1baeb0f49ad63c841b0bad7b` опубликован Pages workflow
-[`31087036372`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31087036372).
+PR #15, #9, #13, #14, #16 и #17 объединены последовательно после
+синхронизации каждой следующей ветки с новым `main` и успешных Ubuntu/Windows
+checks. PR #17 после merge PR #16 повторно прошёл две Ubuntu и две Windows job.
+Итоговый merge commit `0efa023df436a25291509e03757299a831504e02`
+опубликован Pages workflow
+[`31094714934`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31094714934).
 
-Live HTTP smoke подтвердил `200` для четырёх locale roots, каталога,
-corrections, default graph route, v2 schema endpoints и `data/current.json`.
-Headless-browser smoke подтвердил lazy Cytoscape canvas, выбор `P000001`,
-синхронизацию URL и inspector, корректную entity link, трёхколоночный desktop
-layout, одноколоночный mobile layout и отсутствие горизонтального overflow.
+Финальный live headless-browser smoke подтвердил HTTP `200` и правильный
+`html lang` для четырёх locale roots, формулу `2/(n×(n−1))` на methodology,
+164 node rows default verified A+B projection, static SVG, lazy Cytoscape
+canvas и восстановление `selected=P000001` в таблице, URL и inspector. HTTP
+responses `>= 400` и необработанные page errors отсутствовали.
+
+PR #17 дополнительно ввёл fail-closed direction/provenance parity для graph
+schema v2, доступную relation table, каноническую coauthorship-математику,
+semantic evidence binding, role gate, exact membership set, period containment,
+generated-name gate и полную валидацию stable release через
+`validate:current`. Эти consumer/gate изменения находятся в `main`, но stable
+immutable release остаётся v1 и не содержит production v2 relation-table rows.
 Детальные SHA, команды, результаты и границы claims сохранены в
 [`INTEGRATION_HANDOFF_20260806.md`](INTEGRATION_HANDOFF_20260806.md).

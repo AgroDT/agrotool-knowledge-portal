@@ -505,13 +505,33 @@ select:focus-visible {
   background: #9b4d6f;
 }
 
+.graph-legend-node[data-node-type="group"] {
+  border-radius: 0.15rem;
+  background: #6b5b95;
+}
+
+.graph-legend-node[data-node-type="group_version"] {
+  width: 1.25rem;
+  border-radius: 0.5rem 0.15rem 0.15rem 0.5rem;
+  background: #176b67;
+}
+
+.graph-legend-node[data-node-type="historical_stage"] {
+  width: 1.25rem;
+  border-radius: 0.2rem;
+  background: #a64b3c;
+}
+
 .graph-legend-edge {
   width: 1.6rem;
   border-top: 0.2rem solid #67766d;
 }
 
 .graph-legend-edge[data-relation-type="same_project_as"],
-.graph-legend-edge[data-relation-type="continued_work_of"] {
+.graph-legend-edge[data-relation-type="continued_work_of"],
+.graph-legend-edge[data-relation-type="member_of_group_version"],
+.graph-legend-edge[data-relation-type="version_of_group"],
+.graph-legend-edge[data-relation-type="active_during_stage"] {
   border-top-style: dashed;
 }
 

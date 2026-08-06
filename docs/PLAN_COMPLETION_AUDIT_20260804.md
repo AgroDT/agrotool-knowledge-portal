@@ -144,9 +144,9 @@ producer-generated public release.
 
 ## 7. Операционная актуализация
 
-Проверка выполнена 2026-08-04 после merge PR #7 и подготовки отдельного draft
-PR #9. Она не меняет вердикт раздела 1 и не объявляет внешние условия
-выполненными.
+Проверка выполнена 2026-08-04 после merge PR #7 и обновления PR #9 до
+готового к review состояния. Она не меняет вердикт раздела 1 и не объявляет
+внешние условия выполненными.
 
 ### 7.1 GitHub и опубликованный сайт
 
@@ -165,21 +165,38 @@ PR #9. Она не меняет вердикт раздела 1 и не объя
   синхронизированную таблицу. Это smoke evidence доступности опубликованного
   route, а не замена browser interaction и manual screen-reader acceptance.
 
-### 7.2 Proposed historical-stage contract
+### 7.2 Accepted historical-stage contract
 
-Draft PR #9, head
-`d731e69bf4c7ce5d37cc2075d3cf00e6be2c490c`, предлагает ADR-0003 и v2-контракт
+PR #9, head
+`6d45d5ec4880f61141f06feb9d9d20410ac5b6aa`, реализует принятый ADR-0003 и v2-контракт
 для first-class `group_version` и `historical_stage` nodes. Оба public quality
-gate run — `30914359422` (`push`) и `30914387919` (`pull_request`) — завершились
-с `success`.
+workflow run для актуального head — `30929952011` и `30929959588` — завершились
+с `success`; каждый содержит успешные Ubuntu и Windows jobs.
 
-ADR-0003 остаётся в статусе `proposed`, PR остаётся draft и не входит в
+ADR-0003 принят владельцем проекта, PR открыт и готов к review, но не входит в
 `main`. Следовательно:
 
 - stable release и `public/data/current.json` не изменены;
 - v2 fixture доказывает consumer contract только на синтетических данных;
-- evidence-backed historical stages по-прежнему требуют явного принятия ADR и
-  нового producer-generated release.
+- evidence-backed historical stages по-прежнему требуют нового
+  producer-generated release и всех public gates.
+
+### 7.2.1 Current v2 consumer-contract verification
+
+После синхронизации PR #9 с `main` добавлена изолированная synthetic-v2
+portal-сборка, которая не подменяет production `public/data`. На head
+`b2d5b71` локальный `npm run check` завершён с exit code `0`; на актуальном
+документальном head `6d45d5e` public quality checks также завершились успешно.
+Отдельный Playwright contract suite прошёл `7/7` сценариев. Проверены WCAG axe для
+каталога этапов, карточки этапа, версии группы и графа, static evidence и
+linked entities, выбор именованного этапа в таблице, lazy-загрузка
+интерактивного графа, поиск узла по ID, URL selection state и переход к
+карточке сущности.
+
+Validator дополнительно fail-closed при несовпадении имени graph artifact с
+`graph_projection_id`, чтобы producer release не мог сгенерировать рабочий
+JSON, но нерабочий graph URL. Stable release, `public/data` и ADR-0003 остаются
+без изменений; PR #9 остаётся открытым и не слитым в `main`.
 
 ### 7.3 Correction intake rehearsal
 
@@ -203,8 +220,9 @@ Issue -> private review -> exporter -> новый immutable public release бе�
 
 ### 7.4 Manual screen-reader gate
 
-Повторная проверка окружения не обнаружила команды, процессы, стандартные
-install paths или uninstall-registry entries NVDA/JAWS. Поэтому Issue #6
+Владелец проекта отложил этот gate до отдельной ручной сессии. Повторная
+проверка окружения не обнаружила команды, процессы, стандартные install paths
+или uninstall-registry entries NVDA/JAWS. Поэтому Issue #6
 остаётся открытой, а automated axe, keyboard, accessibility-tree и no-JS tests
 не переименовываются в manual NVDA/JAWS PASS.
 

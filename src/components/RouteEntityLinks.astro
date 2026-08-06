@@ -2,6 +2,7 @@
 import type { Locale } from "../i18n/config";
 import { pageCopy } from "../i18n/page-copy";
 import {
+  collectionKeys,
   getTable,
   recordLabel,
   relatedLink,
@@ -15,14 +16,7 @@ interface Props {
 }
 const { locale, ids } = Astro.props;
 const page = pageCopy[locale];
-const collections: CollectionKey[] = [
-  "works",
-  "persons",
-  "groups",
-  "topics",
-  "organizations",
-  "sources",
-];
+const collections: CollectionKey[] = collectionKeys;
 const lookup = new Map<string, { collection: CollectionKey; label: string }>();
 for (const collection of collections) {
   for (const record of getTable(collection) as unknown[]) {

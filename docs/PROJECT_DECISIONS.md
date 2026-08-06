@@ -127,14 +127,17 @@
 59. Исключение из GitHub-only границы требует отдельного явного указания
     пользователя в текущей задаче с названием private-системы и точного
     разрешённого действия.
-60. Решением владельца от 2026-08-04 GitHub Apps для outbound не используются.
-61. Текущий transport — ручной GitHub-only перенос явно уполномоченным
+60. Accepted ADR-0003 разделяет `HistoricalStage` и `GroupVersion`; реализация
+    контракта v2 остаётся в feature-ветке до отдельного review и producer-
+    generated release.
+61. Решением владельца от 2026-08-04 GitHub Apps для outbound не используются.
+62. Текущий transport — ручной GitHub-only перенос явно уполномоченным
     человеком: готовый deterministic allowlist package поступает только в
     bounded release branch или pull request этого репозитория.
-62. Ручной transport не ослабляет allowlist, deterministic rebuild, checksums,
+63. Ручной transport не ослабляет allowlist, deterministic rebuild, checksums,
     public CI, branch protection, review или двухкоммитный release protocol.
-63. Public workflow никогда не читает private producer; GitHub App, PAT,
+64. Public workflow никогда не читает private producer; GitHub App, PAT,
     deploy key и private credential для producer в public repository не
     добавляются.
-64. Возврат к автоматизированному outbound требует нового явного решения
+65. Возврат к автоматизированному outbound требует нового явного решения
     владельца, изменения authoritative документов и отдельного security review.

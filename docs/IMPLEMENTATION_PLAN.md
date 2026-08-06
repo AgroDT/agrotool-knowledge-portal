@@ -138,6 +138,8 @@
 - C/D/provisional/peripheral toggles;
 - множественные segmented outlines и focus mode;
 - временной slider и named stages;
+- в рамках принятого ADR-0003 — отдельные evidence-backed узлы исторических этапов,
+  их статические карточки и выбор по стабильному ID;
 - синхронизированную таблицу и keyboard flow;
 - URL state;
 - видимые method/filter/version annotations.

@@ -75,6 +75,8 @@ const purposes: Record<Locale, Record<string, string>> = {
     topics: "Версионированный тематический словарь.",
     groups: "Тематические рабочие гипотезы без фамилий и рейтингов.",
     group_versions: "Версии названий, периодов и тематик групп.",
+    historical_stages:
+      "Evidence-backed именованные этапы, отдельные от версий групп.",
     memberships: "Множественные core/peripheral членства без primary group.",
     person_relations: "Типизированные связи персон с уровнем доказательств.",
     evidence_summaries:
@@ -91,6 +93,8 @@ const purposes: Record<Locale, Record<string, string>> = {
     topics: "Versioned thematic vocabulary.",
     groups: "Thematic working hypotheses without surnames or rankings.",
     group_versions: "Versioned labels, periods and group themes.",
+    historical_stages:
+      "Evidence-backed named stages kept separate from group versions.",
     memberships: "Multiple core/peripheral memberships with no primary group.",
     person_relations: "Typed person relations with evidence levels.",
     evidence_summaries: "Permitted summaries without full internal cards.",
@@ -106,6 +110,8 @@ const purposes: Record<Locale, Record<string, string>> = {
     topics: "Vocabulario temático versionado.",
     groups: "Hipótesis temáticas sin apellidos ni clasificaciones.",
     group_versions: "Etiquetas, periodos y temas de grupo versionados.",
+    historical_stages:
+      "Etapas con evidencia, separadas de las versiones de grupo.",
     memberships: "Pertenencias múltiples core/peripheral sin grupo principal.",
     person_relations: "Relaciones tipificadas con niveles de evidencia.",
     evidence_summaries: "Resúmenes permitidos sin fichas internas completas.",
@@ -121,6 +127,7 @@ const purposes: Record<Locale, Record<string, string>> = {
     topics: "版本化主题词表。",
     groups: "不含姓氏或排名的主题工作假设。",
     group_versions: "群组标签、时期与主题的版本。",
+    historical_stages: "有证据支持且独立于群组版本的命名历史阶段。",
     memberships: "无主群组的多重 core/peripheral 成员关系。",
     person_relations: "带证据级别的类型化人物关系。",
     evidence_summaries: "不含完整内部卡片的许可摘要。",
@@ -144,7 +151,10 @@ const rows = [
   "routes",
   "metrics",
   "graphs",
-] as const;
+] as string[];
+if (manifest.schema_versions.historical_stages === "2.0.0") {
+  rows.splice(rows.indexOf("memberships"), 0, "historical_stages");
+}
 const releaseRoot = `/data/releases/${RELEASE_ID}`;
 ---
 

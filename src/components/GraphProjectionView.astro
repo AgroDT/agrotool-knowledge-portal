@@ -139,9 +139,10 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
   data-release-id={RELEASE_ID}
   data-edge-count={graph.edges.length}
 >
-  <p class="warning">
-    {page.graphWarning}
-  </p>
+  <div class="graph-caveat" role="note">
+    <span class="graph-caveat__mark" aria-hidden="true">i</span>
+    <p>{page.graphWarning}</p>
+  </div>
   <details class="graph-legend" open>
     <summary>{page.graphLegend}</summary>
     <div class="graph-legend-groups">
@@ -184,469 +185,537 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
       {page.graphMembershipOutline}
     </p>
   </details>
-  <dl class="metadata-grid">
-    <div><dt>mode</dt><dd>{graph.mode}</dd></div>
-    <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div>
-    <div>
-      <dt>identity_statuses</dt><dd>{graph.identity_statuses.join(", ")}</dd>
-    </div>
-    <div><dt>period</dt><dd>{graph.period.from}–{graph.period.to}</dd></div>
-    <div><dt>nodes</dt><dd>{graph.nodes.length}</dd></div>
-    <div><dt>edges</dt><dd>{graph.edges.length}</dd></div>
-    <div><dt>algorithm_version</dt><dd>{graph.algorithm_version}</dd></div>
-    <div>
-      <dt>{page.communityRuns}</dt><dd>
-        {graph.community_analysis?.runs.length ?? page.notApplicable}
-      </dd>
-    </div>
-    <div><dt>input_sha256</dt><dd><code>{graph.input_sha256}</code></dd></div>
-  </dl>
+  <div class="graph-state-strip" aria-label={page.graphVersioned}>
+    <span><small>release</small><strong>{RELEASE_ID}</strong></span>
+    <span><small>{page.graphMode}</small><strong>{graph.mode}</strong></span>
+    <span
+      ><small>{page.graphLayers}</small><strong
+        >{graph.layers.join(" + ")}</strong
+      ></span
+    >
+    <span
+      ><small>{page.visibleNodes}</small><strong>{graph.nodes.length}</strong
+      ></span
+    >
+    <span
+      ><small>{page.visibleEdges}</small><strong>{graph.edges.length}</strong
+      ></span
+    >
+  </div>
+  <details class="graph-provenance">
+    <summary>{page.graphVersioned}</summary>
+    <dl class="metadata-grid">
+      <div><dt>mode</dt><dd>{graph.mode}</dd></div>
+      <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div>
+      <div>
+        <dt>identity_statuses</dt><dd>{graph.identity_statuses.join(", ")}</dd>
+      </div>
+      <div><dt>period</dt><dd>{graph.period.from}–{graph.period.to}</dd></div>
+      <div><dt>nodes</dt><dd>{graph.nodes.length}</dd></div>
+      <div><dt>edges</dt><dd>{graph.edges.length}</dd></div>
+      <div><dt>algorithm_version</dt><dd>{graph.algorithm_version}</dd></div>
+      <div>
+        <dt>{page.communityRuns}</dt><dd>
+          {graph.community_analysis?.runs.length ?? page.notApplicable}
+        </dd>
+      </div>
+      <div><dt>input_sha256</dt><dd><code>{graph.input_sha256}</code></dd></div>
+    </dl>
+  </details>
   {
     graph.mode === "person_organization" && (
       <p class="warning">{page.organizationTimeWarning}</p>
     )
   }
-  <p><a href={graphUrl}>{page.downloadJson}</a></p>
-  <figure class="static-graph">
-    <a href={staticSvgUrl}>
-      <img
-        src={staticSvgUrl}
-        width="1200"
-        height="800"
-        loading="lazy"
-        alt={`${page.staticAlternative}: ${graph.nodes.length} / ${graph.edges.length}`}
-      />
-    </a>
-    <figcaption>
-      {page.staticCaption}
-      {RELEASE_ID}; {graph.layers.join(", ")}; {
-        graph.identity_statuses.join(", ")
-      }; {graph.period.from}–{graph.period.to}. <a href={staticPngUrl}
-        >{page.downloadPng}</a
-      > · <a href={graphMlUrl}>{page.downloadGraphMl}</a>
-    </figcaption>
-  </figure>
-
-  <form
-    class="graph-controls"
-    method="get"
-    action={projectionUrl}
-    data-graph-controls
-  >
-    <fieldset>
-      <legend>{page.graphFilters}</legend>
-      <div class="graph-control-grid">
-        <label>
-          <span>{page.graphMode}</span>
-          <select name="mode" data-projection-control>
-            <option
-              value="person_person"
-              selected={graph.mode === "person_person"}
-              >{page.graphModePerson}</option
-            >
-            <option value="person_work" selected={graph.mode === "person_work"}
-              >{page.graphModeWork}</option
-            >
-            <option
-              value="person_component"
-              selected={graph.mode === "person_component"}
-              >{page.graphModeComponent}</option
-            >
-            <option
-              value="person_organization"
-              selected={graph.mode === "person_organization"}
-              >{page.graphModeOrganization}</option
-            >
-          </select>
-        </label>
-        <label>
-          <span>{page.graphLayers}</span>
-          <select name="layers" data-projection-control>
-            <option value="A_CORE" selected={layerValue === "A_CORE"}>A</option>
-            <option
-              value="A_CORE,B_COMPONENT"
-              selected={layerValue === "A_CORE,B_COMPONENT"}>A+B</option
-            >
-            <option
-              value="A_CORE,B_COMPONENT,C_ECOSYSTEM"
-              selected={layerValue === "A_CORE,B_COMPONENT,C_ECOSYSTEM"}
-              >A+B+C</option
-            >
-            <option
-              value="A_CORE,B_COMPONENT,D_CONTEXT"
-              selected={layerValue === "A_CORE,B_COMPONENT,D_CONTEXT"}
-              >A+B+D</option
-            >
-            <option
-              value="A_CORE,B_COMPONENT,C_ECOSYSTEM,D_CONTEXT"
-              selected={layerValue ===
-                "A_CORE,B_COMPONENT,C_ECOSYSTEM,D_CONTEXT"}>A+B+C+D</option
-            >
-          </select>
-        </label>
-        <label>
-          <span>{page.graphIdentity}</span>
-          <select name="identity" data-projection-control>
-            <option value="verified" selected={identityValue === "verified"}
-              >{page.verifiedOnly}</option
-            >
-            <option
-              value="verified,provisional"
-              selected={identityValue.includes("provisional")}
-              >{page.provisionalOptIn}</option
-            >
-          </select>
-        </label>
-        <label>
-          <span>{page.graphStage}</span>
-          <select name="stage" data-stage-control>
-            <option value="all" selected={stageValue === "all"}
-              >{page.allPeriod}</option
-            >
-            {
-              namedStageOptions.map((stage) => (
-                <option value={stage.id} selected={stageValue === stage.id}>
-                  {stage.label} ({stage.period.from}–{stage.period.to})
-                  {stage.workingHypothesis
-                    ? ` · ${page.workingHypothesis}`
-                    : ""}
-                </option>
-              ))
-            }
-            {
-              periodOptions.map((period) => (
-                <option value={period} selected={stageValue === period}>
-                  {period}
-                </option>
-              ))
-            }
-            <option value="custom">{page.graphCustomPeriod}</option>
-          </select>
-        </label>
-        <label>
-          <span>{page.graphFrom}</span>
-          <input
-            type="number"
-            name="from"
-            min="1900"
-            max="2100"
-            value={graph.period.from ?? ""}
-            data-period-control
-          />
-        </label>
-        <label>
-          <span>{page.graphTo}</span>
-          <input
-            type="number"
-            name="to"
-            min="1900"
-            max="2100"
-            value={graph.period.to ?? ""}
-            data-period-control
-          />
-        </label>
-        <label>
-          <span>{page.graphGroup}</span>
-          <select name="group" multiple size="4" data-list-control>
-            {
-              groupOptions.map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphGroupStatus}</span>
-          <select name="group_status" multiple size="3" data-list-control>
-            {
-              groupStatusOptions.map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphMembershipStatus}</span>
-          <select name="membership_status" multiple size="3" data-list-control>
-            {
-              membershipStatusOptions.map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphTopics}</span>
-          <select name="topics" multiple size="4" data-list-control>
-            {
-              topicOptions.map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphRelationTypes}</span>
-          <select name="relation_types" multiple size="4" data-list-control>
-            {
-              relationOptions.map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphOrganizations}</span>
-          <select name="organizations" multiple size="4" data-list-control>
-            {
-              organizationOptions.map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphEvidenceLevel}</span>
-          <select name="evidence" multiple size="3" data-list-control>
-            {
-              (["low", "medium", "high"] as const).map((value) => (
-                <option value={value}>{value}</option>
-              ))
-            }
-          </select>
-        </label>
-        <label>
-          <span>{page.graphWorks}</span>
-          <input
-            type="text"
-            name="works"
-            inputmode="text"
-            aria-describedby="graph-id-hint"
-          />
-        </label>
-      </div>
-      <div
-        class="graph-timeline"
-        role="group"
-        aria-labelledby={`graph-timeline-${artifactName}`}
-        aria-describedby={`graph-timeline-hint-${artifactName}`}
-      >
-        <p id={`graph-timeline-${artifactName}`} class="graph-timeline-title">
-          {page.graphTimeline}
-        </p>
-        <p id={`graph-timeline-hint-${artifactName}`} class="visually-muted">
-          {page.graphTimelineHint}
-        </p>
-        <div class="graph-timeline-controls">
+  <p class="graph-source-link"><a href={graphUrl}>{page.downloadJson}</a></p>
+  <div class="graph-workbench">
+    <form
+      class="graph-controls graph-workbench__filters"
+      method="get"
+      action={projectionUrl}
+      data-graph-controls
+    >
+      <fieldset>
+        <legend>{page.graphFilters}</legend>
+        <div class="graph-control-grid">
           <label>
-            <span>
-              {page.graphFrom}:
-              <output data-from-range-output>{selectedPeriodFrom}</output>
-            </span>
+            <span>{page.graphMode}</span>
+            <select name="mode" data-projection-control>
+              <option
+                value="person_person"
+                selected={graph.mode === "person_person"}
+                >{page.graphModePerson}</option
+              >
+              <option
+                value="person_work"
+                selected={graph.mode === "person_work"}
+                >{page.graphModeWork}</option
+              >
+              <option
+                value="person_component"
+                selected={graph.mode === "person_component"}
+                >{page.graphModeComponent}</option
+              >
+              <option
+                value="person_organization"
+                selected={graph.mode === "person_organization"}
+                >{page.graphModeOrganization}</option
+              >
+            </select>
+          </label>
+          <label>
+            <span>{page.graphLayers}</span>
+            <select name="layers" data-projection-control>
+              <option value="A_CORE" selected={layerValue === "A_CORE"}
+                >A</option
+              >
+              <option
+                value="A_CORE,B_COMPONENT"
+                selected={layerValue === "A_CORE,B_COMPONENT"}>A+B</option
+              >
+              <option
+                value="A_CORE,B_COMPONENT,C_ECOSYSTEM"
+                selected={layerValue === "A_CORE,B_COMPONENT,C_ECOSYSTEM"}
+                >A+B+C</option
+              >
+              <option
+                value="A_CORE,B_COMPONENT,D_CONTEXT"
+                selected={layerValue === "A_CORE,B_COMPONENT,D_CONTEXT"}
+                >A+B+D</option
+              >
+              <option
+                value="A_CORE,B_COMPONENT,C_ECOSYSTEM,D_CONTEXT"
+                selected={layerValue ===
+                  "A_CORE,B_COMPONENT,C_ECOSYSTEM,D_CONTEXT"}>A+B+C+D</option
+              >
+            </select>
+          </label>
+          <label>
+            <span>{page.graphIdentity}</span>
+            <select name="identity" data-projection-control>
+              <option value="verified" selected={identityValue === "verified"}
+                >{page.verifiedOnly}</option
+              >
+              <option
+                value="verified,provisional"
+                selected={identityValue.includes("provisional")}
+                >{page.provisionalOptIn}</option
+              >
+            </select>
+          </label>
+          <label>
+            <span>{page.graphStage}</span>
+            <select name="stage" data-stage-control>
+              <option value="all" selected={stageValue === "all"}
+                >{page.allPeriod}</option
+              >
+              {
+                namedStageOptions.map((stage) => (
+                  <option value={stage.id} selected={stageValue === stage.id}>
+                    {stage.label} ({stage.period.from}–{stage.period.to})
+                    {stage.workingHypothesis
+                      ? ` · ${page.workingHypothesis}`
+                      : ""}
+                  </option>
+                ))
+              }
+              {
+                periodOptions.map((period) => (
+                  <option value={period} selected={stageValue === period}>
+                    {period}
+                  </option>
+                ))
+              }
+              <option value="custom">{page.graphCustomPeriod}</option>
+            </select>
+          </label>
+          <label>
+            <span>{page.graphFrom}</span>
             <input
-              type="range"
-              min={periodMin}
-              max={periodMax}
-              value={selectedPeriodFrom}
-              step="1"
-              data-from-range
+              type="number"
+              name="from"
+              min="1900"
+              max="2100"
+              value={graph.period.from ?? ""}
+              data-period-control
             />
           </label>
           <label>
-            <span>
-              {page.graphTo}:
-              <output data-to-range-output>{selectedPeriodTo}</output>
-            </span>
+            <span>{page.graphTo}</span>
             <input
-              type="range"
-              min={periodMin}
-              max={periodMax}
-              value={selectedPeriodTo}
-              step="1"
-              data-to-range
+              type="number"
+              name="to"
+              min="1900"
+              max="2100"
+              value={graph.period.to ?? ""}
+              data-period-control
+            />
+          </label>
+          <label>
+            <span>{page.graphGroup}</span>
+            <select name="group" multiple size="4" data-list-control>
+              {
+                groupOptions.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphGroupStatus}</span>
+            <select name="group_status" multiple size="3" data-list-control>
+              {
+                groupStatusOptions.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphMembershipStatus}</span>
+            <select
+              name="membership_status"
+              multiple
+              size="3"
+              data-list-control
+            >
+              {
+                membershipStatusOptions.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphTopics}</span>
+            <select name="topics" multiple size="4" data-list-control>
+              {
+                topicOptions.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphRelationTypes}</span>
+            <select name="relation_types" multiple size="4" data-list-control>
+              {
+                relationOptions.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphOrganizations}</span>
+            <select name="organizations" multiple size="4" data-list-control>
+              {
+                organizationOptions.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphEvidenceLevel}</span>
+            <select name="evidence" multiple size="3" data-list-control>
+              {
+                (["low", "medium", "high"] as const).map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select>
+          </label>
+          <label>
+            <span>{page.graphWorks}</span>
+            <input
+              type="text"
+              name="works"
+              inputmode="text"
+              aria-describedby="graph-id-hint"
             />
           </label>
         </div>
-      </div>
-      <p id="graph-id-hint" class="visually-muted">{page.graphIdsHint}</p>
-      <label class="graph-checkbox">
-        <input
-          type="checkbox"
-          name="include_peripheral"
-          value="1"
-          data-peripheral-toggle
-        />
-        {page.includePeripheral}
-      </label>
-      <div class="graph-actions">
-        <button type="submit">{page.applyShareable}</button>
-        <a href={projectionUrl}>{page.resetFilters}</a>
-      </div>
-    </fieldset>
-  </form>
-  <p class="visually-muted" data-membership-summary aria-live="polite">
-    {page.coreOnly}
-  </p>
-  <p class="visually-muted" data-filter-summary aria-live="polite">
-    {graph.nodes.length}
-    {page.visibleNodes}; {graph.edges.length}
-    {page.visibleEdges}; 0 {page.selectedNodes}.
-  </p>
-  <button
-    class="button-link load-graph"
-    type="button"
-    aria-controls={`graph-view-${artifactName}`}>{page.loadGraph}</button
-  >
-  <div
-    class="graph-navigation"
-    hidden
-    data-graph-navigation
-    aria-label={page.graphNavigation}
-  >
-    <h2>{page.graphNavigation}</h2>
-    <p id={`graph-navigation-help-${artifactName}`}>
-      {page.graphNavigationHelp}
-    </p>
-    <div class="graph-toolbar" role="group" aria-label={page.graphNavigation}>
-      <label class="graph-node-search">
-        <span>{page.graphFindNode}</span>
-        <input
-          type="search"
-          list={`graph-node-options-${artifactName}`}
-          autocomplete="off"
-          spellcheck="false"
-          data-node-search
-        />
-        <datalist id={`graph-node-options-${artifactName}`}>
-          {
-            graph.nodes.map((node) => (
-              <option value={node.id}>{node.label}</option>
-            ))
-          }
-        </datalist>
-      </label>
-      <button type="button" data-find-node>{page.graphFind}</button>
-      <button type="button" data-zoom-in aria-keyshortcuts="+ =">
-        {page.graphZoomIn}
-      </button>
-      <button type="button" data-zoom-out aria-keyshortcuts="-">
-        {page.graphZoomOut}
-      </button>
-      <button type="button" data-fit-graph aria-keyshortcuts="0">
-        {page.graphFit}
-      </button>
-      <button type="button" data-focus-selection aria-keyshortcuts="F" disabled>
-        {page.graphFocusSelection}
-      </button>
-      <button type="button" data-show-all disabled>{page.graphShowAll}</button>
+        <div
+          class="graph-timeline"
+          role="group"
+          aria-labelledby={`graph-timeline-${artifactName}`}
+          aria-describedby={`graph-timeline-hint-${artifactName}`}
+        >
+          <p id={`graph-timeline-${artifactName}`} class="graph-timeline-title">
+            {page.graphTimeline}
+          </p>
+          <p id={`graph-timeline-hint-${artifactName}`} class="visually-muted">
+            {page.graphTimelineHint}
+          </p>
+          <div class="graph-timeline-controls">
+            <label>
+              <span>
+                {page.graphFrom}:
+                <output data-from-range-output>{selectedPeriodFrom}</output>
+              </span>
+              <input
+                type="range"
+                min={periodMin}
+                max={periodMax}
+                value={selectedPeriodFrom}
+                step="1"
+                data-from-range
+              />
+            </label>
+            <label>
+              <span>
+                {page.graphTo}:
+                <output data-to-range-output>{selectedPeriodTo}</output>
+              </span>
+              <input
+                type="range"
+                min={periodMin}
+                max={periodMax}
+                value={selectedPeriodTo}
+                step="1"
+                data-to-range
+              />
+            </label>
+          </div>
+        </div>
+        <p id="graph-id-hint" class="visually-muted">{page.graphIdsHint}</p>
+        <label class="graph-checkbox">
+          <input
+            type="checkbox"
+            name="include_peripheral"
+            value="1"
+            data-peripheral-toggle
+          />
+          {page.includePeripheral}
+        </label>
+        <div class="graph-actions">
+          <button type="submit">{page.applyShareable}</button>
+          <a href={projectionUrl}>{page.resetFilters}</a>
+        </div>
+      </fieldset>
+    </form>
+    <div class="graph-workbench__canvas">
+      <p class="visually-muted" data-membership-summary aria-live="polite">
+        {page.coreOnly}
+      </p>
+      <p class="visually-muted" data-filter-summary aria-live="polite">
+        {graph.nodes.length}
+        {page.visibleNodes}; {graph.edges.length}
+        {page.visibleEdges}; 0 {page.selectedNodes}.
+      </p>
       <button
+        class="button-link load-graph"
         type="button"
-        data-clear-selection
-        aria-keyshortcuts="Escape"
-        disabled>{page.graphClearSelection}</button
+        aria-controls={`graph-view-${artifactName}`}>{page.loadGraph}</button
       >
-    </div>
-    <p class="visually-muted" data-navigation-status aria-live="polite"></p>
-  </div>
-  <div class="graph-export-actions" hidden data-graph-export-actions>
-    <button type="button" data-export-svg>{page.downloadFilteredSvg}</button>
-    <button type="button" data-export-png>{page.downloadFilteredPng}</button>
-  </div>
-  <div
-    id={`graph-view-${artifactName}`}
-    class="graph-view"
-    hidden
-    tabindex="0"
-    role="region"
-    aria-label={page.graphProjection}
-    aria-describedby={`graph-navigation-help-${artifactName}`}
-    data-graph-view
-  >
-  </div>
-  <aside class="graph-node-details" hidden data-node-details aria-live="polite">
-    <h2>{page.graphNodeDetails}</h2>
-    <p>
-      <strong data-node-detail-label></strong>
-      <code data-node-detail-id></code>
-    </p>
-    <dl class="metadata-grid">
-      <div><dt>{page.entityType}</dt><dd data-node-detail-type></dd></div>
-      <div>
-        <dt>{page.graphConnections}</dt><dd data-node-detail-connections></dd>
-      </div>
-      <div>
-        <dt>{page.graphRelations}</dt><dd data-node-detail-relations></dd>
-      </div>
-    </dl>
-    <p><a data-node-detail-link>{page.graphOpenEntity}</a></p>
-  </aside>
-  <h2 id="node-table">{page.accessibleTable}</h2>
-  <p>
-    {graph.nodes.length}
-    {page.graphNodeSummary}
-  </p>
-  <div
-    class="table-scroll"
-    tabindex="0"
-    role="region"
-    aria-labelledby="node-table"
-  >
-    <table>
-      <thead>
-        <tr>
-          <th>{page.selectNode}</th><th>{page.id}</th><th>{page.entityType}</th
-          ><th>{page.label}</th><th>{page.groupVersions}</th><th
-            >{page.position}</th
+      <div
+        class="graph-navigation"
+        hidden
+        data-graph-navigation
+        aria-label={page.graphNavigation}
+      >
+        <h2>{page.graphNavigation}</h2>
+        <p id={`graph-navigation-help-${artifactName}`}>
+          {page.graphNavigationHelp}
+        </p>
+        <div
+          class="graph-toolbar"
+          role="group"
+          aria-label={page.graphNavigation}
+        >
+          <label class="graph-node-search">
+            <span>{page.graphFindNode}</span>
+            <input
+              type="search"
+              list={`graph-node-options-${artifactName}`}
+              autocomplete="off"
+              spellcheck="false"
+              data-node-search
+            />
+            <datalist id={`graph-node-options-${artifactName}`}>
+              {
+                graph.nodes.map((node) => (
+                  <option value={node.id}>{node.label}</option>
+                ))
+              }
+            </datalist>
+          </label>
+          <button type="button" data-find-node>{page.graphFind}</button>
+          <button type="button" data-zoom-in aria-keyshortcuts="+ =">
+            {page.graphZoomIn}
+          </button>
+          <button type="button" data-zoom-out aria-keyshortcuts="-">
+            {page.graphZoomOut}
+          </button>
+          <button type="button" data-fit-graph aria-keyshortcuts="0">
+            {page.graphFit}
+          </button>
+          <button
+            type="button"
+            data-focus-selection
+            aria-keyshortcuts="F"
+            disabled
           >
-        </tr>
-      </thead>
-      <tbody>
-        {
-          graph.nodes.map((node) => (
-            <tr
-              data-node-row
-              data-node-id={node.id}
-              data-node-label={node.label}
-              data-node-type={node.entity_type}
-              data-entity-url={entityUrl(node.entity_type, node.id)}
-              data-node-facets={JSON.stringify(facets.nodes[node.id])}
-            >
-              <td>
-                <input
-                  type="checkbox"
-                  value={node.id}
-                  data-node-selection
-                  aria-label={`${page.selectNode}: ${node.label}`}
-                />
-              </td>
-              <td>
-                <code>{node.id}</code>
-              </td>
-              <td>{node.entity_type}</td>
-              <td>
-                <a href={entityUrl(node.entity_type, node.id)}>{node.label}</a>
-              </td>
-              <td>
-                {(node.core_group_version_ids ?? node.group_version_ids).length
-                  ? (
-                      node.core_group_version_ids ?? node.group_version_ids
-                    ).join(", ")
-                  : "—"}
-                {(node.peripheral_group_version_ids ?? []).length > 0 && (
-                  <span data-peripheral-memberships hidden>
-                    {` · ${page.peripheral}: ${(node.peripheral_group_version_ids ?? []).join(", ")}`}
-                  </span>
-                )}
-              </td>
-              <td>
-                {node.position.x.toFixed(3)}, {node.position.y.toFixed(3)}
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+            {page.graphFocusSelection}
+          </button>
+          <button type="button" data-show-all disabled
+            >{page.graphShowAll}</button
+          >
+          <button
+            type="button"
+            data-clear-selection
+            aria-keyshortcuts="Escape"
+            disabled>{page.graphClearSelection}</button
+          >
+        </div>
+        <p class="visually-muted" data-navigation-status aria-live="polite"></p>
+      </div>
+      <div class="graph-export-actions" hidden data-graph-export-actions>
+        <button type="button" data-export-svg>{page.downloadFilteredSvg}</button
+        >
+        <button type="button" data-export-png>{page.downloadFilteredPng}</button
+        >
+      </div>
+      <div
+        id={`graph-view-${artifactName}`}
+        class="graph-view"
+        hidden
+        tabindex="0"
+        role="region"
+        aria-label={page.graphProjection}
+        aria-describedby={`graph-navigation-help-${artifactName}`}
+        data-graph-view
+      >
+      </div>
+    </div>
+    <aside
+      class="graph-workbench__inspector"
+      aria-label={page.graphNodeDetails}
+    >
+      <div class="graph-inspector-intro">
+        <p class="panel-title">{page.graphNodeDetails}</p>
+        <p>{page.graphFindNode}</p>
+      </div>
+      <div
+        class="graph-node-details"
+        hidden
+        data-node-details
+        aria-live="polite"
+      >
+        <h2>{page.graphNodeDetails}</h2>
+        <p class="graph-node-identity">
+          <strong data-node-detail-label></strong>
+          <code data-node-detail-id></code>
+        </p>
+        <dl class="metadata-grid">
+          <div><dt>{page.entityType}</dt><dd data-node-detail-type></dd></div>
+          <div>
+            <dt>{page.graphConnections}</dt><dd data-node-detail-connections>
+            </dd>
+          </div>
+          <div>
+            <dt>{page.graphRelations}</dt><dd data-node-detail-relations></dd>
+          </div>
+        </dl>
+        <p><a data-node-detail-link>{page.graphOpenEntity}</a></p>
+      </div>
+    </aside>
   </div>
+  <section class="graph-equivalents" aria-labelledby="node-table">
+    <div class="graph-equivalents__table">
+      <h2 id="node-table">{page.accessibleTable}</h2>
+      <p>
+        {graph.nodes.length}
+        {page.graphNodeSummary}
+      </p>
+      <div
+        class="table-scroll"
+        tabindex="0"
+        role="region"
+        aria-labelledby="node-table"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th>{page.selectNode}</th><th>{page.id}</th><th
+                >{page.entityType}</th
+              ><th>{page.label}</th><th>{page.groupVersions}</th><th
+                >{page.position}</th
+              >
+            </tr>
+          </thead>
+          <tbody>
+            {
+              graph.nodes.map((node) => (
+                <tr
+                  data-node-row
+                  data-node-id={node.id}
+                  data-node-label={node.label}
+                  data-node-type={node.entity_type}
+                  data-entity-url={entityUrl(node.entity_type, node.id)}
+                  data-node-facets={JSON.stringify(facets.nodes[node.id])}
+                >
+                  <td>
+                    <input
+                      type="checkbox"
+                      value={node.id}
+                      data-node-selection
+                      aria-label={`${page.selectNode}: ${node.label}`}
+                    />
+                  </td>
+                  <td>
+                    <code>{node.id}</code>
+                  </td>
+                  <td>{node.entity_type}</td>
+                  <td>
+                    <a href={entityUrl(node.entity_type, node.id)}>
+                      {node.label}
+                    </a>
+                  </td>
+                  <td>
+                    {(node.core_group_version_ids ?? node.group_version_ids)
+                      .length
+                      ? (
+                          node.core_group_version_ids ?? node.group_version_ids
+                        ).join(", ")
+                      : "—"}
+                    {(node.peripheral_group_version_ids ?? []).length > 0 && (
+                      <span data-peripheral-memberships hidden>
+                        {` · ${page.peripheral}: ${(node.peripheral_group_version_ids ?? []).join(", ")}`}
+                      </span>
+                    )}
+                  </td>
+                  <td>
+                    {node.position.x.toFixed(3)}, {node.position.y.toFixed(3)}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figure class="static-graph">
+      <a href={staticSvgUrl}>
+        <img
+          src={staticSvgUrl}
+          width="1200"
+          height="800"
+          loading="lazy"
+          alt={`${page.staticAlternative}: ${graph.nodes.length} / ${graph.edges.length}`}
+        />
+      </a>
+      <figcaption>
+        {page.staticCaption}
+        {RELEASE_ID}; {graph.layers.join(", ")}; {
+          graph.identity_statuses.join(", ")
+        }; {graph.period.from}–{graph.period.to}. <a href={staticPngUrl}
+          >{page.downloadPng}</a
+        > · <a href={graphMlUrl}>{page.downloadGraphMl}</a>
+      </figcaption>
+    </figure>
+  </section>
 </section>
 
 <script>

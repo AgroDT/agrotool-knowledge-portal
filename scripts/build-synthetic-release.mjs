@@ -313,6 +313,25 @@ export function syntheticData() {
       quote_license_class: "none",
       redaction_note: null,
     },
+    {
+      ...metadata(),
+      evidence_summary_id: "ETEST004",
+      claim_type: "same_project_as",
+      subject_id: "PTEST001",
+      object_id: "PTEST002",
+      summary: localized(
+        "Синтетическая запись проекта явно связывает двух исследователей.",
+        "A synthetic project record explicitly links the two researchers.",
+      ),
+      source_id: "STEST002",
+      public_url: "https://example.org/synthetic-metadata",
+      locator: "project record 1",
+      confidence: "high",
+      checked_at: snapshotDate,
+      short_quote: null,
+      quote_license_class: "none",
+      redaction_note: "No source body is included.",
+    },
   ];
 
   const groups = [
@@ -525,6 +544,24 @@ export function syntheticData() {
       derivation_version: "1.0.0",
       source_ids: ["STEST001"],
     },
+    {
+      ...metadata(),
+      relation_id: "RTEST003",
+      source_person_id: "PTEST001",
+      target_person_id: "PTEST002",
+      relation_type: "same_project_as",
+      directed: false,
+      period: { from: 2008, to: 2010 },
+      work_ids: ["WTEST002"],
+      topic_ids: ["TTEST002"],
+      organization_ids: ["OTEST001"],
+      evidence_summary_ids: ["ETEST004"],
+      confidence: "high",
+      status: "confirmed",
+      derivation_method: "explicit_project_record",
+      derivation_version: "1.0.0",
+      source_ids: ["STEST002"],
+    },
   ];
 
   const routes = [
@@ -704,6 +741,38 @@ export function syntheticData() {
         derivation_version: "1.0.0",
       },
       {
+        id: "RTEST002",
+        source: "PTEST002",
+        target: "PTEST001",
+        relation_type: "supervised_by",
+        directed: true,
+        weight: 1,
+        period: { from: 2005, to: 2010 },
+        work_ids: [],
+        evidence_summary_ids: ["ETEST001"],
+        source_ids: ["STEST001"],
+        confidence: "high",
+        status: "confirmed",
+        derivation_method: "explicit_public_evidence",
+        derivation_version: "1.0.0",
+      },
+      {
+        id: "RTEST003",
+        source: "PTEST001",
+        target: "PTEST002",
+        relation_type: "same_project_as",
+        directed: false,
+        weight: 1,
+        period: { from: 2008, to: 2010 },
+        work_ids: ["WTEST002"],
+        evidence_summary_ids: ["ETEST004"],
+        source_ids: ["STEST002"],
+        confidence: "high",
+        status: "confirmed",
+        derivation_method: "explicit_project_record",
+        derivation_version: "1.0.0",
+      },
+      {
         id: "EGTEST001",
         source: "PTEST001",
         target: "GVTEST001",
@@ -803,26 +872,36 @@ function renderGraphMl(graph) {
   const nodes = graph.nodes
     .map(
       (node) =>
-        `    <node id="${xmlEscape(node.id)}"><data key="label">${xmlEscape(node.label)}</data></node>`,
+        `    <node id="${xmlEscape(node.id)}"><data key="label">${xmlEscape(node.label)}</data><data key="entity_type">${xmlEscape(node.entity_type)}</data></node>`,
     )
     .join("\n");
   const edges = graph.edges
     .map(
       (edge) =>
-        `    <edge id="${xmlEscape(edge.id)}" source="${xmlEscape(edge.source)}" target="${xmlEscape(edge.target)}"><data key="relation_type">${xmlEscape(edge.relation_type)}</data><data key="weight">${edge.weight}</data></edge>`,
+        `    <edge id="${xmlEscape(edge.id)}" source="${xmlEscape(edge.source)}" target="${xmlEscape(edge.target)}" directed="${edge.directed}"><data key="relation_type">${xmlEscape(edge.relation_type)}</data><data key="directed">${edge.directed}</data><data key="weight">${edge.weight ?? 1}</data><data key="period">${xmlEscape(JSON.stringify(edge.period))}</data><data key="work_ids">${xmlEscape(JSON.stringify(edge.work_ids))}</data><data key="evidence_summary_ids">${xmlEscape(JSON.stringify(edge.evidence_summary_ids))}</data><data key="source_ids">${xmlEscape(JSON.stringify(edge.source_ids))}</data><data key="confidence">${xmlEscape(edge.confidence)}</data><data key="status">${xmlEscape(edge.status)}</data><data key="derivation_method">${xmlEscape(edge.derivation_method)}</data><data key="derivation_version">${xmlEscape(edge.derivation_version)}</data></edge>`,
     )
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n  <key id="label" for="node" attr.name="label" attr.type="string"/>\n  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>\n  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>\n  <graph id="${xmlEscape(graph.graph_projection_id)}" edgedefault="undirected">\n${nodes}\n${edges}\n  </graph>\n</graphml>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n  <key id="label" for="node" attr.name="label" attr.type="string"/>\n  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>\n  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>\n  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>\n  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>\n  <key id="period" for="edge" attr.name="period" attr.type="string"/>\n  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>\n  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>\n  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>\n  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>\n  <key id="status" for="edge" attr.name="status" attr.type="string"/>\n  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>\n  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>\n  <graph id="${xmlEscape(graph.graph_projection_id)}" edgedefault="undirected">\n${nodes}\n${edges}\n  </graph>\n</graphml>\n`;
 }
 
 function renderStaticSvg(graph, releaseId) {
+  const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
+  const edges = graph.edges
+    .map((edge) => {
+      const source = nodesById.get(edge.source);
+      const target = nodesById.get(edge.target);
+      if (!source || !target) return "";
+      const marker = edge.directed ? ' marker-end="url(#directed-arrow)"' : "";
+      return `  <line data-edge-id="${xmlEscape(edge.id)}" data-source-id="${xmlEscape(edge.source)}" data-target-id="${xmlEscape(edge.target)}" data-relation-type="${xmlEscape(edge.relation_type)}" data-directed="${edge.directed}" x1="${100 + source.position.x}" y1="${100 + source.position.y}" x2="${100 + target.position.x}" y2="${100 + target.position.y}" stroke="#67766d"${marker}/>`;
+    })
+    .join("\n");
   const nodes = graph.nodes
     .map(
       (node) =>
         `  <g data-node-id="${xmlEscape(node.id)}"><title>${xmlEscape(node.label)}</title><circle cx="${100 + node.position.x}" cy="${100 + node.position.y}" r="5" fill="#275c3e"/></g>`,
     )
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="${graph.graph_projection_id}" data-release-id="${releaseId}" data-node-count="${graph.nodes.length}" data-edge-count="${graph.edges.length}">\n  <title>${graph.graph_projection_id} synthetic static alternative</title>\n  <desc>Static graph fixture with matching projection, filters, positions and release identifier.</desc>\n  <metadata>{"include_peripheral":false,"synthetic":true}</metadata>\n${nodes}\n</svg>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="${graph.graph_projection_id}" data-release-id="${releaseId}" data-node-count="${graph.nodes.length}" data-edge-count="${graph.edges.length}">\n  <title>${graph.graph_projection_id} synthetic static alternative</title>\n  <desc>Static graph fixture with matching projection, filters, positions, directed relations and release identifier.</desc>\n  <metadata>{"include_peripheral":false,"synthetic":true}</metadata>\n  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>\n${edges}\n${nodes}\n</svg>\n`;
 }
 
 function crc32(buffer) {
@@ -863,6 +942,27 @@ function renderStaticPng(graph, releaseId) {
     text("Release", releaseId),
     text("NodeCount", String(graph.nodes.length)),
     text("EdgeCount", String(graph.edges.length)),
+    text(
+      "EdgeIds",
+      graph.edges
+        .map((edge) => edge.id)
+        .sort()
+        .join(","),
+    ),
+    text(
+      "RelationTypes",
+      [...new Set(graph.edges.map((edge) => edge.relation_type))]
+        .sort()
+        .join(","),
+    ),
+    text(
+      "DirectedEdgeIds",
+      graph.edges
+        .filter((edge) => edge.directed)
+        .map((edge) => edge.id)
+        .sort()
+        .join(","),
+    ),
     pngChunk("IDAT", deflateSync(pixels, { level: 9 })),
     pngChunk("IEND", Buffer.alloc(0)),
   ]);

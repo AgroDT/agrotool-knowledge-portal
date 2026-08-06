@@ -145,6 +145,63 @@ test("named stage, graph table and interactive entity navigation share stable ID
   ).toBeLessThanOrEqual(1);
 });
 
+test("directed and project relations expose accessible cross-format semantics", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/graphs/GPTEST001/`);
+
+  const directedLegend = page.locator(
+    '.graph-legend li:has([data-relation-type="supervised_by"])',
+  );
+  await expect(directedLegend).toContainText("supervised_by");
+  await expect(directedLegend).toContainText("Направленная");
+  await expect(directedLegend.locator("[data-directed='true']")).toBeVisible();
+  const projectLegend = page.locator(
+    '.graph-legend li:has([data-relation-type="same_project_as"])',
+  );
+  await expect(projectLegend).toContainText("Ненаправленная");
+
+  const relationTable = page.getByRole("region", {
+    name: "Доступная таблица связей",
+  });
+  await expect(relationTable).toBeVisible();
+  const supervisedRow = relationTable.locator(
+    '[data-edge-row][data-edge-id="RTEST002"]',
+  );
+  await expect(supervisedRow).toHaveAttribute("data-directed", "true");
+  await expect(supervisedRow).toContainText("PTEST002");
+  await expect(supervisedRow).toContainText("supervised_by");
+  await expect(supervisedRow).toContainText("PTEST001");
+  await expect(supervisedRow).toContainText("ETEST001");
+  await expect(supervisedRow).toContainText("STEST001");
+  await expect(supervisedRow).toContainText("explicit_public_evidence");
+
+  const projectRow = relationTable.locator(
+    '[data-edge-row][data-edge-id="RTEST003"]',
+  );
+  await expect(projectRow).toHaveAttribute("data-directed", "false");
+  await expect(projectRow).toContainText("same_project_as");
+  await expect(projectRow).toContainText("ETEST004");
+
+  const staticSvg = await page.evaluate(async () => {
+    const response = await fetch(
+      "/agrotool-knowledge-portal/data/releases/0.0.0-synthetic+20260803/static/gptest001.svg",
+    );
+    return response.text();
+  });
+  expect(staticSvg).toMatch(
+    /data-edge-id="RTEST002"[^>]*data-directed="true"[^>]*marker-end="url\(#directed-arrow\)"/u,
+  );
+
+  await page.goto(`${base}/ru/graphs/GPTEST001/?relation_types=supervised_by`);
+  await expect(
+    page.locator('[data-edge-row][data-edge-id="RTEST002"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-edge-row][data-edge-id="RTEST003"]'),
+  ).toBeHidden();
+});
+
 test("v2 search finds a working-hypothesis stage only after explicit opt-in", async ({
   page,
 }) => {

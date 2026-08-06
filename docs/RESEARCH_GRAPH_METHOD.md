@@ -33,6 +33,13 @@
 - `continued_work_of`;
 - `related_by_topic`.
 
+`authored`, `supervised_by`, `academic_descendant_of`,
+`worked_on_component`, `affiliated_with`, `continued_work_of`,
+`member_of_group_version`, `version_of_group` и `active_during_stage` являются
+направленными типами. `coauthored_with`, `same_project_as` и
+`related_by_topic` являются ненаправленными. Направление — часть публичной
+семантики и не может изменяться между форматами.
+
 Направление обязательно для руководства, преемственности и продолжения.
 
 Контекстные связи `member_of_group_version`, `version_of_group` и
@@ -272,5 +279,10 @@ assignment и веса.
 - одна статья с большим коллективом не образует evidence-supported школу;
 - авторский порядок не создаёт роль;
 - множественное членство сохраняется в JSON/CSV/GraphML;
+- для graph schema v2 направление, source/target, evidence/source IDs, period,
+  confidence/status и derivation каждой связи совпадают в JSON, GraphML,
+  статическом SVG и доступной HTML-таблице;
+- направленные связи имеют стрелку и текстовый признак направления, а
+  ненаправленные связи не получают стрелку;
 - период группы непротиворечив периодам memberships;
 - статический граф и интерактивный граф используют один manifest.

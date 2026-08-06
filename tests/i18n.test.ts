@@ -53,6 +53,13 @@ describe("locale contract", () => {
     }
   });
 
+  it("shows the canonical fractional pair formula in every locale", () => {
+    for (const locale of locales) {
+      expect(pageCopy[locale].graphAnalysisText).toContain("2/(n×(n−1))");
+      expect(pageCopy[locale].graphAnalysisText).not.toContain("1/(n-1)");
+    }
+  });
+
   it("marks Russian scientific fallback without relabelling it as a translation", () => {
     expect(
       pickLocalized(

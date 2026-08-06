@@ -807,8 +807,23 @@ select:focus-visible {
 }
 
 .graph-legend-edge {
+  position: relative;
   width: 1.6rem;
   border-top: 0.2rem solid #67766d;
+  color: #67766d;
+}
+
+.graph-legend-edge[data-directed="true"]::after {
+  position: absolute;
+  top: -0.38rem;
+  right: -0.1rem;
+  width: 0;
+  height: 0;
+  border-top: 0.3rem solid transparent;
+  border-bottom: 0.3rem solid transparent;
+  border-left: 0.45rem solid currentColor;
+  color: inherit;
+  content: "";
 }
 
 .graph-legend-edge[data-relation-type="same_project_as"],
@@ -821,10 +836,17 @@ select:focus-visible {
 
 .graph-legend-edge[data-relation-type="supervised_by"] {
   border-top-color: #8b3a3a;
+  color: #8b3a3a;
 }
 
 .graph-legend-edge[data-relation-type="academic_descendant_of"] {
   border-top-color: #6e4d91;
+  color: #6e4d91;
+}
+
+.graph-legend-edge[data-relation-type="same_project_as"] {
+  border-top-color: #376a8f;
+  color: #376a8f;
 }
 
 .graph-membership-key {
@@ -1258,6 +1280,12 @@ select:focus-visible {
 .graph-equivalents__table .table-scroll {
   max-height: 48rem;
   border-bottom: 1px solid var(--line);
+}
+
+.graph-relation-table {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
 }
 
 .graph-equivalents .static-graph img {

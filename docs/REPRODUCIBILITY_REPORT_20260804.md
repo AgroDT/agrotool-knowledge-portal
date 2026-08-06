@@ -191,10 +191,10 @@ immutable tagged directory:
 
 | Область | Статус | Покрытие и граница утверждения |
 | --- | --- | --- |
-| Математика графа | PASS | `n=1`, `n=2`, duplicate author, fractional sum, large-team sensitivity |
+| Математика графа | PASS | `tests/graph-math.test.mjs` напрямую проверяет `n=1`, `n=2`, duplicate author, fractional sum и boundary 10/12 A+B works; результат sensitivity зафиксирован baseline report |
 | Идентичности | PASS | verified default, provisional opt-in, unresolved hard failure |
-| Доказательства | PASS | relation требует source/locator; author order не создаёт role |
-| Группы | PASS | multiple membership, thematic names, membership/version periods |
+| Доказательства | PASS | validator связывает directed relation с person-pair/source/locator; evidence-backed role tests блокируют author-order inference |
+| Группы | PASS | validator проверяет multiple membership ID-set, thematic names без person-name tokens и вложенность membership/version periods |
 | Форматы | PASS | JSON/CSV/GraphML IDs, counts и weights сверяются |
 | UI | PASS | четыре локали, `fallback_ru`, original title, URL round-trip, no-JS |
 | Доступность automated | PASS | axe A/AA, keyboard, focus, labels, 200/400%, accessibility tree |

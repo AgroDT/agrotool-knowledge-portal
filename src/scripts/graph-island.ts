@@ -136,6 +136,9 @@ for (const island of document.querySelectorAll<HTMLElement>(
   const rows = [
     ...island.querySelectorAll<HTMLTableRowElement>("[data-node-row]"),
   ];
+  const edgeRows = [
+    ...island.querySelectorAll<HTMLTableRowElement>("[data-edge-row]"),
+  ];
   const selectionInputs = [
     ...island.querySelectorAll<HTMLInputElement>("[data-node-selection]"),
   ];
@@ -412,6 +415,9 @@ for (const island of document.querySelectorAll<HTMLElement>(
         for (const row of rows) {
           row.hidden = !nodeIds.has(row.dataset.nodeId ?? "");
         }
+      }
+      for (const row of edgeRows) {
+        row.hidden = !edgeIds.has(row.dataset.edgeId ?? "");
       }
     }
     filterResult = { nodeIds, edgeIds };

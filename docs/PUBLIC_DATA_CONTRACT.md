@@ -305,6 +305,24 @@ GraphML выпускается отдельно для каждого режим
 рёбер имеют явные `<key>` definitions. ID совпадают с JSON. Длинные evidence
 summary могут заменяться evidence ID и URL.
 
+Начиная со schema version `2.0.0`, каждое ребро сохраняет `source`, `target`,
+`relation_type`, `directed`, period, work IDs, evidence summary IDs, source IDs,
+confidence/status и derivation method/version. Эти значения должны совпадать в
+каноническом `person_relations.json` (если ребро является PersonRelation), JSON
+проекции, GraphML, статическом SVG и доступной HTML-таблице. Направленные типы
+отношений отображаются стрелкой и явной текстовой меткой; ненаправленные типы не
+могут быть автоматически преобразованы в направленные. PNG содержит
+детерминированные metadata с ID и типами рёбер, а доступной альтернативой служат
+SVG и HTML-таблица. Правило применяется только к v2 и не изменяет исторический
+контракт schema v1.
+
+В v2 направленными являются `authored`, `supervised_by`,
+`academic_descendant_of`, `worked_on_component`, `affiliated_with`,
+`continued_work_of`, `member_of_group_version`, `version_of_group` и
+`active_during_stage`. Ненаправленными являются `coauthored_with`,
+`same_project_as` и `related_by_topic`. Экспорт с противоположным значением
+`directed` блокируется.
+
 ## 16. Allowlist и denylist
 
 Экспортёр строит объект только из allowlist. Дополнительный denylist блокирует:
@@ -352,10 +370,19 @@ summary могут заменяться evidence ID и URL.
 - no local paths/secrets/email;
 - public URL classification;
 - license class coverage;
-- evidence coverage для strong claims;
+- evidence coverage для strong claims: directed relation требует summary с
+  совпадающими subject/object, locator и source ID из самой relation;
+- high-stakes person role требует явную evidence-backed public relation и не
+  может следовать из author order;
+- `membership_ids` версии группы точно совпадают с membership records, а период
+  каждого membership вложен в период версии;
+- `name_validation: failed` и person-name tokens в generated group labels
+  блокируют выпуск;
 - graph/JSON/CSV cross-format counts;
 - deterministic rebuild;
 - checksum manifest;
 - translation status completeness report.
 
-Любая критическая ошибка останавливает передачу в GitHub.
+`npm run validate:current` применяет эти проверки ко всему immutable release,
+выбранному `current.json`, а не только к указателю. Любая критическая ошибка
+останавливает передачу в GitHub и публикацию Pages.

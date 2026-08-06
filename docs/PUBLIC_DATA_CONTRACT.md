@@ -370,10 +370,19 @@ SVG и HTML-таблица. Правило применяется только �
 - no local paths/secrets/email;
 - public URL classification;
 - license class coverage;
-- evidence coverage для strong claims;
+- evidence coverage для strong claims: directed relation требует summary с
+  совпадающими subject/object, locator и source ID из самой relation;
+- high-stakes person role требует явную evidence-backed public relation и не
+  может следовать из author order;
+- `membership_ids` версии группы точно совпадают с membership records, а период
+  каждого membership вложен в период версии;
+- `name_validation: failed` и person-name tokens в generated group labels
+  блокируют выпуск;
 - graph/JSON/CSV cross-format counts;
 - deterministic rebuild;
 - checksum manifest;
 - translation status completeness report.
 
-Любая критическая ошибка останавливает передачу в GitHub.
+`npm run validate:current` применяет эти проверки ко всему immutable release,
+выбранному `current.json`, а не только к указателю. Любая критическая ошибка
+останавливает передачу в GitHub и публикацию Pages.

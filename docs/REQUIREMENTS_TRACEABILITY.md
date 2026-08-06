@@ -32,11 +32,11 @@ evidence; факт наличия страницы или файла сам по
 | SR-003 | 4 | Слои отношений рассчитываются раздельно | layer schemas and tests |
 | SR-004 | 3, 4 | Версионированное topic tree допускает несколько путей | taxonomy validator |
 | SR-005 | 4 | Louvain/Leiden, multi-seed и consensus воспроизводимы | run manifest and deterministic rerun |
-| SR-006 | 4 | Evidence-supported group проходит все базовые gates | group acceptance validator |
-| SR-007 | 4 | Название тематическое, без фамилий и с provenance | name validator and review |
+| SR-006 | 4 | Evidence-supported group проходит все базовые gates | group acceptance validator and negative evidence tests |
+| SR-007 | 4 | Название тематическое, без фамилий и с provenance | person-name-token validator and negative tests |
 | SR-008 | 4 | Периоды основаны на совместном изменении состава и темы | change-point diagnostics |
-| SR-009 | 3, 4, 6 | Membership отдельный и множественный | JSON/CSV/GraphML parity test |
-| SR-010 | 3, 4 | Направленные роли имеют прямой источник | negative evidence tests |
+| SR-009 | 3, 4, 6 | Membership отдельный и множественный | ID-set, period-containment and JSON/CSV/GraphML parity tests |
+| SR-010 | 3, 4 | Направленные роли имеют прямой источник | person-pair/source/locator binding and role negative tests |
 | SR-011 | 4, 6, 7 | Метрики имеют projection context и не образуют рейтинг | schema/UI assertions, content review |
 | SR-012 | 3, 6 | Algorithmic, editorial и sourced claims не смешиваются | schema and presentation tests |
 

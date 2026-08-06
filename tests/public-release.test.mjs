@@ -300,6 +300,46 @@ describe("public release contract", () => {
       "directed relation lacks evidence",
     ],
     [
+      "directed relation with unrelated evidence",
+      "json/person_relations.json",
+      (rows) => {
+        rows[1].evidence_summary_ids = ["ETEST002"];
+      },
+      "directed relation lacks evidence bound to its person pair and sources",
+    ],
+    [
+      "directed relation with mismatched evidence source",
+      "json/evidence_summaries.json",
+      (rows) => {
+        rows[0].source_id = "STEST002";
+      },
+      "directed relation lacks evidence bound to its person pair and sources",
+    ],
+    [
+      "directed relation evidence without locator",
+      "json/evidence_summaries.json",
+      (rows) => {
+        rows[0].locator = "";
+      },
+      "must NOT have fewer than 1 characters",
+    ],
+    [
+      "advisor role without evidence-backed supervision",
+      "json/persons.json",
+      (rows) => {
+        rows[1].roles.push("advisor");
+      },
+      "role advisor lacks an explicit evidence-backed public relation",
+    ],
+    [
+      "leadership role without explicit public relation",
+      "json/persons.json",
+      (rows) => {
+        rows[1].roles.push("project_lead");
+      },
+      "role project_lead lacks an explicit evidence-backed public relation",
+    ],
+    [
       "directed graph relation marked undirected",
       "json/graphs/gptest001.json",
       (graph) => {
@@ -370,6 +410,38 @@ describe("public release contract", () => {
         graph.nodes[0].peripheral_group_version_ids.push("GVTEST001");
       },
       "core and peripheral memberships overlap",
+    ],
+    [
+      "group version membership set drift",
+      "json/group_versions.json",
+      (rows) => {
+        rows[0].membership_ids.pop();
+      },
+      "membership_ids do not match membership records",
+    ],
+    [
+      "membership period outside group version",
+      "json/memberships.json",
+      (rows) => {
+        rows[0].period.from = 2004;
+      },
+      "membership period falls outside group version period",
+    ],
+    [
+      "generated group name containing a person name",
+      "json/group_versions.json",
+      (rows) => {
+        rows[0].labels.en.text = "Researcher Alpha school";
+      },
+      "generated group name contains person-name token",
+    ],
+    [
+      "failed generated group name validation",
+      "json/group_versions.json",
+      (rows) => {
+        rows[0].name_validation = "failed";
+      },
+      "generated name validation failed",
     ],
     [
       "historical stage without evidence",

@@ -316,6 +316,13 @@ confidence/status и derivation method/version. Эти значения долж
 SVG и HTML-таблица. Правило применяется только к v2 и не изменяет исторический
 контракт schema v1.
 
+В v2 направленными являются `authored`, `supervised_by`,
+`academic_descendant_of`, `worked_on_component`, `affiliated_with`,
+`continued_work_of`, `member_of_group_version`, `version_of_group` и
+`active_during_stage`. Ненаправленными являются `coauthored_with`,
+`same_project_as` и `related_by_topic`. Экспорт с противоположным значением
+`directed` блокируется.
+
 ## 16. Allowlist и denylist
 
 Экспортёр строит объект только из allowlist. Дополнительный denylist блокирует:

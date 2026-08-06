@@ -514,8 +514,11 @@ function validateReferentialIntegrity(
   errors,
 ) {
   const directedGraphRelationTypes = new Set([
+    "authored",
     "supervised_by",
     "academic_descendant_of",
+    "worked_on_component",
+    "affiliated_with",
     "continued_work_of",
     "member_of_group_version",
     "version_of_group",

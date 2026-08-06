@@ -283,6 +283,20 @@ describe("public release contract", () => {
       },
       "undirected graph relation is marked directed",
     ],
+    ...["authored", "worked_on_component", "affiliated_with"].map(
+      (relationType) => [
+        `${relationType} graph relation marked undirected`,
+        "json/graphs/gptest001.json",
+        (graph) => {
+          const edge = graph.edges.find(
+            (candidate) => candidate.id === "EGTEST001",
+          );
+          edge.relation_type = relationType;
+          edge.directed = false;
+        },
+        "directed graph relation is marked undirected",
+      ],
+    ),
     [
       "graph relation evidence drift",
       "json/graphs/gptest001.json",

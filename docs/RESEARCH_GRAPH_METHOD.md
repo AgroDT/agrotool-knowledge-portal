@@ -33,6 +33,13 @@
 - `continued_work_of`;
 - `related_by_topic`.
 
+`authored`, `supervised_by`, `academic_descendant_of`,
+`worked_on_component`, `affiliated_with`, `continued_work_of`,
+`member_of_group_version`, `version_of_group` и `active_during_stage` являются
+направленными типами. `coauthored_with`, `same_project_as` и
+`related_by_topic` являются ненаправленными. Направление — часть публичной
+семантики и не может изменяться между форматами.
+
 Направление обязательно для руководства, преемственности и продолжения.
 
 Контекстные связи `member_of_group_version`, `version_of_group` и

@@ -34,6 +34,12 @@ async function mutateJson(root, relativePath, mutation) {
   await writeFile(path, stableJson(value), "utf8");
 }
 
+async function mutateText(root, relativePath, mutation) {
+  const path = join(root, relativePath);
+  const value = await readFile(path, "utf8");
+  await writeFile(path, mutation(value), "utf8");
+}
+
 async function hashTree(root) {
   const result = new Map();
   async function visit(directory) {
@@ -95,6 +101,61 @@ describe("public release contract", () => {
     expect(graph.nodes.map((node) => node.entity_type)).toEqual(
       expect.arrayContaining(["group", "group_version", "historical_stage"]),
     );
+  });
+
+  it("preserves directed and project relation metadata across v2 graph artifacts", async () => {
+    const [graph, graphMl, svg, png] = await Promise.all([
+      readFile(
+        join(syntheticReleaseDirectory, "json", "graphs", "gptest001.json"),
+        "utf8",
+      ).then(JSON.parse),
+      readFile(
+        join(syntheticReleaseDirectory, "graphml", "gptest001.graphml"),
+        "utf8",
+      ),
+      readFile(
+        join(syntheticReleaseDirectory, "static", "gptest001.svg"),
+        "utf8",
+      ),
+      readFile(join(syntheticReleaseDirectory, "static", "gptest001.png")),
+    ]);
+    expect(graph.edges).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "RTEST002",
+          source: "PTEST002",
+          target: "PTEST001",
+          relation_type: "supervised_by",
+          directed: true,
+          evidence_summary_ids: ["ETEST001"],
+          source_ids: ["STEST001"],
+          confidence: "high",
+          status: "confirmed",
+          derivation_method: "explicit_public_evidence",
+          derivation_version: "1.0.0",
+        }),
+        expect.objectContaining({
+          id: "RTEST003",
+          relation_type: "same_project_as",
+          directed: false,
+          evidence_summary_ids: ["ETEST004"],
+          source_ids: ["STEST002"],
+        }),
+      ]),
+    );
+    expect(graphMl).toContain(
+      '<edge id="RTEST002" source="PTEST002" target="PTEST001" directed="true">',
+    );
+    expect(graphMl).toContain('<data key="relation_type">supervised_by</data>');
+    expect(svg).toMatch(
+      /data-edge-id="RTEST002"[^>]*data-directed="true"[^>]*marker-end="url\(#directed-arrow\)"/u,
+    );
+    expect(svg).toContain('data-relation-type="same_project_as"');
+    expect(
+      png.includes(
+        Buffer.from("DirectedEdgeIds\0EGTEST001,EGTEST002,EGTEST003,RTEST002"),
+      ),
+    ).toBe(true);
   });
 
   it("builds byte-identical releases from identical input", async () => {
@@ -207,6 +268,32 @@ describe("public release contract", () => {
       "directed relation lacks evidence",
     ],
     [
+      "directed graph relation marked undirected",
+      "json/graphs/gptest001.json",
+      (graph) => {
+        graph.edges.find((edge) => edge.id === "RTEST002").directed = false;
+      },
+      "directed graph relation is marked undirected",
+    ],
+    [
+      "undirected graph relation marked directed",
+      "json/graphs/gptest001.json",
+      (graph) => {
+        graph.edges.find((edge) => edge.id === "RTEST003").directed = true;
+      },
+      "undirected graph relation is marked directed",
+    ],
+    [
+      "graph relation evidence drift",
+      "json/graphs/gptest001.json",
+      (graph) => {
+        graph.edges.find(
+          (edge) => edge.id === "RTEST002",
+        ).evidence_summary_ids = [];
+      },
+      "RTEST002.evidence_summary_ids: differs from person relation",
+    ],
+    [
       "community seed drift",
       "json/graphs/gptest001.json",
       (graph) => {
@@ -276,6 +363,33 @@ describe("public release contract", () => {
     const result = await validateRelease(target);
     expect(result.valid).toBe(false);
     expect(result.errors.join("\n")).toContain(expectedError);
+  });
+
+  it("rejects v2 GraphML direction drift", async () => {
+    const root = await copyFixture("graphml-direction-drift");
+    await mutateText(root, "graphml/gptest001.graphml", (value) =>
+      value.replace(
+        '<edge id="RTEST002" source="PTEST002" target="PTEST001" directed="true">',
+        '<edge id="RTEST002" source="PTEST002" target="PTEST001" directed="false">',
+      ),
+    );
+    const result = await validateRelease(root);
+    expect(result.valid).toBe(false);
+    expect(result.errors.join("\n")).toContain(
+      "graphml/gptest001.graphml: RTEST002 directed mismatch",
+    );
+  });
+
+  it("rejects v2 static relation parity drift", async () => {
+    const root = await copyFixture("static-relation-drift");
+    await mutateText(root, "static/gptest001.svg", (value) =>
+      value.replace('data-edge-id="RTEST002"', 'data-edge-id="RTEST999"'),
+    );
+    const result = await validateRelease(root);
+    expect(result.valid).toBe(false);
+    expect(result.errors.join("\n")).toContain(
+      "static/gptest001.svg: edge ID set mismatch",
+    );
   });
 
   it("rejects a graph artifact whose filename differs from its projection ID", async () => {

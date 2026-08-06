@@ -305,6 +305,17 @@ GraphML выпускается отдельно для каждого режим
 рёбер имеют явные `<key>` definitions. ID совпадают с JSON. Длинные evidence
 summary могут заменяться evidence ID и URL.
 
+Начиная со schema version `2.0.0`, каждое ребро сохраняет `source`, `target`,
+`relation_type`, `directed`, period, work IDs, evidence summary IDs, source IDs,
+confidence/status и derivation method/version. Эти значения должны совпадать в
+каноническом `person_relations.json` (если ребро является PersonRelation), JSON
+проекции, GraphML, статическом SVG и доступной HTML-таблице. Направленные типы
+отношений отображаются стрелкой и явной текстовой меткой; ненаправленные типы не
+могут быть автоматически преобразованы в направленные. PNG содержит
+детерминированные metadata с ID и типами рёбер, а доступной альтернативой служат
+SVG и HTML-таблица. Правило применяется только к v2 и не изменяет исторический
+контракт schema v1.
+
 ## 16. Allowlist и denylist
 
 Экспортёр строит объект только из allowlist. Дополнительный denylist блокирует:

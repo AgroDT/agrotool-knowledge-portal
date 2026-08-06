@@ -74,5 +74,40 @@
       "TTEST002"
     ],
     "work_ids": []
+  },
+  {
+    "confidence": "high",
+    "derivation_method": "explicit_project_record",
+    "derivation_version": "1.0.0",
+    "directed": false,
+    "evidence_summary_ids": [
+      "ETEST004"
+    ],
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "organization_ids": [
+      "OTEST001"
+    ],
+    "period": {
+      "from": 2008,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "relation_id": "RTEST003",
+    "relation_type": "same_project_as",
+    "source_ids": [
+      "STEST002"
+    ],
+    "source_person_id": "PTEST001",
+    "status": "confirmed",
+    "target_person_id": "PTEST002",
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "work_ids": [
+      "WTEST002"
+    ]
   }
 ]

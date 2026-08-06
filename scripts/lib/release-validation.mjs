@@ -510,8 +510,22 @@ function validateReferentialIntegrity(
   graphs,
   communityRunIds,
   definitions,
+  graphSchemaVersion,
   errors,
 ) {
+  const directedGraphRelationTypes = new Set([
+    "supervised_by",
+    "academic_descendant_of",
+    "continued_work_of",
+    "member_of_group_version",
+    "version_of_group",
+    "active_during_stage",
+  ]);
+  const undirectedGraphRelationTypes = new Set([
+    "coauthored_with",
+    "same_project_as",
+    "related_by_topic",
+  ]);
   const sets = Object.fromEntries(
     Object.entries(definitions).map(([name, definition]) => [
       name,
@@ -525,6 +539,9 @@ function validateReferentialIntegrity(
     ...Object.values(sets).flatMap((set) => [...set]),
     ...graphIds,
   ]);
+  const personRelationsById = new Map(
+    bundle.person_relations.map((relation) => [relation.relation_id, relation]),
+  );
 
   for (const work of bundle.works) {
     requireReferences(
@@ -989,6 +1006,48 @@ function validateReferentialIntegrity(
         edge.source_ids,
         sets.sources,
       );
+      if (graphSchemaVersion === "2.0.0") {
+        if (
+          directedGraphRelationTypes.has(edge.relation_type) &&
+          !edge.directed
+        ) {
+          errors.push(
+            `${graph.graph_projection_id}.${edge.id}: directed graph relation is marked undirected`,
+          );
+        }
+        if (
+          undirectedGraphRelationTypes.has(edge.relation_type) &&
+          edge.directed
+        ) {
+          errors.push(
+            `${graph.graph_projection_id}.${edge.id}: undirected graph relation is marked directed`,
+          );
+        }
+        const relation = personRelationsById.get(edge.id);
+        if (relation) {
+          const expected = {
+            source: relation.source_person_id,
+            target: relation.target_person_id,
+            relation_type: relation.relation_type,
+            directed: relation.directed,
+            period: relation.period,
+            work_ids: relation.work_ids,
+            evidence_summary_ids: relation.evidence_summary_ids,
+            source_ids: relation.source_ids,
+            confidence: relation.confidence,
+            status: relation.status,
+            derivation_method: relation.derivation_method,
+            derivation_version: relation.derivation_version,
+          };
+          for (const [field, value] of Object.entries(expected)) {
+            if (JSON.stringify(edge[field]) !== JSON.stringify(value)) {
+              errors.push(
+                `${graph.graph_projection_id}.${edge.id}.${field}: differs from person relation`,
+              );
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -1161,7 +1220,21 @@ async function validateCsvParity(
   }
 }
 
-async function validateGraphMlParity(releaseDirectory, graphs, errors) {
+function graphMlData(record) {
+  return new Map(
+    asArray(record?.data).map((entry) => [
+      String(entry["@_key"]),
+      String(entry["#text"] ?? ""),
+    ]),
+  );
+}
+
+async function validateGraphMlParity(
+  releaseDirectory,
+  manifest,
+  graphs,
+  errors,
+) {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: "@_",
@@ -1197,6 +1270,58 @@ async function validateGraphMlParity(releaseDirectory, graphs, errors) {
       graph.edges.some((edge) => !edgeIds.has(edge.id))
     ) {
       errors.push(`graphml/${name}.graphml: edge ID set mismatch`);
+    }
+    if (manifest.schema_versions.graphs !== "2.0.0") continue;
+    const xmlNodes = new Map(
+      asArray(xmlGraph.node).map((node) => [node["@_id"], node]),
+    );
+    for (const node of graph.nodes) {
+      const data = graphMlData(xmlNodes.get(node.id));
+      for (const [field, expected] of [
+        ["label", node.label],
+        ["entity_type", node.entity_type],
+      ]) {
+        if (data.get(field) !== String(expected)) {
+          errors.push(`graphml/${name}.graphml: ${node.id} ${field} mismatch`);
+        }
+      }
+    }
+    const xmlEdges = new Map(
+      asArray(xmlGraph.edge).map((edge) => [edge["@_id"], edge]),
+    );
+    for (const edge of graph.edges) {
+      const xmlEdge = xmlEdges.get(edge.id);
+      if (!xmlEdge) continue;
+      for (const [attribute, expected] of [
+        ["source", edge.source],
+        ["target", edge.target],
+        ["directed", String(edge.directed)],
+      ]) {
+        if (String(xmlEdge[`@_${attribute}`]) !== String(expected)) {
+          errors.push(
+            `graphml/${name}.graphml: ${edge.id} ${attribute} mismatch`,
+          );
+        }
+      }
+      const data = graphMlData(xmlEdge);
+      const expectedData = {
+        relation_type: edge.relation_type,
+        directed: String(edge.directed),
+        weight: String(edge.weight ?? 1),
+        period: JSON.stringify(edge.period),
+        work_ids: JSON.stringify(edge.work_ids),
+        evidence_summary_ids: JSON.stringify(edge.evidence_summary_ids),
+        source_ids: JSON.stringify(edge.source_ids),
+        confidence: edge.confidence,
+        status: edge.status,
+        derivation_method: edge.derivation_method,
+        derivation_version: edge.derivation_version,
+      };
+      for (const [field, expected] of Object.entries(expectedData)) {
+        if (data.get(field) !== String(expected)) {
+          errors.push(`graphml/${name}.graphml: ${edge.id} ${field} mismatch`);
+        }
+      }
     }
   }
 }
@@ -1235,6 +1360,43 @@ async function validateStaticGraphParity(
       ) {
         errors.push(`static/${name}.svg: node ID set mismatch`);
       }
+      if (manifest.schema_versions.graphs === "2.0.0") {
+        const staticEdgeIds = new Set(
+          [...svg.matchAll(/data-edge-id="([A-Z][A-Z0-9_-]+)"/gu)].map(
+            (match) => match[1],
+          ),
+        );
+        if (
+          staticEdgeIds.size !== graph.edges.length ||
+          graph.edges.some((edge) => !staticEdgeIds.has(edge.id))
+        ) {
+          errors.push(`static/${name}.svg: edge ID set mismatch`);
+        }
+        for (const edge of graph.edges) {
+          for (const expected of [
+            `data-edge-id="${edge.id}"`,
+            `data-source-id="${edge.source}"`,
+            `data-target-id="${edge.target}"`,
+            `data-relation-type="${edge.relation_type}"`,
+            `data-directed="${edge.directed}"`,
+          ]) {
+            if (!svg.includes(expected)) {
+              errors.push(`static/${name}.svg: missing ${expected}`);
+            }
+          }
+          if (
+            edge.directed &&
+            !new RegExp(
+              `data-edge-id="${edge.id}"[^>]*marker-end="url\\(#directed-arrow\\)"`,
+              "u",
+            ).test(svg)
+          ) {
+            errors.push(
+              `static/${name}.svg: ${edge.id} directed marker missing`,
+            );
+          }
+        }
+      }
       if (!svg.includes("<title>") || !svg.includes("<desc>")) {
         errors.push(`static/${name}.svg: caption or long description missing`);
       }
@@ -1254,6 +1416,29 @@ async function validateStaticGraphParity(
       ]) {
         if (!png.includes(Buffer.from(expected, "latin1"))) {
           errors.push(`static/${name}.png: missing ${expected}`);
+        }
+      }
+      if (manifest.schema_versions.graphs === "2.0.0") {
+        const expectedMetadata = [
+          `EdgeIds\0${graph.edges
+            .map((edge) => edge.id)
+            .sort()
+            .join(",")}`,
+          `RelationTypes\0${[
+            ...new Set(graph.edges.map((edge) => edge.relation_type)),
+          ]
+            .sort()
+            .join(",")}`,
+          `DirectedEdgeIds\0${graph.edges
+            .filter((edge) => edge.directed)
+            .map((edge) => edge.id)
+            .sort()
+            .join(",")}`,
+        ];
+        for (const expected of expectedMetadata) {
+          if (!png.includes(Buffer.from(expected, "latin1"))) {
+            errors.push(`static/${name}.png: missing ${expected}`);
+          }
         }
       }
     } catch (error) {
@@ -1334,6 +1519,7 @@ export async function validateRelease(releaseDirectory, options = {}) {
     graphs,
     communityRunIds,
     definitions,
+    manifest.schema_versions.graphs,
     errors,
   );
   validateEvidenceRules(bundle, errors);
@@ -1416,7 +1602,7 @@ export async function validateRelease(releaseDirectory, options = {}) {
     errors,
   );
   await validateCsvParity(root, bundle, definitions, errors);
-  await validateGraphMlParity(root, graphs, errors);
+  await validateGraphMlParity(root, manifest, graphs, errors);
   await validateStaticGraphParity(root, manifest, graphs, errors);
 
   return {

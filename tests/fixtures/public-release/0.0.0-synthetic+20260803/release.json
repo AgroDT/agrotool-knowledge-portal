@@ -12,11 +12,11 @@
       "sha256": "8adabd9664e6ace24a5be0690156a32d0f4fb286b5d1994e204abb9d732f665e"
     },
     {
-      "bytes": 2177,
+      "bytes": 2902,
       "media_type": "text/csv",
       "path": "csv/evidence_summaries.csv",
       "schema_id": null,
-      "sha256": "4b89c7e6f26d6878f30ac9190d703b0c183584dd73d2474ba044aae152e25191"
+      "sha256": "5bb665bd5eaa5be2705cafb9a8e1ac5d29c33d82291d132cef3296b30062d187"
     },
     {
       "bytes": 6777,
@@ -61,11 +61,11 @@
       "sha256": "d88fbe0224409b153648db72575a7f39e64baad935df421a6f3d5b2230dba4a1"
     },
     {
-      "bytes": 967,
+      "bytes": 1238,
       "media_type": "text/csv",
       "path": "csv/person_relations.csv",
       "schema_id": null,
-      "sha256": "6ae12401c5888e3d593901ca8fb2aef0943cb7eff1a27f5728996780e744ccbb"
+      "sha256": "1277cfb960f2efb6dedb49b660ec39f784149fee8ee387652e50bdf1a672532d"
     },
     {
       "bytes": 976,
@@ -103,25 +103,25 @@
       "sha256": "2ee1b5a5e51559dd39b968ed9e3a6f5df7147cc7cf3db36abf347c2741686b42"
     },
     {
-      "bytes": 1396,
+      "bytes": 5548,
       "media_type": "application/graphml+xml",
       "path": "graphml/gptest001.graphml",
       "schema_id": null,
-      "sha256": "227cf373641c4889546850076751bdc9b633370c1f32bdc8669aad286432c371"
+      "sha256": "30f245a606f94c03eb4cfed27d03440610bd17b8b0605692905624119f3a7d84"
     },
     {
-      "bytes": 3527,
+      "bytes": 4778,
       "media_type": "application/json",
       "path": "json/evidence_summaries.json",
       "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/evidence_summaries.schema.json",
-      "sha256": "a8fb98852d0b4640e97a5fc82da47edc12598b9e7dd7a0dfb7e00a70248be7bf"
+      "sha256": "294a48d5d3df91e47aada20d6725399d5f628778826a7ffd24180d6c65aa798b"
     },
     {
-      "bytes": 61002,
+      "bytes": 62078,
       "media_type": "application/json",
       "path": "json/graphs/gptest001.json",
       "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v2/graphs.schema.json",
-      "sha256": "d6d991d8f5a406029e7407832ee1f5e1104595c426ac594e7824609bf75e2d1a"
+      "sha256": "42276c99e752991736daf7c87c44b8cab56543c70aa5f65cad9213dd6beb172a"
     },
     {
       "bytes": 9154,
@@ -166,11 +166,11 @@
       "sha256": "59e87b79085cdf9febfe4db73d1f4295ea9f90fde31348c4c1889e734cb35b1a"
     },
     {
-      "bytes": 1786,
+      "bytes": 2579,
       "media_type": "application/json",
       "path": "json/person_relations.json",
       "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/person_relations.schema.json",
-      "sha256": "4eea4a62f0b0a74924de06359f8dadc2ea6cbf5397986a739916cae3d194e91d"
+      "sha256": "31945654ea44d2fdf0142cb93d6edc415b10862aeab84b4eeed1e7ff5dfab6a9"
     },
     {
       "bytes": 2057,
@@ -334,22 +334,22 @@
       "sha256": "7063df265140c5ed34b39dbce64601bc95b806b4ec499843f85611d0e47e4233"
     },
     {
-      "bytes": 206,
+      "bytes": 480,
       "media_type": "image/png",
       "path": "static/gptest001.png",
       "schema_id": null,
-      "sha256": "7e159081a1e3237581adef8c1b1359d5b455d38a331ee6d86cbf01c515b14026"
+      "sha256": "16e70ecef01609337ea273a3d930d710e38d19f419144123f8719fa38f5853c0"
     },
     {
-      "bytes": 1091,
+      "bytes": 2610,
       "media_type": "image/svg+xml",
       "path": "static/gptest001.svg",
       "schema_id": null,
-      "sha256": "c2e5f178f1a66874bfffa694a8f86fb5a30de77545c0b96455fe97d2584e6239"
+      "sha256": "7e9627b5f832a7cce76d40f4936b215258670f3f6a9251d34bcea3344a4f3d6e"
     }
   ],
   "counts": {
-    "evidence_summaries": 3,
+    "evidence_summaries": 4,
     "graph_projections": 1,
     "group_versions": 2,
     "groups": 2,
@@ -357,7 +357,7 @@
     "memberships": 4,
     "metrics": 1,
     "organizations": 1,
-    "person_relations": 2,
+    "person_relations": 3,
     "persons": 3,
     "routes": 1,
     "sources": 2,
@@ -375,7 +375,7 @@
   },
   "license_summary": {
     "link_only": 1,
-    "project_cc_by_4_0": 18,
+    "project_cc_by_4_0": 20,
     "third_party_metadata_source_terms": 7
   },
   "locales": [

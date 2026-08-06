@@ -109,6 +109,19 @@ type PageCopy = {
   graphMembershipPeripheralSegment: string;
   accessibleTable: string;
   graphNodeSummary: string;
+  accessibleRelationTable: string;
+  graphEdgeSummary: string;
+  sourceNode: string;
+  targetNode: string;
+  relationDirection: string;
+  directed: string;
+  undirected: string;
+  relationStatus: string;
+  relationConfidence: string;
+  relationPeriod: string;
+  relationEvidence: string;
+  relationSources: string;
+  relationDerivation: string;
   id: string;
   entityType: string;
   label: string;
@@ -257,6 +270,20 @@ export const pageCopy: Record<Locale, PageCopy> = {
     accessibleTable: "Доступная таблица узлов",
     graphNodeSummary:
       "узлов; множественное членство сохранено, основная группа не назначается принудительно.",
+    accessibleRelationTable: "Доступная таблица связей",
+    graphEdgeSummary:
+      "связей; направление, доказательства и происхождение указаны явно.",
+    sourceNode: "Исходный узел",
+    targetNode: "Целевой узел",
+    relationDirection: "Направление",
+    directed: "Направленная",
+    undirected: "Ненаправленная",
+    relationStatus: "Статус",
+    relationConfidence: "Уверенность",
+    relationPeriod: "Период",
+    relationEvidence: "Evidence IDs",
+    relationSources: "Source IDs",
+    relationDerivation: "Метод и версия вывода",
     id: "ID",
     entityType: "Тип",
     label: "Название",
@@ -402,6 +429,20 @@ export const pageCopy: Record<Locale, PageCopy> = {
     accessibleTable: "Accessible node table",
     graphNodeSummary:
       "nodes; multi-membership is preserved and no primary group is forced.",
+    accessibleRelationTable: "Accessible relation table",
+    graphEdgeSummary:
+      "relations; direction, evidence, and provenance are explicit.",
+    sourceNode: "Source node",
+    targetNode: "Target node",
+    relationDirection: "Direction",
+    directed: "Directed",
+    undirected: "Undirected",
+    relationStatus: "Status",
+    relationConfidence: "Confidence",
+    relationPeriod: "Period",
+    relationEvidence: "Evidence IDs",
+    relationSources: "Source IDs",
+    relationDerivation: "Derivation method and version",
     id: "ID",
     entityType: "Type",
     label: "Label",
@@ -548,6 +589,20 @@ export const pageCopy: Record<Locale, PageCopy> = {
     accessibleTable: "Tabla accesible de nodos",
     graphNodeSummary:
       "nodos; se conserva la pertenencia múltiple y no se fuerza un grupo principal.",
+    accessibleRelationTable: "Tabla accesible de relaciones",
+    graphEdgeSummary:
+      "relaciones; la dirección, la evidencia y la procedencia son explícitas.",
+    sourceNode: "Nodo de origen",
+    targetNode: "Nodo de destino",
+    relationDirection: "Dirección",
+    directed: "Dirigida",
+    undirected: "No dirigida",
+    relationStatus: "Estado",
+    relationConfidence: "Confianza",
+    relationPeriod: "Periodo",
+    relationEvidence: "ID de evidencia",
+    relationSources: "ID de fuentes",
+    relationDerivation: "Método y versión de derivación",
     id: "ID",
     entityType: "Tipo",
     label: "Etiqueta",
@@ -688,6 +743,19 @@ export const pageCopy: Record<Locale, PageCopy> = {
     graphMembershipPeripheralSegment: "虚线分段：外围成员关系。",
     accessibleTable: "可访问的节点表",
     graphNodeSummary: "个节点；保留多重成员关系且不强制指定主群组。",
+    accessibleRelationTable: "可访问的关系表",
+    graphEdgeSummary: "条关系；方向、证据和来源均明确列出。",
+    sourceNode: "源节点",
+    targetNode: "目标节点",
+    relationDirection: "方向",
+    directed: "有向",
+    undirected: "无向",
+    relationStatus: "状态",
+    relationConfidence: "置信度",
+    relationPeriod: "时期",
+    relationEvidence: "证据 ID",
+    relationSources: "来源 ID",
+    relationDerivation: "推导方法和版本",
     id: "ID",
     entityType: "类型",
     label: "标签",

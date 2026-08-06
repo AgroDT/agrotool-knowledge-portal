@@ -75,7 +75,21 @@ const organizationOptions = unique(
   facetRows.flatMap((row) => row.organizations),
 );
 const relationOptions = unique(graph.edges.map((edge) => edge.relation_type));
+const relationDirections = new Map(
+  relationOptions.map((relationType) => [
+    relationType,
+    graph.edges.some(
+      (edge) => edge.relation_type === relationType && edge.directed,
+    ),
+  ]),
+);
 const nodeTypes = unique(graph.nodes.map((node) => node.entity_type));
+const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
+const graphV2 =
+  manifest.schema_versions.graphs?.startsWith("2.") &&
+  "named_stage_ids" in graph
+    ? graph
+    : null;
 const groupStatusOptions = unique(
   facetRows.flatMap((row) => row.groupStatuses),
 );
@@ -168,8 +182,15 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                 <span
                   class="graph-legend-edge"
                   data-relation-type={relationType}
+                  data-directed={relationDirections.get(relationType)}
+                  aria-hidden="true"
                 />
                 <code>{relationType}</code>
+                <span class="visually-muted">
+                  {relationDirections.get(relationType)
+                    ? page.directed
+                    : page.undirected}
+                </span>
               </li>
             ))
           }
@@ -695,6 +716,101 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
           </tbody>
         </table>
       </div>
+      {
+        graphV2 && (
+          <section class="graph-relation-table">
+            <h2 id="relation-table">{page.accessibleRelationTable}</h2>
+            <p>
+              {graph.edges.length} {page.graphEdgeSummary}
+            </p>
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-labelledby="relation-table"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>{page.id}</th>
+                    <th>{page.sourceNode}</th>
+                    <th>{page.graphRelationTypes}</th>
+                    <th>{page.targetNode}</th>
+                    <th>{page.relationDirection}</th>
+                    <th>{page.relationStatus}</th>
+                    <th>{page.relationConfidence}</th>
+                    <th>{page.relationPeriod}</th>
+                    <th>{page.relationEvidence}</th>
+                    <th>{page.relationSources}</th>
+                    <th>{page.relationDerivation}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {graphV2.edges.map((edge) => {
+                    const source = nodesById.get(edge.source);
+                    const target = nodesById.get(edge.target);
+                    return (
+                      <tr
+                        data-edge-row
+                        data-edge-id={edge.id}
+                        data-relation-type={edge.relation_type}
+                        data-directed={edge.directed}
+                      >
+                        <td>
+                          <code>{edge.id}</code>
+                        </td>
+                        <td>
+                          {source ? (
+                            <a href={entityUrl(source.entity_type, source.id)}>
+                              {source.id}
+                            </a>
+                          ) : (
+                            <code>{edge.source}</code>
+                          )}
+                        </td>
+                        <td>
+                          <code>{edge.relation_type}</code>
+                        </td>
+                        <td>
+                          {target ? (
+                            <a href={entityUrl(target.entity_type, target.id)}>
+                              {target.id}
+                            </a>
+                          ) : (
+                            <code>{edge.target}</code>
+                          )}
+                        </td>
+                        <td>
+                          {edge.directed ? page.directed : page.undirected}
+                        </td>
+                        <td>{edge.status}</td>
+                        <td>{edge.confidence}</td>
+                        <td>
+                          {edge.period.from ?? "—"}–{edge.period.to ?? "—"}
+                        </td>
+                        <td>
+                          {edge.evidence_summary_ids.length > 0
+                            ? edge.evidence_summary_ids.join(", ")
+                            : page.notApplicable}
+                        </td>
+                        <td>
+                          {edge.source_ids.length > 0
+                            ? edge.source_ids.join(", ")
+                            : page.notApplicable}
+                        </td>
+                        <td>
+                          <code>{edge.derivation_method}</code> ·{" "}
+                          {edge.derivation_version}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )
+      }
     </div>
     <figure class="static-graph">
       <a href={staticSvgUrl}>

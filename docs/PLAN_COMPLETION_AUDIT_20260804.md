@@ -6,7 +6,10 @@
 `1.0.0+20260803` работоспособны, опубликованы и проходят public fail-closed
 gates. Оставшиеся реализуемые в public repository требования этапа 7 к
 интерактивному графу закрыты commit
-`6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0`.
+`6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0`, а принятый v2 consumer contract
+и Open Design UI/UX интегрированы в `main` через PR #9, #13 и #14. Текущий
+проверенный integration commit —
+`62f106fa6802c60e1baeb0f49ad63c841b0bad7b`.
 
 Полный исходный план этапов 0–12 при этом **не объявляется полностью
 завершённым**. Не подтверждены или требуют внешнего изменения состояния:
@@ -28,6 +31,8 @@ gates. Оставшиеся реализуемые в public repository треб
 | Audited product baseline | `b2e69edd52b9aa23f3866c625782067c25837ed6` |
 | Previous graph-navigation base | `1e968946d3b24cd9599c814fb68b260c10313412` |
 | Graph UX implementation | `6e347fcbc57583fb0ccd4547ef0b8c43ff0560b0` |
+| Integrated public `main` | `62f106fa6802c60e1baeb0f49ad63c841b0bad7b` |
+| Final Pages workflow | [`31087036372`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31087036372) |
 | Stable release | `1.0.0+20260803` |
 | Payload commit A | `1524196705a8cf408ae9930265236a07762d4fde` |
 | Metadata commit B / tag target | `b43bded5f6cb7836c24a984375830b4004b689d8` |
@@ -144,9 +149,10 @@ producer-generated public release.
 
 ## 7. Операционная актуализация
 
-Проверка выполнена 2026-08-04 после merge PR #7 и обновления PR #9 до
-готового к review состояния. Она не меняет вердикт раздела 1 и не объявляет
-внешние условия выполненными.
+Исходная проверка выполнена 2026-08-04 после merge PR #7. Операционные
+дополнения ниже актуализированы по состоянию на 2026-08-06 после merge PR #15,
+#9, #13 и #14. Они не меняют вердикт раздела 1 и не объявляют внешние условия
+выполненными.
 
 ### 7.1 GitHub и опубликованный сайт
 
@@ -155,6 +161,9 @@ producer-generated public release.
   опубликовал актуализацию аудита как
   `ac6b900c8abff67e2634242dc4547af7c73ef3da` без изменения product code или
   public data.
+- Текущий интегрированный `main` —
+  `62f106fa6802c60e1baeb0f49ad63c841b0bad7b`; stable pointer по-прежнему
+  выбирает immutable release `1.0.0+20260803`.
 - GitHub Release `AgroTool Knowledge Portal 1.0.0+20260803` опубликован по tag
   `v1.0.0-20260803` и не является draft или prerelease.
 - Главная страница, русская локаль и correction page на GitHub Pages отвечают
@@ -167,14 +176,13 @@ producer-generated public release.
 
 ### 7.2 Accepted historical-stage contract
 
-PR #9, head
-`6d45d5ec4880f61141f06feb9d9d20410ac5b6aa`, реализует принятый ADR-0003 и v2-контракт
-для first-class `group_version` и `historical_stage` nodes. Оба public quality
-workflow run для актуального head — `30929952011` и `30929959588` — завершились
-с `success`; каждый содержит успешные Ubuntu и Windows jobs.
+PR #9 реализует принятый ADR-0003 и v2-контракт для first-class
+`group_version` и `historical_stage` nodes. После синхронизации с актуальным
+`main` его head `5d0d17e2db71f623115c5d0ef6567a37750ecc9e` прошёл успешные Ubuntu и
+Windows jobs и был объединён merge commit
+`e15bf9d2032c2345a57aa73f48204b37275b9e97`.
 
-ADR-0003 принят владельцем проекта, PR открыт и готов к review, но не входит в
-`main`. Следовательно:
+ADR-0003 и v2 consumer contract теперь входят в `main`. При этом:
 
 - stable release и `public/data/current.json` не изменены;
 - v2 fixture доказывает consumer contract только на синтетических данных;
@@ -183,20 +191,20 @@ ADR-0003 принят владельцем проекта, PR открыт и г
 
 ### 7.2.1 Current v2 consumer-contract verification
 
-После синхронизации PR #9 с `main` добавлена изолированная synthetic-v2
-portal-сборка, которая не подменяет production `public/data`. На head
-`b2d5b71` локальный `npm run check` завершён с exit code `0`; на актуальном
-документальном head `6d45d5e` public quality checks также завершились успешно.
-Отдельный Playwright contract suite прошёл `7/7` сценариев. Проверены WCAG axe для
-каталога этапов, карточки этапа, версии группы и графа, static evidence и
-linked entities, выбор именованного этапа в таблице, lazy-загрузка
+Изолированная synthetic-v2 portal-сборка не подменяет production
+`public/data`. Отдельный Playwright contract suite прошёл `7/7` сценариев.
+Финальный Pages build для integrated `main` повторно выполнил полный
+`npm run check` в workflow `31087036372` и завершился с `success`. Проверены
+WCAG axe для каталога этапов, карточки этапа, версии группы и графа, static
+evidence и linked entities, выбор именованного этапа в таблице, lazy-загрузка
 интерактивного графа, поиск узла по ID, URL selection state и переход к
 карточке сущности.
 
 Validator дополнительно fail-closed при несовпадении имени graph artifact с
 `graph_projection_id`, чтобы producer release не мог сгенерировать рабочий
-JSON, но нерабочий graph URL. Stable release, `public/data` и ADR-0003 остаются
-без изменений; PR #9 остаётся открытым и не слитым в `main`.
+JSON, но нерабочий graph URL. Stable release и `public/data` остаются без
+изменений; consumer contract находится в `main`, а production historical-stage
+records всё ещё требуют нового producer-generated release.
 
 ### 7.3 Correction intake rehearsal
 
@@ -259,3 +267,18 @@ Issue -> private review -> exporter -> новый immutable public release бе�
 Эти настройки защищают public consumer и Pages, но не доказывают внешний
 deterministic rebuild, ручной producer-to-GitHub transfer или полный correction
 cycle.
+
+### 7.7 Интеграция Open Design и live Pages — 2026-08-06
+
+PR #15, #9, #13 и #14 объединены последовательно после синхронизации каждой
+следующей ветки с новым `main` и успешных Ubuntu/Windows checks. Итоговый merge
+commit `62f106fa6802c60e1baeb0f49ad63c841b0bad7b` опубликован Pages workflow
+[`31087036372`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31087036372).
+
+Live HTTP smoke подтвердил `200` для четырёх locale roots, каталога,
+corrections, default graph route, v2 schema endpoints и `data/current.json`.
+Headless-browser smoke подтвердил lazy Cytoscape canvas, выбор `P000001`,
+синхронизацию URL и inspector, корректную entity link, трёхколоночный desktop
+layout, одноколоночный mobile layout и отсутствие горизонтального overflow.
+Детальные SHA, команды, результаты и границы claims сохранены в
+[`INTEGRATION_HANDOFF_20260806.md`](INTEGRATION_HANDOFF_20260806.md).

@@ -16,6 +16,12 @@ GitHub Release, GitHub Pages, public CI, release assets и live routes пров�
   инспектировались и не считаются подтверждёнными. Согласно GitHub-only границе
   исполнения они являются внешним producer contract.
 
+Операционное дополнение от 2026-08-05: владелец отказался от использования
+GitHub Apps. Актуальный authoritative contract предусматривает ручной
+GitHub-only перенос deterministic allowlist package уполномоченным человеком в
+bounded branch/PR. Это решение не меняет доказательства выпуска, собранные
+2026-08-04, и не объявляет внешний producer runtime проверенным.
+
 Отчёт основан только на содержимом public repository, GitHub API/Actions,
 скачанных GitHub Release assets и HTTP-ответах GitHub Pages. Private source
 commit ниже — provenance из публичного manifest, а не результат live-инспекции
@@ -225,8 +231,8 @@ immutable tagged directory:
 - Centrality не является научным качеством, лидерством или вкладом.
 - Large-team sensitivity исключает 12 A+B works с десятью и более авторами.
 - Ручная NVDA/JAWS-проверка не выполнена.
-- External private producer и GitHub App outbound не подтверждены этим
-  GitHub-only аудитом.
+- External private producer и фактический ручной GitHub-only outbound не
+  подтверждены этим аудитом; GitHub Apps решением владельца не используются.
 
 ## 11. Воспроизведение public-проверки
 

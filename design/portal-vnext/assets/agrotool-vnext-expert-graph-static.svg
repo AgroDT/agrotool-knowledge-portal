@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Синтетическая статическая проекция экспертного графа AgroTool vNext</title>
+  <desc id="desc">Проверенная проекция A плюс B, 1998–2010. Шесть синтетических узлов и семь связей. Узел SYN-P-104 имеет два членства, показанные сегментированным контуром.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e6e3dd"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#68655f"/></marker>
+    <style>
+      .label{font:600 18px 'Segoe UI',sans-serif;fill:#292722}.meta{font:14px Consolas,monospace;fill:#6d6962}.edge{stroke:#9a968f;stroke-width:3}.directed{marker-end:url(#arrow)}.node{fill:#fff;stroke:#34755b;stroke-width:6}.selected{fill:#eeece7;stroke-width:9}.ring-a{fill:none;stroke:#34755b;stroke-width:8;stroke-dasharray:68 28}.ring-b{fill:none;stroke:#3d6f91;stroke-width:8;stroke-dasharray:68 28;stroke-dashoffset:96}
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#faf9f6"/><rect x="36" y="110" width="1208" height="570" fill="url(#grid)" stroke="#292722"/>
+  <text x="36" y="48" style="font:600 32px Georgia,serif;fill:#292722">Экспертный граф · статическая альтернатива</text>
+  <text x="36" y="78" class="meta">SYN-V3-001 · people↔people · A+B · verified · 1998–2010 · layout STATIC-02</text>
+  <g aria-label="Связи"><line class="edge" x1="210" y1="285" x2="445" y2="210"/><line class="edge" x1="210" y1="285" x2="430" y2="465"/><line class="edge" x1="445" y1="210" x2="675" y2="320"/><line class="edge" x1="430" y1="465" x2="675" y2="320"/><line class="edge" x1="675" y1="320" x2="915" y2="220"/><line class="edge directed" x1="675" y1="320" x2="925" y2="485"/><line class="edge" x1="915" y1="220" x2="1100" y2="370"/></g>
+  <g transform="translate(210 285)"><circle r="39" class="node"/><text text-anchor="middle" y="6" class="label">P-101</text></g>
+  <g transform="translate(445 210)"><circle r="39" class="node"/><text text-anchor="middle" y="6" class="label">P-102</text></g>
+  <g transform="translate(430 465)"><circle r="39" class="node"/><text text-anchor="middle" y="6" class="label">P-103</text></g>
+  <g transform="translate(675 320)"><circle r="43" class="node selected"/><circle r="52" class="ring-a"/><circle r="52" class="ring-b"/><text text-anchor="middle" y="6" class="label">P-104</text></g>
+  <g transform="translate(915 220)"><circle r="39" class="node"/><text text-anchor="middle" y="6" class="label">P-105</text></g>
+  <g transform="translate(925 485)"><circle r="39" class="node"/><text text-anchor="middle" y="6" class="label">P-106</text></g>
+  <g transform="translate(1100 370)"><rect x="-42" y="-31" width="84" height="62" fill="#fff" stroke="#3d6f91" stroke-width="5"/><text text-anchor="middle" y="6" class="label">W-014</text></g>
+  <g transform="translate(36 710)"><text class="meta">Сегментированный контур SYN-P-104: SYN-GV-08 confirmed + SYN-GV-11 probable. Положение узла не является оценкой качества.</text><text y="25" class="meta">Доступный эквивалент: таблица и текстовое резюме в agrotool-knowledge-portal-vnext.html.</text></g>
+</svg>

@@ -106,6 +106,10 @@ recorded by the public release; do not use it as authorization to inspect or
 modify the private repository. Confirm public publication from GitHub state,
 the public manifest and the stable public tag.
 
+The current v2 acceptance evidence is recorded in
+`docs/REPRODUCIBILITY_REPORT_20260807.md`. Treat it as a dated report and verify
+drift-prone GitHub and Pages state live before repeating its conclusions.
+
 ## Current release objective
 
 Before changing or publishing a release:

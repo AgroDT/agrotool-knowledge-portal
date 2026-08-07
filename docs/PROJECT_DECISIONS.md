@@ -127,9 +127,11 @@
 59. Исключение из GitHub-only границы требует отдельного явного указания
     пользователя в текущей задаче с названием private-системы и точного
     разрешённого действия.
-60. Accepted ADR-0003 разделяет `HistoricalStage` и `GroupVersion`; реализация
-    контракта v2 остаётся в feature-ветке до отдельного review и producer-
-    generated release.
+60. Accepted ADR-0003 разделяет `HistoricalStage` и `GroupVersion`. Контракт v2
+    реализован и опубликован в release `2.0.0+20260807`; пустая таблица
+    `historical_stages` сохраняет fail-closed границу, поскольку исходный
+    immutable public release не содержит достаточного evidence для именованных
+    этапов.
 61. Решением владельца от 2026-08-04 GitHub Apps для outbound не используются.
 62. Текущий transport — ручной GitHub-only перенос явно уполномоченным
     человеком: готовый deterministic allowlist package поступает только в

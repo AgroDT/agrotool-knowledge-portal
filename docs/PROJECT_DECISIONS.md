@@ -159,3 +159,79 @@
 70. Correction Issues сохраняются как публичный канал обратной связи, но
     доказательство полного Issue-to-private-to-release cycle больше не является
     критерием завершения публичного портала.
+
+## Итерация vNext «Карта и доказательства»
+
+Решения ниже утверждены владельцем 2026-08-07 по итогам критического аудита и
+интервью D-01—D-65. Полная аргументация и исходные ответы сохранены в
+`PORTAL_PRODUCT_INTERVIEW_20260807.md` и
+`PORTAL_INTERVIEW_CRITIQUE_20260807.md`.
+
+71. Главная задача vNext — позволить новому читателю следить за доказанным
+    развитием AgroTool и за пять минут получить понятную карту системы.
+72. AgroTool представляется четырьмя связанными, но независимыми линиями:
+    научная модель, программная реализация, данные и валидация.
+73. Software Release обновляет только software line. Публикация, данные и
+    validation result не наследуют его актуальность автоматически.
+74. Единственной автоматически назначенной структуры компонентов нет. Stable
+    component entities могут входить в несколько именованных версионированных
+    `component_view` с явными mappings.
+75. Ровно один существующий обзорный view выбирается versioned portal config для
+    понятности новой аудитории. Он не выбирается по размеру и не объявляется
+    научно единственно истинным; альтернативы доступны пользователю.
+76. Release manifest внешней программной реализации может быть авторитетным для
+    software mappings, но не определяет scientific/data/validation ontology.
+77. Состояние компонента показывается раздельно по линиям. Единый composite
+    maturity score как основной статус запрещён.
+78. Отсутствие записи означает неизвестность. Старое применимое evidence
+    показывается как последнее известное с датой, но не как гарантированно
+    текущее.
+79. Событие состояния сначала проверяется на version/component applicability.
+    Каждая линия имеет собственную evidence hierarchy; простая новизна даты не
+    заменяет authority.
+80. Противоречащие применимые evidence сохраняются и показываются с границами;
+    одно не стирается автоматически другим.
+81. Source assertion является фактом содержания источника. Reproducible machine
+    output является фактом вычисления; domain interpretation остаётся
+    candidate или working hypothesis.
+82. Без human approval public workflow не создаёт verified editorial claim и
+    ограничивается deterministic extractive evidence overview из allowlisted
+    полей.
+83. Immutable knowledge и activity snapshots отделены от возможного live layer.
+    Первый vNext vertical slice использует только immutable snapshots.
+84. External Releases, component mappings и Issues принимаются как allowlisted
+    snapshot package. Public portal не читает внешний model repository и не
+    использует GitHub App.
+85. Обновление запускается явным package, commit, tag, release или manual
+    dispatch. Scheduled harvest и автономный research cycle отсутствуют.
+86. Библиографическое авторство, вклад в модель, код, данные, валидацию и
+    поддержку являются отдельными evidence-backed person roles. Author order и
+    network centrality не создают роль или лидерство.
+87. Algorithmic group показывается только как
+    `Предполагаемая рабочая группа · Рабочая гипотеза`; official/current team,
+    leader, contact и openness не выводятся.
+88. Каждый open Issue из allowlisted snapshot может отображаться как «открытая
+    работа», но portal не обещает его готовность или пригодность для новичка.
+89. Gap candidates разделяются на coverage, research, engineering, data и
+    validation types. Algorithmic candidate не называется доказанным пробелом;
+    его опровержение, закрытие или переклассификация архивируются с причиной.
+90. Главная содержит compact component map. Полный научный граф находится в
+    отдельном expert section и по умолчанию использует A+B verified projection.
+91. Expert graph начинается с offline clusters, лениво загружает static chunks,
+    сохраняет semantic state в URL и имеет table/text/SVG/PNG equivalents.
+92. Search отвечает deterministic extractive overview и sources на пять
+    эталонных вопросов D-30; ambiguous, partial и no-answer являются
+    обязательными состояниями.
+93. Первый production vertical slice содержит 3–5 компонентов, выбранных по
+    максимальной сквозной доказанности. Их нельзя придумывать до получения
+    valid allowlisted v3 package; synthetic fixture не является production.
+94. VNext проектируется минимум на 10× corpus, полный mobile flow и основной
+    no-JavaScript сценарий. Performance budgets из ТЗ являются blocking gates.
+95. Open Design используется активно для проектирования и экспортируемых
+    репозиторных артефактов, но не является runtime/build/release dependency.
+96. В scope vNext не входят accounts, собственные forms, backend, biography
+    crawl, researcher rankings, geography, scheduled harvest и generative
+    scientific answers.
+97. UX-приёмку выполняет владелец без обязательного внешнего пользовательского
+    исследования. Поэтому полезность для широкой аудитории остаётся явно
+    указанной продуктовой гипотезой, а не доказанным результатом исследования.

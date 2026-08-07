@@ -245,3 +245,125 @@ Bootstrap 2026-08-03 использует Node `24.18.0` LTS, npm `11.18.0`, Ast
 `7.1.4` и `package-lock.json`. Cytoscape.js `3.34.0` подключается только на
 этапе интерактивных графов. Patch/minor upgrades выполняются отдельным bounded
 PR после проверки совместимости, а не неявно при сборке.
+
+## 14. Архитектура vNext «Карта и доказательства»
+
+### 14.1. Version boundary
+
+V1/v2 loaders и immutable releases сохраняются. Build сначала валидирует
+`current.json` и release manifest, затем выбирает consumer по полному набору
+schema versions. V3 включается только при наличии и успешной проверке всех
+обязательных v3 tables. Частичный v3 package блокирует build и не смешивается с
+v2 records.
+
+Production v2 остаётся текущим до отдельного двухкоммитного v3 release.
+Synthetic v3 fixture доступен только tests/development и имеет блокирующий
+synthetic provenance marker.
+
+### 14.2. Knowledge layers
+
+```text
+immutable allowlisted v3 package
+  components + views + mappings
+  state events + stages + roles
+  gap candidates + issue snapshots
+                 |
+                 v
+          strict v3 validator
+                 |
+                 v
+ deterministic indexes and extractive overviews
+                 |
+        +--------+---------+
+        |                  |
+        v                  v
+ static Astro pages   versioned search/graph chunks
+        |                  |
+        +--------+---------+
+                 v
+     progressive client enhancement
+```
+
+Scientific facts остаются во входном package. Derived layer может только
+индексировать, сортировать, агрегировать и связывать allowlisted records,
+сохраняя input IDs, hashes, algorithm version и limitations.
+
+### 14.3. Component state resolver
+
+Resolver строит indexes по component, line и version. Для каждого запроса он:
+
+1. отбрасывает неприменимые версии;
+2. выбирает line-specific evidence hierarchy;
+3. сохраняет competing applicable evidence;
+4. использует дату только внутри сопоставимого evidence class;
+5. возвращает `known`, `last_known`, `conflict` или `unknown`.
+
+Software Release не изменяет другие линии. Browser не выполняет resolution
+самостоятельно; он получает deterministic prepared result и provenance links.
+
+### 14.4. Information architecture
+
+Главная загружает static overview map одного configured component view и 3–5
+pilot components. Она не импортирует Cytoscape или expert graph data.
+
+Основные static sections:
+
+- map and component views;
+- multi-line development and historical stages;
+- component status/details;
+- evidence-aware search and static discovery routes;
+- people and group hypotheses;
+- open work and gap candidates;
+- separate expert graph;
+- methodology, data and provenance.
+
+Core content работает без JavaScript. Client islands улучшают filtering,
+search interaction и graph navigation, но не являются единственным путём к
+evidence.
+
+### 14.5. Search architecture
+
+Build создаёт deterministic manifest и shards из allowlisted fields. Index
+использует stable field weights, Unicode normalization, locale aliases и
+`zh-Hans` bigrams. Snippets являются extractive. Query state сериализуется в
+URL, invalid parameters безопасно нормализуются.
+
+Static catalog/component/topic/person/open-work routes обеспечивают no-JS
+эквивалент основных сценариев. Browser не обращается к server search API.
+
+### 14.6. Expert graph at 10×
+
+Offline build создаёт компактный cluster manifest и адресуемые SHA-256 chunks.
+Initial expert view загружает только manifest. Node/edge details подгружаются по
+focus, раскрытию cluster или search; stable chunk ID зависит от release и
+semantic partition, а не от runtime layout.
+
+URL хранит release, view/projection, filters, selection, focus depth и expanded
+clusters. Layout coordinates не являются частью воспроизводимого состояния.
+Cytoscape остаётся lazy client island. Synchronized tables, summaries и
+prepared SVG/PNG используют тот же manifest.
+
+### 14.7. Immutable snapshots, not direct integrations
+
+External model Releases, mappings и Issues поступают только как allowlisted
+snapshot records. Public workflow и browser не читают внешний model repository,
+не вызывают GitHub API для обновления знания и не используют GitHub App/PAT.
+`captured_at` и source identity всегда видимы.
+
+Будущий live activity layer должен быть отдельным optional adapter с явной
+маркировкой, error state и static fallback. Он не входит в первый vNext slice и
+не меняет immutable state resolver.
+
+### 14.8. Open Design boundary
+
+Open Design формирует flows, wireframes, prototypes, responsive/no-JS states,
+SVG/PNG exports и UI specification в `design/portal-vnext`. Runtime code не
+импортирует Open Design package. Если MCP недоступен, desktop tool создаёт те же
+repository artifacts; CI проверяет только сами exports и реализованный UI.
+
+### 14.9. Performance enforcement
+
+Production build публикует machine-readable budget report. CI блокирует home JS
+выше 150 KiB gzip, overview map JS выше 100 KiB, cluster manifest выше 500 KiB,
+detail chunk выше 250 KiB и search query shard выше 750 KiB. Scale tests
+генерируют минимум 12 220 works и 8 080 persons из fixed seed.

@@ -1,0 +1,217 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { locales } from "../../../i18n/config";
+import { vnextCopy } from "../../../i18n/vnext-copy";
+import { withBase } from "../../../lib/paths";
+import { IS_V3_RELEASE } from "../../../lib/release-data";
+import {
+  getV3Table,
+  localized,
+  type EvidenceRecord,
+  type VNextRecord,
+} from "../../../lib/vnext-data";
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const copy = vnextCopy[locale];
+const evidence = getV3Table("evidence_summaries") as EvidenceRecord[];
+const works = getV3Table("works") as VNextRecord[];
+const entries = evidence.map((item) => ({
+  ...item,
+  searchText: [
+    item.evidence_summary_id,
+    item.claim_type,
+    localized(item.summary, locale),
+    item.source_id,
+    item.subject_id,
+    item.object_id ?? "",
+    item.locator ?? "",
+  ]
+    .join(" ")
+    .toLocaleLowerCase(locale),
+}));
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.evidence} · AgroTool Knowledge Portal`}
+  active="evidence"
+  path="/evidence/"
+>
+  <section class="content-shell vnext-page-intro">
+    <p class="eyebrow">extractive search · source links · immutable snapshot</p>
+    <h1>{copy.evidence}</h1>
+    <p class="lede">{copy.evidenceIntro}</p>
+    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+  </section>
+
+  <section
+    class="content-shell publication-evidence"
+    aria-labelledby="publication-evidence"
+  >
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">original titles retained</p><h2
+          id="publication-evidence"
+        >
+          {copy.publicationsTitle}
+        </h2>
+      </div><p>{copy.publicationTranslationNote}</p>
+    </header>
+    <ol>
+      {
+        works.map((work) => (
+          <li>
+            <h3>{String(work.title_original)}</h3>
+            {work.title_translated_ru && (
+              <p>
+                <strong>RU:</strong> {String(work.title_translated_ru)}
+              </p>
+            )}
+            <p>
+              {String(work.publication_year)} · {String(work.venue)} · DOI{" "}
+              {String(work.doi ?? "not available")}
+            </p>
+            <a
+              href={withBase(
+                `/${locale}/catalog/works/${String(work.work_id)}/`,
+              )}
+            >
+              {copy.publicationCard} →
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="content-shell evidence-search" data-evidence-search>
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">{entries.length} evidence records</p><h2>
+          {copy.evidenceSearchTitle}
+        </h2>
+      </div><p>{copy.evidenceSearchIntro}</p>
+    </header>
+    <form class="evidence-search__form" role="search">
+      <label for="evidence-query">{copy.evidenceSearchLabel}</label>
+      <div>
+        <input
+          id="evidence-query"
+          name="q"
+          type="search"
+          autocomplete="off"
+          data-evidence-query
+        /><button type="submit">{copy.search}</button>
+      </div>
+      <p aria-live="polite" data-search-status>
+        {entries.length}
+        {copy.records}
+      </p>
+    </form>
+    <ol class="evidence-list" data-evidence-results>
+      {
+        entries.map((item) => (
+          <li data-evidence-row data-search={item.searchText}>
+            <dl class="inline-metadata">
+              <>
+                <div>
+                  <>
+                    <dt>subject</dt>
+                    <dd>
+                      <code>{item.subject_id}</code>
+                    </dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>object</dt>
+                    <dd>
+                      <code>{item.object_id ?? "—"}</code>
+                    </dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>source</dt>
+                    <dd>
+                      <code>{item.source_id}</code>
+                    </dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>locator</dt>
+                    <dd>{item.locator ?? "—"}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>checked</dt>
+                    <dd>{item.checked_at}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>confidence</dt>
+                    <dd>{item.confidence}</dd>
+                  </>
+                </div>
+              </>
+            </dl>
+            {item.public_url && (
+              <a href={item.public_url}>{copy.publicSource} ↗</a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="empty-state" hidden data-search-empty>
+      {copy.noMatches}
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-evidence-search]",
+  )) {
+    const form = root.querySelector<HTMLFormElement>("form");
+    const input = root.querySelector<HTMLInputElement>("[data-evidence-query]");
+    const rows = [...root.querySelectorAll<HTMLElement>("[data-evidence-row]")];
+    const status = root.querySelector<HTMLElement>("[data-search-status]");
+    const empty = root.querySelector<HTMLElement>("[data-search-empty]");
+    if (!form || !input || !status || !empty) continue;
+    const apply = () => {
+      const query = input.value
+        .trim()
+        .toLocaleLowerCase(document.documentElement.lang);
+      let visible = 0;
+      for (const row of rows) {
+        const match = !query || (row.dataset.search ?? "").includes(query);
+        row.hidden = !match;
+        if (match) visible += 1;
+      }
+      status.textContent = `${visible} / ${rows.length}`;
+      empty.hidden = visible !== 0;
+      const url = new URL(window.location.href);
+      if (query) url.searchParams.set("q", input.value.trim());
+      else url.searchParams.delete("q");
+      window.history.replaceState({}, "", url);
+    };
+    input.value = new URL(window.location.href).searchParams.get("q") ?? "";
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      apply();
+    });
+    input.addEventListener("input", apply);
+    apply();
+  }
+</script>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { locales } from "../../../i18n/config";
+import { vnextCopy } from "../../../i18n/vnext-copy";
+import { withBase } from "../../../lib/paths";
+import { IS_V3_RELEASE } from "../../../lib/release-data";
+import {
+  getV3Table,
+  localized,
+  type VNextRecord,
+} from "../../../lib/vnext-data";
+import type { LocalizedText } from "../../../types/public-data.generated";
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const copy = vnextCopy[locale];
+const stages = getV3Table("historical_stages") as VNextRecord[];
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.development} · AgroTool Knowledge Portal`}
+  active="components"
+  path="/development/"
+>
+  <section class="content-shell vnext-page-intro">
+    <p class="eyebrow">change claim · applicability · evidence</p>
+    <h1>{copy.development}</h1>
+    <p class="lede">{copy.developmentIntro}</p>
+    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+  </section>
+
+  <section class="content-shell" aria-labelledby="evidenced-stages">
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">{stages.length} records</p>
+        <h2 id="evidenced-stages">{copy.evidencedStages}</h2>
+      </div>
+      <p>{copy.noEvidence}</p>
+    </header>
+    <ol class="vnext-timeline">
+      {
+        stages.map((stage) => {
+          const period = stage.period as VNextRecord;
+          return (
+            <li>
+              <p class="eyebrow">
+                {String(stage.historical_stage_id)} · {String(stage.event_type)}
+              </p>
+              <h3>{localized(stage.labels as LocalizedText, locale)}</h3>
+              <p>{localized(stage.descriptions as LocalizedText, locale)}</p>
+              <dl class="inline-metadata">
+                <div>
+                  <dt>{copy.period}</dt>
+                  <dd>
+                    {String(period.from)}–{String(period.to)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{copy.affectedLines}</dt>
+                  <dd>{(stage.affected_lines as string[]).join(", ")}</dd>
+                </div>
+                <div>
+                  <dt>{copy.status}</dt>
+                  <dd>{String(stage.validation_status)}</dd>
+                </div>
+                <div>
+                  <dt>version</dt>
+                  <dd>
+                    {String(
+                      (stage.version_applicability as VNextRecord).version ??
+                        "range",
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              {stage.working_hypothesis && (
+                <p class="warning">{copy.workingHypothesis}</p>
+              )}
+              <p>{localized(stage.limitations as LocalizedText, locale)}</p>
+              <p>
+                {(stage.evidence_summary_ids as string[]).map((id) => (
+                  <a
+                    href={withBase(
+                      `/${locale}/evidence/?q=${encodeURIComponent(id)}`,
+                    )}
+                  >
+                    {id}
+                  </a>
+                ))}
+              </p>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+</BaseLayout>

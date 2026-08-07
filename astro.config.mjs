@@ -1,13 +1,21 @@
 import { defineConfig } from "astro/config";
 
 const v2ContractFixture = process.env.AGROTOOL_V2_CONTRACT_FIXTURE === "1";
+const v3ContractFixture = process.env.AGROTOOL_V3_CONTRACT_FIXTURE === "1";
+const fixturePortal = v2ContractFixture
+  ? "v2-portal"
+  : v3ContractFixture
+    ? "v3-portal"
+    : null;
 
 export default defineConfig({
   site: "https://agrodt.github.io",
   base: "/agrotool-knowledge-portal",
   output: "static",
-  publicDir: v2ContractFixture ? "./tests/.tmp/v2-portal/public" : "./public",
-  outDir: v2ContractFixture ? "./tests/.tmp/v2-portal/dist" : "./dist",
+  publicDir: fixturePortal
+    ? `./tests/.tmp/${fixturePortal}/public`
+    : "./public",
+  outDir: fixturePortal ? `./tests/.tmp/${fixturePortal}/dist` : "./dist",
   trailingSlash: "always",
   i18n: {
     defaultLocale: "ru",

@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import VNextComponentMap from "../../../components/VNextComponentMap.astro";
+import { locales, type Locale } from "../../../i18n/config";
+import { vnextCopy } from "../../../i18n/vnext-copy";
+import { withBase } from "../../../lib/paths";
+import { IS_V3_RELEASE } from "../../../lib/release-data";
+import {
+  componentHref,
+  componentLineStates,
+  getComponents,
+  localized,
+} from "../../../lib/vnext-data";
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = vnextCopy[locale];
+const components = getComponents();
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.components} · AgroTool Knowledge Portal`}
+  active="components"
+  path="/components/"
+>
+  <section class="content-shell vnext-page-intro">
+    <p class="eyebrow">stable entities · versioned views</p>
+    <h1>{copy.components}</h1>
+    <p class="lede">{copy.mapIntro}</p>
+    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+  </section>
+  <div class="content-shell"><VNextComponentMap {locale} /></div>
+  <section
+    class="content-shell vnext-component-index"
+    aria-labelledby="component-index"
+  >
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">{components.length} records</p><h2
+          id="component-index"
+        >
+          {copy.fourLines}
+        </h2>
+      </div>
+      <p>{copy.noEvidence}</p>
+    </header>
+    <div class="vnext-record-grid">
+      {
+        components.map((component) => {
+          const states = componentLineStates(component.component_id);
+          return (
+            <article class="vnext-record-card">
+              <p class="eyebrow">
+                {component.component_id} · {component.lifecycle_status}
+              </p>
+              <h3>{localized(component.labels, locale)}</h3>
+              <p>{localized(component.definitions, locale)}</p>
+              <ul class="line-mini-list">
+                {states.map((state) => (
+                  <li data-state={state.status}>
+                    <strong>{state.line}</strong>
+                    <span>
+                      {state.status === "unknown"
+                        ? copy.unknown
+                        : state.status === "conflict"
+                          ? copy.conflict
+                          : `${copy.lastKnown}: ${state.events[0]?.state_value}`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a href={withBase(componentHref(locale, component.component_id))}>
+                {copy.openComponent} →
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

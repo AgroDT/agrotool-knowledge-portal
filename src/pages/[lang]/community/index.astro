@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { locales } from "../../../i18n/config";
+import { vnextCopy } from "../../../i18n/vnext-copy";
+import { withBase } from "../../../lib/paths";
+import { IS_V3_RELEASE, pickLocalized } from "../../../lib/release-data";
+import { getV3Table, type VNextRecord } from "../../../lib/vnext-data";
+import type { LocalizedText } from "../../../types/public-data.generated";
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const copy = vnextCopy[locale];
+const persons = (getV3Table("persons") as VNextRecord[]).filter(
+  (person) => person.identity_status === "verified",
+);
+const provisionalCount = (getV3Table("persons") as VNextRecord[]).filter(
+  (person) => person.identity_status === "provisional",
+).length;
+const roles = getV3Table("person_role_assertions") as VNextRecord[];
+const groups = getV3Table("groups") as VNextRecord[];
+const groupVersions = getV3Table("group_versions") as VNextRecord[];
+const groupLabel = (groupId: string) => {
+  const group = groups.find((row) => row.group_id === groupId);
+  const versionId = (group?.version_ids as string[] | undefined)?.[0];
+  const version = groupVersions.find(
+    (row) => row.group_version_id === versionId,
+  );
+  return version
+    ? pickLocalized(version.labels as LocalizedText, locale).text
+    : groupId;
+};
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.community} · AgroTool Knowledge Portal`}
+  active="community"
+  path="/community/"
+>
+  <section class="content-shell vnext-page-intro">
+    <p class="eyebrow">
+      verified identity · source-asserted roles · multiple memberships
+    </p>
+    <h1>{copy.community}</h1>
+    <p class="lede">{copy.communityIntro}</p>
+    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+  </section>
+  <section
+    class="content-shell community-ledger"
+    aria-labelledby="verified-people"
+  >
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">verified by default</p><h2 id="verified-people">
+          {copy.verifiedPeople}
+        </h2>
+      </div><p>
+        {provisionalCount}
+        {copy.provisionalExcluded}
+      </p>
+    </header>
+    <div class="vnext-record-grid">
+      {
+        persons.map((person) => {
+          const personRoles = roles.filter(
+            (role) => role.person_id === person.person_id,
+          );
+          return (
+            <article class="vnext-record-card">
+              <p class="eyebrow">{String(person.person_id)} · verified</p>
+              <h3>{String(person.display_name)}</h3>
+              <p>
+                <strong>{copy.groupsNoPrimary}:</strong>
+              </p>
+              <ul class="tag-list">
+                {(person.group_ids as string[]).map((id) => (
+                  <li>
+                    {groupLabel(id)} · <code>{id}</code>
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <strong>{copy.evidencedRoles}:</strong>
+              </p>
+              {personRoles.length ? (
+                <ul>
+                  {personRoles.map((role) => (
+                    <li>
+                      {String(role.role_type)} ·{" "}
+                      {(role.component_ids as string[]).join(", ")} ·{" "}
+                      {String(
+                        role.period &&
+                          `${(role.period as VNextRecord).from}–${(role.period as VNextRecord).to}`,
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{copy.noRole}</p>
+              )}
+              <a
+                href={withBase(
+                  `/${locale}/catalog/persons/${String(person.person_id)}/`,
+                )}
+              >
+                {copy.fullCard} →
+              </a>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+  <section class="content-shell vnext-trust-strip">
+    <div>
+      <p class="eyebrow">interpretation boundary</p><h2>
+        {copy.notRankingTitle}
+      </h2>
+    </div><p>{copy.notRankingText}</p><a
+      href={withBase(`/${locale}/limitations/`)}>{copy.limitations} →</a
+    >
+  </section>
+</BaseLayout>

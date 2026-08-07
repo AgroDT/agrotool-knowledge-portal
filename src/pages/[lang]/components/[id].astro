@@ -1,0 +1,240 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { locales } from "../../../i18n/config";
+import { vnextCopy } from "../../../i18n/vnext-copy";
+import { withBase } from "../../../lib/paths";
+import { IS_V3_RELEASE } from "../../../lib/release-data";
+import {
+  componentLineStates,
+  evidenceForIds,
+  getComponents,
+  getComponentViews,
+  getV3Table,
+  localized,
+  type VNextRecord,
+} from "../../../lib/vnext-data";
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  return locales.flatMap((locale) =>
+    getComponents().map((component) => ({
+      params: { lang: locale, id: component.component_id },
+      props: { locale, component },
+    })),
+  );
+}
+
+const { locale, component } = Astro.props;
+const copy = vnextCopy[locale];
+const states = componentLineStates(component.component_id);
+const views = getComponentViews().filter((view) =>
+  view.component_ids.includes(component.component_id),
+);
+const mappings = (getV3Table("component_mappings") as VNextRecord[]).filter(
+  (mapping) => mapping.component_id === component.component_id,
+);
+const roles = (getV3Table("person_role_assertions") as VNextRecord[]).filter(
+  (role) => (role.component_ids as string[]).includes(component.component_id),
+);
+const directEvidence = evidenceForIds(component.evidence_summary_ids);
+const stateEvidence = states.flatMap((state) =>
+  evidenceForIds(state.events.flatMap((event) => event.evidence_summary_ids)),
+);
+const evidence = [
+  ...new Map(
+    [...directEvidence, ...stateEvidence].map((row) => [
+      row.evidence_summary_id,
+      row,
+    ]),
+  ).values(),
+];
+---
+
+<BaseLayout
+  {locale}
+  title={`${localized(component.labels, locale)} · ${copy.components}`}
+  active="components"
+  path={`/components/${component.component_id}/`}
+>
+  <article class="content-shell vnext-component-detail">
+    <header class="vnext-page-intro">
+      <p class="eyebrow">
+        {component.component_id} · {component.lifecycle_status}
+      </p>
+      <h1>{localized(component.labels, locale)}</h1>
+      <p class="lede">{localized(component.definitions, locale)}</p>
+      <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+    </header>
+
+    <section aria-labelledby="line-states">
+      <header class="vnext-section-heading">
+        <div>
+          <p class="eyebrow">state · evidence · applicability</p><h2
+            id="line-states"
+          >
+            {copy.fourLines}
+          </h2>
+        </div>
+        <p>{copy.noEvidence}</p>
+      </header>
+      <div class="line-state-grid">
+        {
+          states.map((state) => (
+            <article class="line-state" data-state={state.status}>
+              <header>
+                <span class="state-glyph" aria-hidden="true" />
+                <h3>{state.line}</h3>
+                <strong>
+                  {state.status === "unknown"
+                    ? copy.unknown
+                    : state.status === "conflict"
+                      ? copy.conflict
+                      : copy.lastKnown}
+                </strong>
+              </header>
+              {state.events.length === 0 ? (
+                <p>{copy.noEvidence}</p>
+              ) : (
+                <ol>
+                  {state.events.map((event) => (
+                    <li>
+                      <p>
+                        <strong>{event.state_value}</strong> ·{" "}
+                        {event.state_kind}
+                      </p>
+                      <dl class="inline-metadata">
+                        <div>
+                          <dt>event</dt>
+                          <dd>{event.event_date}</dd>
+                        </div>
+                        <div>
+                          <dt>observed</dt>
+                          <dd>{event.observed_at}</dd>
+                        </div>
+                        <div>
+                          <dt>version</dt>
+                          <dd>
+                            {event.version_applicability.version ?? "range"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>class</dt>
+                          <dd>{event.evidence_class}</dd>
+                        </div>
+                      </dl>
+                      <p>{localized(event.limitations, locale)}</p>
+                      <p>
+                        {event.evidence_summary_ids.map((id) => (
+                          <a
+                            href={withBase(
+                              `/${locale}/evidence/?q=${encodeURIComponent(id)}`,
+                            )}
+                          >
+                            {id}
+                          </a>
+                        ))}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="vnext-detail-grid">
+      <article>
+        <p class="eyebrow">component views</p>
+        <h2>{copy.alternateViews}</h2>
+        <ul>
+          {
+            views.map((view) => (
+              <li>
+                <a
+                  href={withBase(
+                    `/${locale}/components/?component_view=${view.component_view_id}#view-${view.component_view_id}`,
+                  )}
+                >
+                  {localized(view.labels, locale)} · {view.view_version}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+      <article>
+        <p class="eyebrow">mappings</p>
+        <h2>{copy.mappingsTitle}</h2>
+        {
+          mappings.length ? (
+            <ul>
+              {mappings.map((mapping) => (
+                <li>
+                  <code>{String(mapping.line)}</code> →{" "}
+                  {String(mapping.target_kind)}{" "}
+                  <code>{String(mapping.target_id)}</code> ·{" "}
+                  {String(mapping.mapping_status)}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{copy.unknown}</p>
+          )
+        }
+      </article>
+      <article>
+        <p class="eyebrow">roles</p>
+        <h2>{copy.rolesTitle}</h2>
+        {
+          roles.length ? (
+            <ul>
+              {roles.map((role) => (
+                <li>
+                  <a
+                    href={withBase(
+                      `/${locale}/catalog/persons/${String(role.person_id)}/`,
+                    )}
+                  >
+                    {String(role.person_id)}
+                  </a>{" "}
+                  · {String(role.role_type)} · {String(role.assertion_status)}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{copy.unknown}</p>
+          )
+        }
+      </article>
+    </section>
+
+    <section aria-labelledby="component-evidence">
+      <header class="vnext-section-heading">
+        <div>
+          <p class="eyebrow">{evidence.length} records</p><h2
+            id="component-evidence"
+          >
+            {copy.sourceEvidence}
+          </h2>
+        </div>
+      </header>
+      <ol class="evidence-list">
+        {
+          evidence.map((item) => (
+            <li>
+              <p>
+                <code>{item.source_id}</code> ·{" "}
+                {item.locator ?? "locator unavailable"}
+              </p>
+              {item.public_url && (
+                <a href={item.public_url}>{copy.publicEvidence} ↗</a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </article>
+</BaseLayout>

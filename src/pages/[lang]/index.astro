@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import VNextHome from "../../components/VNextHome.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
-import { manifest } from "../../lib/release-data";
+import { IS_V3_RELEASE, manifest } from "../../lib/release-data";
 import { withBase } from "../../lib/paths";
 
 export function getStaticPaths() {
@@ -216,112 +217,128 @@ const stats = [
 ---
 
 <BaseLayout locale={locale} title={copy.pageTitle} active="home">
-  <section class="hero home-hero">
-    <div class="content-shell home-hero__grid">
-      <div class="home-hero__copy">
-        <p class="eyebrow">{home.releaseEyebrow}</p>
-        <h1>{copy.heading}</h1>
-        <p class="lede">{copy.summary}</p>
-        <p class="home-actions">
-          <a class="button-link" href={withBase(`/${locale}/catalog/works/`)}
-            >{home.primaryAction}</a
-          >
-          <a class="text-link" href={withBase(`/${locale}/graphs/`)}
-            >{home.graphAction}<span aria-hidden="true"> →</span></a
-          >
-        </p>
-      </div>
-      <aside class="scope-ledger" aria-labelledby="scope-heading">
-        <p class="eyebrow">A—D</p>
-        <h2 id="scope-heading">{home.scopeHeading}</h2>
-        <p>{home.scopeIntro}</p>
-        <ol>
-          {
-            home.scopeItems.map((item) => (
-              <li>
-                <span class="scope-ledger__code" aria-hidden="true">
-                  {item.code}
-                </span>
-                <span>
-                  <strong>{item.title}</strong>
-                  <small>{item.text}</small>
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-      </aside>
-    </div>
-  </section>
-  <section class="release-metrics" aria-labelledby="release-heading">
-    <div class="content-shell">
-      <header class="section-heading">
-        <div>
-          <p class="eyebrow">{manifest.release_id}</p>
-          <h2 id="release-heading">{copy.releaseTitle}</h2>
-        </div>
-        <p>{copy.releaseIntro}</p>
-      </header>
-      <dl class="stats-grid">
-        {
-          stats.map(([label, value]) => (
-            <div>
-              <>
-                <dt>{label}</dt>
-                <dd>{value.toLocaleString(locale)}</dd>
-              </>
+  {IS_V3_RELEASE && <VNextHome {locale} />}
+  {
+    !IS_V3_RELEASE && (
+      <>
+        <section class="hero home-hero">
+          <div class="content-shell home-hero__grid">
+            <div class="home-hero__copy">
+              <p class="eyebrow">{home.releaseEyebrow}</p>
+              <h1>{copy.heading}</h1>
+              <p class="lede">{copy.summary}</p>
+              <p class="home-actions">
+                <a
+                  class="button-link"
+                  href={withBase(`/${locale}/catalog/works/`)}
+                >
+                  {home.primaryAction}
+                </a>
+                <a class="text-link" href={withBase(`/${locale}/graphs/`)}>
+                  {home.graphAction}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </p>
             </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-  <section
-    class="content-shell question-routes"
-    aria-labelledby="questions-heading"
-  >
-    <header class="section-heading">
-      <div>
-        <p class="eyebrow">01—03</p>
-        <h2 id="questions-heading">{home.questionsHeading}</h2>
-      </div>
-      <p>{home.questionsIntro}</p>
-    </header>
-    <div class="question-routes__grid">
-      <article>
-        <span class="route-number" aria-hidden="true">01</span>
-        <h3>{home.catalogueQuestion}</h3>
-        <p>{home.catalogueText}</p>
-        <a href={withBase(`/${locale}/catalog/`)}
-          >{home.openSection}<span aria-hidden="true"> →</span></a
+            <aside class="scope-ledger" aria-labelledby="scope-heading">
+              <p class="eyebrow">A—D</p>
+              <h2 id="scope-heading">{home.scopeHeading}</h2>
+              <p>{home.scopeIntro}</p>
+              <ol>
+                {home.scopeItems.map((item) => (
+                  <li>
+                    <span class="scope-ledger__code" aria-hidden="true">
+                      {item.code}
+                    </span>
+                    <span>
+                      <strong>{item.title}</strong>
+                      <small>{item.text}</small>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          </div>
+        </section>
+        <section class="release-metrics" aria-labelledby="release-heading">
+          <div class="content-shell">
+            <header class="section-heading">
+              <div>
+                <p class="eyebrow">{manifest.release_id}</p>
+                <h2 id="release-heading">{copy.releaseTitle}</h2>
+              </div>
+              <p>{copy.releaseIntro}</p>
+            </header>
+            <dl class="stats-grid">
+              {stats.map(([label, value]) => (
+                <div>
+                  <>
+                    <dt>{label}</dt>
+                    <dd>{value.toLocaleString(locale)}</dd>
+                  </>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+        <section
+          class="content-shell question-routes"
+          aria-labelledby="questions-heading"
         >
-      </article>
-      <article>
-        <span class="route-number" aria-hidden="true">02</span>
-        <h3>{home.graphQuestion}</h3>
-        <p>{home.graphText}</p>
-        <a href={withBase(`/${locale}/graphs/`)}
-          >{home.openSection}<span aria-hidden="true"> →</span></a
-        >
-      </article>
-      <article>
-        <span class="route-number" aria-hidden="true">03</span>
-        <h3>{home.methodQuestion}</h3>
-        <p>{home.methodText}</p>
-        <a href={withBase(`/${locale}/methodology/`)}
-          >{home.openSection}<span aria-hidden="true"> →</span></a
-        >
-      </article>
-    </div>
-  </section>
-  <section class="content-shell integrity-note">
-    <div>
-      <p class="eyebrow">{copy.limitations}</p>
-      <h2>{copy.limitationsHeading}</h2>
-    </div>
-    <div>
-      <p>{copy.limitationsIntro}</p>
-      <a href={withBase(`/${locale}/limitations/`)}>{copy.limitations}</a>
-    </div>
-  </section>
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">01—03</p>
+              <h2 id="questions-heading">{home.questionsHeading}</h2>
+            </div>
+            <p>{home.questionsIntro}</p>
+          </header>
+          <div class="question-routes__grid">
+            <article>
+              <span class="route-number" aria-hidden="true">
+                01
+              </span>
+              <h3>{home.catalogueQuestion}</h3>
+              <p>{home.catalogueText}</p>
+              <a href={withBase(`/${locale}/catalog/`)}>
+                {home.openSection}
+                <span aria-hidden="true"> →</span>
+              </a>
+            </article>
+            <article>
+              <span class="route-number" aria-hidden="true">
+                02
+              </span>
+              <h3>{home.graphQuestion}</h3>
+              <p>{home.graphText}</p>
+              <a href={withBase(`/${locale}/graphs/`)}>
+                {home.openSection}
+                <span aria-hidden="true"> →</span>
+              </a>
+            </article>
+            <article>
+              <span class="route-number" aria-hidden="true">
+                03
+              </span>
+              <h3>{home.methodQuestion}</h3>
+              <p>{home.methodText}</p>
+              <a href={withBase(`/${locale}/methodology/`)}>
+                {home.openSection}
+                <span aria-hidden="true"> →</span>
+              </a>
+            </article>
+          </div>
+        </section>
+        <section class="content-shell integrity-note">
+          <div>
+            <p class="eyebrow">{copy.limitations}</p>
+            <h2>{copy.limitationsHeading}</h2>
+          </div>
+          <div>
+            <p>{copy.limitationsIntro}</p>
+            <a href={withBase(`/${locale}/limitations/`)}>{copy.limitations}</a>
+          </div>
+        </section>
+      </>
+    )
+  }
 </BaseLayout>

@@ -19,6 +19,8 @@
     "fixture:v3:build": "node scripts/build-v3-synthetic-release.mjs",
     "fixture:v3:check": "node scripts/check-v3-synthetic-release.mjs",
     "fixture:v3:scale:check": "node scripts/check-v3-scale-fixture.mjs",
+    "fixture:v3:portal:build": "node scripts/prepare-v3-portal-fixture.mjs && cross-env ASTRO_TELEMETRY_DISABLED=1 AGROTOOL_V3_CONTRACT_FIXTURE=1 astro build",
+    "fixture:v3:portal:check": "npm run fixture:v3:portal:build && node scripts/check-v3-portal-build.mjs && node scripts/check-v3-portal-budgets.mjs && cross-env PORTAL_DIST_ROOT=tests/.tmp/v3-portal/dist node scripts/check-links.mjs && playwright test --config=playwright.v3.config.ts",
     "fixture:portal:build": "node scripts/prepare-v2-portal-fixture.mjs && cross-env ASTRO_TELEMETRY_DISABLED=1 AGROTOOL_V2_CONTRACT_FIXTURE=1 astro build",
     "fixture:portal:check": "npm run fixture:portal:build && playwright test --config=playwright.v2.config.ts",
     "release:derive": "node scripts/build-public-derived-release.mjs",
@@ -33,14 +35,14 @@
     "links:check": "node scripts/check-links.mjs",
     "lint": "eslint .",
     "typecheck": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
-    "test": "vitest run --exclude tests/accessibility/** --exclude tests/contract-v2/**",
+    "test": "vitest run --exclude tests/accessibility/** --exclude tests/contract-v2/** --exclude tests/contract-v3/**",
     "test:a11y": "playwright test",
     "validate:fixture": "node scripts/validate-release.mjs tests/fixtures/public-release/0.0.0-synthetic+20260803",
     "validate:fixture:v3": "node scripts/validate-release.mjs tests/fixtures/public-release/0.0.0-synthetic-v3+20260807",
     "validate:current": "node scripts/validate-current.mjs",
     "validate:release": "node scripts/validate-release.mjs",
     "validate:tag": "node scripts/validate-tag.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run fixture:v3:check && npm run fixture:v3:scale:check && npm run validate:fixture && npm run validate:fixture:v3 && npm run validate:current && npm run release:derive:check && npm run secret:scan && npm run policy:check && npm run search:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run fixture:v3:check && npm run fixture:v3:scale:check && npm run validate:fixture && npm run validate:fixture:v3 && npm run validate:current && npm run release:derive:check && npm run secret:scan && npm run policy:check && npm run search:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check && npm run fixture:v3:portal:check"
   },
   "dependencies": {
     "astro": "7.1.4",

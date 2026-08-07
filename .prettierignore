@@ -5,6 +5,12 @@ public/data/releases/
 public/data/current.json
 public/search/
 tests/fixtures/
+# Preserve the byte-exact Open Design handoff artifacts.
+design/portal-vnext/prototype/
+design/portal-vnext/assets/*.svg
+# Local Codex skill installation is outside this repository's source tree.
+.agents/
+skills-lock.json
 docs/
 .github/
 *.md

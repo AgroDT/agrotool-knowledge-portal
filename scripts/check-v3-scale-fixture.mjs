@@ -48,8 +48,41 @@ try {
   if (differences.length > 0) {
     throw new Error(`V3 scale fixture is not deterministic: ${differences}`);
   }
+  const searchManifest = JSON.parse(
+    await readFile(join(first, "search", "manifest.json"), "utf8"),
+  );
+  const graphManifest = JSON.parse(
+    await readFile(join(first, "graph", "manifest.json"), "utf8"),
+  );
+  const budget = {
+    graphManifest: 500 * 1024,
+    graphDetail: 250 * 1024,
+    searchShard: 750 * 1024,
+  };
+  if (
+    searchManifest.records !==
+    scaleFixtureCounts.works + scaleFixtureCounts.persons
+  ) {
+    throw new Error("V3 scale search record count mismatch");
+  }
+  if (
+    searchManifest.shards.some((shard) => shard.gzip_bytes > budget.searchShard)
+  ) {
+    throw new Error("V3 scale search shard exceeds 750 KiB gzip");
+  }
+  if (graphManifest.clusters.length !== scaleFixtureCounts.clusters) {
+    throw new Error("V3 scale graph cluster count mismatch");
+  }
+  if (
+    left.manifest.derived.graph_manifest.gzip_bytes > budget.graphManifest ||
+    graphManifest.clusters.some(
+      (cluster) => cluster.detail.gzip_bytes > budget.graphDetail,
+    )
+  ) {
+    throw new Error("V3 scale graph artifact exceeds gzip budget");
+  }
   console.log(
-    `V3_SCALE_FIXTURE_CURRENT works=${left.manifest.counts.works} persons=${left.manifest.counts.persons} edges=${left.manifest.counts.edges}`,
+    `V3_SCALE_FIXTURE_CURRENT works=${left.manifest.counts.works} persons=${left.manifest.counts.persons} edges=${left.manifest.counts.edges} search_max_gzip=${Math.max(...searchManifest.shards.map((item) => item.gzip_bytes))} graph_manifest_gzip=${left.manifest.derived.graph_manifest.gzip_bytes} graph_detail_max_gzip=${Math.max(...graphManifest.clusters.map((item) => item.detail.gzip_bytes))}`,
   );
 } finally {
   await Promise.all(

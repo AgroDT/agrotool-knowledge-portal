@@ -1,6 +1,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 import { sha256, stableJson } from "./lib/stable-json.mjs";
 
@@ -19,6 +20,24 @@ export const scaleFixtureCounts = Object.freeze({
 });
 
 const pad = (value, width) => String(value).padStart(width, "0");
+const SEARCH_SHARD_COUNT = 32;
+
+const gzipBytes = (content) => gzipSync(content, { level: 9 }).byteLength;
+const shardNumber = (id) =>
+  Number.parseInt(sha256(id).slice(0, 8), 16) % SEARCH_SHARD_COUNT;
+
+async function writeDerivedArtifact(output, relativePath, value) {
+  const content = stableJson(value);
+  const path = join(output, relativePath);
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, content, "utf8");
+  return {
+    path: relativePath.split("\\").join("/"),
+    bytes: Buffer.byteLength(content),
+    gzip_bytes: gzipBytes(content),
+    sha256: sha256(content),
+  };
+}
 
 export function syntheticScaleData() {
   const componentIds = [
@@ -98,6 +117,122 @@ export async function buildV3ScaleFixture(
   for (const [name, content] of Object.entries(files)) {
     await writeFile(join(output, name), content, "utf8");
   }
+
+  const searchRecords = [
+    ...persons.map((person) => ({
+      entity_id: person.person_id,
+      entity_type: "person",
+      locale: "en",
+      fields: {
+        canonical: person.display_name,
+        aliases: [],
+        component_ids: person.component_ids,
+        identity_status: person.identity_status,
+      },
+    })),
+    ...works.map((work) => ({
+      entity_id: work.work_id,
+      entity_type: "work",
+      locale: "en",
+      fields: {
+        canonical: work.title_original,
+        aliases: [],
+        component_ids: work.component_ids,
+        layer: work.relation_layer,
+        year: work.publication_year,
+      },
+    })),
+  ].sort((left, right) => left.entity_id.localeCompare(right.entity_id, "en"));
+  const searchShards = Array.from({ length: SEARCH_SHARD_COUNT }, () => []);
+  for (const record of searchRecords) {
+    searchShards[shardNumber(record.entity_id)].push(record);
+  }
+  const searchFiles = [];
+  for (const [index, records] of searchShards.entries()) {
+    searchFiles.push(
+      await writeDerivedArtifact(
+        output,
+        join("search", `query-${pad(index, 2)}.json`),
+        {
+          index_version: "v3-search-1.0.0",
+          shard_id: `query-${pad(index, 2)}`,
+          records,
+        },
+      ),
+    );
+  }
+  const searchManifest = await writeDerivedArtifact(
+    output,
+    join("search", "manifest.json"),
+    {
+      index_version: "v3-search-1.0.0",
+      normalization: "Unicode NFKC plus locale lowercase",
+      zh_hans_tokenization: "deterministic overlapping bigrams",
+      field_weights: {
+        aliases: 4,
+        canonical: 8,
+        component_ids: 3,
+        entity_id: 10,
+      },
+      records: searchRecords.length,
+      shards: searchFiles,
+    },
+  );
+
+  const graphFiles = [];
+  for (const cluster of clusters) {
+    const memberSet = new Set(cluster.member_ids);
+    const clusterEdges = edges.filter(
+      (edge) => memberSet.has(edge.source) || memberSet.has(edge.target),
+    );
+    const relatedIds = new Set(
+      clusterEdges.flatMap((edge) => [edge.source, edge.target]),
+    );
+    const nodes = persons.filter((person) => relatedIds.has(person.person_id));
+    graphFiles.push(
+      await writeDerivedArtifact(
+        output,
+        join("graph", "clusters", `${cluster.cluster_id}.json`),
+        {
+          chunk_version: "v3-graph-1.0.0",
+          cluster_id: cluster.cluster_id,
+          focus_depth: 1,
+          nodes,
+          edges: clusterEdges,
+          summary: {
+            member_count: cluster.member_ids.length,
+            context_node_count: nodes.length - cluster.member_ids.length,
+            edge_count: clusterEdges.length,
+          },
+        },
+      ),
+    );
+  }
+  const graphManifest = await writeDerivedArtifact(
+    output,
+    join("graph", "manifest.json"),
+    {
+      graph_version: "v3-graph-1.0.0",
+      clustering: {
+        mode: "offline_fixture_partition",
+        seed: 20260807,
+        browser_clustering: false,
+      },
+      initial_state: {
+        mode: "cluster_first",
+        layers: ["A_CORE", "B_COMPONENT"],
+        identity_statuses: ["verified"],
+        expanded_clusters: [],
+        focus_depth: 1,
+      },
+      clusters: clusters.map((cluster, index) => ({
+        cluster_id: cluster.cluster_id,
+        component_ids: cluster.component_ids,
+        member_count: cluster.member_ids.length,
+        detail: graphFiles[index],
+      })),
+    },
+  );
   const manifest = {
     fixture_kind: "synthetic_v3_scale",
     generator_version: "1.0.0",
@@ -108,6 +243,10 @@ export async function buildV3ScaleFixture(
       components: componentIds.length,
       edges: edges.length,
       clusters: clusters.length,
+    },
+    derived: {
+      graph_manifest: graphManifest,
+      search_manifest: searchManifest,
     },
     files: Object.fromEntries(
       Object.entries(files)

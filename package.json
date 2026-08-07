@@ -18,6 +18,9 @@
     "fixture:check": "node scripts/check-synthetic-release.mjs",
     "fixture:portal:build": "node scripts/prepare-v2-portal-fixture.mjs && cross-env ASTRO_TELEMETRY_DISABLED=1 AGROTOOL_V2_CONTRACT_FIXTURE=1 astro build",
     "fixture:portal:check": "npm run fixture:portal:build && playwright test --config=playwright.v2.config.ts",
+    "release:derive": "node scripts/build-public-derived-release.mjs",
+    "release:derive:finalize": "node scripts/build-public-derived-release.mjs --finalize",
+    "release:derive:check": "node scripts/check-public-derived-release.mjs",
     "generate:types": "node scripts/generate-public-types.mjs",
     "generate:types:check": "node scripts/generate-public-types.mjs --check",
     "search:build": "node scripts/build-search-index.mjs",
@@ -33,7 +36,7 @@
     "validate:current": "node scripts/validate-current.mjs",
     "validate:release": "node scripts/validate-release.mjs",
     "validate:tag": "node scripts/validate-tag.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run validate:fixture && npm run validate:current && npm run secret:scan && npm run policy:check && npm run search:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run validate:fixture && npm run validate:current && npm run release:derive:check && npm run secret:scan && npm run policy:check && npm run search:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check"
   },
   "dependencies": {
     "astro": "7.1.4",

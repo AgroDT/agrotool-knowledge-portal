@@ -3,8 +3,9 @@
 - Статус: accepted
 - Дата: 2026-08-04
 - Область: публичный data contract v2 и графовая навигация
-- Решение утверждено владельцем проекта 2026-08-04. Слияние и выпуск реальных
-  научных данных по-прежнему требуют отдельного PR и прохождения всех gates.
+- Решение утверждено владельцем проекта 2026-08-04. Контракт опубликован в
+  `main`; новые stage records требуют evidence-backed allowlist input, а
+  representation-only v2 release может быть построен из stable public release.
 
 ## Контекст
 
@@ -66,8 +67,9 @@ work, topic и organization. Текущий интерфейс поэтому м
 - graph projections с новыми узлами получают schema version `2.0.0`;
 - public bundle schema получает version `2.0.0`;
 - синтетический fixture проверяет переход без реальных данных;
-- реальный producer release принимается только отдельным PR после утверждения
-  ADR и прохождения всех release gates.
+- production v2 release проходит отдельный PR и все release gates; public-only
+  derivation не создаёт stage records, если входной release не содержит
+  достаточного evidence.
 
 ## Не выбранные варианты
 

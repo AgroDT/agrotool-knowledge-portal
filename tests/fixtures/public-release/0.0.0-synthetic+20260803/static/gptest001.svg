@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GPTEST001" data-release-id="0.0.0-synthetic+20260803" data-node-count="5" data-edge-count="6">
-  <title>GPTEST001 synthetic static alternative</title>
-  <desc>Static graph fixture with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <title>GPTEST001 static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
   <metadata>{"include_peripheral":false,"synthetic":true}</metadata>
   <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
   <line data-edge-id="RTEST001" data-source-id="PTEST001" data-target-id="PTEST002" data-relation-type="coauthored_with" data-directed="false" x1="100" y1="100" x2="220" y2="100" stroke="#67766d"/>

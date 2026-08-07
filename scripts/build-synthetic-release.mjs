@@ -828,7 +828,7 @@ export function syntheticData() {
   return { bundle, graphs: { gptest001: graph } };
 }
 
-const idFieldByTable = {
+export const idFieldByTable = {
   works: "work_id",
   persons: "person_id",
   sources: "source_id",
@@ -854,7 +854,7 @@ function csvCell(value) {
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-function renderCsv(rows, idField) {
+export function renderCsv(rows, idField) {
   const keys = [...new Set(rows.flatMap((row) => Object.keys(row)))].sort();
   const ordered = [idField, ...keys.filter((key) => key !== idField)];
   return `${ordered.join(",")}\n${rows.map((row) => ordered.map((key) => csvCell(row[key])).join(",")).join("\n")}\n`;
@@ -868,7 +868,7 @@ function xmlEscape(value) {
     .replaceAll(">", "&gt;");
 }
 
-function renderGraphMl(graph) {
+export function renderGraphMl(graph) {
   const nodes = graph.nodes
     .map(
       (node) =>
@@ -884,7 +884,8 @@ function renderGraphMl(graph) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n  <key id="label" for="node" attr.name="label" attr.type="string"/>\n  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>\n  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>\n  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>\n  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>\n  <key id="period" for="edge" attr.name="period" attr.type="string"/>\n  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>\n  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>\n  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>\n  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>\n  <key id="status" for="edge" attr.name="status" attr.type="string"/>\n  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>\n  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>\n  <graph id="${xmlEscape(graph.graph_projection_id)}" edgedefault="undirected">\n${nodes}\n${edges}\n  </graph>\n</graphml>\n`;
 }
 
-function renderStaticSvg(graph, releaseId) {
+export function renderStaticSvg(graph, releaseId, options = {}) {
+  const synthetic = options.synthetic ?? true;
   const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
   const edges = graph.edges
     .map((edge) => {
@@ -901,7 +902,7 @@ function renderStaticSvg(graph, releaseId) {
         `  <g data-node-id="${xmlEscape(node.id)}"><title>${xmlEscape(node.label)}</title><circle cx="${100 + node.position.x}" cy="${100 + node.position.y}" r="5" fill="#275c3e"/></g>`,
     )
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="${graph.graph_projection_id}" data-release-id="${releaseId}" data-node-count="${graph.nodes.length}" data-edge-count="${graph.edges.length}">\n  <title>${graph.graph_projection_id} synthetic static alternative</title>\n  <desc>Static graph fixture with matching projection, filters, positions, directed relations and release identifier.</desc>\n  <metadata>{"include_peripheral":false,"synthetic":true}</metadata>\n  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>\n${edges}\n${nodes}\n</svg>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="${graph.graph_projection_id}" data-release-id="${releaseId}" data-node-count="${graph.nodes.length}" data-edge-count="${graph.edges.length}">\n  <title>${graph.graph_projection_id} static graph alternative</title>\n  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>\n  <metadata>{"include_peripheral":false,"synthetic":${synthetic}}</metadata>\n  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>\n${edges}\n${nodes}\n</svg>\n`;
 }
 
 function crc32(buffer) {
@@ -924,7 +925,7 @@ function pngChunk(type, data) {
   return Buffer.concat([length, kind, data, checksum]);
 }
 
-function renderStaticPng(graph, releaseId) {
+export function renderStaticPng(graph, releaseId) {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(2, 0);
   ihdr.writeUInt32BE(2, 4);
@@ -968,7 +969,7 @@ function renderStaticPng(graph, releaseId) {
   ]);
 }
 
-async function filesRecursively(root) {
+export async function filesRecursively(root) {
   const entries = [];
   for (const name of await readdir(root)) {
     const path = join(root, name);
@@ -979,7 +980,7 @@ async function filesRecursively(root) {
   return entries.sort();
 }
 
-function mediaType(path) {
+export function mediaType(path) {
   if (path.endsWith(".json")) return "application/json";
   if (path.endsWith(".csv")) return "text/csv";
   if (path.endsWith(".graphml")) return "application/graphml+xml";

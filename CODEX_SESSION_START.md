@@ -111,16 +111,19 @@ the public manifest and the stable public tag.
 Before changing or publishing a release:
 
 1. verify this public worktree, its GitHub remote and exact public commits;
-2. validate any user-approved allowlist package with the independent public
-   validator without accessing its private producer;
+2. validate any external allowlist package or build a public-only derived
+   release exclusively from an immutable published public release;
 3. keep portal/infrastructure commits before the immutable payload commit;
 4. create payload commit A, then metadata-only commit B with A in `release.json`;
 5. run clean Windows and Linux checks, accessibility review and audits;
 6. require the stable Git tag to point to B and match `current.json`.
 
-The safe exporter is an external producer outside this execution scope. Never
-improvise by copying private JSONL files into this repository, accessing the
-private checkout, or weakening a release gate.
+The canonical exporter is an external producer outside this execution scope.
+For representation-only changes use `npm run release:derive`; it reads only the
+immutable public release recorded in the script. Never improvise by copying
+private JSONL files into this repository, accessing the private checkout, or
+weakening a release gate. GitHub Apps and manual outbound are not part of the
+public release process.
 
 ## Definition of a good handoff from the next session
 

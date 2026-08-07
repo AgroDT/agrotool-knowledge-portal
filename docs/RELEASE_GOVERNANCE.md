@@ -2,7 +2,7 @@
 
 ## 1. Роли процесса
 
-- редактор корпуса проверяет научные исправления и меняет private canonical;
+- внешний редактор может проверять научные исправления в canonical source;
 - разработчик портала меняет код, UI и документацию public repository;
 - release pipeline создаёт проверенный public package;
 - public CI независимо проверяет и публикует package.
@@ -33,10 +33,8 @@ Issue должно запросить stable IDs, текущее и предла
 ```text
 submitted
   -> triaged
-  -> needs_evidence | accepted_for_private_review | rejected
-  -> applied_in_private
-  -> included_in_public_release
-  -> closed_with_release_link
+  -> needs_evidence | accepted_for_external_review | rejected
+  -> included_in_future_allowlist_release | closed_without_data_change
 ```
 
 Автоматическое принятие DOI/ORCID запрещено: даже устойчивый идентификатор может
@@ -62,9 +60,10 @@ Issue закрывается только с одной из следующих 
 - `not planned — rejected after review`: дано краткое научное или
   идентификационное обоснование без private notes.
 
-Закрытие Issue само по себе никогда не изменяет public payload. Даже
-`completed` означает, что изменение сначала прошло private review, exporter и
-release gates.
+Закрытие Issue само по себе никогда не изменяет public payload. `completed`
+допустимо только после включения изменения в immutable public release. Public
+project не обязан доказывать внешний correction cycle и не держит Issue
+открытым только из-за отсутствия доступа к external producer.
 
 ## 4. Изменение групп
 
@@ -131,18 +130,19 @@ Build metadata содержит snapshot date. Git tag рекомендуетс�
 Критические ошибки перечислены в ТЗ и public data contract. Override критической
 ошибки запрещён без нового явного решения пользователя и публичного объяснения.
 
-### 9.1 Ручной transport release package
+### 9.1 Public-only derived release
 
-GitHub Apps и другие producer credentials в текущем процессе не используются.
-Явно уполномоченный человек переносит прошедший внешние gates allowlist package
-в bounded branch или pull request этого GitHub-репозитория. Затем public CI
-независимо проверяет schemas, privacy, provenance, referential integrity,
-checksums и воспроизводимость.
+Для representation-only изменений применяется deterministic builder этого
+репозитория. Он читает только предыдущий immutable public release, переносит
+scientific tables без изменения и строит новые projections/formats. GitHub App,
+PAT, deploy key, producer credential, outbound и ручной package transport не
+используются.
 
-Ручной transport не разрешает прямую запись в `main`, обход required checks,
-изменение immutable payload после приёмки или чтение private corpus публичным
-workflow. Автоматизация outbound возможна только после нового явного решения
-владельца и документированного security review.
+Critical gates: source manifest hash, запрет новых scientific records,
+byte-identical double-build, schemas, privacy, provenance, referential
+integrity, cross-format parity, checksums и двухкоммитный protocol. Public-only
+builder не получает права читать private corpus или автоматически применять
+correction Issues.
 
 ## 10. GitHub Releases
 

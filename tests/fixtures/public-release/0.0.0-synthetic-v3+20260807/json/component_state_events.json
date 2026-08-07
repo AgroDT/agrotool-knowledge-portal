@@ -1,0 +1,202 @@
+[
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPWATER",
+    "component_state_event_id": "CSEWATERSCI",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "source_assertion",
+    "derivation_version": "1.0.0",
+    "event_date": "2010-01-01",
+    "evidence_class": "peer_reviewed_primary",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST007"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое состояние только для проверки контракта."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      }
+    },
+    "line": "scientific_model",
+    "observed_at": "2026-08-07",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "state_kind": "availability",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPWATER",
+    "component_state_event_id": "CSEWATERSOFT",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "source_assertion",
+    "derivation_version": "1.0.0",
+    "event_date": "2010-01-01",
+    "evidence_class": "signed_release_manifest",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST006"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое состояние только для проверки контракта."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      }
+    },
+    "line": "software",
+    "observed_at": "2026-08-07",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "state_kind": "availability",
+    "state_value": "available",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPWATER",
+    "component_state_event_id": "CSEWATERVALA",
+    "conflict_event_ids": [
+      "CSEWATERVALB"
+    ],
+    "date_precision": "year",
+    "derivation_method": "source_assertion",
+    "derivation_version": "1.0.0",
+    "event_date": "2010-01-01",
+    "evidence_class": "validation_report_primary",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST008"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое состояние только для проверки контракта."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-07",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "state_kind": "validation_result",
+    "state_value": "supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPWATER",
+    "component_state_event_id": "CSEWATERVALB",
+    "conflict_event_ids": [
+      "CSEWATERVALA"
+    ],
+    "date_precision": "year",
+    "derivation_method": "source_assertion",
+    "derivation_version": "1.0.0",
+    "event_date": "2010-01-01",
+    "evidence_class": "peer_reviewed_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST012"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое состояние только для проверки контракта."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic state for contract testing only."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-07",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST002"
+    ],
+    "state_kind": "validation_result",
+    "state_value": "mixed",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  }
+]

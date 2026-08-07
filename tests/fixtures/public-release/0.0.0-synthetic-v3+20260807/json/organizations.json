@@ -1,0 +1,42 @@
+[
+  {
+    "aliases": [],
+    "country": "XX",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "location": null,
+    "names": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic institute"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic institute"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетический институт"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic institute"
+      }
+    },
+    "organization_id": "OTEST001",
+    "organization_type": "research_institute",
+    "period": {
+      "from": 2000,
+      "to": null
+    },
+    "predecessor_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "status": "verified",
+    "successor_ids": []
+  }
+]

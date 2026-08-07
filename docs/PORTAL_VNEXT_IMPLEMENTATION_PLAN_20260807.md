@@ -107,6 +107,7 @@ WP0 завершён после bounded documentation commit и review согл�
 - `person_role_assertions.schema.json`;
 - `gap_candidates.schema.json`;
 - `issue_snapshots.schema.json`;
+- `portal_config.schema.json`;
 - `historical_stages.schema.json` v3;
 - `public-data.schema.json` v3.
 

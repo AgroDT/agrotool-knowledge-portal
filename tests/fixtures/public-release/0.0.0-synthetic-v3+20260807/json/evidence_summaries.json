@@ -1,0 +1,483 @@
+[
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "supervised_by",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST001",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "section 1",
+    "object_id": "PTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-primary",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "PTEST002",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "The synthetic source explicitly names the directed role."
+      },
+      "es": {
+        "status": "approved",
+        "text": "The synthetic source explicitly names the directed role."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетический источник явно называет направленную роль."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "The synthetic source explicitly names the directed role."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "group_topic",
+    "confidence": "medium",
+    "evidence_summary_id": "ETEST002",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "records 1-2",
+    "object_id": "TTEST002",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-metadata",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": "No source body is included.",
+    "short_quote": null,
+    "source_id": "STEST002",
+    "subject_id": "GVTEST001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "Two synthetic works support the shared topic."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Two synthetic works support the shared topic."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Две синтетические работы поддерживают общую тему."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Two synthetic works support the shared topic."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "historical_stage",
+    "confidence": "medium",
+    "evidence_summary_id": "ETEST003",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "section 2",
+    "object_id": "GVTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-primary",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "HSTEST001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic sources support the stage boundaries and theme."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic sources support the stage boundaries and theme."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетические источники поддерживают границы и тему этапа."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic sources support the stage boundaries and theme."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-03",
+    "claim_type": "same_project_as",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST004",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "project record 1",
+    "object_id": "PTEST002",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/synthetic-metadata",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": "No source body is included.",
+    "short_quote": null,
+    "source_id": "STEST002",
+    "subject_id": "PTEST001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A synthetic project record explicitly links the two researchers."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A synthetic project record explicitly links the two researchers."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая запись проекта явно связывает двух исследователей."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A synthetic project record explicitly links the two researchers."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "component_definition",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST005",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST005",
+    "object_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest005",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "CMPAGRO",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic components describe a fixture-only AgroTool map."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic components describe a fixture-only AgroTool map."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic components describe a fixture-only AgroTool map."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic components describe a fixture-only AgroTool map."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "software_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST006",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST006",
+    "object_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest006",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "CMPWATER",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "The fixture release maps a water component to a synthetic module."
+      },
+      "es": {
+        "status": "approved",
+        "text": "The fixture release maps a water component to a synthetic module."
+      },
+      "ru": {
+        "status": "source",
+        "text": "The fixture release maps a water component to a synthetic module."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "The fixture release maps a water component to a synthetic module."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "scientific_component_state",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST007",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST007",
+    "object_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest007",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "CMPWATER",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A synthetic source describes the water component."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A synthetic source describes the water component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "A synthetic source describes the water component."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A synthetic source describes the water component."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "validation_component_state",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST008",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST008",
+    "object_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest008",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "CMPWATER",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A synthetic validation record reports support in bounded conditions."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A synthetic validation record reports support in bounded conditions."
+      },
+      "ru": {
+        "status": "source",
+        "text": "A synthetic validation record reports support in bounded conditions."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A synthetic validation record reports support in bounded conditions."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "scientific_model_contribution",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST009",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST009",
+    "object_id": "CMPWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest009",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "PTEST001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A synthetic source explicitly assigns a scientific contribution role."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A synthetic source explicitly assigns a scientific contribution role."
+      },
+      "ru": {
+        "status": "source",
+        "text": "A synthetic source explicitly assigns a scientific contribution role."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A synthetic source explicitly assigns a scientific contribution role."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "gap_candidate_observation",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST010",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST010",
+    "object_id": "CMPWEATHER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest010",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST002",
+    "subject_id": "GAPVALID001",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "The synthetic matrix has no applicable validation state."
+      },
+      "es": {
+        "status": "approved",
+        "text": "The synthetic matrix has no applicable validation state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "The synthetic matrix has no applicable validation state."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "The synthetic matrix has no applicable validation state."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "software_development",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST011",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST011",
+    "object_id": "CMPWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest011",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST001",
+    "subject_id": "PTEST002",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A synthetic source explicitly assigns a software development role."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A synthetic source explicitly assigns a software development role."
+      },
+      "ru": {
+        "status": "source",
+        "text": "A synthetic source explicitly assigns a software development role."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A synthetic source explicitly assigns a software development role."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "validation_component_state",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST012",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST012",
+    "object_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest012",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST002",
+    "subject_id": "CMPWATER",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A second synthetic validation record reports mixed evidence."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A second synthetic validation record reports mixed evidence."
+      },
+      "ru": {
+        "status": "source",
+        "text": "A second synthetic validation record reports mixed evidence."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A second synthetic validation record reports mixed evidence."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-07",
+    "claim_type": "candidate_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "ETEST013",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "locator": "synthetic fixture ETEST013",
+    "object_id": null,
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://example.org/etest013",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "STEST002",
+    "subject_id": "CMPWEATHER",
+    "summary": {
+      "en": {
+        "status": "approved",
+        "text": "A terminology match creates only a synthetic mapping candidate."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A terminology match creates only a synthetic mapping candidate."
+      },
+      "ru": {
+        "status": "source",
+        "text": "A terminology match creates only a synthetic mapping candidate."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A terminology match creates only a synthetic mapping candidate."
+      }
+    }
+  }
+]

@@ -426,6 +426,7 @@ public/data/releases/<v3-version>/json/
   person_role_assertions.json
   gap_candidates.json
   issue_snapshots.json
+  portal_config.json
   historical_stages.json
 ```
 
@@ -558,6 +559,19 @@ IDs, version applicability, event type, evidence class/hierarchy version и
 conflict/limitation links. Stage создаётся только для evidence-backed system
 change. Publication date, terminology match, Release date или algorithmic
 change point сами по себе создают только candidate, а не public stage.
+
+### 20.8.1. PortalConfig
+
+`portal_config.json` содержит ровно одну versioned project-authored запись:
+
+- существующий `default_component_view_id`;
+- allowlist public GitHub repositories для Issue snapshots;
+- отдельные ordered evidence hierarchies четырёх линий;
+- `evidence_hierarchy_version` и source IDs.
+
+Config является UX/release настройкой, а не scientific property component
+view. Manifest обязан повторять тот же default ID; missing, duplicate,
+dangling или расходящийся default блокирует выпуск.
 
 ### 20.9. Fact и overview model
 

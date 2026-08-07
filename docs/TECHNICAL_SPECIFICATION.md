@@ -737,8 +737,9 @@ SVG и PNG equivalents.
 
 V3 добавляет `components`, `component_views`, `component_mappings`,
 `component_state_events`, `person_role_assertions`, `gap_candidates`,
-`issue_snapshots` и v3 `historical_stages`. Schemas v1/v2 immutable. Неполный
-v3 package блокирует build; synthetic fixture не может быть production input.
+`issue_snapshots`, v3 `historical_stages` и единственную `portal_config`.
+Schemas v1/v2 immutable. Неполный v3 package блокирует build; synthetic fixture
+не может быть production input.
 
 ### DR-008. Fact model
 

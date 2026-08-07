@@ -1,0 +1,100 @@
+[
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPWATER"
+    ],
+    "evidence_summary_ids": [
+      "ETEST009"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic role; it does not describe a real person."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic role; it does not describe a real person."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая роль, не описывает реального человека."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic role; it does not describe a real person."
+      }
+    },
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "person_id": "PTEST001",
+    "person_role_assertion_id": "PRASCIENCE001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "scientific_model_contribution",
+    "source_ids": [
+      "STEST001"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    },
+    "work_ids": [
+      "WTEST001"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPWATER"
+    ],
+    "evidence_summary_ids": [
+      "ETEST011"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic role; it does not describe a real person."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic role; it does not describe a real person."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая роль, не описывает реального человека."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic role; it does not describe a real person."
+      }
+    },
+    "period": {
+      "from": 2008,
+      "to": 2010
+    },
+    "person_id": "PTEST002",
+    "person_role_assertion_id": "PRASOFTWARE001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "software_development",
+    "source_ids": [
+      "STEST001"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    },
+    "work_ids": [
+      "WTEST002"
+    ]
+  }
+]

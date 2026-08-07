@@ -1,8 +1,8 @@
 # Матрица трассируемости требований
 
 Статус этого документа: обязательная карта реализации и приёмки. Строка
-считается выполненной только при наличии указанного автоматического или ручного
-evidence; факт наличия страницы или файла сам по себе не является доказательством.
+считается выполненной только при наличии указанного воспроизводимого evidence;
+факт наличия страницы или файла сам по себе не является доказательством.
 
 ## Функциональные требования
 
@@ -61,14 +61,14 @@ evidence; факт наличия страницы или файла сам по
 | ID | Этап | Проверяемый результат | Evidence при приёмке |
 |---|---:|---|---|
 | UI-001 | 5 | Overview и routes предшествуют сложному graph UX | navigation review |
-| UI-002 | 5–8 | Статусы различимы не только цветом | automated and manual accessibility review |
-| UI-003 | 5–8 | Фильтры, карточки и graph equivalent доступны клавиатурой | keyboard and screen-reader review |
-| UI-004 | 5–12 | Критический контент соответствует WCAG 2.2 AA | axe plus manual checklist |
+| UI-002 | 5–8 | Статусы различимы не только цветом | automated contrast, semantics and visual-state tests |
+| UI-003 | 5–8 | Фильтры, карточки и graph equivalent доступны клавиатурой | keyboard and accessibility-tree review |
+| UI-004 | 5–12 | Критический контент соответствует WCAG 2.2 AA | axe, keyboard, accessibility-tree, no-JavaScript and reflow checks |
 | UI-005 | 6, 7 | Основное состояние восстанавливается из URL | browser round-trip test |
 | UI-006 | 8 | Static images имеют caption, filters, version и table link | artifact validator |
 | SEC-001 | 2, 3, 11 | Secrets отсутствуют в repo/logs/artifacts | denylist and secret scan |
 | SEC-002 | 3, 11 | Public CI не имеет private credential | workflow permissions audit |
-| SEC-003 | 11 | Outbound выполняется вручную без producer credential | bounded branch/PR provenance and workflow-permissions audit |
+| SEC-003 | 11 | Public-only derivation не использует outbound или producer credential | input release hash, double-build and workflow-permissions audit |
 | SEC-004 | 1–12 | Нет trackers, analytics cookies и ad SDK | dependency/source scan |
 | SEC-005 | 1, 3, 11 | Runtime, dependencies и actions закреплены | lockfiles and workflow SHA audit |
 
@@ -76,6 +76,7 @@ evidence; факт наличия страницы или файла сам по
 
 Шестнадцать критериев раздела 16 технического задания проверяются отдельным
 датированным reproducibility report. Он ссылается на точные public/private
-commits, release ID, CI runs, checksums, автоматические результаты и ручные
-accessibility/licensing/privacy reviews. Критическая строка без evidence
+commits, release ID, CI runs, checksums и автоматические результаты. Ручные
+licensing/privacy решения требуются только при появлении нового канонического
+материала; отдельная NVDA/JAWS-сессия не является release gate. Критическая строка без evidence
 блокирует stable tag и GitHub Release.

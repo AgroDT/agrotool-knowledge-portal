@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GP_PO_ABCD_VERIFIED_ALL" data-release-id="2.0.0+20260807" data-node-count="11" data-edge-count="7">
+  <title>GP_PO_ABCD_VERIFIED_ALL static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":false}</metadata>
+  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
+  <line data-edge-id="EBI43409FFF2AD1FD8A" data-source-id="P000076" data-target-id="OB2268B375D6E3C43" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="-900" x2="600" y2="-233.33333333299998" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EBI584AA41DF32D7B6F" data-source-id="P000090" data-target-id="O2715E54281EFCCBB" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="-566.666666667" x2="600" y2="-900" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EBIB12397B86CCC45A3" data-source-id="P000091" data-target-id="O2715E54281EFCCBB" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="-233.33333333299998" x2="600" y2="-900" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EBIE86E37559E1CBEBC" data-source-id="P000095" data-target-id="OF73EF71A3AF47065" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="100" x2="600" y2="1100" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EBIEE35E1C962B3A58F" data-source-id="P000737" data-target-id="ODF5FCE4E79C9D8BF" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="433.333333333" x2="600" y2="433.333333333" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EBIBB1FB151DCBB4377" data-source-id="P000738" data-target-id="ODF5FCE4E79C9D8BF" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="766.666666667" x2="600" y2="433.333333333" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EBI920276C0342750A7" data-source-id="P000739" data-target-id="ODF5FCE4E79C9D8BF" data-relation-type="affiliated_with" data-directed="true" x1="-400" y1="1100" x2="600" y2="433.333333333" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <g data-node-id="P000076"><title>Стрижаков Анатолий Олегович</title><circle cx="-400" cy="-900" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000090"><title>Алексей Андреевич Галузин</title><circle cx="-400" cy="-566.666666667" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000091"><title>Табачинский Михаил Сергеевич</title><circle cx="-400" cy="-233.33333333299998" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000095"><title>Головастова Екатерина Сергеевна</title><circle cx="-400" cy="100" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000737"><title>Ekaterina Antonenko</title><circle cx="-400" cy="433.333333333" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000738"><title>Ksenia Klimenko</title><circle cx="-400" cy="766.666666667" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000739"><title>Olga Zakalichnaya</title><circle cx="-400" cy="1100" r="5" fill="#275c3e"/></g>
+  <g data-node-id="O2715E54281EFCCBB"><title>Самарский национальный исследовательский университет им. академика С. П. Королёва</title><circle cx="600" cy="-900" r="5" fill="#275c3e"/></g>
+  <g data-node-id="OB2268B375D6E3C43"><title>Самарский федеральный исследовательский центр РАН, лаборатория цифровых двойников растений</title><circle cx="600" cy="-233.33333333299998" r="5" fill="#275c3e"/></g>
+  <g data-node-id="ODF5FCE4E79C9D8BF"><title>V.I. Vernadsky Crimean Federal University</title><circle cx="600" cy="433.333333333" r="5" fill="#275c3e"/></g>
+  <g data-node-id="OF73EF71A3AF47065"><title>ФГБУН НИИСХ Крыма, лаборатория ГИС-технологий и моделирования агроэкосистем</title><circle cx="600" cy="1100" r="5" fill="#275c3e"/></g>
+</svg>

@@ -53,7 +53,8 @@
 ### Release gate
 
 Валидирует полный public payload, пересобирает повторно для проверки
-детерминизма и только затем разрешает outbound transfer.
+детерминизма и только затем формирует candidate package. Его transport не
+входит в архитектуру или release gates публичного проекта.
 
 ## 3. Передача private → public
 
@@ -64,51 +65,42 @@
 private pipeline выполняются вне этого repository scope и требуют отдельного
 явного поручения пользователя.
 
-Передача запускается только явным release action: tag или manual pipeline.
-Периодические schedules не используются.
+Public project не определяет, не запускает и не требует доказательства
+producer-to-GitHub transport. Если в будущем появляется новый внешний
+allowlist package, он принимается только как bounded branch/PR и независимо
+валидируется. Это событие не является обязательным этапом текущего release
+process.
 
-Предпочтительный порядок:
-
-1. приватный pipeline получает source commit и release version;
-2. строит release package во временном каталоге;
-3. запускает критические gates;
-4. создаёт checksums и changelog;
-5. явно уполномоченный человек переносит готовый package в отдельную release
-   branch или pull request публичного GitHub-репозитория; первый bounded commit
-   добавляет immutable payload в `public/data/releases/<version>` с
-   `public_commit: null`;
-6. metadata-only commit записывает SHA первого commit в manifest, пересчитывает
-   checksums и обновляет `public/data/current.json`;
-7. публичный CI повторно валидирует package и оба commit;
-8. merge в `main` запускает Pages build, а release tag указывает на
-   metadata-only commit.
+Текущий путь для representation-only выпуска полностью локален публичному
+репозиторию и описан в разделе 4. Периодические schedules не используются.
 
 Portal build разрешает release через `public/data/current.json`: JSON Schema,
 совпадение `release_id`/`release_path`, hash manifest и стабильность канала
 проверяются до чтения данных. Preview pointer допустим только на feature/release
 ветке и не является стабильной публикацией.
 
-Для первого выпуска допустим protected release branch и pull request, чтобы
-сохранить публичный review. Прямая запись в `main` не требуется архитектурой.
+Protected release branch и pull request сохраняют публичный review. Прямая
+запись в `main` не требуется архитектурой.
 
-## 4. Ручная GitHub-only передача
+## 4. Public-only derivation без transport
 
-Текущий режим не использует GitHub App, PAT, deploy key или иной producer
-credential. После внешней детерминированной сборки явно уполномоченный человек
-переносит allowlist package только в отдельную ветку или pull request
-`AgroDT/agrotool-knowledge-portal`. Public CI повторно выполняет fail-closed
-валидацию до merge.
+Для изменений представления портал использует repository-local builder. Его
+вход — только immutable stable release из `public/data/releases`; private
+producer, outbound и ручной перенос package не участвуют.
 
-- ручной перенос не разрешает public workflow читать private corpus;
-- package нельзя передавать прямо в `main` или обходить required checks;
-- private credentials, логи и пути не попадают в GitHub;
-- transport не заменяет deterministic rebuild, checksums, allowlist и review;
-- GitHub App или иной автоматизированный outbound допускается только после
-  нового явного решения владельца и отдельного изменения этого контракта.
+1. builder проверяет исходный manifest и hash;
+2. неизменённые allowlisted scientific tables переносятся byte-for-byte;
+3. графы, GraphML, SVG и PNG строятся детерминированно offline;
+4. одинаковый input дважды даёт одинаковое дерево файлов;
+5. payload commit A добавляет immutable каталог;
+6. metadata-only commit B записывает A в manifest и обновляет current pointer;
+7. public CI независимо повторяет critical gates.
 
-Из public repository запрещено создавать или извлекать private credentials,
-менять private CI variables либо проверять их наличие. Публичному GitHub
-Actions не выдаётся credential к private producer.
+Такой builder не создаёт новые scientific facts. Для новых канонических
+записей нужен отдельный внешний allowlist input, но его transport/runtime не
+является release gate публичного портала. GitHub App, PAT, deploy key и private
+producer credential не используются. Public workflow запрещено читать private
+corpus, менять private variables или автоматически превращать Issue в data.
 
 ## 5. Публичный репозиторий
 

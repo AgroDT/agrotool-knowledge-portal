@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>
+  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>
+  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>
+  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>
+  <key id="period" for="edge" attr.name="period" attr.type="string"/>
+  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>
+  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>
+  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>
+  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>
+  <key id="status" for="edge" attr.name="status" attr.type="string"/>
+  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>
+  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>
+  <graph id="GP_PP_A_VERIFIED_1970_1979" edgedefault="undirected">
+
+
+  </graph>
+</graphml>

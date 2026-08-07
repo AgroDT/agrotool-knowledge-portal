@@ -36,6 +36,7 @@ describe("graph URL-state support", () => {
       layers: ["A_CORE", "B_COMPONENT"],
       identity_statuses: ["verified"],
       period: { from: 1959, to: 2026 },
+      named_stage_ids: [],
     });
   });
 

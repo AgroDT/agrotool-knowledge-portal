@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v2/public-data.schema.json",
+  "title": "PublicDataBundleV2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "works",
+    "persons",
+    "sources",
+    "organizations",
+    "topics",
+    "groups",
+    "group_versions",
+    "historical_stages",
+    "memberships",
+    "person_relations",
+    "evidence_summaries",
+    "routes",
+    "metrics"
+  ],
+  "properties": {
+    "works": {
+      "$ref": "../v1/works.schema.json"
+    },
+    "persons": {
+      "$ref": "../v1/persons.schema.json"
+    },
+    "sources": {
+      "$ref": "../v1/sources.schema.json"
+    },
+    "organizations": {
+      "$ref": "../v1/organizations.schema.json"
+    },
+    "topics": {
+      "$ref": "../v1/topics.schema.json"
+    },
+    "groups": {
+      "$ref": "../v1/groups.schema.json"
+    },
+    "group_versions": {
+      "$ref": "../v1/group_versions.schema.json"
+    },
+    "historical_stages": { "$ref": "historical_stages.schema.json" },
+    "memberships": {
+      "$ref": "../v1/memberships.schema.json"
+    },
+    "person_relations": {
+      "$ref": "../v1/person_relations.schema.json"
+    },
+    "evidence_summaries": {
+      "$ref": "../v1/evidence_summaries.schema.json"
+    },
+    "routes": {
+      "$ref": "../v1/routes.schema.json"
+    },
+    "metrics": {
+      "$ref": "../v1/metrics.schema.json"
+    }
+  }
+}

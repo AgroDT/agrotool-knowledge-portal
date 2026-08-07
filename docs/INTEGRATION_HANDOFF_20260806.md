@@ -1,5 +1,8 @@
 # Integration handoff — 2026-08-06
 
+> Статус: пункты о Issues #5, #6 и #8 заменены итоговым решением от 2026-08-07
+> в `ISSUE_RESOLUTION_20260807.md`.
+
 ## 1. Результат
 
 Документационный контракт ручного GitHub-only transfer, v2 consumer contract,

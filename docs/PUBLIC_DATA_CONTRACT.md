@@ -215,9 +215,30 @@ Raw artifact paths и закрытые URL исключаются.
 Этап без evidence summary, source ID или конечного периода не допускается.
 Связанные сущности должны существовать в том же публичном release. Контракт v1
 остаётся неизменным; новая таблица и graph projections с узлами этапов имеют
-schema version `2.0.0`. ADR-0003 принят; выпуск реальных данных всё равно
-требует producer-generated allowlist release, provenance и прохождения всех
-public release gates.
+schema version `2.0.0`. ADR-0003 принят. Новые канонические stage records
+требуют внешнего allowlist release, provenance и прохождения всех public gates.
+Однако переход существующего public payload на v2-представление может быть
+полностью построен в этом репозитории из предыдущего immutable public release:
+при отсутствии evidence-backed stage таблица остаётся пустой, а этапы не
+синтезируются из дат, group versions или кластеризации.
+
+## 10.1. Public-only derived release
+
+Repository-local builder имеет право читать только выбранный immutable public
+release. Он может:
+
+- переносить неизменённые allowlisted таблицы;
+- строить новые graph projections и cross-format/static representations;
+- повышать версию public schema и representation algorithm;
+- явно сохранять неподдержанные типы и сущности отсутствующими.
+
+Он не может создавать новые person relations, evidence summaries, identities,
+historical stages или биографические утверждения. В manifest фиксируются
+исходный public release, его hash, исходный private commit только как сохранённая
+provenance и версия derivation algorithm. Для этого пути не используются
+outbound, GitHub App, PAT, deploy key, private credential или ручной package
+transfer. Двойная byte-stable сборка, checksums и двухкоммитный release protocol
+остаются обязательными.
 
 ## 11. Membership
 

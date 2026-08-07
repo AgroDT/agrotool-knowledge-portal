@@ -141,3 +141,19 @@
     добавляются.
 65. Возврат к автоматизированному outbound требует нового явного решения
     владельца, изменения authoritative документов и отдельного security review.
+66. Решением владельца от 2026-08-07 пункты 61–65 о ручном transport заменены:
+    outbound, GitHub Apps и обязательный ручной перенос не входят в public
+    release process.
+67. Публичный репозиторий может автоматически выпускать derived release из
+    предыдущего immutable stable public release, если builder не добавляет и не
+    исправляет канонические научные факты, детерминирован и проходит все gates.
+68. Новый канонический научный материал по-прежнему принимается только как
+    внешний allowlist release; public workflow не читает private corpus и не
+    превращает GitHub Issue в scientific JSON автоматически.
+69. Отдельная NVDA/JAWS-сессия исключена из critical release gates решением
+    владельца. Обязательны автоматизированные axe, keyboard, accessibility-tree,
+    no-JavaScript и reflow checks; ручная assistive-technology сессия остаётся
+    необязательным UX research.
+70. Correction Issues сохраняются как публичный канал обратной связи, но
+    доказательство полного Issue-to-private-to-release cycle больше не является
+    критерием завершения публичного портала.

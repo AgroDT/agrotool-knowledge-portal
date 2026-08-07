@@ -91,7 +91,7 @@ test("canonical v1 and proposed v2 schemas are published at their IDs", async ({
 for (const { path, contentSelector } of [
   {
     path: `${base}/ru/graphs/GP_PP_AB_VERIFIED_ALL/`,
-    contentSelector: ".graph-projection > :not(table)",
+    contentSelector: ".graph-projection > :not(.graph-equivalents)",
   },
   {
     path: `${base}/ru/downloads/`,
@@ -507,7 +507,7 @@ for (const { label, width } of [
         scrollContainers: reflow.scrollContainers,
       }),
     ).toBeLessThanOrEqual(1);
-    await expect(page.locator(".table-scroll")).toBeVisible();
+    await expect(page.locator(".table-scroll").first()).toBeVisible();
   });
 }
 

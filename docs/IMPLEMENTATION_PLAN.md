@@ -191,8 +191,9 @@ canvas interaction.
 
 Результат: прозрачный контролируемый feedback loop.
 
-Критерий выхода: тестовое исправление проходит путь от Issue до следующего
-экспорта без ручной правки public data.
+Критерий выхода: Issue создаётся со stable IDs и evidence warning, не меняет
+scientific data автоматически и может быть связан с будущим release. Полный
+внешний correction cycle не является gate публичного проекта.
 
 ## Этап 11. CI и GitHub Pages
 
@@ -204,15 +205,16 @@ canvas interaction.
 - protected release environment;
 - secret and dependency checks;
 - проверить project base URL;
-- документировать внешний private outbound contract, не настраивая и не
-  вызывая private repository или GitLab из public-задачи;
-- принимать package через ручной GitHub-only перенос уполномоченным человеком
-  в bounded branch/PR; GitHub App, PAT и deploy key для producer не применять.
+- документировать границу внешнего canonical input, не настраивая и не вызывая
+  private repository или GitLab из public-задачи;
+- реализовать deterministic public-only derivation из immutable stable release;
+- не использовать outbound, GitHub App, PAT, deploy key или producer credential.
 
 Результат: воспроизводимая публикация по явному commit/release.
 
 Критерий выхода: failing gate не публикует Pages; public CI не имеет private
-credential; ручной перенос не обходит branch protection и required checks.
+credential; public-only derivation проходит double-build, checksums, branch
+protection и required checks.
 
 ## Этап 12. Первая стабильная версия
 
@@ -235,8 +237,9 @@ credential; ручной перенос не обходит branch protection и
 ## Порядок репозиторных изменений
 
 - Код портала и public validators коммитятся в GitHub repository.
-- Научные схемы, exporter и analysis принадлежат внешнему private corpus
-  workflow; автоматизированный участник public repository не читает и не
-  изменяет его без отдельного явного поручения пользователя.
+- Канонические scientific records принадлежат внешнему allowlist producer;
+  автоматизированный участник public repository не читает и не изменяет его.
+- Representation-only schemas, graph projections и static alternatives могут
+  строиться локально из immutable public release без добавления scientific facts.
 - Commits не смешиваются и взаимно ссылаются через release manifest.
 - Generated public release обновляется отдельным bounded commit/PR.

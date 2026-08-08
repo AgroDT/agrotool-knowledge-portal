@@ -3,7 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
-import { IS_V3_RELEASE } from "../../../lib/release-data";
+import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
 import {
   getV3Table,
   localized,
@@ -40,7 +40,7 @@ const issues = getV3Table("issue_snapshots") as VNextRecord[];
     <h1>{copy.openWork}</h1>
     <p class="lede">{copy.openWorkIntro}</p>
     <p class="warning">{copy.notReadiness}</p>
-    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+    {IS_V3_FIXTURE && <p class="fixture-inline">SYN · {copy.syntheticLong}</p>}
   </section>
   <section
     class="content-shell open-work-grid"

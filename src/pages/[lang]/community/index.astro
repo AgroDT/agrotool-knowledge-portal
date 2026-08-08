@@ -3,7 +3,11 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
-import { IS_V3_RELEASE, pickLocalized } from "../../../lib/release-data";
+import {
+  IS_V3_FIXTURE,
+  IS_V3_RELEASE,
+  pickLocalized,
+} from "../../../lib/release-data";
 import { getV3Table, type VNextRecord } from "../../../lib/vnext-data";
 import type { LocalizedText } from "../../../types/public-data.generated";
 
@@ -50,7 +54,7 @@ const groupLabel = (groupId: string) => {
     </p>
     <h1>{copy.community}</h1>
     <p class="lede">{copy.communityIntro}</p>
-    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+    {IS_V3_FIXTURE && <p class="fixture-inline">SYN · {copy.syntheticLong}</p>}
   </section>
   <section
     class="content-shell community-ledger"

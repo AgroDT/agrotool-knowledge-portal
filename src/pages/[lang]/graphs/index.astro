@@ -4,7 +4,7 @@ import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
 import { pageCopy } from "../../../i18n/page-copy";
 import {
   getGraphProjectionIds,
-  IS_V3_RELEASE,
+  IS_V3_FIXTURE,
   manifest,
 } from "../../../lib/release-data";
 import { withBase } from "../../../lib/paths";
@@ -22,7 +22,7 @@ const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
 const projectionIds = getGraphProjectionIds();
-const defaultProjection = IS_V3_RELEASE
+const defaultProjection = IS_V3_FIXTURE
   ? projectionIds[0]
   : "GP_PP_AB_VERIFIED_ALL";
 const modes = [
@@ -59,7 +59,7 @@ const modes = [
     </p>
     <div class="catalogue-grid">
       {
-        IS_V3_RELEASE && (
+        IS_V3_FIXTURE && (
           <article>
             <h2>Contract fixture</h2>
             <p>
@@ -79,7 +79,7 @@ const modes = [
         )
       }
       {
-        !IS_V3_RELEASE &&
+        !IS_V3_FIXTURE &&
           modes.map((mode) => {
             const ids = projectionIds.filter((id) =>
               id.startsWith(mode.prefix),

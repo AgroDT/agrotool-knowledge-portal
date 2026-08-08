@@ -4,7 +4,7 @@ import VNextComponentMap from "../../../components/VNextComponentMap.astro";
 import { locales, type Locale } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
-import { IS_V3_RELEASE } from "../../../lib/release-data";
+import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
 import {
   componentHref,
   componentLineStates,
@@ -39,7 +39,7 @@ const components = getComponents();
     <p class="eyebrow">stable entities · versioned views</p>
     <h1>{copy.components}</h1>
     <p class="lede">{copy.mapIntro}</p>
-    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+    {IS_V3_FIXTURE && <p class="fixture-inline">SYN · {copy.syntheticLong}</p>}
   </section>
   <div class="content-shell"><VNextComponentMap {locale} /></div>
   <section

@@ -9,6 +9,8 @@ type VNextCopy = {
   openWork: string;
   synthetic: string;
   syntheticLong: string;
+  preview: string;
+  previewLong: string;
   alternateViews: string;
   viewPurpose: string;
   openComponent: string;
@@ -85,6 +87,9 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     synthetic: "Синтетический v3-прототип",
     syntheticLong:
       "Все записи этой сборки созданы для проверки контракта и интерфейса. Они не описывают реальное состояние AgroTool.",
+    preview: "Кандидат публичного выпуска",
+    previewLong:
+      "Эта сборка использует проверенный allowlist-срез канонического корпуса. Она предназначена для проверки перед публикацией и ещё не является текущим стабильным выпуском.",
     alternateViews: "Представление карты",
     viewPurpose: "Назначение и ограничения",
     openComponent: "Открыть компонент",
@@ -179,6 +184,9 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     synthetic: "Synthetic v3 prototype",
     syntheticLong:
       "Every record in this build exists to test the contract and interface. It does not describe the real AgroTool.",
+    preview: "Public release candidate",
+    previewLong:
+      "This build uses a validated allowlist slice of the canonical corpus. It is provided for pre-publication review and is not yet the current stable release.",
     alternateViews: "Map view",
     viewPurpose: "Purpose and limitations",
     openComponent: "Open component",
@@ -273,6 +281,9 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     synthetic: "Prototipo v3 sintético",
     syntheticLong:
       "Todos los registros sirven para probar el contrato y la interfaz; no describen AgroTool real.",
+    preview: "Candidato de publicación pública",
+    previewLong:
+      "Esta compilación utiliza un subconjunto allowlist validado del corpus canónico. Está destinada a revisión previa y aún no es la versión estable actual.",
     alternateViews: "Vista del mapa",
     viewPurpose: "Propósito y limitaciones",
     openComponent: "Abrir componente",
@@ -367,6 +378,9 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWork: "开放方向",
     synthetic: "合成 v3 原型",
     syntheticLong: "本构建中的记录仅用于测试契约和界面，不描述真实 AgroTool。",
+    preview: "公开发布候选版",
+    previewLong:
+      "此构建使用经过验证的规范语料库 allowlist 切片，用于发布前审查，尚不是当前稳定版本。",
     alternateViews: "地图视图",
     viewPurpose: "用途与限制",
     openComponent: "打开组件",

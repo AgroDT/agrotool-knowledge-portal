@@ -6,6 +6,11 @@
 
 Статус production: **fail-closed; текущий public release v2 не изменён**
 
+Обновление 2026-08-08: собран и проверен real-source allowlist preview
+`3.0.0-rc.1+20260808`. Подробная сверка источника, исключения и release gates
+зафиксированы в
+[PORTAL_V3_SOURCE_TRANSFER_AUDIT_20260808.md](./PORTAL_V3_SOURCE_TRANSFER_AUDIT_20260808.md).
+
 ## Назначение документа
 
 Этот отчёт отделяет выполненный synthetic vertical slice от production v3.
@@ -58,19 +63,37 @@
 4. Open Design и automated accessibility не являются внешней usability
    validation. Owner five-minute review остаётся отдельным приёмочным evidence.
 
+## Real-source preview от 2026-08-08
+
+Пункт 1 прежнего списка production-блокеров выполнен для release candidate:
+зафиксирован source commit
+`7c03f1ed605670aaa4a49785736a5f973741a132`, frozen allowlist input, пять
+evidence-rich компонентов и 20 component-line selections. Пакет содержит весь
+допустимый базовый публичный каталог: 1 222 works, 808 persons, 1 290 sources и
+126 graph projections.
+
+Пункт 2 выполнен для preview: deterministic double-build, v3 validation,
+privacy/licence/provenance checks, static portal, internal links, JS budgets,
+automated WCAG A/AA и no-JavaScript path проходят. Синтетические fixture-маркеры
+в real-source страницах запрещены отдельным тестом.
+
+`public/data/current.json` не изменён, `public_commit` preview равен `null`,
+поэтому этот результат не является опубликованным production v3.
+
 ## Production-блокеры
 
 Production v3 запрещено публиковать до одновременного выполнения следующих
 условий:
 
-1. получен реальный deterministic allowlisted v3 package с manifest, source
-   commit, schema/algorithm versions, hashes, licence/provenance и 3–5
-   evidence-rich components;
-2. package проходит все critical validators и не содержит synthetic records;
-3. search и graph production artifacts проходят scale, parity и budget gates;
-4. владелец выполняет dated five-minute flow review по D-48/D-49;
-5. release PR отдельно показывает immutable payload commit и code commit;
-6. только после этого меняется `public/data/current.json` и проверяется GitHub
+1. maintained UI принимает полный sharded query runtime и cluster-first graph
+   loader либо принимается явное решение оставить текущую static/progressive
+   реализацию; scale fixtures и реальные JS budgets уже проходят;
+2. владелец выполняет dated five-minute flow review по D-48/D-49;
+3. release PR отдельно показывает immutable payload commit и finalize/code
+   commit; `public_commit: null` заменяется точным commit hash;
+4. испанский и китайский интерфейс получает human editorial approval либо
+   release сохраняет явное предупреждение о fallback/machine draft;
+5. только после этого меняется `public/data/current.json` и проверяется GitHub
    Pages.
 
 До выполнения этих условий production остаётся на `2.0.0+20260807`; synthetic
@@ -82,6 +105,8 @@ v3 доступен только через test build mode и не может �
 npm run fixture:v3:check
 npm run fixture:v3:scale:check
 npm run fixture:v3:portal:check
+npm run release:v3:preview:check
+npm run release:v3:preview:portal:check
 npm run check
 ```
 

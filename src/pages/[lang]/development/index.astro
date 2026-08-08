@@ -3,7 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
-import { IS_V3_RELEASE } from "../../../lib/release-data";
+import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
 import {
   getV3Table,
   localized,
@@ -34,7 +34,7 @@ const stages = getV3Table("historical_stages") as VNextRecord[];
     <p class="eyebrow">change claim · applicability · evidence</p>
     <h1>{copy.development}</h1>
     <p class="lede">{copy.developmentIntro}</p>
-    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+    {IS_V3_FIXTURE && <p class="fixture-inline">SYN · {copy.syntheticLong}</p>}
   </section>
 
   <section class="content-shell" aria-labelledby="evidenced-stages">

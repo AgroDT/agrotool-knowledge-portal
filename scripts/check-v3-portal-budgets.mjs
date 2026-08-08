@@ -2,7 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 
-const dist = resolve("tests", ".tmp", "v3-portal", "dist");
+const dist = resolve(
+  process.env.PORTAL_DIST_ROOT ?? join("tests", ".tmp", "v3-portal", "dist"),
+);
 const base = "/agrotool-knowledge-portal/";
 
 async function initialJavaScript(relativePage) {

@@ -26,6 +26,10 @@
     "release:derive": "node scripts/build-public-derived-release.mjs",
     "release:derive:finalize": "node scripts/build-public-derived-release.mjs --finalize",
     "release:derive:check": "node scripts/check-public-derived-release.mjs",
+    "release:v3:preview:build": "node scripts/build-v3-allowlist-preview.mjs",
+    "release:v3:preview:check": "node scripts/check-v3-allowlist-preview.mjs && node scripts/validate-release.mjs public/data/releases/3.0.0-rc.1+20260808",
+    "release:v3:preview:portal:build": "node scripts/prepare-v3-allowlist-preview-portal.mjs && cross-env ASTRO_TELEMETRY_DISABLED=1 AGROTOOL_V3_ALLOWLIST_PREVIEW=1 astro build",
+    "release:v3:preview:portal:check": "npm run release:v3:preview:portal:build && node scripts/check-v3-allowlist-preview-portal.mjs && cross-env PORTAL_DIST_ROOT=tests/.tmp/v3-allowlist-preview-portal/dist node scripts/check-v3-portal-budgets.mjs && cross-env PORTAL_DIST_ROOT=tests/.tmp/v3-allowlist-preview-portal/dist node scripts/check-links.mjs && playwright test --config=playwright.v3-preview.config.ts",
     "generate:types": "node scripts/generate-public-types.mjs",
     "generate:types:check": "node scripts/generate-public-types.mjs --check",
     "search:build": "node scripts/build-search-index.mjs",
@@ -35,14 +39,14 @@
     "links:check": "node scripts/check-links.mjs",
     "lint": "eslint .",
     "typecheck": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro check",
-    "test": "vitest run --exclude tests/accessibility/** --exclude tests/contract-v2/** --exclude tests/contract-v3/**",
+    "test": "vitest run --exclude tests/accessibility/** --exclude tests/contract-v2/** --exclude tests/contract-v3/** --exclude tests/contract-v3-preview/**",
     "test:a11y": "playwright test",
     "validate:fixture": "node scripts/validate-release.mjs tests/fixtures/public-release/0.0.0-synthetic+20260803",
     "validate:fixture:v3": "node scripts/validate-release.mjs tests/fixtures/public-release/0.0.0-synthetic-v3+20260807",
     "validate:current": "node scripts/validate-current.mjs",
     "validate:release": "node scripts/validate-release.mjs",
     "validate:tag": "node scripts/validate-tag.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run fixture:v3:check && npm run fixture:v3:scale:check && npm run validate:fixture && npm run validate:fixture:v3 && npm run validate:current && npm run release:derive:check && npm run secret:scan && npm run policy:check && npm run search:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check && npm run fixture:v3:portal:check"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run fixture:v3:check && npm run fixture:v3:scale:check && npm run validate:fixture && npm run validate:fixture:v3 && npm run validate:current && npm run release:derive:check && npm run release:v3:preview:check && npm run secret:scan && npm run policy:check && npm run search:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check && npm run fixture:v3:portal:check && npm run release:v3:preview:portal:check"
   },
   "dependencies": {
     "astro": "7.1.4",

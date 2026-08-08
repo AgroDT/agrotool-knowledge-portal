@@ -1,0 +1,215 @@
+[
+  {
+    "aliases": [
+      "biomass_yield"
+    ],
+    "component_id": "CMPBIOMASS",
+    "definitions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A corpus component grouping evidence about growth, biomass allocation and yield calculation in AgroTool."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Тематический компонент корпуса, объединяющий доказательства о росте, распределении биомассы и расчёте урожая в AgroTool."
+      }
+    },
+    "evidence_summary_ids": [
+      "E230A0A8DC09A77EB"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Biomass and yield"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Биомасса и урожай"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "S000082",
+      "S000328"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [
+      "calibration_validation"
+    ],
+    "component_id": "CMPCALIBRATION",
+    "definitions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A corpus component grouping evidence about parameter calibration, sensitivity analysis, comparison and validation of AgroTool."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Тематический компонент корпуса, объединяющий доказательства об идентификации параметров, анализе чувствительности, сравнении и валидации AgroTool."
+      }
+    },
+    "evidence_summary_ids": [
+      "E6A8E23928C6EE62E"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Calibration and validation"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Идентификация и валидация"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "S000082",
+      "S000222"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [
+      "experimental_basis"
+    ],
+    "component_id": "CMPEXPERIMENTAL",
+    "definitions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A corpus component grouping evidence about experimental data, field trials and measurements associated with AgroTool."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Тематический компонент корпуса, объединяющий доказательства об экспериментальных данных, полевых опытах и измерениях, связанных с AgroTool."
+      }
+    },
+    "evidence_summary_ids": [
+      "ECC125C8323436D5B"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Experimental basis"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Экспериментальная основа"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "S000328",
+      "S000378",
+      "S000708"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [
+      "forecasting_decision_support"
+    ],
+    "component_id": "CMPFORECASTING",
+    "definitions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A corpus component grouping evidence about forecasting scenarios and the use of AgroTool results for decision support."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Тематический компонент корпуса, объединяющий доказательства о прогнозных сценариях и применении результатов AgroTool для поддержки решений."
+      }
+    },
+    "evidence_summary_ids": [
+      "E837092CAC443AE47"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Forecasting and decision support"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Прогнозирование и поддержка решений"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "S000082",
+      "S000328"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [
+      "soil_water"
+    ],
+    "component_id": "CMPSOILWATER",
+    "definitions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A corpus component grouping evidence about soil-water dynamics and related AgroTool hydrophysical methods."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Тематический компонент корпуса, объединяющий доказательства о водном режиме почвы и связанных гидрофизических методах AgroTool."
+      }
+    },
+    "evidence_summary_ids": [
+      "E9F09715B3C075BD2"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Soil water"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Почвенная вода"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "S000328",
+      "S000540",
+      "S000718",
+      "S000776"
+    ],
+    "successor_component_ids": []
+  }
+]

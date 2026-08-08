@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/release.schema.json",
+  "title": "PublicReleaseManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_id",
+    "snapshot_date",
+    "source_private_commit",
+    "public_commit",
+    "schema_versions",
+    "algorithm_versions",
+    "locales",
+    "counts",
+    "filters",
+    "translation_completeness",
+    "license_summary",
+    "artifacts",
+    "warnings"
+  ],
+  "properties": {
+    "release_id": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?\\+[0-9]{8}$"
+    },
+    "snapshot_date": { "type": "string", "format": "date" },
+    "source_private_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "public_commit": {
+      "anyOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        { "type": "null" }
+      ]
+    },
+    "schema_versions": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      }
+    },
+    "algorithm_versions": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "locales": {
+      "type": "array",
+      "prefixItems": [
+        { "const": "ru" },
+        { "const": "en" },
+        { "const": "es" },
+        { "const": "zh-Hans" }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "filters": { "type": "object" },
+    "translation_completeness": {
+      "type": "object",
+      "required": ["ru", "en", "es", "zh-Hans"],
+      "additionalProperties": false,
+      "properties": {
+        "ru": { "type": "number", "minimum": 0, "maximum": 1 },
+        "en": { "type": "number", "minimum": 0, "maximum": 1 },
+        "es": { "type": "number", "minimum": 0, "maximum": 1 },
+        "zh-Hans": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "license_summary": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "media_type", "bytes", "sha256", "schema_id"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\]+$"
+          },
+          "media_type": { "type": "string", "minLength": 1 },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "schema_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

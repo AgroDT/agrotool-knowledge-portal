@@ -1,0 +1,377 @@
+[
+  {
+    "audience": "researcher",
+    "component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "component_view_id": "CVDATA",
+    "derivation_method": "frozen_allowlist_selection",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A flat view of five components selected by cross-line evidence coverage."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоское представление пяти компонентов, выбранных по сквозному доказательному покрытию."
+      }
+    },
+    "edges": [],
+    "evidence_summary_ids": [
+      "E6A8E23928C6EE62E",
+      "E9F09715B3C075BD2",
+      "E230A0A8DC09A77EB",
+      "E837092CAC443AE47",
+      "ECC125C8323436D5B"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Data view"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Представление данных"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The flat navigation map is not a single true hierarchy and does not express causality between components."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоская навигационная карта не задаёт единственную истинную иерархию и не выражает причинность между компонентами."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "data",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "source_ids": [
+      "S000082",
+      "S000222",
+      "S000328",
+      "S000378",
+      "S000540",
+      "S000708",
+      "S000718",
+      "S000776"
+    ],
+    "view_version": "1.0.0"
+  },
+  {
+    "audience": "new_reader",
+    "component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "component_view_id": "CVOVERVIEW",
+    "derivation_method": "frozen_allowlist_selection",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A flat view of five components selected by cross-line evidence coverage."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоское представление пяти компонентов, выбранных по сквозному доказательному покрытию."
+      }
+    },
+    "edges": [],
+    "evidence_summary_ids": [
+      "E6A8E23928C6EE62E",
+      "E9F09715B3C075BD2",
+      "E230A0A8DC09A77EB",
+      "E837092CAC443AE47",
+      "ECC125C8323436D5B"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Overview map"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Обзорная карта"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The flat navigation map is not a single true hierarchy and does not express causality between components."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоская навигационная карта не задаёт единственную истинную иерархию и не выражает причинность между компонентами."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "overview",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "source_ids": [
+      "S000082",
+      "S000222",
+      "S000328",
+      "S000378",
+      "S000540",
+      "S000708",
+      "S000718",
+      "S000776"
+    ],
+    "view_version": "1.0.0"
+  },
+  {
+    "audience": "researcher",
+    "component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "component_view_id": "CVSCIENTIFIC",
+    "derivation_method": "frozen_allowlist_selection",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A flat view of five components selected by cross-line evidence coverage."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоское представление пяти компонентов, выбранных по сквозному доказательному покрытию."
+      }
+    },
+    "edges": [],
+    "evidence_summary_ids": [
+      "E6A8E23928C6EE62E",
+      "E9F09715B3C075BD2",
+      "E230A0A8DC09A77EB",
+      "E837092CAC443AE47",
+      "ECC125C8323436D5B"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Scientific view"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Научное представление"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The flat navigation map is not a single true hierarchy and does not express causality between components."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоская навигационная карта не задаёт единственную истинную иерархию и не выражает причинность между компонентами."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "scientific",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "source_ids": [
+      "S000082",
+      "S000222",
+      "S000328",
+      "S000378",
+      "S000540",
+      "S000708",
+      "S000718",
+      "S000776"
+    ],
+    "view_version": "1.0.0"
+  },
+  {
+    "audience": "developer",
+    "component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "component_view_id": "CVSOFTWARE",
+    "derivation_method": "frozen_allowlist_selection",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A flat view of five components selected by cross-line evidence coverage."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоское представление пяти компонентов, выбранных по сквозному доказательному покрытию."
+      }
+    },
+    "edges": [],
+    "evidence_summary_ids": [
+      "E6A8E23928C6EE62E",
+      "E9F09715B3C075BD2",
+      "E230A0A8DC09A77EB",
+      "E837092CAC443AE47",
+      "ECC125C8323436D5B"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Software view"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Программное представление"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The flat navigation map is not a single true hierarchy and does not express causality between components."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоская навигационная карта не задаёт единственную истинную иерархию и не выражает причинность между компонентами."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "software",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "source_ids": [
+      "S000082",
+      "S000222",
+      "S000328",
+      "S000378",
+      "S000540",
+      "S000708",
+      "S000718",
+      "S000776"
+    ],
+    "view_version": "1.0.0"
+  },
+  {
+    "audience": "expert",
+    "component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "component_view_id": "CVVALIDATION",
+    "derivation_method": "frozen_allowlist_selection",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "A flat view of five components selected by cross-line evidence coverage."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоское представление пяти компонентов, выбранных по сквозному доказательному покрытию."
+      }
+    },
+    "edges": [],
+    "evidence_summary_ids": [
+      "E6A8E23928C6EE62E",
+      "E9F09715B3C075BD2",
+      "E230A0A8DC09A77EB",
+      "E837092CAC443AE47",
+      "ECC125C8323436D5B"
+    ],
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Validation view"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Представление валидации"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The flat navigation map is not a single true hierarchy and does not express causality between components."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Плоская навигационная карта не задаёт единственную истинную иерархию и не выражает причинность между компонентами."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "validation",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPCALIBRATION",
+      "CMPSOILWATER",
+      "CMPBIOMASS",
+      "CMPFORECASTING",
+      "CMPEXPERIMENTAL"
+    ],
+    "source_ids": [
+      "S000082",
+      "S000222",
+      "S000328",
+      "S000378",
+      "S000540",
+      "S000708",
+      "S000718",
+      "S000776"
+    ],
+    "view_version": "1.0.0"
+  }
+]

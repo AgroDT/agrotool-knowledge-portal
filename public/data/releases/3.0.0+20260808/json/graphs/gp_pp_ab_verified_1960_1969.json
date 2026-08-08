@@ -1,0 +1,2539 @@
+{
+  "algorithm_version": "2.0.0-public-derived",
+  "community_analysis": {
+    "analysis_version": "1.0.0",
+    "coassignment": [
+      {
+        "coassignment_rate": 1,
+        "run_count": 100,
+        "source_person_id": "P000681",
+        "target_person_id": "P000682"
+      }
+    ],
+    "core_threshold": 0.8,
+    "periphery_threshold": 0.6,
+    "resolutions": [
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "runs": [
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C586220CC0FEB3AAC",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8B17B606F53CC8E7",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8B17B606F53CC8E7",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CR1C456C281094DCE6",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CB9C82088312B521D",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C099F03367A42C349",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C099F03367A42C349",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CR0B04031183586598",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C2C034860D981B0F2",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CD10B378B602C9032",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CD10B378B602C9032",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CR0D6492B1EA10B6C9",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C2B78646DD5EBBB3F",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C4308B1D024116AC0",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C4308B1D024116AC0",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRED2F50860D0AED56",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C31442B309B7F440C",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CBA65853E12007A92",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CBA65853E12007A92",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CR8B5A4A2E58B6C2A9",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CB56107F028D9CFDF",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C087C68B75CA972F3",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C087C68B75CA972F3",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CR5049EEE3F8346EC3",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CA369353063F808DD",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C48C02026B18D0D9B",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C48C02026B18D0D9B",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRD2C1E46E79E625D8",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C4D2C48D54240DB83",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9037C6CA5995E655",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9037C6CA5995E655",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CR2A7DC99870A6BE0B",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C42B880141286268D",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CF904A6AA8AC03CFA",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CF904A6AA8AC03CFA",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRFC7D7CCBEE987151",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CC933ACFE1DF7464B",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CDCE8101AB014BFB7",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CDCE8101AB014BFB7",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRA7602DC52C660B7F",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CAD354097E0BAAD00",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C5106FD8F9FF71202",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C5106FD8F9FF71202",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CR47DBF76D51240CBE",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C72419EDC6B90F2EF",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9F77CACE0FD0FB11",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9F77CACE0FD0FB11",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CR635C1C92C5317EBE",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C8819D221D34CAB3D",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CE0E308353CBE7F50",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CE0E308353CBE7F50",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CR412AED331033DBA3",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C16A7E6D1FFAE4BB2",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9BBF89550D190E0C",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9BBF89550D190E0C",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CR9EF892E991C51C9A",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C7D8896F096E57F6F",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C950CFED3325D4644",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C950CFED3325D4644",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CR1F9A6E07B4871A4D",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C01D1156C5B9DEB60",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C0F11C529C6B08135",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C0F11C529C6B08135",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRA89B396F8CEADCCB",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C651A3E7D0F7840E4",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9395D5521A9EEFFC",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9395D5521A9EEFFC",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRBA06D61C762F5B4D",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C2C21158405A7DB76",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB59E893A2D9EF6BE",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB59E893A2D9EF6BE",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRCF0D23F78B197F2A",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C35CCD5589C3965E6",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C29932EB0A5B82CB7",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C29932EB0A5B82CB7",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRC1A82895F0AA8553",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CF5E9A49911739F4B",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8EA211BF8E0E9DD7",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8EA211BF8E0E9DD7",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CR5B4EC8768D9BEDBF",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CA4A6F05A25DB26E8",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C46A3D9B8FFB92C15",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C46A3D9B8FFB92C15",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR05796F602F5A75EF",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C8D7B0F4BF1E7B162",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CC7B27FB0BF9C3441",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CC7B27FB0BF9C3441",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR2E2663C200E1B438",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C10E4D79088ECB618",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C08D4BDEFD2E41DAF",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C08D4BDEFD2E41DAF",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR48CA49518E3AA43F",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C98F16EFC244533D2",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C43E6A334F1655073",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C43E6A334F1655073",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CREA8DCE6B4A26625D",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C217C75CAEBFA31F8",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CAFED0958A0AC4097",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CAFED0958A0AC4097",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRF6696E93C0150C8F",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CCB9F1B35F26EE7FD",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CE5407158207D03D1",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CE5407158207D03D1",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR11733A0CDE978493",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C70169F95C974CA96",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CD27F791D5C9DD919",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CD27F791D5C9DD919",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR8D0DDBA91E22774B",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CA098B7317C77F554",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C284D9BC541E07D6A",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C284D9BC541E07D6A",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRA8F0713F2F69FC89",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CE19F4AB9F34E9BF2",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C63EAE6BAA6316C24",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C63EAE6BAA6316C24",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR2F10B99BEBBCE95A",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C17BB638BD6BB2AF9",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C2DEF9E25FFE5E0EF",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C2DEF9E25FFE5E0EF",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CR35564D63B4036A39",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CA02BECBD4FE77DB8",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C72430EEC666D1EF0",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C72430EEC666D1EF0",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CR3E979E30EAD4E1F4",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CEB330BEC0F1407BC",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C4BE9995D212F9EDB",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C4BE9995D212F9EDB",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CR2571B2DB935F98F9",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C768893776D8F389B",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C056DA41F4296BEFA",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C056DA41F4296BEFA",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRF80C70760B0C2681",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C5E89C896DFE68528",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB3978B3435317884",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB3978B3435317884",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRE436606D5C0AA588",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CFDD53AC62C87B1E7",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C5BAAFB7762E84C1D",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C5BAAFB7762E84C1D",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRE749603333DB437C",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C9F6BD394498BC653",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8D0CDFB95AD2B951",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8D0CDFB95AD2B951",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRDC443135162595FC",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CFD460620B315B1F4",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C07879B4A81323C1D",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C07879B4A81323C1D",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CREC58C3EF2981395D",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C67241851A702E0F5",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CCC0BACD20D92E54D",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CCC0BACD20D92E54D",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRB25326DD5959A593",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CE2BE728163B745E1",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CC67E5A8509C74022",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CC67E5A8509C74022",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRCFF8F86E3D79D006",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C8DCD23812C1B2A11",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C7174FC8EE8AA2816",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C7174FC8EE8AA2816",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CR140D6033B4741C5D",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CBFC2AFAFCF13B5F9",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C7DE2A90F63A3179E",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C7DE2A90F63A3179E",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CR6F85B05AF488B40A",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C47EB5E1C5727A5A4",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C37A43A879D63E94B",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C37A43A879D63E94B",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CREE083C9E0B02613C",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CE084245D4575DBA2",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CA5C9F2A1EB05F604",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CA5C9F2A1EB05F604",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRB2C1DC4F4B7F0D5F",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C6C629E76D67CE2FA",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CD2EB5C74A53007A9",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CD2EB5C74A53007A9",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRBA258F0F53446CC0",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CF250B58841B72621",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CF09FE8F08AF91EDE",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CF09FE8F08AF91EDE",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRC79FA4742892C1E7",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CE3CA65D7B858D53F",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB49B04CF64C3FF56",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB49B04CF64C3FF56",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CR6D9403796BC0315F",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C6773910FBA9C45DD",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C599E948FA1440C1E",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C599E948FA1440C1E",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRC07A4A49E4433F98",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CC536C87DF7D29898",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8DBEE6F9447BFF2C",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8DBEE6F9447BFF2C",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CR3A1906333CB573AB",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CDD28E3513E385171",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C0C69E26EE3E611E6",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C0C69E26EE3E611E6",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRAB283EBBC34A7CD4",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "C09FF3EBA81082950",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C246E6E672523700F",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C246E6E672523700F",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRC94F1572EA036832",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C108D7F7B97111AD6",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C4508B1B978EAD029",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C4508B1B978EAD029",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRAE5D076C31777858",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C32B3C2B37C0CF789",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CD07524F5351B3105",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CD07524F5351B3105",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR8EEA2582CB22D56A",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C72A85EC7014FABEC",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9E430219B16880C6",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9E430219B16880C6",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR20C9D4B8C1434E4E",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CCBE9DE9760AC6729",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9BF89CB4566E318C",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9BF89CB4566E318C",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR3C266E27F8BE1FDA",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CF2E1FD0DFB68B2AB",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C692C4FDC348D5E54",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C692C4FDC348D5E54",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR85670817F74CA348",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CFBB0A0253FA33D74",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CFA4582BB56C1E5AB",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CFA4582BB56C1E5AB",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRDFBE28E8B29AE05A",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C81A00BB6F9F15F58",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CC6BC962770A1FEAA",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CC6BC962770A1FEAA",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR841BBC86F7B6C648",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CCD2BC77274455A3A",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CAE8C07E059B173C4",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CAE8C07E059B173C4",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR0BDFE379D3B1A709",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CE5005109669EC45D",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C91752B9AFD42136C",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C91752B9AFD42136C",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRD7792897312BC327",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CD41ED5B344F5D300",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C793182B07F1A0C99",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C793182B07F1A0C99",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.5,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CR2134C5794F652548",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C15807B0B0BE21099",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C1402F021F341D035",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C1402F021F341D035",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR5D29FFADD2EA6D0C",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CAE9CCC54CDDAA08F",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C43A16411C6E3BA7A",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C43A16411C6E3BA7A",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CREB32455F616A7570",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C94D858A8B0524178",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C0B2DE4D991061441",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C0B2DE4D991061441",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CREB2914E5B2A845F7",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C816A99807884A966",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C595DF629E137C4DF",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C595DF629E137C4DF",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR7D312044E65297E6",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C8425CBA209D9CFAE",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C9C3150245E283D2A",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C9C3150245E283D2A",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CREE395A8D44EBF521",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C71A01453A290B8DE",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CC8A8CA65D8E2F7E4",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CC8A8CA65D8E2F7E4",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR337299523E3BCCC5",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C52367C189F70C6B7",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CE5F6CBA12584756D",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CE5F6CBA12584756D",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR05DCF9FF24E2FBFA",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C36106CE3CDB25842",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C1A80F3B59FEC53A8",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C1A80F3B59FEC53A8",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR924B87DD21FA3321",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CFCF8DC45DEE1F8BF",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CBB83331758AB744F",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CBB83331758AB744F",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR448018291F5CB90F",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CDB544B7D52E9D340",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CD170FD4D33ADABF0",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CD170FD4D33ADABF0",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0.25,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CR7E796634BE7C222D",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C837813F532628F2B",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CD4E1159D25248BAC",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CD4E1159D25248BAC",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRB047509EBB753750",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C9BFD3BF653AF56DC",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C214F97AA031539BA",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C214F97AA031539BA",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CR9E27D11B571AACD8",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C4E998473D923698C",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CE7E9AB201909E16E",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CE7E9AB201909E16E",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CR1CD3AD916C1A1E9F",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CA1E00D58BF227CAF",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8252B3A9BFF404E2",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8252B3A9BFF404E2",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRCAB69AB4A1A10351",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CB496089E47E9A4C1",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C1C7C2E330B31B13C",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C1C7C2E330B31B13C",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRFCE531A7FCAF70CA",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C6B34B07054E466DC",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C94CDBC1AF6AEF754",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C94CDBC1AF6AEF754",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRCA64F22AD3E5546C",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C49C343F8C65DB00B",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C80C2F77523E7E972",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C80C2F77523E7E972",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CR7EA0246E3C95D7CD",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CA417E6476A4A07D2",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C4963CB315FA07AD9",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C4963CB315FA07AD9",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CR17B53FAD70EF752A",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C01BD55C7E33CDD00",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8A8A6906834D9C41",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8A8A6906834D9C41",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CR9A78F95D25EAE32B",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C3E5E86856C3349E9",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CEBDC5454DAB8177E",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CEBDC5454DAB8177E",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRE7B02627C165CFB2",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C9EE0064DD27EED6A",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CFF3C5ABC39B10948",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CFF3C5ABC39B10948",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRD87A23CE6D6732D9",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C98412ED4B61184CA",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C5A22681B522E0DC1",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C5A22681B522E0DC1",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR0E993A1E3776E6E0",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C817637AD8C83CDCB",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C8BA024EF2F19AFED",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C8BA024EF2F19AFED",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR7226DBE6794E8DAD",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CF9B6667B051DE6AD",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CCD7A3862076CDE6B",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CCD7A3862076CDE6B",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR29D587784305A5AD",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C7CF4DA0EEB5F3903",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C2B30545448F88C50",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C2B30545448F88C50",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR27BCB4F2A8C5C929",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C55C3A748995FB992",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C4EDDE567C4C380DE",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C4EDDE567C4C380DE",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR7825230134967089",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C4CB84679520B6A92",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB27821A280A7753B",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB27821A280A7753B",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR2755C3C84CCA5A33",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C6D2EBBEF074A8F63",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C2ECD3C86191B2F4A",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C2ECD3C86191B2F4A",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRAFB0844229745437",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CADDE5680C0226417",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB2CFB23A21C193C1",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB2CFB23A21C193C1",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR886DCA7C8C405898",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CADE2183EF166A335",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CA17FF4786F0E1963",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CA17FF4786F0E1963",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.25,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CR605050ABE20B37EA",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CDC121953C9AB07D3",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C688FA3B794D45645",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C688FA3B794D45645",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR3AEDBD92E5D33F42",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C71730DE7F339DE99",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C5132CBAA2E268ACB",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C5132CBAA2E268ACB",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR23C845C238CEE9F3",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C2FE6649D4FB1E915",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB8BFC5F4A5598167",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB8BFC5F4A5598167",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRDCAA334CD9B1EC96",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CFDAE9385092ABECF",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C1981CB3B24A27D8E",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C1981CB3B24A27D8E",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR12146893EDEF78D6",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CC6D910C6389B1ABA",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB58B20517BE12B9A",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB58B20517BE12B9A",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR6A606E6805528CAD",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C16CA3D71F12EE52B",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C2AED798805AA96E8",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C2AED798805AA96E8",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR118840FC7D19E880",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CEE9D9C21ED443E92",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CB358922FDBAEC372",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CB358922FDBAEC372",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRBCA5ED6ACB7E4147",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C247553C3941314F3",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C1DA64EA7E0F06E35",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C1DA64EA7E0F06E35",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR6F4B48A36E5AB101",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C789B1CDF5E514DAC",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "C16C31FCA7C147618",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "C16C31FCA7C147618",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR59F000536A8D795F",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "C5F3F8F5BD7E0F7C1",
+            "person_id": "P000220"
+          },
+          {
+            "community_id": "CF37EBB6C75018A54",
+            "person_id": "P000681"
+          },
+          {
+            "community_id": "CF37EBB6C75018A54",
+            "person_id": "P000682"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+        "modularity": -0.5,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CR56AD78EA57CF133E",
+        "seed": 181
+      }
+    ],
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71,
+      89,
+      107,
+      131,
+      151,
+      181
+    ]
+  },
+  "edges": [
+    {
+      "confidence": "high",
+      "derivation_method": "fractional_coauthorship_projection",
+      "derivation_version": "2.0.0-public-derived",
+      "directed": false,
+      "evidence_summary_ids": [],
+      "id": "ECOB217EB99119162B0",
+      "period": {
+        "from": 1964,
+        "to": 1964
+      },
+      "relation_type": "coauthored_with",
+      "source": "P000681",
+      "source_ids": [
+        "S001107"
+      ],
+      "status": "confirmed",
+      "target": "P000682",
+      "weight": 1,
+      "work_ids": [
+        "W000941"
+      ]
+    }
+  ],
+  "filters": {
+    "include_peripheral": false,
+    "relation_types": [
+      "coauthored_with"
+    ]
+  },
+  "graph_projection_id": "GP_PP_AB_VERIFIED_1960_1969",
+  "identity_statuses": [
+    "verified"
+  ],
+  "input_sha256": "a1bd2f9d4600dceb7566612b2d46fdbde1e34a831ed6b94cdb475a4b477728b8",
+  "layers": [
+    "A_CORE",
+    "B_COMPONENT"
+  ],
+  "mode": "person_person",
+  "named_stage_ids": [],
+  "nodes": [
+    {
+      "core_group_version_ids": [
+        "GV8094F147D4C2DDD0"
+      ],
+      "entity_type": "person",
+      "group_version_ids": [
+        "GV8094F147D4C2DDD0",
+        "GVA840D21A1C377A7F"
+      ],
+      "historical_stage_ids": [],
+      "id": "P000220",
+      "label": "Глобус Александр Миронович",
+      "peripheral_group_version_ids": [
+        "GVA840D21A1C377A7F"
+      ],
+      "position": {
+        "x": -753.961948149,
+        "y": 1000
+      }
+    },
+    {
+      "core_group_version_ids": [
+        "GV5E319468EAB6A6DF"
+      ],
+      "entity_type": "person",
+      "group_version_ids": [
+        "GV5E319468EAB6A6DF"
+      ],
+      "historical_stage_ids": [],
+      "id": "P000681",
+      "label": "Royal Harvard Brooks",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": 322.998148021,
+        "y": -547.795293309
+      }
+    },
+    {
+      "core_group_version_ids": [
+        "GV5E319468EAB6A6DF"
+      ],
+      "entity_type": "person",
+      "group_version_ids": [
+        "GV5E319468EAB6A6DF"
+      ],
+      "historical_stage_ids": [],
+      "id": "P000682",
+      "label": "Arthur Thomas Corey",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": 430.963800127,
+        "y": -452.204706691
+      }
+    }
+  ],
+  "period": {
+    "from": 1960,
+    "to": 1969
+  }
+}

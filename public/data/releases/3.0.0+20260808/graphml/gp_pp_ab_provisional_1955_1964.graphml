@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>
+  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>
+  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>
+  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>
+  <key id="period" for="edge" attr.name="period" attr.type="string"/>
+  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>
+  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>
+  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>
+  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>
+  <key id="status" for="edge" attr.name="status" attr.type="string"/>
+  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>
+  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>
+  <graph id="GP_PP_AB_PROVISIONAL_1955_1964" edgedefault="undirected">
+    <node id="P000681"><data key="label">Royal Harvard Brooks</data><data key="entity_type">person</data></node>
+    <node id="P000682"><data key="label">Arthur Thomas Corey</data><data key="entity_type">person</data></node>
+    <node id="P000683"><data key="label">Wilford Ray Gardner</data><data key="entity_type">person</data></node>
+    <edge id="ECO6FBB8E83135334C4" source="P000681" target="P000682" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">1</data><data key="period">{&quot;from&quot;:1964,&quot;to&quot;:1964}</data><data key="work_ids">[&quot;W000941&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001107&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+  </graph>
+</graphml>

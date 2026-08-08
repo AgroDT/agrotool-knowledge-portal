@@ -1,0 +1,3395 @@
+[
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "data_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E01DF461A87834CDE",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+    "object_id": "W000243",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "CMPBIOMASS",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000243 is tagged with module biomass_yield and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000243 размечена модулем biomass_yield и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E03055F083F365E1E",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000600",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "P000009",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E03AD6AA22C2379E8",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000138",
+    "object_id": "P000112",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elibrary.asu.ru/xmlui/handle/asu/1692",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000162",
+    "subject_id": "P000134",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000138 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000138 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E045F1C9E600A57FD",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000560",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "P000022",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E053122DA6E6D3F05",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000465",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20181024144533id_/http://agrotool.ru:80/content/files/Materials.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000563",
+    "subject_id": "P000012",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000465 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000465 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "E079C889FA1DE15C1",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000170",
+    "object_id": "W000170",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000222",
+    "subject_id": "HSF9652754EF4737C2",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000170 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000170 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "scientific_model_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E0CF4E2C691379C6F",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation extends; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPBIOMASS",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module biomass_yield and relation extends. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем biomass_yield и отношением extends. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E144766FEF0093C2D",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000170",
+    "object_id": "CMPCALIBRATION",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000222",
+    "subject_id": "P000016",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000170. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000170. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E19C58A68CC6103AE",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000224",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "E19D622CA379D6D6D",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000567",
+    "object_id": "W000567",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "HS6DFDBB8F12272971",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000567 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000567 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-30",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E1E048198B18DF8EB",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000375",
+    "object_id": "P000220",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.bio-conferences.org/articles/bioconf/pdf/2024/60/bioconf_AgriculturalScience2024_02008.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000441",
+    "subject_id": "P000227",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000375 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000375 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "data_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E1FE0B4FAF85B01F1",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+    "object_id": "W000243",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "CMPFORECASTING",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000243 is tagged with module forecasting_decision_support and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000243 размечена модулем forecasting_decision_support и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "component_definition",
+    "confidence": "high",
+    "evidence_summary_id": "E230A0A8DC09A77EB",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; module biomass_yield",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPBIOMASS",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The component is a project-authored view of corpus module biomass_yield; work W000051 is an evidence route, not the component's sole definition."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Компонент является проектным представлением модуля корпуса biomass_yield; работа W000051 служит доказательным маршрутом, а не единственным определением компонента."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E29D118189DDCA4D6",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000010",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E2B1518EDF90477F8",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W001214",
+    "object_id": "P000005",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elib.spbstu.ru/dl/3/2021/vr/vr21-4179.pdf/info",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S001289",
+    "subject_id": "P000463",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W001214 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W001214 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E2DE374C2190CF9D7",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000053",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E31FC45ACE58386FF",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000144",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000110",
+    "subject_id": "P000012",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000144 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000144 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E34AEF31210892A08",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000464",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20181024144533id_/http://agrotool.ru:80/content/files/Materials.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000563",
+    "subject_id": "P000136",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000464 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000464 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E3538990E1CB74493",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000040",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E35F765D45DCD2A00",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000017",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E363387A7425C516B",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000600",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "P000007",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E366EA9D55838ACFD",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W001193",
+    "object_id": "P000646",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Dissertations/Uskov/Avtoref_UskovAO.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S001273",
+    "subject_id": "P000807",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W001193 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W001193 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "scientific_model_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E3797FED3E66BF3A4",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation extends; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPCALIBRATION",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module calibration_validation and relation extends. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем calibration_validation и отношением extends. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "validation_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E387671FB2C9C40A6",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000600; relation validates; version label AGROTOOL",
+    "object_id": "W000600",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "CMPSOILWATER",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000600 is tagged with module soil_water and relation validates. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000600 размечена модулем soil_water и отношением validates. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E396F3A281C5557B9",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000138",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elibrary.asu.ru/xmlui/handle/asu/1692",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000162",
+    "subject_id": "P000134",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000138 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000138 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E3B2465A824CCFA83",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000044",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E3B8B6047727BD3EC",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000567",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "P000016",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "E3CD75C36E6FFAC24",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000284",
+    "object_id": "W000284",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "HS5B0769C490C622A6",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000284 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000284 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E43ADAAB1ED69AF71",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000743",
+    "object_id": "P000123",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.asu.ru/files/documents/00005640.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000963",
+    "subject_id": "P000581",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000743 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000743 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E44647DD095A0BC19",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000042",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E4556B86552585419",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000223",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E47333791404FEF76",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000041",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E4C9C22155D6D9E94",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000560",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "P000333",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E4E6D1077480BFDAC",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000213",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E4F7FC10696E44CD9",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPBIOMASS",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000213",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E4FAADE1278FC5AD9",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000048",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E50DA8C0A0778A379",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000051",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E5109BA9DBCED6051",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000567",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "P000005",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E53B12D2208C233F1",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000043",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E550EAEDDACC17FE6",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000047",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E55F14CCF3BE64905",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000600",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "P000017",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E56C671D7F92B239E",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000052",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E574D0FED6E699C79",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000261",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E57F747D0BF2A442E",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000223",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E59D5441FDC544A44",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000560",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "P000010",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E5D44B11A31DD6339",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000059",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E5E4D8198219AEBA5",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000225",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "E613B1D7D93D4DF39",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000600",
+    "object_id": "W000600",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "HS16492F1F4D858AEE",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000600 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000600 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E61A068189CAA619D",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000145",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000110",
+    "subject_id": "P000136",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000145 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000145 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "E623667A1C6A60BFA",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000243",
+    "object_id": "W000243",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "HS5E45624BB4648099",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000243 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000243 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E631D381F0ECD7707",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000260",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E67C2BFEB5C442E9B",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000007",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "data_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E68ACDA1B335D2155",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+    "object_id": "W000243",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "CMPSOILWATER",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000243 is tagged with module soil_water and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000243 размечена модулем soil_water и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "component_definition",
+    "confidence": "high",
+    "evidence_summary_id": "E6A8E23928C6EE62E",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; module calibration_validation",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPCALIBRATION",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The component is a project-authored view of corpus module calibration_validation; work W000051 is an evidence route, not the component's sole definition."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Компонент является проектным представлением модуля корпуса calibration_validation; работа W000051 служит доказательным маршрутом, а не единственным определением компонента."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "scientific_model_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E6B91248519EDDF2D",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000432; relation develops; version label AGROTOOL_v3.5_current_lineage_1973_ongoing",
+    "object_id": "W000432",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000540",
+    "subject_id": "CMPSOILWATER",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000432 is tagged with module soil_water and relation develops. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000432 размечена модулем soil_water и отношением develops. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E70E7FEA2BF472242",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000051",
+    "object_id": "CMPFORECASTING",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "P000109",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000051. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000051. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E7756430305F76785",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000062",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E778853E6CD1D043A",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000054",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-02",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E7A4483DE508C785C",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000652",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elibrary.asu.ru/xmlui/handle/asu/14867",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000864",
+    "subject_id": "P000519",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000652 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000652 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "software_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E7C717B9FFB11EC06",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000567; relation implements; version label AGROTOOL_soil_water_component",
+    "object_id": "W000567",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "CMPSOILWATER",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000567 is tagged with module soil_water and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000567 размечена модулем soil_water и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "E7D6AD3C98580DFB1",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000051",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "HS29E7C1E022EDCF6B",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000051 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000051 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E7E22C91342C20B09",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000567",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "P000007",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E7F884272550F58AA",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000555",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161218191541id_/http://agrotool.ru/content/files/959002ihvorova.pptx",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000699",
+    "subject_id": "P000136",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000555 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000555 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E825CB5FD6315AD29",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPBIOMASS",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000225",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "component_definition",
+    "confidence": "high",
+    "evidence_summary_id": "E837092CAC443AE47",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; module forecasting_decision_support",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPFORECASTING",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The component is a project-authored view of corpus module forecasting_decision_support; work W000051 is an evidence route, not the component's sole definition."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Компонент является проектным представлением модуля корпуса forecasting_decision_support; работа W000051 служит доказательным маршрутом, а не единственным определением компонента."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E83F34C6AF6DC4911",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000225",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "software_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E846C2512709E4975",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPBIOMASS",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module biomass_yield and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем biomass_yield и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "software_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E85201ED2C9215053",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPFORECASTING",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module forecasting_decision_support and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем forecasting_decision_support и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E87A150100406F461",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000051",
+    "object_id": "CMPBIOMASS",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "P000109",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000051. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000051. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E87FB618FA854F7E4",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000738",
+    "object_id": "P000123",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.lib.tsu.ru/mminfo/2011/000414294/000414294.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000956",
+    "subject_id": "P000552",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000738 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000738 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E8966D33561AB2703",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000045",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "scientific_model_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "E8D4125B890217387",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation extends; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPFORECASTING",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module forecasting_decision_support and relation extends. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем forecasting_decision_support и отношением extends. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E8EB47B43052495F7",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000213",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E9353CFE1D534621D",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000464",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20181024144533id_/http://agrotool.ru:80/content/files/Materials.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000563",
+    "subject_id": "P000137",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000464 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000464 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E93CC5175E755FBD6",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000560",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "P000341",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "E99CDF7796D0B195A",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000065",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "E9C5373B06D1E40C5",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000143",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000110",
+    "subject_id": "P000112",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000143 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000143 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "component_definition",
+    "confidence": "high",
+    "evidence_summary_id": "E9F09715B3C075BD2",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000432; module soil_water",
+    "object_id": "W000432",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000540",
+    "subject_id": "CMPSOILWATER",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The component is a project-authored view of corpus module soil_water; work W000432 is an evidence route, not the component's sole definition."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Компонент является проектным представлением модуля корпуса soil_water; работа W000432 служит доказательным маршрутом, а не единственным определением компонента."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "validation_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "EA2DD20E7C1436716",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPCALIBRATION",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module calibration_validation and relation compares. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем calibration_validation и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EA35BAB3C9197ED1E",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPBIOMASS",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000223",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-02",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "EA829F283C7BF2A82",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W001173",
+    "object_id": "P000005",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elib.spbstu.ru/dl/3/2019/vr/vr19-2761.pdf/en/info",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S001218",
+    "subject_id": "P000463",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W001173 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W001173 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EAEBF66913392BA15",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000600",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "P000016",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "EAFCC20D744D2B460",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000194",
+    "object_id": "P000160",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Dissertations/2024/Gemonov/Avtoref_Gemonov.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000252",
+    "subject_id": "P000182",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000194 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000194 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EB1863A63FF9C456B",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000049",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EB1E1E7A8CAED3B28",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000567",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "P000272",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "EB408518C1D35B94B",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000325",
+    "object_id": "P000005",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elib.spbstu.ru/dl/3/2021/vr/vr21-4206.pdf/info",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000420",
+    "subject_id": "P000099",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000325 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000325 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EB7FA9EDE731E3177",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPFORECASTING",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000213",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EB8D754D114C166F6",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPFORECASTING",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000225",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "EBA8FF9908A8831D3",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000145",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000110",
+    "subject_id": "P000137",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000145 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000145 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EBBE43DDD56B81604",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPFORECASTING",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000224",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "scientific_model_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "EC0EE801D8E50E441",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000284; relation develops; version label AGROTOOL_MACSUR_CropM_calibration_ensemble_2017",
+    "object_id": "W000284",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "CMPEXPERIMENTAL",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000284 is tagged with module experimental_basis and relation develops. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000284 размечена модулем experimental_basis и отношением develops. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "EC2B80D6FEE308F14",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000432",
+    "object_id": "W000432",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000540",
+    "subject_id": "HS275E81BBE0542B40",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000432 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000432 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "data_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "EC52C9C7CA1A9FA8E",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000170; relation supplies_data; version label version_not_stated",
+    "object_id": "W000170",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000222",
+    "subject_id": "CMPCALIBRATION",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000170 is tagged with module calibration_validation and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000170 размечена модулем calibration_validation и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "validation_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "EC9271B4631933924",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000284; relation compares; version label AGROTOOL_MACSUR_CropM_calibration_ensemble_2017",
+    "object_id": "W000284",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "CMPEXPERIMENTAL",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000284 is tagged with module experimental_basis and relation compares. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000284 размечена модулем experimental_basis и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ECA75901921B0C735",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000058",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ECADC4E4AE62EBCAB",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000224",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "validation_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "ECB39642E17B367A2",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPBIOMASS",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module biomass_yield and relation compares. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем biomass_yield и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "component_definition",
+    "confidence": "high",
+    "evidence_summary_id": "ECC125C8323436D5B",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000284; module experimental_basis",
+    "object_id": "W000284",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "CMPEXPERIMENTAL",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The component is a project-authored view of corpus module experimental_basis; work W000284 is an evidence route, not the component's sole definition."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Компонент является проектным представлением модуля корпуса experimental_basis; работа W000284 служит доказательным маршрутом, а не единственным определением компонента."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "ECCE796B8E2176FC2",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000687",
+    "object_id": "P000550",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000110",
+    "subject_id": "P000111",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000687 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000687 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "historical_evidence_event",
+    "confidence": "high",
+    "evidence_summary_id": "ECD7440CD255C6001",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Publication year and canonical relations for W000560",
+    "object_id": "W000560",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "HS9791C8E26C542A73",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Work W000560 provides a dated evidence event for the selected components and lines; the event is not presented as a scientific school or broad era."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Работа W000560 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ECE1AA3596BEF497B",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000432",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000540",
+    "subject_id": "P000009",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000432. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000432. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ECE5DE97FF69D1E8A",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000567",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000718",
+    "subject_id": "P000009",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "ED1321A1F23A340B9",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000326",
+    "object_id": "P000005",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://elib.spbstu.ru/dl/3/2023/vr/vr23-5883.pdf/info",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000421",
+    "subject_id": "P000277",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000326 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000326 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ED13C8E2CECE93249",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000560",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "P000007",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ED57D43C2F9D6850D",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPBIOMASS",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000224",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "data_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "ED66E9E84F79BCCA1",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+    "object_id": "W000243",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "CMPEXPERIMENTAL",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000243 is tagged with module experimental_basis and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000243 размечена модулем experimental_basis и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "software_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "ED673344AC8C97833",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPCALIBRATION",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module calibration_validation and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем calibration_validation и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "ED7A394817CD6F007",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000555",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161218191541id_/http://agrotool.ru/content/files/959002ihvorova.pptx",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000699",
+    "subject_id": "P000138",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000555 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000555 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ED8288BB2697C3390",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000170",
+    "object_id": "CMPCALIBRATION",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000222",
+    "subject_id": "P000005",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000170. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000170. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ED82FF78D0867B58D",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000284",
+    "object_id": "CMPEXPERIMENTAL",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000378",
+    "subject_id": "P000055",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "ED8B0696C44E53E42",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000600",
+    "object_id": "CMPSOILWATER",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000776",
+    "subject_id": "P000015",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "software_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "EDE7D632B4FFE51AC",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000560; relation implements; version label AGROTOOL",
+    "object_id": "W000560",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000708",
+    "subject_id": "CMPEXPERIMENTAL",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000560 is tagged with module experimental_basis and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000560 размечена модулем experimental_basis и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "validation_component_mapping",
+    "confidence": "high",
+    "evidence_summary_id": "EE1E9D7FA79C865BA",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+    "object_id": "W000051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "CMPFORECASTING",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module forecasting_decision_support and relation compares. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В каноническом корпусе работа W000051 размечена модулем forecasting_decision_support и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EE90D9BF10E575825",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000243",
+    "object_id": "CMPFORECASTING",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000328",
+    "subject_id": "P000223",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-28",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "EF471DE1894AAC4A4",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000146",
+    "object_id": "P000011",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000110",
+    "subject_id": "P000136",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000146 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000146 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-07-29",
+    "claim_type": "academic_supervision",
+    "confidence": "high",
+    "evidence_summary_id": "EF9AE28626DDB25B1",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Bibliographic metadata for W000629",
+    "object_id": "P000470",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://official.satbayev.university/download/document/31967/%D0%A1%D0%B5%D0%B8%D1%82%D0%BE%D0%B2%D0%B0%20%D0%90%D0%BB%D0%B8%D1%8F%20%D0%94%D0%98%D0%9F%D0%9B%D0%9E%D0%9C%202023.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000840",
+    "subject_id": "P000469",
+    "summary": {
+      "en": {
+        "status": "reviewed",
+        "text": "The record for W000629 explicitly identifies a supervisor."
+      },
+      "ru": {
+        "status": "source",
+        "text": "В записи W000629 явно указан научный руководитель."
+      }
+    }
+  },
+  {
+    "checked_at": "2026-08-01",
+    "claim_type": "bibliographic_authorship",
+    "confidence": "high",
+    "evidence_summary_id": "EFD3F73764DA3E046",
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "locator": "Authorship metadata for W000051",
+    "object_id": "CMPCALIBRATION",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "public_url": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+    "quote_license_class": "none",
+    "record_version": "1.0.0",
+    "redaction_note": null,
+    "short_quote": null,
+    "source_id": "S000082",
+    "subject_id": "P000109",
+    "summary": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000051. The record does not infer leadership or individual responsibility for the component."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Персона указана автором работы W000051. Запись не приписывает ей руководство или индивидуальную ответственность за компонент."
+      }
+    }
+  }
+]

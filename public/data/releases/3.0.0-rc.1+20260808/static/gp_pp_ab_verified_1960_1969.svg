@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GP_PP_AB_VERIFIED_1960_1969" data-release-id="3.0.0-rc.1+20260808" data-node-count="3" data-edge-count="1">
+  <title>GP_PP_AB_VERIFIED_1960_1969 static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":false}</metadata>
+  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
+  <line data-edge-id="ECOB217EB99119162B0" data-source-id="P000681" data-target-id="P000682" data-relation-type="coauthored_with" data-directed="false" x1="422.998148021" y1="-447.79529330900004" x2="530.963800127" y2="-352.204706691" stroke="#67766d"/>
+  <g data-node-id="P000220"><title>Глобус Александр Миронович</title><circle cx="-653.961948149" cy="1100" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000681"><title>Royal Harvard Brooks</title><circle cx="422.998148021" cy="-447.79529330900004" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000682"><title>Arthur Thomas Corey</title><circle cx="530.963800127" cy="-352.204706691" r="5" fill="#275c3e"/></g>
+</svg>

@@ -1,0 +1,102 @@
+[
+  {
+    "access_status": "accessible",
+    "body_status": "remote_fulltext_verified",
+    "crops": [
+      "synthetic_crop"
+    ],
+    "doi": "10.5555/synthetic.1",
+    "doi_status": "confirmed",
+    "isbn": null,
+    "issue": "1",
+    "languages": [
+      "en"
+    ],
+    "last_verified_at": "2026-08-03",
+    "license_class": "third_party_metadata_source_terms",
+    "locations": [
+      "synthetic_site"
+    ],
+    "pages": "1-10",
+    "person_ids": [
+      "PTEST001",
+      "PTEST002",
+      "PTEST003"
+    ],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "publication_year": 2005,
+    "record_version": "1.0.0",
+    "relation_confidence": "3_explicit",
+    "relation_layer": "A_CORE",
+    "relation_types": [
+      "model_component"
+    ],
+    "relevance_status": "included",
+    "screening_status": "included",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "title_original": "Synthetic study of a crop water process",
+    "title_translated_ru": "Синтетическое исследование водного процесса культуры",
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "urls": [
+      "https://example.org/synthetic-work-1"
+    ],
+    "venue": "Synthetic Journal",
+    "verification_status": "body_verified",
+    "volume": "1",
+    "work_id": "WTEST001",
+    "work_type": "journal_article"
+  },
+  {
+    "access_status": "metadata_only",
+    "body_status": "metadata_or_citation_only",
+    "crops": [],
+    "doi": null,
+    "doi_status": "search_boundary",
+    "isbn": null,
+    "issue": null,
+    "languages": [
+      "en"
+    ],
+    "last_verified_at": "2026-08-03",
+    "license_class": "third_party_metadata_source_terms",
+    "locations": [],
+    "pages": "11-14",
+    "person_ids": [
+      "PTEST001",
+      "PTEST002"
+    ],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "publication_year": 2010,
+    "record_version": "1.0.0",
+    "relation_confidence": "2_strong",
+    "relation_layer": "B_COMPONENT",
+    "relation_types": [
+      "component_continuation"
+    ],
+    "relevance_status": "included",
+    "screening_status": "included",
+    "source_ids": [
+      "STEST002"
+    ],
+    "title_original": "Synthetic continuation of a soil-water component",
+    "title_translated_ru": null,
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "urls": [
+      "https://example.org/synthetic-work-2"
+    ],
+    "venue": "Synthetic Conference",
+    "verification_status": "metadata_verified",
+    "volume": null,
+    "work_id": "WTEST002",
+    "work_type": "conference_paper"
+  }
+]

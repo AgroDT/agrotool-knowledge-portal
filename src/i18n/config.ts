@@ -9,7 +9,11 @@ export type NavActive =
   | "methodology"
   | "downloads"
   | "corrections"
-  | "status";
+  | "status"
+  | "components"
+  | "evidence"
+  | "community"
+  | "open_work";
 
 export const defaultLocale: Locale = "ru";
 

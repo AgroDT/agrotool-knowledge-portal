@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const schemaRoot = resolve("schemas");
-const versions = ["v1", "v2"] as const;
+const versions = ["v1", "v2", "v3"] as const;
 
 export function getStaticPaths() {
   return versions.flatMap((version) =>

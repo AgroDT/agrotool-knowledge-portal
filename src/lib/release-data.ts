@@ -19,28 +19,51 @@ type ReleasePointer = {
 };
 
 const v2ContractFixture = process.env.AGROTOOL_V2_CONTRACT_FIXTURE === "1";
+const v3ContractFixture = process.env.AGROTOOL_V3_CONTRACT_FIXTURE === "1";
 const v2FixtureReleaseId = "0.0.0-synthetic+20260803";
-const pointer = v2ContractFixture
-  ? ({
-      release_id: v2FixtureReleaseId,
-      release_path: `releases/${v2FixtureReleaseId}`,
-      channel: "preview",
-      release_manifest_sha256: "test-only-fixed-fixture",
-    } satisfies ReleasePointer)
-  : (JSON.parse(
-      readFileSync(resolve("public", "data", "current.json"), "utf8"),
-    ) as ReleasePointer);
+const v3FixtureReleaseId = "0.0.0-synthetic-v3+20260807";
+
+if (v2ContractFixture && v3ContractFixture) {
+  throw new Error(
+    "AGROTOOL_V2_CONTRACT_FIXTURE and AGROTOOL_V3_CONTRACT_FIXTURE are mutually exclusive",
+  );
+}
+
+const fixtureReleaseId = v3ContractFixture
+  ? v3FixtureReleaseId
+  : v2FixtureReleaseId;
+const pointer =
+  v2ContractFixture || v3ContractFixture
+    ? ({
+        release_id: fixtureReleaseId,
+        release_path: `releases/${fixtureReleaseId}`,
+        channel: "preview",
+        release_manifest_sha256: "test-only-fixed-fixture",
+      } satisfies ReleasePointer)
+    : (JSON.parse(
+        readFileSync(resolve("public", "data", "current.json"), "utf8"),
+      ) as ReleasePointer);
 export const RELEASE_ID = pointer.release_id;
+export const IS_V3_RELEASE = v3ContractFixture;
 export const PAGE_SIZE = 50;
 
 export type PublicGraph = PublicGraphProjection | PublicGraphProjectionV2;
 export type PublicTableBundle = PublicDataBundle & {
   historical_stages: PublicHistoricalStages;
+  components: Array<Record<string, unknown>>;
+  component_views: Array<Record<string, unknown>>;
+  component_mappings: Array<Record<string, unknown>>;
+  component_state_events: Array<Record<string, unknown>>;
+  person_role_assertions: Array<Record<string, unknown>>;
+  gap_candidates: Array<Record<string, unknown>>;
+  issue_snapshots: Array<Record<string, unknown>>;
+  portal_config: Array<Record<string, unknown>>;
 };
 
-const releaseRoot = v2ContractFixture
-  ? resolve("tests", "fixtures", "public-release", v2FixtureReleaseId)
-  : resolve("public", "data", pointer.release_path);
+const releaseRoot =
+  v2ContractFixture || v3ContractFixture
+    ? resolve("tests", "fixtures", "public-release", fixtureReleaseId)
+    : resolve("public", "data", pointer.release_path);
 const cache = new Map<string, unknown>();
 
 export type ReleaseManifest = {
@@ -52,7 +75,7 @@ export type ReleaseManifest = {
   counts: Record<string, number>;
   schema_versions: Record<string, string>;
   algorithm_versions: Record<string, string>;
-  filters: Record<string, string | number>;
+  filters: Record<string, unknown>;
   translation_completeness: Record<Locale, number>;
   warnings: string[];
   artifacts: Array<{
@@ -134,7 +157,8 @@ export type CollectionKey =
 
 export const collectionKeys: CollectionKey[] = [
   ...baseCollectionKeys,
-  ...(manifest.schema_versions.historical_stages === "2.0.0"
+  ...(Number.parseInt(manifest.schema_versions.historical_stages ?? "0", 10) >=
+  2
     ? (["historical_stages"] as const)
     : []),
 ];

@@ -1,0 +1,176 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { locales } from "../../../i18n/config";
+import { vnextCopy } from "../../../i18n/vnext-copy";
+import { withBase } from "../../../lib/paths";
+import { IS_V3_RELEASE } from "../../../lib/release-data";
+import {
+  getV3Table,
+  localized,
+  type VNextRecord,
+} from "../../../lib/vnext-data";
+import type { LocalizedText } from "../../../types/public-data.generated";
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props;
+const copy = vnextCopy[locale];
+const gaps = getV3Table("gap_candidates") as VNextRecord[];
+const activeGaps = gaps.filter((gap) => gap.lifecycle_status === "active");
+const archivedGaps = gaps.filter((gap) => gap.lifecycle_status !== "active");
+const issues = getV3Table("issue_snapshots") as VNextRecord[];
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.openWork} · AgroTool Knowledge Portal`}
+  active="open_work"
+  path="/open-work/"
+>
+  <section class="content-shell vnext-page-intro">
+    <p class="eyebrow">
+      immutable issue snapshot · deterministic gap candidates
+    </p>
+    <h1>{copy.openWork}</h1>
+    <p class="lede">{copy.openWorkIntro}</p>
+    <p class="warning">{copy.notReadiness}</p>
+    <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
+  </section>
+  <section
+    class="content-shell open-work-grid"
+    aria-labelledby="issue-snapshots"
+  >
+    <article>
+      <p class="eyebrow">external activity snapshot</p><h2 id="issue-snapshots">
+        {copy.issueSnapshots}
+      </h2>
+      <ol class="open-work-list">
+        {
+          issues.map((issue) => (
+            <li>
+              <>
+                <p class="eyebrow">
+                  {String(issue.issue_snapshot_id)} · {String(issue.repository)}{" "}
+                  #{String(issue.issue_number)} · {String(issue.state)}
+                </p>
+                <h3>{String(issue.title)}</h3>
+                <p>
+                  {copy.capturedAt}:{" "}
+                  <time datetime={String(issue.captured_at)}>
+                    {String(issue.captured_at)}
+                  </time>
+                </p>
+                <p>
+                  {copy.componentsLabel}:{" "}
+                  {(issue.component_ids as string[]).join(", ")}
+                </p>
+                <a href={String(issue.url)}>{copy.openIssue} ↗</a>
+              </>
+            </li>
+          ))
+        }
+      </ol>
+    </article>
+    <article>
+      <p class="eyebrow">deterministic candidates</p><h2>
+        {copy.activeGaps}
+      </h2>
+      <ol class="open-work-list">
+        {
+          activeGaps.map((gap) => (
+            <li>
+              <>
+                <p class="eyebrow">
+                  {String(gap.gap_candidate_id)} · {String(gap.gap_type)}
+                </p>
+                <h3>
+                  {(gap.component_ids as string[]).join(", ")} ·{" "}
+                  {(gap.affected_lines as string[]).join(", ")}
+                </h3>
+                <p>{localized(gap.limitations as LocalizedText, locale)}</p>
+                <dl class="inline-metadata">
+                  <>
+                    <div>
+                      <>
+                        <dt>rule</dt>
+                        <dd>
+                          {String(gap.rule_id)}@{String(gap.rule_version)}
+                        </dd>
+                      </>
+                    </div>
+                    <div>
+                      <>
+                        <dt>created</dt>
+                        <dd>{String(gap.created_at)}</dd>
+                      </>
+                    </div>
+                    <div>
+                      <>
+                        <dt>release</dt>
+                        <dd>{String(gap.input_release_id)}</dd>
+                      </>
+                    </div>
+                  </>
+                </dl>
+                <a
+                  href={withBase(
+                    `/${locale}/components/${(gap.component_ids as string[])[0]}/`,
+                  )}
+                >
+                  {copy.componentContext} →
+                </a>
+              </>
+            </li>
+          ))
+        }
+      </ol>
+    </article>
+  </section>
+  <section
+    class="content-shell lifecycle-archive"
+    aria-labelledby="lifecycle-archive"
+  >
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">retained, not silently deleted</p><h2
+          id="lifecycle-archive"
+        >
+          {copy.archived}
+        </h2>
+      </div><p>{copy.archiveIntro}</p>
+    </header>
+    <table>
+      <thead
+        ><tr
+          ><th>ID</th><th>{copy.status}</th><th>{copy.changed}</th><th
+            >{copy.reason}</th
+          ><th>{copy.replacement}</th></tr
+        ></thead
+      ><tbody
+        >{
+          archivedGaps.map((gap) => (
+            <tr>
+              <>
+                <td>
+                  <code>{String(gap.gap_candidate_id)}</code>
+                </td>
+                <td>{String(gap.lifecycle_status)}</td>
+                <td>{String(gap.status_changed_at ?? "—")}</td>
+                <td>{String(gap.archive_reason ?? "—")}</td>
+                <td>
+                  {(gap.replacement_gap_ids as string[]).join(", ") || "—"}
+                </td>
+              </>
+            </tr>
+          ))
+        }</tbody
+      >
+    </table>
+  </section>
+</BaseLayout>

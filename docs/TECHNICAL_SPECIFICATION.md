@@ -1,9 +1,9 @@
 # Техническое задание: AgroTool Knowledge Portal
 
-Версия документа: 1.0
+Версия документа: 1.1
 Статус: утверждённое ТЗ; реализация и приёмка фиксируются датированным
 reproducibility report
-Дата фиксации: 2026-08-03
+Дата фиксации: 2026-08-03; дополнение vNext утверждено 2026-08-07
 
 ## 1. Назначение
 
@@ -651,3 +651,142 @@ schema versions, algorithm versions, translation completeness и hashes.
 - WCAG 2.2: <https://www.w3.org/TR/WCAG22/>
 - WAI keyboard guidance:
   <https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/>
+
+## 19. Дополнение vNext «Карта и доказательства»
+
+Этот раздел является авторитетным дополнением к требованиям первой стабильной
+версии. Он не изменяет исторические release v1/v2. Реализация включается только
+для полного public bundle v3 после manifest-driven feature detection.
+
+### FR-015. Карта AgroTool
+
+Главная страница должна дать новому читателю за пять минут обзор AgroTool как
+системы четырёх независимых линий: научной модели, программной реализации,
+данных и валидации. Начальное представление содержит 3–5 компонентов с
+максимальной сквозной доказанностью и не загружает полный научный граф.
+
+Критерий приёмки: desktop, mobile и no-JavaScript flow позволяют перейти от
+карты к компоненту, состоянию, evidence и конкретному источнику.
+
+### FR-016. Несколько component views
+
+Компонентная модель состоит из стабильных component entities, нескольких
+именованных версионированных views и mappings. Ровно один существующий view
+выбирается версионированной portal config как обзорный default; альтернативы
+доступны для сравнения. Default не заявляется единственно истинной
+классификацией и не выбирается автоматически по размеру.
+
+### FR-017. Независимое состояние линий
+
+Для компонента раздельно показываются последние известные состояния научной
+модели, ПО, данных и валидации. Событие применяется только к явно указанным
+component, line и version. Отсутствие применимой записи означает `unknown`;
+старое подтверждение называется `last known`, а не текущим.
+
+Единый composite maturity score запрещён.
+
+### FR-018. Иерархии доказательств и противоречия
+
+Каждая линия имеет отдельную versioned evidence hierarchy. Version
+applicability проверяется до authority и даты. Более новое, но неприменимое или
+менее авторитетное событие не стирает применимое evidence; противоречащие
+результаты показываются вместе с границами и источниками.
+
+### FR-019. Evidence-aware search
+
+Поиск должен обрабатывать пять сценариев D-30: история, состояние компонента,
+методы и публикации, вклад людей, открытая работа. Над ранжированными
+результатами допускается только детерминированный extractive evidence overview
+из allowlisted public fields с версией алгоритма, input IDs, ограничениями и
+точечными ссылками. Генеративный scientific answer и status `verified` без
+human approval запрещены. Обязательны ambiguous, partial и no-answer states.
+
+### FR-020. Люди и предполагаемые рабочие группы
+
+Библиографическое авторство, вклад в научную модель, код, данные, валидацию и
+поддержку являются разными evidence-backed ролями. Author order, group
+membership и network metrics не создают роль или лидерство.
+
+Algorithmic group показывается как
+`Предполагаемая рабочая группа · Рабочая гипотеза`; она не объявляется
+официальной или действующей командой, а inferred contact запрещён.
+
+### FR-021. Открытая работа и candidates
+
+External Releases, component mappings и Issues принимаются только как
+allowlisted immutable snapshot package. Open Issue означает «открытая работа»
+на момент `captured_at`, но не готовность или рекомендацию для новичка.
+
+Coverage, research, engineering, data и validation gap candidates имеют разные
+типы. Алгоритмический candidate может стать видимым после fail-closed gates, но
+не называется подтверждённым пробелом. Опровергнутый, закрытый или
+переклассифицированный candidate архивируется с причиной.
+
+### FR-022. Экспертный граф
+
+Полный научный граф размещается в отдельном экспертном разделе. Default — A+B
+и verified identities. Граф начинается с offline-рассчитанных кластеров,
+лениво загружает статические chunks и не выполняет scientific clustering в
+браузере. Первый выбор даёт focus и context card.
+
+Shareable URL фиксирует release, view/projection, filters, selected entity и
+expanded clusters, но не пиксельные координаты layout. Обязательны table, text,
+SVG и PNG equivalents.
+
+### DR-007. Public bundle v3
+
+V3 добавляет `components`, `component_views`, `component_mappings`,
+`component_state_events`, `person_role_assertions`, `gap_candidates`,
+`issue_snapshots`, v3 `historical_stages` и единственную `portal_config`.
+Schemas v1/v2 immutable. Неполный v3 package блокирует build; synthetic fixture
+не может быть production input.
+
+### DR-008. Fact model
+
+Source assertion является фактом того, что источник содержит указанное
+утверждение. Reproducible algorithm output является фактом вычисления на
+указанных inputs. Его предметная интерпретация остаётся candidate или working
+hypothesis до отдельного допустимого evidence.
+
+### UI-007. Open Design artifacts
+
+Open Design используется как design-time инструмент для flows, wireframes,
+responsive/no-JavaScript states, prototypes и UI specification. Экспортируемые
+SVG/PNG/Markdown артефакты входят в repository review. Open Design не является
+runtime, build или stable release dependency; при недоступности MCP допускается
+desktop workflow с теми же обязательными exports.
+
+### UI-008. Scale и budgets
+
+Архитектура проверяется минимум на 12 220 works и 8 080 persons. Critical
+budgets: home JS 150 KiB gzip, overview map JS 100 KiB gzip, expert cluster
+manifest 500 KiB gzip, detail chunk 250 KiB gzip, search query shard 750 KiB
+gzip. Cytoscape и graph detail chunks не входят в initial home payload.
+
+### UI-009. Mobile и no-JavaScript
+
+Карта, история, состояние, поиск через статические маршруты, люди, gaps,
+открытая работа и evidence доступны на mobile и без интерактивного графа.
+Граф является progressive enhancement. WCAG 2.2 AA, keyboard, reflow,
+reduced-motion и non-color semantics остаются critical gates.
+
+### SEC-006. Внешние снимки
+
+Public repository не читает внешний model repository и не использует GitHub
+App, PAT, deploy key или private credential. Внешний пакет обязан содержать
+source identity, `captured_at`, commit/API identity, hashes, provenance и
+licence coverage. Scheduled harvest отсутствует.
+
+### Приёмка vNext
+
+Stable v3 release требует реального allowlisted vertical slice 3–5
+компонентов, полного прохождения v1/v2 regression, v3 semantic gates, пяти
+эталонных flows, owner UX review, scale/accessibility budgets, двухкоммитного
+release protocol, GitHub Release и проверки Pages на точном release commit.
+
+Детали и трассируемость:
+
+- `PORTAL_VNEXT_PRODUCT_BRIEF.md`;
+- `ADR-0004-PORTAL-VNEXT-KNOWLEDGE-MODEL.md`;
+- `PORTAL_VNEXT_IMPLEMENTATION_PLAN_20260807.md`;
+- `PORTAL_VNEXT_REQUIREMENTS_TRACEABILITY.md`.

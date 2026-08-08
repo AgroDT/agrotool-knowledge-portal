@@ -49,7 +49,7 @@ const collectionByType = {
 const entityUrl = (type: keyof typeof collectionByType, id: string) =>
   withBase(`/${locale}/catalog/${collectionByType[type]}/${id}/`);
 const historicalStages =
-  manifest.schema_versions.historical_stages === "2.0.0"
+  Number.parseInt(manifest.schema_versions.historical_stages ?? "0", 10) >= 2
     ? getTable("historical_stages")
     : [];
 

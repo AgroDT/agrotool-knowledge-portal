@@ -1,0 +1,153 @@
+---
+import type { Locale } from "../i18n/config";
+import { vnextCopy } from "../i18n/vnext-copy";
+import { withBase } from "../lib/paths";
+import {
+  componentHref,
+  getComponents,
+  getComponentViews,
+  getDefaultComponentView,
+  localized,
+} from "../lib/vnext-data";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = vnextCopy[locale];
+const components = getComponents();
+const componentById = new Map(
+  components.map((component) => [component.component_id, component]),
+);
+const views = getComponentViews();
+const defaultView = getDefaultComponentView() ?? views[0];
+---
+
+<section class="vnext-map" data-component-map>
+  <header class="vnext-section-heading">
+    <div>
+      <p class="eyebrow">v3 · component views</p>
+      <h2>{copy.map}</h2>
+    </div>
+    <p>{copy.mapIntro}</p>
+  </header>
+
+  <div class="vnext-map__toolbar">
+    <label for="component-view-select">{copy.alternateViews}</label>
+    <select id="component-view-select" data-view-select>
+      {
+        views.map((view) => (
+          <option
+            value={view.component_view_id}
+            selected={view.component_view_id === defaultView?.component_view_id}
+          >
+            {localized(view.labels, locale)} · {view.view_version}
+          </option>
+        ))
+      }
+    </select>
+    <a href={withBase(`/${locale}/components/`)}>{copy.components} →</a>
+  </div>
+  <p class="warning" hidden data-invalid-view>{copy.invalidView}</p>
+
+  {
+    views.map((view) => {
+      const roots = new Set(view.root_component_ids);
+      return (
+        <article
+          class="vnext-map__view"
+          id={`view-${view.component_view_id}`}
+          data-view-panel={view.component_view_id}
+        >
+          <header>
+            <p class="eyebrow">
+              {view.purpose} · {view.audience}
+            </p>
+            <h3>{localized(view.labels, locale)}</h3>
+            <p>{localized(view.descriptions, locale)}</p>
+          </header>
+          <ol class="component-map-list">
+            {view.component_ids.map((componentId) => {
+              const component = componentById.get(componentId);
+              if (!component) return null;
+              const parentIds = view.edges
+                .filter((edge) => edge.child_component_id === componentId)
+                .map((edge) => edge.parent_component_id);
+              return (
+                <li
+                  class:list={[
+                    "component-map-node",
+                    { "is-root": roots.has(componentId) },
+                  ]}
+                  data-parent-ids={parentIds.join(" ")}
+                >
+                  <span class="component-map-node__index" aria-hidden="true">
+                    {roots.has(componentId)
+                      ? "00"
+                      : String(parentIds.length).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p class="eyebrow">{component.component_id}</p>
+                    <h4>{localized(component.labels, locale)}</h4>
+                    <p>{localized(component.definitions, locale)}</p>
+                    <a href={withBase(componentHref(locale, componentId))}>
+                      {copy.openComponent} →
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <details class="vnext-map__limitations">
+            <summary>{copy.viewPurpose}</summary>
+            <p>{localized(view.limitations, locale)}</p>
+            <dl class="inline-metadata">
+              <div>
+                <dt>view_id</dt>
+                <dd>
+                  <code>{view.component_view_id}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>version</dt>
+                <dd>{view.view_version}</dd>
+              </div>
+            </dl>
+          </details>
+        </article>
+      );
+    })
+  }
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-component-map]",
+  )) {
+    const select = root.querySelector<HTMLSelectElement>("[data-view-select]");
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-view-panel]")];
+    if (!select || panels.length === 0) continue;
+    const applyView = () => {
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.viewPanel !== select.value;
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set("component_view", select.value);
+      window.history.replaceState({}, "", url);
+    };
+    const requested = new URL(window.location.href).searchParams.get(
+      "component_view",
+    );
+    const invalid = root.querySelector<HTMLElement>("[data-invalid-view]");
+    if (requested) {
+      if (panels.some((panel) => panel.dataset.viewPanel === requested)) {
+        select.value = requested;
+      } else if (invalid) {
+        invalid.hidden = false;
+      }
+    }
+    applyView();
+    select.addEventListener("change", applyView);
+  }
+</script>

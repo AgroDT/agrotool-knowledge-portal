@@ -407,3 +407,211 @@ SVG и HTML-таблица. Правило применяется только �
 `npm run validate:current` применяет эти проверки ко всему immutable release,
 выбранному `current.json`, а не только к указателю. Любая критическая ошибка
 останавливает передачу в GitHub и публикацию Pages.
+
+## 20. Public bundle v3 «Карта и доказательства»
+
+V3 является новым несовместимым major contract и не изменяет schemas или
+immutable payload v1/v2. До появления production v3 portal продолжает
+публиковать stable v2. Consumer включает v3 только если manifest перечисляет
+полный обязательный набор v3 schemas и все файлы успешно провалидированы.
+
+Дополнительный layout:
+
+```text
+public/data/releases/<v3-version>/json/
+  components.json
+  component_views.json
+  component_mappings.json
+  component_state_events.json
+  person_role_assertions.json
+  gap_candidates.json
+  issue_snapshots.json
+  portal_config.json
+  historical_stages.json
+```
+
+Соответствующие schemas находятся в `schemas/v3`; release directory содержит
+их immutable copies. V3 `public-data.schema.json` требует все таблицы, даже если
+allowlisted production release обоснованно публикует пустой массив. Неполный
+bundle не деградирует молча к v2.
+
+### 20.1. Component
+
+Минимальные поля:
+
+- `component_id`, `record_version`, `public_status`;
+- локализованные labels и definitions с translation status;
+- stable aliases;
+- lifecycle status `active`, `deprecated`, `split` или `merged`;
+- predecessor/successor/replacement component IDs;
+- source/evidence IDs, provenance, licence и `last_verified_at`.
+
+Component задаёт стабильную идентичность, но не единственное положение в
+иерархии. Split/merge/deprecation не переиспользует ID и содержит явную историю
+замещения.
+
+### 20.2. ComponentView
+
+Минимальные поля:
+
+- `component_view_id`, version, localized name/description;
+- purpose и audience;
+- `node_ids` и parent/child edges;
+- optional root IDs;
+- source/evidence IDs и limitations;
+- derivation method/version;
+- provenance, licence, validity period.
+
+View может описывать scientific, software, data, validation, overview или
+другое явно названное представление. Несколько views сосуществуют. Признак
+overview default не хранится как научное свойство view: единственная ссылка
+`default_component_view_id` находится в versioned portal config и должна
+разрешаться ровно к одному существующему compatible view.
+
+### 20.3. ComponentMapping
+
+Минимальные поля:
+
+- `component_mapping_id`;
+- `component_id`, `line`;
+- source object kind/ID или public artifact identity;
+- version applicability (`version_exact` либо допустимый range);
+- mapping status `source_asserted`, `candidate`, `deprecated`;
+- evidence/source IDs;
+- derivation method/version и confidence только для candidate;
+- provenance, licence, valid_from/valid_to.
+
+Software Release manifest определяет mappings только для software line.
+Терминологическое совпадение может создать `candidate`, но не
+`source_asserted`.
+
+### 20.4. ComponentStateEvent
+
+Минимальные поля:
+
+- `component_state_event_id`, `component_id`, `line`;
+- state kind и allowlisted value;
+- event date, observed/captured date и precision;
+- explicit version applicability;
+- evidence class и hierarchy version;
+- source/evidence IDs;
+- assertion status `source_asserted`, `computation_result` или `candidate`;
+- limitations и conflict links;
+- provenance, licence, derivation method/version.
+
+Событие без component, line, version applicability или evidence не изменяет
+state. Consumer вычисляет `last_known` только после проверки applicability и
+line-specific evidence hierarchy. Отсутствие события возвращает `unknown`, а
+не отрицательное утверждение. Конфликтующие события сохраняются.
+
+### 20.5. PersonRoleAssertion
+
+Минимальные поля:
+
+- `person_role_assertion_id`, `person_id`;
+- role type: bibliographic authorship, scientific model contribution, software
+  development, data preparation, validation или support;
+- component IDs, period и version applicability;
+- status и limitations;
+- source/evidence IDs, provenance и licence.
+
+Небиблиографическая роль без прямого evidence запрещена. Author order,
+coauthorship, centrality и algorithmic group membership не являются evidence
+роли. Public contact не выводится из этой таблицы.
+
+### 20.6. GapCandidate
+
+Минимальные поля:
+
+- `gap_candidate_id`, type;
+- component IDs и affected lines;
+- observations, rule ID и rule version;
+- input release ID и hashes;
+- lifecycle status `active`, `resolved`, `rejected`, `reclassified` или
+  `algorithm_or_corpus_changed`;
+- created_at, status_changed_at, archive reason и replacement/evidence IDs;
+- limitations, provenance и licence.
+
+Типы как минимум различают coverage, research, engineering, data и validation.
+Нулевая запись создаёт только coverage signal, если дополнительное evidence не
+обосновывает иной тип. Candidate не получает verified status и не участвует в
+researcher ranking или общем priority score.
+
+### 20.7. IssueSnapshot
+
+Минимальные поля:
+
+- `issue_snapshot_id`;
+- allowlisted public repository identity;
+- issue number, public URL, title, state и safe labels;
+- `captured_at`, source commit/API identity и snapshot hash;
+- optional component/gap IDs;
+- provenance и licence class.
+
+`state: open` означает только открытую работу на время снимка. Readiness,
+complexity, suitability for newcomers, owner/contact и invitation не
+выводятся. Browser/build не обновляют snapshot через GitHub API.
+
+### 20.8. HistoricalStage v3
+
+V3 сохраняет разделение ADR-0003 и добавляет явные affected lines, component
+IDs, version applicability, event type, evidence class/hierarchy version и
+conflict/limitation links. Stage создаётся только для evidence-backed system
+change. Publication date, terminology match, Release date или algorithmic
+change point сами по себе создают только candidate, а не public stage.
+
+### 20.8.1. PortalConfig
+
+`portal_config.json` содержит ровно одну versioned project-authored запись:
+
+- существующий `default_component_view_id`;
+- allowlist public GitHub repositories для Issue snapshots;
+- отдельные ordered evidence hierarchies четырёх линий;
+- `evidence_hierarchy_version` и source IDs.
+
+Config является UX/release настройкой, а не scientific property component
+view. Manifest обязан повторять тот же default ID; missing, duplicate,
+dangling или расходящийся default блокирует выпуск.
+
+### 20.9. Fact и overview model
+
+Public status различает:
+
+- `source_asserted` — источник содержит утверждение;
+- `computation_result` — алгоритм указанной версии выдал результат на указанных
+  inputs;
+- `candidate` — предметная интерпретация требует evidence;
+- `working_hypothesis` — объяснённая гипотеза;
+- `unknown` — применимых сведений нет;
+- `conflict` — есть конкурирующие применимые записи.
+
+Public workflow может строить extractive evidence overview только выбором,
+сортировкой и связыванием существующих allowlisted fields. Overview содержит
+algorithm version, input IDs/hashes, limitations и ссылки. Он не становится
+новым `knowledge_claim` и не получает `verified`.
+
+### 20.10. V3 critical gates
+
+Дополнительно к разделу 19 release блокируют:
+
+- missing/duplicate/dangling default component view;
+- reused component ID или неполная split/merge/deprecation history;
+- dangling view node/mapping/component reference;
+- mapping без line, applicability или provenance;
+- state event без version applicability, evidence class или source/evidence;
+- применение evidence hierarchy одной линии к другой;
+- отрицательный state, полученный только из отсутствия записи;
+- role, выведенная из author order, centrality или group membership;
+- Issue URL вне allowlisted public repository identity;
+- Issue snapshot без `captured_at`/hash/source identity;
+- gap без type, algorithm/version/input hashes или archive reason;
+- machine-derived record со status `verified`;
+- недетерминированный overview/index/chunk;
+- production bundle с synthetic marker или synthetic provenance;
+- любой privacy, licence, provenance, referential-integrity или checksum
+  failure.
+
+Отсутствующие содержательные records и переводы остаются warnings только если
+schema допускает пустоту и UI честно показывает `unknown`/fallback. Production
+vertical slice считается готовым лишь при наличии 3–5 реальных allowlisted
+components с достаточной сквозной трассировкой.

@@ -1,0 +1,277 @@
+[
+  {
+    "aliases": [],
+    "component_id": "CMPAGRO",
+    "definitions": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic definition: AgroTool system."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic definition: AgroTool system."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое определение: Система AgroTool."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic definition: AgroTool system."
+      }
+    },
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "AgroTool system"
+      },
+      "es": {
+        "status": "approved",
+        "text": "AgroTool system"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Система AgroTool"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "AgroTool system"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "STEST001"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [],
+    "component_id": "CMPWATER",
+    "definitions": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic definition: Water regime."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic definition: Water regime."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое определение: Водный режим."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic definition: Water regime."
+      }
+    },
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Water regime"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Water regime"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Водный режим"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Water regime"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "STEST001"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [],
+    "component_id": "CMPSOIL",
+    "definitions": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic definition: Soil processes."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic definition: Soil processes."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое определение: Почвенные процессы."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic definition: Soil processes."
+      }
+    },
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Soil processes"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Soil processes"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Почвенные процессы"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Soil processes"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "STEST001"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [],
+    "component_id": "CMPCROP",
+    "definitions": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic definition: Crop production."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic definition: Crop production."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое определение: Продукционный процесс."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic definition: Crop production."
+      }
+    },
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Crop production"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Crop production"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Продукционный процесс"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Crop production"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "STEST001"
+    ],
+    "successor_component_ids": []
+  },
+  {
+    "aliases": [],
+    "component_id": "CMPWEATHER",
+    "definitions": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic definition: Weather data."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic definition: Weather data."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическое определение: Погодные данные."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic definition: Weather data."
+      }
+    },
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Weather data"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Weather data"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Погодные данные"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Weather data"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "lifecycle_status": "active",
+    "predecessor_component_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "replacement_component_ids": [],
+    "source_ids": [
+      "STEST001"
+    ],
+    "successor_component_ids": []
+  }
+]

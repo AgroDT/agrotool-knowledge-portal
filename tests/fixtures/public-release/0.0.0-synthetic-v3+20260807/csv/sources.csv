@@ -1,0 +1,3 @@
+source_id,accessed_at,authority_level,last_verified_at,license_class,provenance_class,public_status,record_version,source_class,source_type,title,url
+STEST001,2026-08-03,primary,2026-08-03,link_only,project_authored,active,1.0.0,institutional,institutional_repository,Synthetic primary source,https://example.org/synthetic-primary
+STEST002,2026-08-03,authoritative_metadata,2026-08-03,third_party_metadata_source_terms,project_authored,active,1.0.0,bibliographic_registry,doi_registry_metadata,Synthetic bibliographic record,https://example.org/synthetic-metadata

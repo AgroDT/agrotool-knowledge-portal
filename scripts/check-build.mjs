@@ -52,6 +52,10 @@ for (const path of [
   "schemas/v1/graphs.schema.json",
   "schemas/v2/graphs.schema.json",
   "schemas/v2/historical_stages.schema.json",
+  "schemas/v3/components.schema.json",
+  "schemas/v3/component_views.schema.json",
+  "schemas/v3/component_state_events.schema.json",
+  "schemas/v3/public-data.schema.json",
 ]) {
   await access(new URL(`../dist/${path}`, import.meta.url));
 }

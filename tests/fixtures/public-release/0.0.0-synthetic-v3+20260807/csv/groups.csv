@@ -1,0 +1,3 @@
+group_id,group_type,last_verified_at,license_class,predecessor_ids,provenance_class,public_status,record_version,source_ids,status,successor_ids,version_ids
+GTEST001,component_development_group,2026-08-03,project_cc_by_4_0,[],project_authored,active,1.0.0,"[""STEST001"",""STEST002""]",evidence_supported,[],"[""GVTEST001""]"
+GTEST002,algorithmic_collaboration_community,2026-08-03,project_cc_by_4_0,[],project_authored,active,1.0.0,"[""STEST002""]",algorithmic_candidate,[],"[""GVTEST002""]"

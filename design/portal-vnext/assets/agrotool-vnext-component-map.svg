@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+  <title id="title">Синтетическая обзорная карта компонентов AgroTool vNext</title>
+  <desc id="desc">Обзорное представление CVOVERVIEW из fixture 0.0.0-synthetic-v3+20260807. Система AgroTool содержит четыре дочерних компонента. Только компонент CMPWATER имеет опубликованные состояния линий; остальные состояния неизвестны.</desc>
+  <defs>
+    <pattern id="unknown-pattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f2f0eb"/><rect width="2" height="8" fill="#e1ded7"/></pattern>
+    <pattern id="hypothesis-pattern" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><rect width="4" height="10" fill="#f5edd6"/></pattern>
+    <style>
+      .display{font-family:Georgia,'Times New Roman',serif;fill:#292722}.body{font-family:'Segoe UI',system-ui,sans-serif;fill:#292722}.mono{font-family:Consolas,monospace;fill:#6b6760}.rule{stroke:#dedbd4;stroke-width:1}.connector{stroke:#aaa69d;stroke-width:2;fill:none}.card{fill:#fff;stroke:#dedbd4}.selected{stroke:#292722;stroke-width:2}.pill-text{font:600 13px 'Segoe UI',system-ui,sans-serif}.small{font:13px 'Segoe UI',system-ui,sans-serif}.id{font:12px Consolas,monospace}.line-label{font:600 12px Consolas,monospace;letter-spacing:.7px}.node-title{font:600 21px Georgia,serif}
+    </style>
+  </defs>
+  <rect width="1440" height="860" fill="#faf9f6"/>
+  <text x="64" y="66" class="display" font-size="42" font-weight="600">Карта компонентов · CVOVERVIEW</text>
+  <text x="64" y="98" class="mono" font-size="14">0.0.0-synthetic-v3+20260807 · только fixture · default view задан PCV3TEST</text>
+  <line x1="64" y1="124" x2="1376" y2="124" stroke="#292722"/>
+
+  <rect x="64" y="174" width="262" height="154" rx="4" class="card selected"/>
+  <text x="88" y="210" class="id">CMPAGRO · active</text>
+  <text x="88" y="250" class="node-title">Система AgroTool</text>
+  <text x="88" y="282" class="small">Синтетическое определение:</text>
+  <text x="88" y="304" class="small">Система AgroTool.</text>
+
+  <path d="M326 251H388M388 251V680M388 251H432M388 398H432M388 545H432M388 680H432" class="connector"/>
+
+  <g transform="translate(432 174)">
+    <rect width="330" height="130" rx="4" class="card selected"/>
+    <text x="20" y="31" class="id">CMPWATER · active</text>
+    <text x="20" y="66" class="node-title">Водный режим</text>
+    <text x="20" y="96" class="small">4 state events · 2 mappings</text>
+    <rect x="20" y="107" width="112" height="1" fill="#34755b"/><rect x="140" y="107" width="74" height="1" fill="#3d6f91"/><rect x="222" y="107" width="88" height="1" fill="#a9483d"/>
+  </g>
+  <g transform="translate(432 338)">
+    <rect width="330" height="112" rx="4" class="card"/>
+    <text x="20" y="31" class="id">CMPSOIL · active</text>
+    <text x="20" y="66" class="node-title">Почвенные процессы</text>
+    <text x="20" y="94" class="small">Line states: unknown</text>
+  </g>
+  <g transform="translate(432 486)">
+    <rect width="330" height="112" rx="4" class="card"/>
+    <text x="20" y="31" class="id">CMPCROP · active</text>
+    <text x="20" y="66" class="node-title">Продукционный процесс</text>
+    <text x="20" y="94" class="small">Line states: unknown</text>
+  </g>
+  <g transform="translate(432 634)">
+    <rect width="330" height="112" rx="4" class="card"/>
+    <text x="20" y="31" class="id">CMPWEATHER · active</text>
+    <text x="20" y="66" class="node-title">Погодные данные</text>
+    <text x="20" y="94" class="small">CMWEATHERCANDIDATE · mapping candidate</text>
+  </g>
+
+  <g transform="translate(814 174)">
+    <text x="0" y="24" class="display" font-size="28" font-weight="600">Состояние CMPWATER по линиям</text>
+    <text x="0" y="51" class="mono" font-size="13">version applicability: exact 1.0.0</text>
+    <g transform="translate(0 82)">
+      <rect width="562" height="92" class="card"/>
+      <text x="20" y="28" class="line-label">НАУЧНАЯ МОДЕЛЬ</text><text x="20" y="58" class="body" font-size="17">described · source_asserted</text>
+      <rect x="395" y="22" width="145" height="38" rx="19" fill="#edf7f1" stroke="#34755b"/><text x="467" y="46" text-anchor="middle" class="pill-text" fill="#286047">✓ ETEST007</text>
+    </g>
+    <g transform="translate(0 184)">
+      <rect width="562" height="92" class="card"/>
+      <text x="20" y="28" class="line-label">ПРОГРАММНАЯ РЕАЛИЗАЦИЯ</text><text x="20" y="58" class="body" font-size="17">available · source_asserted</text>
+      <rect x="395" y="22" width="145" height="38" rx="19" fill="#edf4f8" stroke="#3d6f91"/><text x="467" y="46" text-anchor="middle" class="pill-text" fill="#315f7e">✓ ETEST006</text>
+    </g>
+    <g transform="translate(0 286)">
+      <rect width="562" height="92" class="card"/>
+      <text x="20" y="28" class="line-label">ДАННЫЕ</text><text x="20" y="58" class="body" font-size="17">Нет применимого state event</text>
+      <rect x="395" y="22" width="145" height="38" rx="4" fill="url(#unknown-pattern)" stroke="#615e58" stroke-dasharray="5 4"/><text x="467" y="46" text-anchor="middle" class="pill-text">? unknown</text>
+    </g>
+    <g transform="translate(0 388)">
+      <rect width="562" height="112" class="card selected"/>
+      <text x="20" y="28" class="line-label">ВАЛИДАЦИЯ</text><text x="20" y="58" class="body" font-size="17">supported ↔ mixed</text>
+      <text x="20" y="86" class="mono" font-size="13">CSEWATERVALA · CSEWATERVALB</text>
+      <rect x="395" y="22" width="145" height="38" rx="4" fill="#faeeee" stroke="#a9483d"/><text x="467" y="46" text-anchor="middle" class="pill-text" fill="#8f3b33">≠ conflict</text>
+    </g>
+  </g>
+
+  <line x1="64" y1="790" x2="1376" y2="790" class="rule"/>
+  <text x="64" y="824" class="mono" font-size="13">CVSCIENTIFIC — доступное альтернативное представление: CMPWATER является дочерним для CMPSOIL.</text>
+  <text x="64" y="848" class="mono" font-size="13">Fixture не описывает реальную AgroTool. Unknown не является отрицательным научным утверждением.</text>
+</svg>

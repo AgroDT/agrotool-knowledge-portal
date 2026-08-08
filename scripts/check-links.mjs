@@ -2,7 +2,9 @@ import { access, readFile, readdir } from "node:fs/promises";
 import { dirname, extname, join, relative, resolve } from "node:path";
 
 const repositoryRoot = resolve(import.meta.dirname, "..");
-const distRoot = join(repositoryRoot, "dist");
+const distRoot = process.env.PORTAL_DIST_ROOT
+  ? resolve(repositoryRoot, process.env.PORTAL_DIST_ROOT)
+  : join(repositoryRoot, "dist");
 const basePath = "/agrotool-knowledge-portal";
 const locales = ["ru", "en", "es", "zh-Hans"];
 

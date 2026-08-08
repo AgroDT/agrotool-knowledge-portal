@@ -27,6 +27,56 @@ const typeTargets = [
     schema: "historical_stages.schema.json",
     output: "historical-stages.generated.d.ts",
   },
+  {
+    version: "v3",
+    schema: "public-data.schema.json",
+    output: "public-data-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "components.schema.json",
+    output: "components-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "component_views.schema.json",
+    output: "component-views-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "component_mappings.schema.json",
+    output: "component-mappings-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "component_state_events.schema.json",
+    output: "component-state-events-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "person_role_assertions.schema.json",
+    output: "person-role-assertions-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "gap_candidates.schema.json",
+    output: "gap-candidates-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "issue_snapshots.schema.json",
+    output: "issue-snapshots-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "historical_stages.schema.json",
+    output: "historical-stages-v3.generated.d.ts",
+  },
+  {
+    version: "v3",
+    schema: "portal_config.schema.json",
+    output: "portal-config-v3.generated.d.ts",
+  },
 ];
 
 const outputs = await Promise.all(

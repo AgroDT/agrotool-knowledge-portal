@@ -68,6 +68,55 @@ const historicalStageDefinition = {
   version: "2.0.0",
 };
 
+const historicalStageV3Definition = {
+  schema: "historical_stages.schema.json",
+  id: "historical_stage_id",
+  version: "3.0.0",
+};
+
+export const v3TableDefinitions = {
+  components: {
+    schema: "components.schema.json",
+    id: "component_id",
+    version: "3.0.0",
+  },
+  component_views: {
+    schema: "component_views.schema.json",
+    id: "component_view_id",
+    version: "3.0.0",
+  },
+  component_mappings: {
+    schema: "component_mappings.schema.json",
+    id: "component_mapping_id",
+    version: "3.0.0",
+  },
+  component_state_events: {
+    schema: "component_state_events.schema.json",
+    id: "component_state_event_id",
+    version: "3.0.0",
+  },
+  person_role_assertions: {
+    schema: "person_role_assertions.schema.json",
+    id: "person_role_assertion_id",
+    version: "3.0.0",
+  },
+  gap_candidates: {
+    schema: "gap_candidates.schema.json",
+    id: "gap_candidate_id",
+    version: "3.0.0",
+  },
+  issue_snapshots: {
+    schema: "issue_snapshots.schema.json",
+    id: "issue_snapshot_id",
+    version: "3.0.0",
+  },
+  portal_config: {
+    schema: "portal_config.schema.json",
+    id: "portal_config_id",
+    version: "3.0.0",
+  },
+};
+
 const communitySeeds = [11, 23, 37, 53, 71, 89, 107, 131, 151, 181];
 const communityResolutions = [0.5, 0.75, 1, 1.25, 1.5];
 
@@ -84,13 +133,28 @@ function schemaId(version, name) {
 }
 
 function definitionsForManifest(manifest) {
+  if (
+    manifest.schema_versions.public_data === "3.0.0" ||
+    Object.hasOwn(manifest.schema_versions, "components")
+  ) {
+    return {
+      ...tableDefinitions,
+      historical_stages: historicalStageV3Definition,
+      ...v3TableDefinitions,
+    };
+  }
   return Object.hasOwn(manifest.schema_versions, "historical_stages")
     ? { ...tableDefinitions, historical_stages: historicalStageDefinition }
     : tableDefinitions;
 }
 
+function publicDataVersionForDefinitions(definitions) {
+  if (Object.hasOwn(definitions, "components")) return "3.0.0";
+  if (Object.hasOwn(definitions, "historical_stages")) return "2.0.0";
+  return "1.0.0";
+}
+
 function schemaSources(manifest, definitions) {
-  const hasHistoricalStages = Object.hasOwn(definitions, "historical_stages");
   return [
     { name: "common", file: "common.schema.json", version: "1.0.0" },
     { name: "release", file: "release.schema.json", version: "1.0.0" },
@@ -102,7 +166,7 @@ function schemaSources(manifest, definitions) {
     {
       name: "public_data",
       file: "public-data.schema.json",
-      version: hasHistoricalStages ? "2.0.0" : "1.0.0",
+      version: publicDataVersionForDefinitions(definitions),
     },
     ...Object.entries(definitions).map(([name, definition]) => ({
       name,
@@ -251,6 +315,10 @@ function validateUrls(bundle, errors) {
       row.public_url,
     ]),
     ...bundle.works.flatMap((row) => row.urls.map((url) => [row.work_id, url])),
+    ...(bundle.issue_snapshots ?? []).flatMap((row) => [
+      [`${row.issue_snapshot_id}.repository_url`, row.repository_url],
+      [`${row.issue_snapshot_id}.url`, row.url],
+    ]),
   ];
   for (const [id, value] of urls) {
     let parsed;
@@ -417,6 +485,499 @@ function validateCoauthorship(bundle, errors) {
         `${relation.relation_id}: fractional_weight does not match work author counts`,
       );
     }
+  }
+}
+
+function validateV3Rules(bundle, manifest, errors) {
+  if (!Array.isArray(bundle.components)) return;
+
+  const sets = {
+    components: idSet(bundle.components, "component_id"),
+    componentViews: idSet(bundle.component_views, "component_view_id"),
+    componentStateEvents: idSet(
+      bundle.component_state_events,
+      "component_state_event_id",
+    ),
+    persons: idSet(bundle.persons, "person_id"),
+    works: idSet(bundle.works, "work_id"),
+    topics: idSet(bundle.topics, "topic_id"),
+    gaps: idSet(bundle.gap_candidates, "gap_candidate_id"),
+    sources: idSet(bundle.sources, "source_id"),
+    evidence: idSet(bundle.evidence_summaries, "evidence_summary_id"),
+  };
+  const evidenceById = new Map(
+    bundle.evidence_summaries.map((row) => [row.evidence_summary_id, row]),
+  );
+  const eventById = new Map(
+    bundle.component_state_events.map((row) => [
+      row.component_state_event_id,
+      row,
+    ]),
+  );
+  const config = bundle.portal_config[0];
+
+  if (bundle.portal_config.length !== 1) {
+    errors.push("portal_config: exactly one configuration is required");
+  }
+  if (config) {
+    requireReferences(
+      errors,
+      `${config.portal_config_id}.default_component_view_id`,
+      [config.default_component_view_id],
+      sets.componentViews,
+    );
+    requireReferences(
+      errors,
+      `${config.portal_config_id}.source_ids`,
+      config.source_ids,
+      sets.sources,
+    );
+    if (
+      manifest.filters.default_component_view_id !==
+      config.default_component_view_id
+    ) {
+      errors.push(
+        `${config.portal_config_id}: manifest default component view mismatch`,
+      );
+    }
+  }
+
+  for (const component of bundle.components) {
+    for (const [field, ids] of [
+      ["predecessor_component_ids", component.predecessor_component_ids],
+      ["successor_component_ids", component.successor_component_ids],
+      ["replacement_component_ids", component.replacement_component_ids],
+    ]) {
+      requireReferences(
+        errors,
+        `${component.component_id}.${field}`,
+        ids,
+        sets.components,
+      );
+      if (ids.includes(component.component_id)) {
+        errors.push(`${component.component_id}.${field}: self reference`);
+      }
+    }
+    requireReferences(
+      errors,
+      `${component.component_id}.evidence_summary_ids`,
+      component.evidence_summary_ids,
+      sets.evidence,
+    );
+    requireReferences(
+      errors,
+      `${component.component_id}.source_ids`,
+      component.source_ids,
+      sets.sources,
+    );
+  }
+
+  for (const view of bundle.component_views) {
+    const viewComponents = new Set(view.component_ids);
+    requireReferences(
+      errors,
+      `${view.component_view_id}.component_ids`,
+      view.component_ids,
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${view.component_view_id}.root_component_ids`,
+      view.root_component_ids,
+      viewComponents,
+    );
+    requireReferences(
+      errors,
+      `${view.component_view_id}.evidence_summary_ids`,
+      view.evidence_summary_ids,
+      sets.evidence,
+    );
+    requireReferences(
+      errors,
+      `${view.component_view_id}.source_ids`,
+      view.source_ids,
+      sets.sources,
+    );
+    const parents = new Map(view.component_ids.map((id) => [id, new Set()]));
+    const children = new Map(view.component_ids.map((id) => [id, new Set()]));
+    for (const edge of view.edges) {
+      requireReferences(
+        errors,
+        `${view.component_view_id}.edges.parent_component_id`,
+        [edge.parent_component_id],
+        viewComponents,
+      );
+      requireReferences(
+        errors,
+        `${view.component_view_id}.edges.child_component_id`,
+        [edge.child_component_id],
+        viewComponents,
+      );
+      if (edge.parent_component_id === edge.child_component_id) {
+        errors.push(`${view.component_view_id}.edges: self edge`);
+      }
+      parents.get(edge.child_component_id)?.add(edge.parent_component_id);
+      children.get(edge.parent_component_id)?.add(edge.child_component_id);
+    }
+    const expectedRoots = view.component_ids
+      .filter((id) => parents.get(id)?.size === 0)
+      .sort();
+    if (
+      JSON.stringify(expectedRoots) !==
+      JSON.stringify([...view.root_component_ids].sort())
+    ) {
+      errors.push(
+        `${view.component_view_id}: root_component_ids do not match hierarchy roots`,
+      );
+    }
+    const visiting = new Set();
+    const visited = new Set();
+    function visit(id) {
+      if (visiting.has(id)) return true;
+      if (visited.has(id)) return false;
+      visiting.add(id);
+      for (const child of children.get(id) ?? []) {
+        if (visit(child)) return true;
+      }
+      visiting.delete(id);
+      visited.add(id);
+      return false;
+    }
+    if (view.component_ids.some((id) => visit(id))) {
+      errors.push(`${view.component_view_id}: component hierarchy has a cycle`);
+    }
+  }
+
+  for (const mapping of bundle.component_mappings) {
+    requireReferences(
+      errors,
+      `${mapping.component_mapping_id}.component_id`,
+      [mapping.component_id],
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${mapping.component_mapping_id}.evidence_summary_ids`,
+      mapping.evidence_summary_ids,
+      sets.evidence,
+    );
+    requireReferences(
+      errors,
+      `${mapping.component_mapping_id}.source_ids`,
+      mapping.source_ids,
+      sets.sources,
+    );
+    if (
+      mapping.target_kind === "topic" &&
+      !sets.topics.has(mapping.target_id)
+    ) {
+      errors.push(
+        `${mapping.component_mapping_id}.target_id: dangling topic reference ${mapping.target_id}`,
+      );
+    }
+    const allowedTargetKinds = {
+      scientific_model: new Set(["topic", "external_record"]),
+      software: new Set([
+        "software_module",
+        "software_artifact",
+        "external_record",
+      ]),
+      data: new Set(["dataset", "external_record"]),
+      validation: new Set(["validation_record", "external_record"]),
+    };
+    if (!allowedTargetKinds[mapping.line]?.has(mapping.target_kind)) {
+      errors.push(
+        `${mapping.component_mapping_id}: target kind ${mapping.target_kind} is invalid for ${mapping.line}`,
+      );
+    }
+    if (mapping.mapping_status === "candidate" && !mapping.confidence) {
+      errors.push(
+        `${mapping.component_mapping_id}: candidate lacks confidence`,
+      );
+    }
+  }
+
+  for (const event of bundle.component_state_events) {
+    requireReferences(
+      errors,
+      `${event.component_state_event_id}.component_id`,
+      [event.component_id],
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${event.component_state_event_id}.conflict_event_ids`,
+      event.conflict_event_ids,
+      sets.componentStateEvents,
+    );
+    requireReferences(
+      errors,
+      `${event.component_state_event_id}.evidence_summary_ids`,
+      event.evidence_summary_ids,
+      sets.evidence,
+    );
+    requireReferences(
+      errors,
+      `${event.component_state_event_id}.source_ids`,
+      event.source_ids,
+      sets.sources,
+    );
+    if (event.conflict_event_ids.includes(event.component_state_event_id)) {
+      errors.push(`${event.component_state_event_id}: self conflict`);
+    }
+    const allowedStateValues = {
+      scientific_model: new Set([
+        "described",
+        "tested",
+        "supported",
+        "contested",
+        "superseded",
+      ]),
+      software: new Set([
+        "announced",
+        "available",
+        "tested",
+        "deprecated",
+        "withdrawn",
+      ]),
+      data: new Set([
+        "described",
+        "available",
+        "quality_checked",
+        "deprecated",
+        "withdrawn",
+      ]),
+      validation: new Set([
+        "reported",
+        "supported",
+        "mixed",
+        "not_supported",
+        "superseded",
+      ]),
+    };
+    if (!allowedStateValues[event.line]?.has(event.state_value)) {
+      errors.push(
+        `${event.component_state_event_id}: state ${event.state_value} is invalid for ${event.line}`,
+      );
+    }
+    const allowedEvidenceClasses =
+      config?.evidence_hierarchies?.[event.line] ?? [];
+    if (!allowedEvidenceClasses.includes(event.evidence_class)) {
+      errors.push(
+        `${event.component_state_event_id}: evidence class ${event.evidence_class} is not in the ${event.line} hierarchy`,
+      );
+    }
+    if (
+      config &&
+      event.evidence_hierarchy_version !== config.evidence_hierarchy_version
+    ) {
+      errors.push(
+        `${event.component_state_event_id}: evidence hierarchy version mismatch`,
+      );
+    }
+    const hasBoundEvidence = event.evidence_summary_ids.some((id) => {
+      const evidence = evidenceById.get(id);
+      return (
+        evidence?.subject_id === event.component_id &&
+        event.source_ids.includes(evidence.source_id)
+      );
+    });
+    if (!hasBoundEvidence) {
+      errors.push(
+        `${event.component_state_event_id}: evidence is not bound to its component and sources`,
+      );
+    }
+    for (const conflictId of event.conflict_event_ids) {
+      const conflict = eventById.get(conflictId);
+      if (
+        conflict &&
+        (conflict.component_id !== event.component_id ||
+          conflict.line !== event.line)
+      ) {
+        errors.push(
+          `${event.component_state_event_id}: conflict must use the same component and line`,
+        );
+      }
+      if (
+        conflict &&
+        !conflict.conflict_event_ids.includes(event.component_state_event_id)
+      ) {
+        errors.push(
+          `${event.component_state_event_id}: conflict link ${conflictId} is not reciprocal`,
+        );
+      }
+    }
+  }
+
+  for (const role of bundle.person_role_assertions) {
+    requireReferences(
+      errors,
+      `${role.person_role_assertion_id}.person_id`,
+      [role.person_id],
+      sets.persons,
+    );
+    requireReferences(
+      errors,
+      `${role.person_role_assertion_id}.component_ids`,
+      role.component_ids,
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${role.person_role_assertion_id}.work_ids`,
+      role.work_ids,
+      sets.works,
+    );
+    requireReferences(
+      errors,
+      `${role.person_role_assertion_id}.evidence_summary_ids`,
+      role.evidence_summary_ids,
+      sets.evidence,
+    );
+    requireReferences(
+      errors,
+      `${role.person_role_assertion_id}.source_ids`,
+      role.source_ids,
+      sets.sources,
+    );
+    if (
+      role.role_type !== "bibliographic_authorship" &&
+      role.component_ids.length === 0
+    ) {
+      errors.push(
+        `${role.person_role_assertion_id}: non-bibliographic role requires a component`,
+      );
+    }
+    const hasBoundEvidence = role.evidence_summary_ids.some((id) => {
+      const evidence = evidenceById.get(id);
+      return (
+        evidence?.subject_id === role.person_id &&
+        role.source_ids.includes(evidence.source_id)
+      );
+    });
+    if (!hasBoundEvidence) {
+      errors.push(
+        `${role.person_role_assertion_id}: role evidence is not bound to its person and sources`,
+      );
+    }
+  }
+
+  for (const gap of bundle.gap_candidates) {
+    requireReferences(
+      errors,
+      `${gap.gap_candidate_id}.component_ids`,
+      gap.component_ids,
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${gap.gap_candidate_id}.replacement_gap_ids`,
+      gap.replacement_gap_ids,
+      sets.gaps,
+    );
+    requireReferences(
+      errors,
+      `${gap.gap_candidate_id}.evidence_summary_ids`,
+      gap.evidence_summary_ids,
+      sets.evidence,
+    );
+    requireReferences(
+      errors,
+      `${gap.gap_candidate_id}.source_ids`,
+      gap.source_ids,
+      sets.sources,
+    );
+    if (gap.replacement_gap_ids.includes(gap.gap_candidate_id)) {
+      errors.push(`${gap.gap_candidate_id}: self replacement`);
+    }
+  }
+
+  const allowedIssueRepositories = new Set(
+    config?.allowed_issue_repositories ?? [],
+  );
+  for (const issue of bundle.issue_snapshots) {
+    requireReferences(
+      errors,
+      `${issue.issue_snapshot_id}.component_ids`,
+      issue.component_ids,
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${issue.issue_snapshot_id}.gap_candidate_ids`,
+      issue.gap_candidate_ids,
+      sets.gaps,
+    );
+    requireReferences(
+      errors,
+      `${issue.issue_snapshot_id}.source_ids`,
+      issue.source_ids,
+      sets.sources,
+    );
+    if (!allowedIssueRepositories.has(issue.repository)) {
+      errors.push(
+        `${issue.issue_snapshot_id}: repository ${issue.repository} is not allowlisted`,
+      );
+    }
+    const expectedRepositoryUrl = `https://github.com/${issue.repository}`;
+    const expectedIssueUrl = `${expectedRepositoryUrl}/issues/${issue.issue_number}`;
+    if (issue.repository_url.replace(/\/$/u, "") !== expectedRepositoryUrl) {
+      errors.push(`${issue.issue_snapshot_id}: repository URL mismatch`);
+    }
+    if (issue.url.replace(/\/$/u, "") !== expectedIssueUrl) {
+      errors.push(`${issue.issue_snapshot_id}: issue URL mismatch`);
+    }
+    if (issue.captured_at.slice(0, 10) > manifest.snapshot_date) {
+      errors.push(`${issue.issue_snapshot_id}: captured_at is after snapshot`);
+    }
+  }
+
+  for (const stage of bundle.historical_stages) {
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.component_ids`,
+      stage.component_ids,
+      sets.components,
+    );
+    requireReferences(
+      errors,
+      `${stage.historical_stage_id}.conflict_state_event_ids`,
+      stage.conflict_state_event_ids,
+      sets.componentStateEvents,
+    );
+    if (
+      config &&
+      stage.evidence_hierarchy_version !== config.evidence_hierarchy_version
+    ) {
+      errors.push(`${stage.historical_stage_id}: hierarchy version mismatch`);
+    }
+    if (
+      !stage.affected_lines.some((line) =>
+        (config?.evidence_hierarchies?.[line] ?? []).includes(
+          stage.evidence_class,
+        ),
+      )
+    ) {
+      errors.push(
+        `${stage.historical_stage_id}: evidence class is not valid for an affected line`,
+      );
+    }
+    const hasBoundEvidence = stage.evidence_summary_ids.some((id) => {
+      const evidence = evidenceById.get(id);
+      return (
+        evidence?.subject_id === stage.historical_stage_id &&
+        stage.source_ids.includes(evidence.source_id)
+      );
+    });
+    if (!hasBoundEvidence) {
+      errors.push(
+        `${stage.historical_stage_id}: evidence is not bound to its stage and sources`,
+      );
+    }
+  }
+
+  if (manifest.schema_versions.public_data !== "3.0.0") {
+    errors.push("release.schema_versions.public_data: expected 3.0.0");
   }
 }
 
@@ -1581,8 +2142,15 @@ export async function validateRelease(releaseDirectory, options = {}) {
 
   const bundle = {};
   for (const [name, definition] of Object.entries(definitions)) {
-    const data = await readJson(join(root, "json", `${name}.json`));
-    bundle[name] = data;
+    let data;
+    try {
+      data = await readJson(join(root, "json", `${name}.json`));
+    } catch (error) {
+      errors.push(
+        `json/${name}.json: missing or invalid JSON (${error.message})`,
+      );
+      data = [];
+    }
     const validator = ajv.getSchema(
       schemaId(definition.version, definition.schema),
     );
@@ -1591,6 +2159,11 @@ export async function validateRelease(releaseDirectory, options = {}) {
     } else if (!validator(data)) {
       errors.push(...formatAjvErrors(`json/${name}.json`, validator.errors));
     }
+    if (!Array.isArray(data)) {
+      errors.push(`json/${name}.json: expected an array`);
+      data = [];
+    }
+    bundle[name] = data;
     const ids = data.map((row) => row[definition.id]);
     if (new Set(ids).size !== ids.length)
       errors.push(`json/${name}.json: duplicate stable ID`);
@@ -1640,6 +2213,7 @@ export async function validateRelease(releaseDirectory, options = {}) {
     manifest.schema_versions.graphs,
     errors,
   );
+  validateV3Rules(bundle, manifest, errors);
   validateEvidenceRules(bundle, errors);
   validateCoauthorship(bundle, errors);
 
@@ -1663,12 +2237,8 @@ export async function validateRelease(releaseDirectory, options = {}) {
       );
     }
   }
-  const expectedPublicDataVersion = Object.hasOwn(
-    definitions,
-    "historical_stages",
-  )
-    ? "2.0.0"
-    : "1.0.0";
+  const expectedPublicDataVersion =
+    publicDataVersionForDefinitions(definitions);
   if (
     Object.hasOwn(manifest.schema_versions, "public_data") &&
     manifest.schema_versions.public_data !== expectedPublicDataVersion
@@ -1678,10 +2248,12 @@ export async function validateRelease(releaseDirectory, options = {}) {
     );
   }
   if (
-    expectedPublicDataVersion === "2.0.0" &&
-    manifest.schema_versions.public_data !== "2.0.0"
+    expectedPublicDataVersion !== "1.0.0" &&
+    manifest.schema_versions.public_data !== expectedPublicDataVersion
   ) {
-    errors.push("release.schema_versions.public_data: expected 2.0.0");
+    errors.push(
+      `release.schema_versions.public_data: expected ${expectedPublicDataVersion}`,
+    );
   }
   const bundleValidator = ajv.getSchema(
     schemaId(expectedPublicDataVersion, "public-data.schema.json"),

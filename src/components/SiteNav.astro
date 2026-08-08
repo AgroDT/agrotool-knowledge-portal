@@ -1,5 +1,7 @@
 ---
 import { type Locale, type NavActive, interfaceCopy } from "../i18n/config";
+import { vnextCopy } from "../i18n/vnext-copy";
+import { IS_V3_RELEASE } from "../lib/release-data";
 import { withBase } from "../lib/paths";
 
 interface Props {
@@ -9,7 +11,7 @@ interface Props {
 
 const { locale, active } = Astro.props;
 const copy = interfaceCopy[locale];
-const items: Array<{ key: NavActive; label: string; path: string }> = [
+const oldItems: Array<{ key: NavActive; label: string; path: string }> = [
   { key: "home", label: copy.home, path: "/" },
   { key: "catalog", label: copy.catalog, path: "/catalog/" },
   { key: "graph", label: copy.graph, path: "/graphs/" },
@@ -17,6 +19,17 @@ const items: Array<{ key: NavActive; label: string; path: string }> = [
   { key: "methodology", label: copy.methodology, path: "/methodology/" },
   { key: "downloads", label: copy.downloads, path: "/downloads/" },
 ];
+const next = vnextCopy[locale];
+const vNextItems: Array<{ key: NavActive; label: string; path: string }> = [
+  { key: "home", label: copy.home, path: "/" },
+  { key: "components", label: next.components, path: "/components/" },
+  { key: "evidence", label: next.evidence, path: "/evidence/" },
+  { key: "community", label: next.community, path: "/community/" },
+  { key: "open_work", label: next.openWork, path: "/open-work/" },
+  { key: "graph", label: copy.graph, path: "/graphs/" },
+  { key: "methodology", label: copy.methodology, path: "/methodology/" },
+];
+const items = IS_V3_RELEASE ? vNextItems : oldItems;
 ---
 
 <nav aria-label={copy.navigationLabel} class="site-nav">

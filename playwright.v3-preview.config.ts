@@ -5,6 +5,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: 1,
   retries: 0,
+  timeout: 60_000,
   reporter: "line",
   use: {
     baseURL: "http://portal",

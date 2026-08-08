@@ -1,7 +1,7 @@
 ---
 import type { Locale } from "../i18n/config";
 import { vnextCopy } from "../i18n/vnext-copy";
-import { manifest } from "../lib/release-data";
+import { IS_V3_FIXTURE, manifest } from "../lib/release-data";
 import { withBase } from "../lib/paths";
 import VNextComponentMap from "./VNextComponentMap.astro";
 
@@ -36,9 +36,11 @@ const destinations = [
       </p>
     </div>
     <aside class="fixture-disclosure" role="note">
-      <p class="eyebrow">SYN · {manifest.release_id}</p>
-      <h2>{copy.synthetic}</h2>
-      <p>{copy.syntheticLong}</p>
+      <p class="eyebrow">
+        {IS_V3_FIXTURE ? "SYN" : "PREVIEW"} · {manifest.release_id}
+      </p>
+      <h2>{IS_V3_FIXTURE ? copy.synthetic : copy.preview}</h2>
+      <p>{IS_V3_FIXTURE ? copy.syntheticLong : copy.previewLong}</p>
       <dl>
         <div><dt>snapshot</dt><dd>{manifest.snapshot_date}</dd></div>
         <div><dt>schema</dt><dd>public_data 3.0.0</dd></div>

@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "3.0.0-rc.1+20260808",
+  "snapshot_date": "2026-08-01",
+  "source_private_commit": "7c03f1ed605670aaa4a49785736a5f973741a132",
+  "source_commit_date": "2026-08-01T23:53:52+03:00",
+  "base_public_release_id": "2.0.0+20260807",
+  "selection_algorithm": "component-line-evidence-selection-1.0.0",
+  "selection_policy": {
+    "component_count": 5,
+    "component_score_order": [
+      "covered_line_count_desc",
+      "a_b_work_count_desc",
+      "included_work_count_desc",
+      "module_id_asc"
+    ],
+    "work_score_order": [
+      "a_core_before_b_component",
+      "explicit_before_strong",
+      "direct_agrotool_version_first",
+      "full_body_first",
+      "publication_year_desc",
+      "work_id_asc"
+    ],
+    "line_relation_types": {
+      "scientific_model": ["develops", "extends", "method_basis"],
+      "software": ["implements"],
+      "data": ["supplies_data"],
+      "validation": ["validates", "compares"]
+    }
+  },
+  "components": [
+    {
+      "component_id": "CMPCALIBRATION",
+      "module_id": "calibration_validation",
+      "label_ru": "Идентификация и валидация",
+      "label_en": "Calibration and validation",
+      "definition_ru": "Тематический компонент корпуса, объединяющий доказательства об идентификации параметров, анализе чувствительности, сравнении и валидации AgroTool.",
+      "definition_en": "A corpus component grouping evidence about parameter calibration, sensitivity analysis, comparison and validation of AgroTool."
+    },
+    {
+      "component_id": "CMPSOILWATER",
+      "module_id": "soil_water",
+      "label_ru": "Почвенная вода",
+      "label_en": "Soil water",
+      "definition_ru": "Тематический компонент корпуса, объединяющий доказательства о водном режиме почвы и связанных гидрофизических методах AgroTool.",
+      "definition_en": "A corpus component grouping evidence about soil-water dynamics and related AgroTool hydrophysical methods."
+    },
+    {
+      "component_id": "CMPBIOMASS",
+      "module_id": "biomass_yield",
+      "label_ru": "Биомасса и урожай",
+      "label_en": "Biomass and yield",
+      "definition_ru": "Тематический компонент корпуса, объединяющий доказательства о росте, распределении биомассы и расчёте урожая в AgroTool.",
+      "definition_en": "A corpus component grouping evidence about growth, biomass allocation and yield calculation in AgroTool."
+    },
+    {
+      "component_id": "CMPFORECASTING",
+      "module_id": "forecasting_decision_support",
+      "label_ru": "Прогнозирование и поддержка решений",
+      "label_en": "Forecasting and decision support",
+      "definition_ru": "Тематический компонент корпуса, объединяющий доказательства о прогнозных сценариях и применении результатов AgroTool для поддержки решений.",
+      "definition_en": "A corpus component grouping evidence about forecasting scenarios and the use of AgroTool results for decision support."
+    },
+    {
+      "component_id": "CMPEXPERIMENTAL",
+      "module_id": "experimental_basis",
+      "label_ru": "Экспериментальная основа",
+      "label_en": "Experimental basis",
+      "definition_ru": "Тематический компонент корпуса, объединяющий доказательства об экспериментальных данных, полевых опытах и измерениях, связанных с AgroTool.",
+      "definition_en": "A corpus component grouping evidence about experimental data, field trials and measurements associated with AgroTool."
+    }
+  ],
+  "selections": [
+    {
+      "component_id": "CMPCALIBRATION",
+      "line": "scientific_model",
+      "work_id": "W000051",
+      "relation_type": "extends",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPCALIBRATION",
+      "line": "software",
+      "work_id": "W000051",
+      "relation_type": "implements",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPCALIBRATION",
+      "line": "data",
+      "work_id": "W000170",
+      "relation_type": "supplies_data",
+      "source_id": "S000222",
+      "version_token": "version_not_stated",
+      "source_version_label": "version_not_stated"
+    },
+    {
+      "component_id": "CMPCALIBRATION",
+      "line": "validation",
+      "work_id": "W000051",
+      "relation_type": "compares",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPSOILWATER",
+      "line": "scientific_model",
+      "work_id": "W000432",
+      "relation_type": "develops",
+      "source_id": "S000540",
+      "version_token": "3.5.0",
+      "source_version_label": "AGROTOOL_v3.5_current_lineage_1973_ongoing"
+    },
+    {
+      "component_id": "CMPSOILWATER",
+      "line": "software",
+      "work_id": "W000567",
+      "relation_type": "implements",
+      "source_id": "S000718",
+      "version_token": "soil_water_component_2014",
+      "source_version_label": "AGROTOOL_soil_water_component"
+    },
+    {
+      "component_id": "CMPSOILWATER",
+      "line": "data",
+      "work_id": "W000243",
+      "relation_type": "supplies_data",
+      "source_id": "S000328",
+      "version_token": "component_continuation_2019",
+      "source_version_label": "core_book_2006_component_continuation"
+    },
+    {
+      "component_id": "CMPSOILWATER",
+      "line": "validation",
+      "work_id": "W000600",
+      "relation_type": "validates",
+      "source_id": "S000776",
+      "version_token": "agrotool_unspecified_2017",
+      "source_version_label": "AGROTOOL"
+    },
+    {
+      "component_id": "CMPBIOMASS",
+      "line": "scientific_model",
+      "work_id": "W000051",
+      "relation_type": "extends",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPBIOMASS",
+      "line": "software",
+      "work_id": "W000051",
+      "relation_type": "implements",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPBIOMASS",
+      "line": "data",
+      "work_id": "W000243",
+      "relation_type": "supplies_data",
+      "source_id": "S000328",
+      "version_token": "component_continuation_2019",
+      "source_version_label": "core_book_2006_component_continuation"
+    },
+    {
+      "component_id": "CMPBIOMASS",
+      "line": "validation",
+      "work_id": "W000051",
+      "relation_type": "compares",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPFORECASTING",
+      "line": "scientific_model",
+      "work_id": "W000051",
+      "relation_type": "extends",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPFORECASTING",
+      "line": "software",
+      "work_id": "W000051",
+      "relation_type": "implements",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPFORECASTING",
+      "line": "data",
+      "work_id": "W000243",
+      "relation_type": "supplies_data",
+      "source_id": "S000328",
+      "version_token": "component_continuation_2019",
+      "source_version_label": "core_book_2006_component_continuation"
+    },
+    {
+      "component_id": "CMPFORECASTING",
+      "line": "validation",
+      "work_id": "W000051",
+      "relation_type": "compares",
+      "source_id": "S000082",
+      "version_token": "4.0.0",
+      "source_version_label": "AGROTOOL V.4"
+    },
+    {
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "scientific_model",
+      "work_id": "W000284",
+      "relation_type": "develops",
+      "source_id": "S000378",
+      "version_token": "macsur_2017",
+      "source_version_label": "AGROTOOL_MACSUR_CropM_calibration_ensemble_2017"
+    },
+    {
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "software",
+      "work_id": "W000560",
+      "relation_type": "implements",
+      "source_id": "S000708",
+      "version_token": "agrotool_unspecified_2015",
+      "source_version_label": "AGROTOOL"
+    },
+    {
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "data",
+      "work_id": "W000243",
+      "relation_type": "supplies_data",
+      "source_id": "S000328",
+      "version_token": "component_continuation_2019",
+      "source_version_label": "core_book_2006_component_continuation"
+    },
+    {
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "validation",
+      "work_id": "W000284",
+      "relation_type": "compares",
+      "source_id": "S000378",
+      "version_token": "macsur_2017",
+      "source_version_label": "AGROTOOL_MACSUR_CropM_calibration_ensemble_2017"
+    }
+  ]
+}

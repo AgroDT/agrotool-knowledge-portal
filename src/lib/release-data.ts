@@ -20,12 +20,17 @@ type ReleasePointer = {
 
 const v2ContractFixture = process.env.AGROTOOL_V2_CONTRACT_FIXTURE === "1";
 const v3ContractFixture = process.env.AGROTOOL_V3_CONTRACT_FIXTURE === "1";
+const v3AllowlistPreview = process.env.AGROTOOL_V3_ALLOWLIST_PREVIEW === "1";
 const v2FixtureReleaseId = "0.0.0-synthetic+20260803";
 const v3FixtureReleaseId = "0.0.0-synthetic-v3+20260807";
+const v3AllowlistPreviewReleaseId = "3.0.0-rc.1+20260808";
 
-if (v2ContractFixture && v3ContractFixture) {
+if (
+  [v2ContractFixture, v3ContractFixture, v3AllowlistPreview].filter(Boolean)
+    .length > 1
+) {
   throw new Error(
-    "AGROTOOL_V2_CONTRACT_FIXTURE and AGROTOOL_V3_CONTRACT_FIXTURE are mutually exclusive",
+    "AGROTOOL fixture and preview build modes are mutually exclusive",
   );
 }
 
@@ -33,18 +38,26 @@ const fixtureReleaseId = v3ContractFixture
   ? v3FixtureReleaseId
   : v2FixtureReleaseId;
 const pointer =
-  v2ContractFixture || v3ContractFixture
+  v2ContractFixture || v3ContractFixture || v3AllowlistPreview
     ? ({
-        release_id: fixtureReleaseId,
-        release_path: `releases/${fixtureReleaseId}`,
+        release_id: v3AllowlistPreview
+          ? v3AllowlistPreviewReleaseId
+          : fixtureReleaseId,
+        release_path: `releases/${
+          v3AllowlistPreview ? v3AllowlistPreviewReleaseId : fixtureReleaseId
+        }`,
         channel: "preview",
-        release_manifest_sha256: "test-only-fixed-fixture",
+        release_manifest_sha256: v3AllowlistPreview
+          ? "local-allowlist-preview"
+          : "test-only-fixed-fixture",
       } satisfies ReleasePointer)
     : (JSON.parse(
         readFileSync(resolve("public", "data", "current.json"), "utf8"),
       ) as ReleasePointer);
 export const RELEASE_ID = pointer.release_id;
-export const IS_V3_RELEASE = v3ContractFixture;
+export const IS_V3_RELEASE = v3ContractFixture || v3AllowlistPreview;
+export const IS_V3_FIXTURE = v3ContractFixture;
+export const IS_V3_ALLOWLIST_PREVIEW = v3AllowlistPreview;
 export const PAGE_SIZE = 50;
 
 export type PublicGraph = PublicGraphProjection | PublicGraphProjectionV2;
@@ -63,7 +76,9 @@ export type PublicTableBundle = PublicDataBundle & {
 const releaseRoot =
   v2ContractFixture || v3ContractFixture
     ? resolve("tests", "fixtures", "public-release", fixtureReleaseId)
-    : resolve("public", "data", pointer.release_path);
+    : v3AllowlistPreview
+      ? resolve("public", "data", "releases", v3AllowlistPreviewReleaseId)
+      : resolve("public", "data", pointer.release_path);
 const cache = new Map<string, unknown>();
 
 export type ReleaseManifest = {

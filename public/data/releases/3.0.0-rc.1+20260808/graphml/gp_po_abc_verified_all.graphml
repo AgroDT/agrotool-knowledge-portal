@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>
+  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>
+  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>
+  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>
+  <key id="period" for="edge" attr.name="period" attr.type="string"/>
+  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>
+  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>
+  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>
+  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>
+  <key id="status" for="edge" attr.name="status" attr.type="string"/>
+  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>
+  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>
+  <graph id="GP_PO_ABC_VERIFIED_ALL" edgedefault="undirected">
+    <node id="P000076"><data key="label">Стрижаков Анатолий Олегович</data><data key="entity_type">person</data></node>
+    <node id="P000090"><data key="label">Алексей Андреевич Галузин</data><data key="entity_type">person</data></node>
+    <node id="P000091"><data key="label">Табачинский Михаил Сергеевич</data><data key="entity_type">person</data></node>
+    <node id="P000095"><data key="label">Головастова Екатерина Сергеевна</data><data key="entity_type">person</data></node>
+    <node id="O2715E54281EFCCBB"><data key="label">Самарский национальный исследовательский университет им. академика С. П. Королёва</data><data key="entity_type">organization</data></node>
+    <node id="OB2268B375D6E3C43"><data key="label">Самарский федеральный исследовательский центр РАН, лаборатория цифровых двойников растений</data><data key="entity_type">organization</data></node>
+    <node id="OF73EF71A3AF47065"><data key="label">ФГБУН НИИСХ Крыма, лаборатория ГИС-технологий и моделирования агроэкосистем</data><data key="entity_type">organization</data></node>
+    <edge id="EBID0820E71EF6DFC51" source="P000076" target="OB2268B375D6E3C43" directed="true"><data key="relation_type">affiliated_with</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2022,&quot;to&quot;:2024}</data><data key="work_ids">[&quot;W000031&quot;,&quot;W001052&quot;,&quot;W001053&quot;,&quot;W001054&quot;,&quot;W001055&quot;,&quot;W001056&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S000038&quot;,&quot;S000039&quot;,&quot;S001168&quot;]</data><data key="confidence">medium</data><data key="status">algorithmic</data><data key="derivation_method">organization_authorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="EBI730AE0CF40E2E66F" source="P000090" target="O2715E54281EFCCBB" directed="true"><data key="relation_type">affiliated_with</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2024,&quot;to&quot;:2025}</data><data key="work_ids">[&quot;W000038&quot;,&quot;W001058&quot;,&quot;W001059&quot;,&quot;W001061&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S000038&quot;,&quot;S000053&quot;,&quot;S000054&quot;,&quot;S001169&quot;,&quot;S001170&quot;,&quot;S001171&quot;]</data><data key="confidence">medium</data><data key="status">algorithmic</data><data key="derivation_method">organization_authorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="EBI94B3EFB99553754E" source="P000091" target="O2715E54281EFCCBB" directed="true"><data key="relation_type">affiliated_with</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2025,&quot;to&quot;:2025}</data><data key="work_ids">[&quot;W000038&quot;,&quot;W001060&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S000038&quot;,&quot;S000053&quot;,&quot;S000054&quot;,&quot;S001172&quot;]</data><data key="confidence">medium</data><data key="status">algorithmic</data><data key="derivation_method">organization_authorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="EBI21EECC9B1BAF13DF" source="P000095" target="OF73EF71A3AF47065" directed="true"><data key="relation_type">affiliated_with</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2019,&quot;to&quot;:2019}</data><data key="work_ids">[&quot;W000043&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S000004&quot;,&quot;S000064&quot;,&quot;S000065&quot;,&quot;S000066&quot;]</data><data key="confidence">medium</data><data key="status">algorithmic</data><data key="derivation_method">organization_authorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+  </graph>
+</graphml>

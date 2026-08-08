@@ -1,0 +1,2462 @@
+[
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E03055F083F365E1E"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000009",
+    "person_role_assertion_id": "PRA03055F083F365E1E",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000776"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    },
+    "work_ids": [
+      "W000600"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E045F1C9E600A57FD"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2015,
+      "to": 2015
+    },
+    "person_id": "P000022",
+    "person_role_assertion_id": "PRA045F1C9E600A57FD",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000708"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    },
+    "work_ids": [
+      "W000560"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPCALIBRATION"
+    ],
+    "evidence_summary_ids": [
+      "E144766FEF0093C2D"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2010,
+      "to": 2010
+    },
+    "person_id": "P000016",
+    "person_role_assertion_id": "PRA144766FEF0093C2D",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000222"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "version_not_stated"
+    },
+    "work_ids": [
+      "W000170"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E19C58A68CC6103AE"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000224",
+    "person_role_assertion_id": "PRA19C58A68CC6103AE",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E29D118189DDCA4D6"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000010",
+    "person_role_assertion_id": "PRA29D118189DDCA4D6",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E2DE374C2190CF9D7"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000053",
+    "person_role_assertion_id": "PRA2DE374C2190CF9D7",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E3538990E1CB74493"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000040",
+    "person_role_assertion_id": "PRA3538990E1CB74493",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E35F765D45DCD2A00"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000017",
+    "person_role_assertion_id": "PRA35F765D45DCD2A00",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E363387A7425C516B"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000007",
+    "person_role_assertion_id": "PRA363387A7425C516B",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000776"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    },
+    "work_ids": [
+      "W000600"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E3B2465A824CCFA83"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000044",
+    "person_role_assertion_id": "PRA3B2465A824CCFA83",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E3B8B6047727BD3EC"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2014,
+      "to": 2014
+    },
+    "person_id": "P000016",
+    "person_role_assertion_id": "PRA3B8B6047727BD3EC",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000718"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    },
+    "work_ids": [
+      "W000567"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E44647DD095A0BC19"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000042",
+    "person_role_assertion_id": "PRA44647DD095A0BC19",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E4556B86552585419"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000223",
+    "person_role_assertion_id": "PRA4556B86552585419",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E47333791404FEF76"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000041",
+    "person_role_assertion_id": "PRA47333791404FEF76",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E4C9C22155D6D9E94"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2015,
+      "to": 2015
+    },
+    "person_id": "P000333",
+    "person_role_assertion_id": "PRA4C9C22155D6D9E94",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000708"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    },
+    "work_ids": [
+      "W000560"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E4E6D1077480BFDAC"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000213",
+    "person_role_assertion_id": "PRA4E6D1077480BFDAC",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPBIOMASS"
+    ],
+    "evidence_summary_ids": [
+      "E4F7FC10696E44CD9"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000213",
+    "person_role_assertion_id": "PRA4F7FC10696E44CD9",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E4FAADE1278FC5AD9"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000048",
+    "person_role_assertion_id": "PRA4FAADE1278FC5AD9",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E50DA8C0A0778A379"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000051",
+    "person_role_assertion_id": "PRA50DA8C0A0778A379",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E5109BA9DBCED6051"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2014,
+      "to": 2014
+    },
+    "person_id": "P000005",
+    "person_role_assertion_id": "PRA5109BA9DBCED6051",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000718"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    },
+    "work_ids": [
+      "W000567"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E53B12D2208C233F1"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000043",
+    "person_role_assertion_id": "PRA53B12D2208C233F1",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E550EAEDDACC17FE6"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000047",
+    "person_role_assertion_id": "PRA550EAEDDACC17FE6",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E55F14CCF3BE64905"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000017",
+    "person_role_assertion_id": "PRA55F14CCF3BE64905",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000776"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    },
+    "work_ids": [
+      "W000600"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E56C671D7F92B239E"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000052",
+    "person_role_assertion_id": "PRA56C671D7F92B239E",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E574D0FED6E699C79"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000261",
+    "person_role_assertion_id": "PRA574D0FED6E699C79",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E57F747D0BF2A442E"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000223",
+    "person_role_assertion_id": "PRA57F747D0BF2A442E",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E59D5441FDC544A44"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2015,
+      "to": 2015
+    },
+    "person_id": "P000010",
+    "person_role_assertion_id": "PRA59D5441FDC544A44",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000708"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    },
+    "work_ids": [
+      "W000560"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E5D44B11A31DD6339"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000059",
+    "person_role_assertion_id": "PRA5D44B11A31DD6339",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E5E4D8198219AEBA5"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000225",
+    "person_role_assertion_id": "PRA5E4D8198219AEBA5",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E631D381F0ECD7707"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000260",
+    "person_role_assertion_id": "PRA631D381F0ECD7707",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E67C2BFEB5C442E9B"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000007",
+    "person_role_assertion_id": "PRA67C2BFEB5C442E9B",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPFORECASTING"
+    ],
+    "evidence_summary_ids": [
+      "E70E7FEA2BF472242"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2024,
+      "to": 2024
+    },
+    "person_id": "P000109",
+    "person_role_assertion_id": "PRA70E7FEA2BF472242",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000082"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    },
+    "work_ids": [
+      "W000051"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E7756430305F76785"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000062",
+    "person_role_assertion_id": "PRA7756430305F76785",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E778853E6CD1D043A"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000054",
+    "person_role_assertion_id": "PRA778853E6CD1D043A",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E7E22C91342C20B09"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2014,
+      "to": 2014
+    },
+    "person_id": "P000007",
+    "person_role_assertion_id": "PRA7E22C91342C20B09",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000718"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    },
+    "work_ids": [
+      "W000567"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPBIOMASS"
+    ],
+    "evidence_summary_ids": [
+      "E825CB5FD6315AD29"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000225",
+    "person_role_assertion_id": "PRA825CB5FD6315AD29",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E83F34C6AF6DC4911"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000225",
+    "person_role_assertion_id": "PRA83F34C6AF6DC4911",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPBIOMASS"
+    ],
+    "evidence_summary_ids": [
+      "E87A150100406F461"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2024,
+      "to": 2024
+    },
+    "person_id": "P000109",
+    "person_role_assertion_id": "PRA87A150100406F461",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000082"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    },
+    "work_ids": [
+      "W000051"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E8966D33561AB2703"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000045",
+    "person_role_assertion_id": "PRA8966D33561AB2703",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "E8EB47B43052495F7"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000213",
+    "person_role_assertion_id": "PRA8EB47B43052495F7",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E93CC5175E755FBD6"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2015,
+      "to": 2015
+    },
+    "person_id": "P000341",
+    "person_role_assertion_id": "PRA93CC5175E755FBD6",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000708"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    },
+    "work_ids": [
+      "W000560"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "E99CDF7796D0B195A"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000065",
+    "person_role_assertion_id": "PRA99CDF7796D0B195A",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPBIOMASS"
+    ],
+    "evidence_summary_ids": [
+      "EA35BAB3C9197ED1E"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000223",
+    "person_role_assertion_id": "PRAA35BAB3C9197ED1E",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "EAEBF66913392BA15"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000016",
+    "person_role_assertion_id": "PRAAEBF66913392BA15",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000776"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    },
+    "work_ids": [
+      "W000600"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "EB1863A63FF9C456B"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000049",
+    "person_role_assertion_id": "PRAB1863A63FF9C456B",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "EB1E1E7A8CAED3B28"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2014,
+      "to": 2014
+    },
+    "person_id": "P000272",
+    "person_role_assertion_id": "PRAB1E1E7A8CAED3B28",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000718"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    },
+    "work_ids": [
+      "W000567"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPFORECASTING"
+    ],
+    "evidence_summary_ids": [
+      "EB7FA9EDE731E3177"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000213",
+    "person_role_assertion_id": "PRAB7FA9EDE731E3177",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPFORECASTING"
+    ],
+    "evidence_summary_ids": [
+      "EB8D754D114C166F6"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000225",
+    "person_role_assertion_id": "PRAB8D754D114C166F6",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPFORECASTING"
+    ],
+    "evidence_summary_ids": [
+      "EBBE43DDD56B81604"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000224",
+    "person_role_assertion_id": "PRABBE43DDD56B81604",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "ECA75901921B0C735"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000058",
+    "person_role_assertion_id": "PRACA75901921B0C735",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "ECADC4E4AE62EBCAB"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000224",
+    "person_role_assertion_id": "PRACADC4E4AE62EBCAB",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "ECE1AA3596BEF497B"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2023,
+      "to": 2023
+    },
+    "person_id": "P000009",
+    "person_role_assertion_id": "PRACE1AA3596BEF497B",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000540"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "3.5.0"
+    },
+    "work_ids": [
+      "W000432"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "ECE5DE97FF69D1E8A"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2014,
+      "to": 2014
+    },
+    "person_id": "P000009",
+    "person_role_assertion_id": "PRACE5DE97FF69D1E8A",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000718"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    },
+    "work_ids": [
+      "W000567"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "ED13C8E2CECE93249"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2015,
+      "to": 2015
+    },
+    "person_id": "P000007",
+    "person_role_assertion_id": "PRAD13C8E2CECE93249",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000708"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    },
+    "work_ids": [
+      "W000560"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPBIOMASS"
+    ],
+    "evidence_summary_ids": [
+      "ED57D43C2F9D6850D"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000224",
+    "person_role_assertion_id": "PRAD57D43C2F9D6850D",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPCALIBRATION"
+    ],
+    "evidence_summary_ids": [
+      "ED8288BB2697C3390"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2010,
+      "to": 2010
+    },
+    "person_id": "P000005",
+    "person_role_assertion_id": "PRAD8288BB2697C3390",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000222"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "version_not_stated"
+    },
+    "work_ids": [
+      "W000170"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "evidence_summary_ids": [
+      "ED82FF78D0867B58D"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000055",
+    "person_role_assertion_id": "PRAD82FF78D0867B58D",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000378"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "evidence_summary_ids": [
+      "ED8B0696C44E53E42"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_id": "P000015",
+    "person_role_assertion_id": "PRAD8B0696C44E53E42",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000776"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    },
+    "work_ids": [
+      "W000600"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPFORECASTING"
+    ],
+    "evidence_summary_ids": [
+      "EE90D9BF10E575825"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_id": "P000223",
+    "person_role_assertion_id": "PRAE90D9BF10E575825",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000328"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ]
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_ids": [
+      "CMPCALIBRATION"
+    ],
+    "evidence_summary_ids": [
+      "EFD3F73764DA3E046"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Only bibliographic authorship is asserted; contribution, leadership and quality are not inferred from author order."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Подтверждается только библиографическое авторство; вклад, руководство и качество не выводятся из порядка авторов."
+      }
+    },
+    "period": {
+      "from": 2024,
+      "to": 2024
+    },
+    "person_id": "P000109",
+    "person_role_assertion_id": "PRAFD3F73764DA3E046",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "role_type": "bibliographic_authorship",
+    "source_ids": [
+      "S000082"
+    ],
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    },
+    "work_ids": [
+      "W000051"
+    ]
+  }
+]

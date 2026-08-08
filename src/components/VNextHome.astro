@@ -1,7 +1,11 @@
 ---
 import type { Locale } from "../i18n/config";
 import { vnextCopy } from "../i18n/vnext-copy";
-import { IS_V3_FIXTURE, manifest } from "../lib/release-data";
+import {
+  IS_V3_ALLOWLIST_PREVIEW,
+  IS_V3_FIXTURE,
+  manifest,
+} from "../lib/release-data";
 import { withBase } from "../lib/paths";
 import VNextComponentMap from "./VNextComponentMap.astro";
 
@@ -11,6 +15,21 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = vnextCopy[locale];
+const releaseLabel = IS_V3_FIXTURE
+  ? "SYN"
+  : IS_V3_ALLOWLIST_PREVIEW
+    ? "PREVIEW"
+    : "PUBLIC";
+const releaseTitle = IS_V3_FIXTURE
+  ? copy.synthetic
+  : IS_V3_ALLOWLIST_PREVIEW
+    ? copy.preview
+    : copy.stable;
+const releaseDescription = IS_V3_FIXTURE
+  ? copy.syntheticLong
+  : IS_V3_ALLOWLIST_PREVIEW
+    ? copy.previewLong
+    : copy.stableLong;
 const destinations = [
   `/${locale}/development/`,
   `/${locale}/components/`,
@@ -37,10 +56,10 @@ const destinations = [
     </div>
     <aside class="fixture-disclosure" role="note">
       <p class="eyebrow">
-        {IS_V3_FIXTURE ? "SYN" : "PREVIEW"} · {manifest.release_id}
+        {releaseLabel} · {manifest.release_id}
       </p>
-      <h2>{IS_V3_FIXTURE ? copy.synthetic : copy.preview}</h2>
-      <p>{IS_V3_FIXTURE ? copy.syntheticLong : copy.previewLong}</p>
+      <h2>{releaseTitle}</h2>
+      <p>{releaseDescription}</p>
       <dl>
         <div><dt>snapshot</dt><dd>{manifest.snapshot_date}</dd></div>
         <div><dt>schema</dt><dd>public_data 3.0.0</dd></div>

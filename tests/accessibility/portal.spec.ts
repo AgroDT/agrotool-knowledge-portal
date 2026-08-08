@@ -529,9 +529,12 @@ test.describe("without JavaScript", () => {
     page,
   }) => {
     await page.goto(`${base}/ru/`);
-    await page.getByRole("link", { name: "Каталог", exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${base}/ru/catalog/$`));
-    await expect(page.locator("main h1")).toContainText("Каталоги выпуска");
+    await page
+      .getByRole("navigation", { name: "Основная навигация" })
+      .getByRole("link", { name: "Компоненты", exact: true })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${base}/ru/components/$`));
+    await expect(page.locator("main h1")).toContainText("Компоненты");
 
     await page.getByRole("link", { name: "Графы", exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${base}/ru/graphs/$`));

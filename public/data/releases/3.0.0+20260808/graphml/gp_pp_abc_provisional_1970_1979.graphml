@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>
+  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>
+  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>
+  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>
+  <key id="period" for="edge" attr.name="period" attr.type="string"/>
+  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>
+  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>
+  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>
+  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>
+  <key id="status" for="edge" attr.name="status" attr.type="string"/>
+  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>
+  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>
+  <graph id="GP_PP_ABC_PROVISIONAL_1970_1979" edgedefault="undirected">
+    <node id="P000001"><data key="label">Полуэктов Ратмир Александрович</data><data key="entity_type">person</data></node>
+    <node id="P000002"><data key="label">Финтушал С. М.</data><data key="entity_type">person</data></node>
+    <node id="P000306"><data key="label">Заславский Б. Г.</data><data key="entity_type">person</data></node>
+    <node id="P000427"><data key="label">Yechezkel Mualem</data><data key="entity_type">person</data></node>
+    <node id="P000633"><data key="label">Смысловский А. И.</data><data key="entity_type">person</data></node>
+    <node id="P000636"><data key="label">Неусыпина Т. А.</data><data key="entity_type">person</data></node>
+    <edge id="ECO7AD7B74A2B183F93" source="P000001" target="P000002" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">0.3333333333333333</data><data key="period">{&quot;from&quot;:1979,&quot;to&quot;:1979}</data><data key="work_ids">[&quot;W000844&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001089&quot;,&quot;S001090&quot;,&quot;S001268&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="ECO299B57083C61A655" source="P000001" target="P000306" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">0.3333333333333333</data><data key="period">{&quot;from&quot;:1978,&quot;to&quot;:1978}</data><data key="work_ids">[&quot;W000846&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001092&quot;,&quot;S001093&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="ECO232C1677EDE017AE" source="P000001" target="P000633" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">0.3333333333333333</data><data key="period">{&quot;from&quot;:1979,&quot;to&quot;:1979}</data><data key="work_ids">[&quot;W000844&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001089&quot;,&quot;S001090&quot;,&quot;S001268&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="ECOC335F12A0F723802" source="P000001" target="P000636" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">0.3333333333333333</data><data key="period">{&quot;from&quot;:1978,&quot;to&quot;:1978}</data><data key="work_ids">[&quot;W000846&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001092&quot;,&quot;S001093&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="ECO4BE5B0D13D862392" source="P000002" target="P000633" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">0.3333333333333333</data><data key="period">{&quot;from&quot;:1979,&quot;to&quot;:1979}</data><data key="work_ids">[&quot;W000844&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001089&quot;,&quot;S001090&quot;,&quot;S001268&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+    <edge id="ECOE44F2869908B384D" source="P000306" target="P000636" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">0.3333333333333333</data><data key="period">{&quot;from&quot;:1978,&quot;to&quot;:1978}</data><data key="work_ids">[&quot;W000846&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;S001092&quot;,&quot;S001093&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship_projection</data><data key="derivation_version">2.0.0-public-derived</data></edge>
+  </graph>
+</graphml>

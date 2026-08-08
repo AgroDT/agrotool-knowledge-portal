@@ -1,0 +1,685 @@
+[
+  {
+    "affected_lines": [
+      "validation"
+    ],
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Имитационная модель агроэкосистемы как инструмент теоретических исследований”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Имитационная модель агроэкосистемы как инструмент теоретических исследований». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "validation_change",
+    "evidence_class": "bibliographic_signal_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E613B1D7D93D4DF39"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS16492F1F4D858AEE",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000600"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000600"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_ids": [
+      "P000009",
+      "P000007",
+      "P000015",
+      "P000016",
+      "P000017"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000776"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_SOIL_WATER"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    },
+    "work_ids": [
+      "W000600"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "scientific_model"
+    ],
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Новые решения для проблем цифровой трансформации сельского хозяйства”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Новые решения для проблем цифровой трансформации сельского хозяйства». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "scientific_model_change",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC2B80D6FEE308F14"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS275E81BBE0542B40",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000432"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000432"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2023,
+      "to": 2023
+    },
+    "person_ids": [
+      "P000009"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000540"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_SOIL_WATER"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "3.5.0"
+    },
+    "work_ids": [
+      "W000432"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "scientific_model",
+      "software",
+      "validation"
+    ],
+    "component_ids": [
+      "CMPBIOMASS",
+      "CMPCALIBRATION",
+      "CMPFORECASTING"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Модели прогнозирования с применением искусственного интеллекта в отраслевой экономике”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Модели прогнозирования с применением искусственного интеллекта в отраслевой экономике». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "multi_line_change",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E7D6AD3C98580DFB1"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS29E7C1E022EDCF6B",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000051"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000051"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2024,
+      "to": 2024
+    },
+    "person_ids": [
+      "P000109"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_BIOMASS_YIELD",
+      "T_CALIBRATION_VALIDATION",
+      "T_FORECASTING_DECISION_SUPPORT"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    },
+    "work_ids": [
+      "W000051"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "scientific_model",
+      "validation"
+    ],
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Modelling long term effects of cropping and managements systems on soil organic matter, C/N dynamics and crop growth”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Modelling long term effects of cropping and managements systems on soil organic matter, C/N dynamics and crop growth». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "multi_line_change",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E3CD75C36E6FFAC24"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS5B0769C490C622A6",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000284"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000284"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2017,
+      "to": 2017
+    },
+    "person_ids": [
+      "P000040",
+      "P000044",
+      "P000042",
+      "P000065",
+      "P000041",
+      "P000049",
+      "P000045",
+      "P000062",
+      "P000053",
+      "P000054",
+      "P000017",
+      "P000260",
+      "P000007",
+      "P000010",
+      "P000055",
+      "P000051",
+      "P000052",
+      "P000047",
+      "P000261",
+      "P000058",
+      "P000048",
+      "P000043",
+      "P000059"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_EXPERIMENTAL_BASIS"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    },
+    "work_ids": [
+      "W000284"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "data"
+    ],
+    "component_ids": [
+      "CMPBIOMASS",
+      "CMPEXPERIMENTAL",
+      "CMPFORECASTING",
+      "CMPSOILWATER"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Информационное обеспечение моделирования продукционного процесса на основе баз данных”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Информационное обеспечение моделирования продукционного процесса на основе баз данных». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "data_change",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E623667A1C6A60BFA"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS5E45624BB4648099",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000243"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000243"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2019,
+      "to": 2019
+    },
+    "person_ids": [
+      "P000213",
+      "P000223",
+      "P000224",
+      "P000225"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_BIOMASS_YIELD",
+      "T_EXPERIMENTAL_BASIS",
+      "T_FORECASTING_DECISION_SUPPORT",
+      "T_SOIL_WATER"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    },
+    "work_ids": [
+      "W000243"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "software"
+    ],
+    "component_ids": [
+      "CMPSOILWATER"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Преимущества усовершенствованного метода Муалема-Ван Генухтена на примере глинистой почвы”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Преимущества усовершенствованного метода Муалема-Ван Генухтена на примере глинистой почвы». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "software_release_change",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E19D622CA379D6D6D"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS6DFDBB8F12272971",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000567"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000567"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2014,
+      "to": 2014
+    },
+    "person_ids": [
+      "P000005",
+      "P000009",
+      "P000007",
+      "P000016",
+      "P000272"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000718"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_SOIL_WATER"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    },
+    "work_ids": [
+      "W000567"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "software"
+    ],
+    "component_ids": [
+      "CMPEXPERIMENTAL"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Использование измерительно-моделирующего комплекса для оперативного модельного сопровождения полевых опытов на Меньковской опытной станции”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Использование измерительно-моделирующего комплекса для оперативного модельного сопровождения полевых опытов на Меньковской опытной станции». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "software_release_change",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ECD7440CD255C6001"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HS9791C8E26C542A73",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000560"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000560"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2015,
+      "to": 2015
+    },
+    "person_ids": [
+      "P000010",
+      "P000007",
+      "P000341",
+      "P000022",
+      "P000333"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000708"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_EXPERIMENTAL_BASIS"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    },
+    "work_ids": [
+      "W000560"
+    ],
+    "working_hypothesis": false
+  },
+  {
+    "affected_lines": [
+      "data"
+    ],
+    "component_ids": [
+      "CMPCALIBRATION"
+    ],
+    "conflict_state_event_ids": [],
+    "derivation_method": "publication_evidence_event",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Publication event: “Оценка основной гидрофизической характеристики с использованием агрофизических показателей почвы и эмпирических зависимостей”. The original title is preserved unchanged."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Публикационное событие: «Оценка основной гидрофизической характеристики с использованием агрофизических показателей почвы и эмпирических зависимостей». Оригинальное заглавие сохранено без изменения."
+      }
+    },
+    "event_type": "data_change",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E079C889FA1DE15C1"
+    ],
+    "group_ids": [],
+    "group_version_ids": [],
+    "historical_stage_id": "HSF9652754EF4737C2",
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Evidence event W000170"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Доказательное событие W000170"
+      }
+    },
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is a dated publication record, not a claim of a continuous development stage between dates."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это датированное публикационное свидетельство, а не утверждение о непрерывной стадии развития между датами."
+      }
+    },
+    "period": {
+      "from": 2010,
+      "to": 2010
+    },
+    "person_ids": [
+      "P000005",
+      "P000016"
+    ],
+    "predecessor_stage_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000222"
+    ],
+    "successor_stage_ids": [],
+    "topic_ids": [
+      "T_CALIBRATION_VALIDATION"
+    ],
+    "validation_status": "evidence_supported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "version_not_stated"
+    },
+    "work_ids": [
+      "W000170"
+    ],
+    "working_hypothesis": false
+  }
+]

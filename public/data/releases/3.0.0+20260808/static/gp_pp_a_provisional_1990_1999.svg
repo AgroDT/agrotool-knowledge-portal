@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GP_PP_A_PROVISIONAL_1990_1999" data-release-id="3.0.0+20260808" data-node-count="8" data-edge-count="21">
+  <title>GP_PP_A_PROVISIONAL_1990_1999 static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":false}</metadata>
+  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
+  <line data-edge-id="ECOD8F8F7D01BCA7398" data-source-id="P000001" data-target-id="P000002" data-relation-type="coauthored_with" data-directed="false" x1="134.844068903" y1="84.927078456" x2="129.763509581" y2="-20.893943801999995" stroke="#67766d"/>
+  <line data-edge-id="ECOEE7E58EBA54BE197" data-source-id="P000001" data-target-id="P000003" data-relation-type="coauthored_with" data-directed="false" x1="134.844068903" y1="84.927078456" x2="390.181813926" y2="93.094882574" stroke="#67766d"/>
+  <line data-edge-id="ECO7F153DC12273BB25" data-source-id="P000001" data-target-id="P000007" data-relation-type="coauthored_with" data-directed="false" x1="134.844068903" y1="84.927078456" x2="222.95313393" y2="40.684544511" stroke="#67766d"/>
+  <line data-edge-id="ECOFDF817C85EBE54DA" data-source-id="P000001" data-target-id="P000016" data-relation-type="coauthored_with" data-directed="false" x1="134.844068903" y1="84.927078456" x2="208.933584193" y2="125.219288199" stroke="#67766d"/>
+  <line data-edge-id="ECO17B711E522A4C4A4" data-source-id="P000001" data-target-id="P000036" data-relation-type="coauthored_with" data-directed="false" x1="134.844068903" y1="84.927078456" x2="236.442948515" y2="-150.577100651" stroke="#67766d"/>
+  <line data-edge-id="ECO74B4A94B30F9963E" data-source-id="P000001" data-target-id="P000361" data-relation-type="coauthored_with" data-directed="false" x1="134.844068903" y1="84.927078456" x2="376.880940952" y2="-70.20642143200001" stroke="#67766d"/>
+  <line data-edge-id="ECOE42D2EB534F0B88D" data-source-id="P000002" data-target-id="P000003" data-relation-type="coauthored_with" data-directed="false" x1="129.763509581" y1="-20.893943801999995" x2="390.181813926" y2="93.094882574" stroke="#67766d"/>
+  <line data-edge-id="ECOA5744E729CD30EB3" data-source-id="P000002" data-target-id="P000007" data-relation-type="coauthored_with" data-directed="false" x1="129.763509581" y1="-20.893943801999995" x2="222.95313393" y2="40.684544511" stroke="#67766d"/>
+  <line data-edge-id="ECO549EE5E4F76E6D28" data-source-id="P000002" data-target-id="P000016" data-relation-type="coauthored_with" data-directed="false" x1="129.763509581" y1="-20.893943801999995" x2="208.933584193" y2="125.219288199" stroke="#67766d"/>
+  <line data-edge-id="ECO24D5295E616F4037" data-source-id="P000002" data-target-id="P000036" data-relation-type="coauthored_with" data-directed="false" x1="129.763509581" y1="-20.893943801999995" x2="236.442948515" y2="-150.577100651" stroke="#67766d"/>
+  <line data-edge-id="ECOA1C5334443D9C065" data-source-id="P000002" data-target-id="P000361" data-relation-type="coauthored_with" data-directed="false" x1="129.763509581" y1="-20.893943801999995" x2="376.880940952" y2="-70.20642143200001" stroke="#67766d"/>
+  <line data-edge-id="ECO7B97222130B7FB46" data-source-id="P000003" data-target-id="P000007" data-relation-type="coauthored_with" data-directed="false" x1="390.181813926" y1="93.094882574" x2="222.95313393" y2="40.684544511" stroke="#67766d"/>
+  <line data-edge-id="ECO71202EDA26933248" data-source-id="P000003" data-target-id="P000016" data-relation-type="coauthored_with" data-directed="false" x1="390.181813926" y1="93.094882574" x2="208.933584193" y2="125.219288199" stroke="#67766d"/>
+  <line data-edge-id="ECOC5D3792E470C2C10" data-source-id="P000003" data-target-id="P000036" data-relation-type="coauthored_with" data-directed="false" x1="390.181813926" y1="93.094882574" x2="236.442948515" y2="-150.577100651" stroke="#67766d"/>
+  <line data-edge-id="ECO2334D10D8543763E" data-source-id="P000003" data-target-id="P000361" data-relation-type="coauthored_with" data-directed="false" x1="390.181813926" y1="93.094882574" x2="376.880940952" y2="-70.20642143200001" stroke="#67766d"/>
+  <line data-edge-id="ECO7E3128DB1C45D74D" data-source-id="P000007" data-target-id="P000016" data-relation-type="coauthored_with" data-directed="false" x1="222.95313393" y1="40.684544511" x2="208.933584193" y2="125.219288199" stroke="#67766d"/>
+  <line data-edge-id="ECO8D9EB4BAEA452043" data-source-id="P000007" data-target-id="P000036" data-relation-type="coauthored_with" data-directed="false" x1="222.95313393" y1="40.684544511" x2="236.442948515" y2="-150.577100651" stroke="#67766d"/>
+  <line data-edge-id="ECO019A0F6C07E23953" data-source-id="P000007" data-target-id="P000361" data-relation-type="coauthored_with" data-directed="false" x1="222.95313393" y1="40.684544511" x2="376.880940952" y2="-70.20642143200001" stroke="#67766d"/>
+  <line data-edge-id="ECO9E974FFDD1CFFA2B" data-source-id="P000016" data-target-id="P000036" data-relation-type="coauthored_with" data-directed="false" x1="208.933584193" y1="125.219288199" x2="236.442948515" y2="-150.577100651" stroke="#67766d"/>
+  <line data-edge-id="ECOA4849BBB7D3767F6" data-source-id="P000016" data-target-id="P000361" data-relation-type="coauthored_with" data-directed="false" x1="208.933584193" y1="125.219288199" x2="376.880940952" y2="-70.20642143200001" stroke="#67766d"/>
+  <line data-edge-id="ECOE556A1AB11AF0BF0" data-source-id="P000036" data-target-id="P000361" data-relation-type="coauthored_with" data-directed="false" x1="236.442948515" y1="-150.577100651" x2="376.880940952" y2="-70.20642143200001" stroke="#67766d"/>
+  <g data-node-id="P000001"><title>Полуэктов Ратмир Александрович</title><circle cx="134.844068903" cy="84.927078456" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000002"><title>Финтушал С. М.</title><circle cx="129.763509581" cy="-20.893943801999995" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000003"><title>Опарина Ирина Владимировна</title><circle cx="390.181813926" cy="93.094882574" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000007"><title>Топаж Александр Григорьевич</title><circle cx="222.95313393" cy="40.684544511" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000016"><title>Миршель Вильфрид</title><circle cx="208.933584193" cy="125.219288199" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000036"><title>Шульц А.</title><circle cx="236.442948515" cy="-150.577100651" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000361"><title>G. Höflich</title><circle cx="376.880940952" cy="-70.20642143200001" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000740"><title>Лыкова Н. А.</title><circle cx="-900" cy="697.751672145" r="5" fill="#275c3e"/></g>
+</svg>

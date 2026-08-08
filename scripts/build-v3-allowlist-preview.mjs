@@ -678,7 +678,7 @@ async function artifactManifest(output, v3TableNames) {
   return artifacts;
 }
 
-async function writeChecksums(output) {
+export async function writeChecksums(output) {
   const paths = (await filesRecursively(output)).filter(
     (path) => !path.endsWith(`${sep}checksums.sha256`),
   );
@@ -691,9 +691,14 @@ async function writeChecksums(output) {
   await writeFile(join(output, "checksums.sha256"), `${lines.join("\n")}\n`);
 }
 
-export async function buildV3AllowlistPreview(outputDirectory) {
+export async function buildV3AllowlistPreview(outputDirectory, options = {}) {
   const configBytes = await readFile(inputPath);
-  const config = JSON.parse(configBytes);
+  const sourceConfig = JSON.parse(configBytes);
+  const config = {
+    ...sourceConfig,
+    release_id: options.releaseId ?? sourceConfig.release_id,
+  };
+  const isPrerelease = config.release_id.includes("-");
   const baseRoot = join(releaseRoot, config.base_public_release_id);
   const output = resolve(
     outputDirectory ?? join(releaseRoot, config.release_id),
@@ -770,7 +775,7 @@ export async function buildV3AllowlistPreview(outputDirectory) {
   await writeSchemas(output);
   await writeFile(
     join(output, "CHANGELOG.md"),
-    `# Release ${config.release_id}\n\n- Preview allowlist package for the v3 map-and-evidence contract.\n- Uses immutable public release ${config.base_public_release_id} for the already approved bibliographic and graph tables.\n- Adds five project-authored component views derived from source commit ${config.source_private_commit}.\n- Excludes raw bodies, local artifacts, unresolved identities and non-public URLs.\n- Does not update the production pointer.\n`,
+    `# Release ${config.release_id}\n\n- ${isPrerelease ? "Preview" : "Stable"} allowlist package for the v3 map-and-evidence contract.\n- Uses immutable public release ${config.base_public_release_id} for the already approved bibliographic and graph tables.\n- Adds five project-authored component views derived from source commit ${config.source_private_commit}.\n- Excludes raw bodies, local artifacts, unresolved identities and non-public URLs.\n- ${isPrerelease ? "Does not update the production pointer." : "Uses the two-commit stable release protocol; consult public/data/current.json for activation status."}\n`,
   );
 
   const v3TableNames = new Set([
@@ -841,12 +846,21 @@ export async function buildV3AllowlistPreview(outputDirectory) {
     license_summary: licenseSummary,
     artifacts,
     warnings: [
-      "Preview release; public/data/current.json is intentionally unchanged.",
+      isPrerelease
+        ? "Preview release; public/data/current.json is intentionally unchanged."
+        : "Stable v3 payload built from the frozen allowlist selection through the two-commit release protocol.",
       "The five components are project-authored corpus views, not a universal AgroTool ontology.",
       "Software, data and validation events report publication evidence only and do not assert current availability or independent field validity.",
       "Gap records are bounded candidates for the five-component slice, not claims of universal research absence.",
-      "No GitHub Issue snapshot is included in this preview.",
+      isPrerelease
+        ? "No GitHub Issue snapshot is included in this preview."
+        : "No GitHub Issue snapshot is included because the repository had no open Issues at the release audit date.",
       "Spanish and Chinese component translations are not yet approved and use portal fallback behavior.",
+      ...(!isPrerelease
+        ? [
+            "The owner authorized production publication on 2026-08-08 without a separately recorded five-minute flow review; broad-audience usability remains unvalidated.",
+          ]
+        : []),
     ],
   };
   await writeFile(join(output, "release.json"), stableJson(release));

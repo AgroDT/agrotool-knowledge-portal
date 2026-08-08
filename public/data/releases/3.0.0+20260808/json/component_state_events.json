@@ -1,0 +1,822 @@
+[
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPEXPERIMENTAL",
+    "component_state_event_id": "CSE10429C9BE3D54884",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2017-01-01",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC0EE801D8E50E441"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "scientific_model",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPFORECASTING",
+    "component_state_event_id": "CSE11CD97129B9F7ACA",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "bibliographic_signal_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EE1E9D7FA79C865BA"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "reported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPSOILWATER",
+    "component_state_event_id": "CSE14F0983341B520A9",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2017-01-01",
+    "evidence_class": "bibliographic_signal_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E387671FB2C9C40A6"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000776"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "reported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPFORECASTING",
+    "component_state_event_id": "CSE2024024ABE571793",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E8D4125B890217387"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "scientific_model",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPBIOMASS",
+    "component_state_event_id": "CSE2434B329496D67F5",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E846C2512709E4975"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "software",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "announced",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPCALIBRATION",
+    "component_state_event_id": "CSE2D3DA908D7ED4C45",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E3797FED3E66BF3A4"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "scientific_model",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPBIOMASS",
+    "component_state_event_id": "CSE3DAC1DC6A7380741",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2019-01-01",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E01DF461A87834CDE"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "data",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPFORECASTING",
+    "component_state_event_id": "CSE3E1C472449FD99ED",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E85201ED2C9215053"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "software",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "announced",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPEXPERIMENTAL",
+    "component_state_event_id": "CSE411C3147E77A486D",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2017-01-01",
+    "evidence_class": "bibliographic_signal_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC9271B4631933924"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "reported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPSOILWATER",
+    "component_state_event_id": "CSE569B8AD26869DE61",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2014-01-01",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E7C717B9FFB11EC06"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "software",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000718"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "announced",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPBIOMASS",
+    "component_state_event_id": "CSE6A5C44E4D76F5DBF",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "bibliographic_signal_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ECB39642E17B367A2"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "reported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPCALIBRATION",
+    "component_state_event_id": "CSE80C31D8092D0B79F",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "bibliographic_signal_validation",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EA2DD20E7C1436716"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "validation",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "reported",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPCALIBRATION",
+    "component_state_event_id": "CSE81299E49942D4017",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2010-01-01",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC52C9C7CA1A9FA8E"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "data",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000222"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "version_not_stated"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPEXPERIMENTAL",
+    "component_state_event_id": "CSE8E58ED74F86052E7",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2019-01-01",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ED66E9E84F79BCCA1"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "data",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPSOILWATER",
+    "component_state_event_id": "CSEA90BF7EFA25D31DF",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2019-01-01",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E68ACDA1B335D2155"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "data",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPBIOMASS",
+    "component_state_event_id": "CSEAB90374DAC515FD4",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E0CF4E2C691379C6F"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "scientific_model",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPFORECASTING",
+    "component_state_event_id": "CSEAB9D973943492F3A",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2019-01-01",
+    "evidence_class": "bibliographic_signal_data",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E1FE0B4FAF85B01F1"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "data",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPEXPERIMENTAL",
+    "component_state_event_id": "CSEBCE7A61D4894F704",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2015-01-01",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EDE7D632B4FFE51AC"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "software",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000708"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "announced",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPCALIBRATION",
+    "component_state_event_id": "CSEDB0416C2B208AC54",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2024-01-01",
+    "evidence_class": "terminology_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ED673344AC8C97833"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "software",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "announced",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "assertion_status": "source_asserted",
+    "component_id": "CMPSOILWATER",
+    "component_state_event_id": "CSEDC5EE7F54E457019",
+    "conflict_event_ids": [],
+    "date_precision": "year",
+    "derivation_method": "bibliographic_state_event",
+    "derivation_version": "1.0.0",
+    "event_date": "2023-01-01",
+    "evidence_class": "bibliographic_signal",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E6B91248519EDDF2D"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "The event confirms published documentation only. It does not establish current software or data availability, implementation quality, or independent field validity."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Событие подтверждает только опубликованное описание. Оно не доказывает текущую доступность ПО или данных, качество реализации либо независимую полевую валидность."
+      }
+    },
+    "line": "scientific_model",
+    "observed_at": "2026-08-01",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000540"
+    ],
+    "state_kind": "documentation_status",
+    "state_value": "described",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "3.5.0"
+    }
+  }
+]

@@ -31,13 +31,43 @@ const releasePage = await readFile(
 );
 const { manifest, pointer } = await readCurrentRelease();
 const formatCount = new Intl.NumberFormat("ru-RU").format;
-for (const expected of [
-  pointer.release_id,
-  formatCount(manifest.counts.works),
-  formatCount(manifest.counts.sources),
-]) {
+const isV3Release = /^3\./u.test(pointer.release_id);
+const releaseExpectations = isV3Release
+  ? [
+      pointer.release_id,
+      manifest.snapshot_date,
+      manifest.schema_versions.public_data,
+    ]
+  : [
+      pointer.release_id,
+      formatCount(manifest.counts.works),
+      formatCount(manifest.counts.sources),
+    ];
+for (const expected of releaseExpectations) {
   if (!releasePage.includes(expected)) {
     throw new Error(`Release-derived home page value is missing: ${expected}`);
+  }
+}
+
+if (isV3Release) {
+  for (const locale of locales) {
+    for (const page of [
+      "components/index.html",
+      "development/index.html",
+      "evidence/index.html",
+      "community/index.html",
+      "open-work/index.html",
+    ]) {
+      await access(new URL(`../dist/${locale}/${page}`, import.meta.url));
+    }
+  }
+  for (const expected of ["PUBLIC", "Публичный выпуск v3"]) {
+    if (!releasePage.includes(expected)) {
+      throw new Error(`Stable v3 home marker is missing: ${expected}`);
+    }
+  }
+  if (/PREVIEW|Кандидат публичного выпуска/u.test(releasePage)) {
+    throw new Error("Stable v3 home contains preview disclosure");
   }
 }
 

@@ -1,0 +1,25 @@
+{
+  "algorithm_version": "2.0.0-public-derived",
+  "edges": [],
+  "filters": {
+    "include_peripheral": false,
+    "relation_types": []
+  },
+  "graph_projection_id": "GP_PO_AB_PROVISIONAL_ALL",
+  "identity_statuses": [
+    "verified",
+    "provisional"
+  ],
+  "input_sha256": "07d89c65447e1d752dfc5ddcdcdcd70c7075f02b9cb785b32173d8493c8edee5",
+  "layers": [
+    "A_CORE",
+    "B_COMPONENT"
+  ],
+  "mode": "person_organization",
+  "named_stage_ids": [],
+  "nodes": [],
+  "period": {
+    "from": 1959,
+    "to": 2026
+  }
+}

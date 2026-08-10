@@ -6,6 +6,7 @@ import { humanLabel } from "../i18n/domain-labels";
 import { pageCopy } from "../i18n/page-copy";
 import { vnextCopy } from "../i18n/vnext-copy";
 import { withBase } from "../lib/paths";
+import { communityRunSummary } from "../lib/community-run-summary";
 import {
   getTable,
   recordId,
@@ -82,6 +83,12 @@ const applicabilityLabel = (value: unknown) => {
     ? applicability.version
     : `${applicability.from}…${applicability.to}`;
 };
+const groupAlgorithmRunIds =
+  collection === "group_versions" ? (row.algorithm_run_ids as string[]) : [];
+const groupAlgorithm =
+  groupAlgorithmRunIds.length > 0
+    ? communityRunSummary(groupAlgorithmRunIds)
+    : null;
 ---
 
 <article class="entity-detail">
@@ -119,49 +126,49 @@ const applicabilityLabel = (value: unknown) => {
             <div>
               <>
                 <dt>relation_layer</dt>
-                <dd>{String(row.relation_layer)}</dd>
+                <dd>{humanLabel(String(row.relation_layer), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>relation_confidence</dt>
-                <dd>{String(row.relation_confidence)}</dd>
+                <dd>{humanLabel(String(row.relation_confidence), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>relevance_status</dt>
-                <dd>{String(row.relevance_status)}</dd>
+                <dd>{humanLabel(String(row.relevance_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>body_status</dt>
-                <dd>{String(row.body_status)}</dd>
+                <dd>{humanLabel(String(row.body_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>doi_status</dt>
-                <dd>{String(row.doi_status)}</dd>
+                <dd>{humanLabel(String(row.doi_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>access_status</dt>
-                <dd>{String(row.access_status)}</dd>
+                <dd>{humanLabel(String(row.access_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>expert_review</dt>
-                <dd>{String(row.screening_status)}</dd>
+                <dd>{humanLabel(String(row.screening_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>verification_status</dt>
-                <dd>{String(row.verification_status)}</dd>
+                <dd>{humanLabel(String(row.verification_status), locale)}</dd>
               </>
             </div>
           </dl>
@@ -178,7 +185,7 @@ const applicabilityLabel = (value: unknown) => {
             <div>
               <>
                 <dt>type</dt>
-                <dd>{String(row.work_type)}</dd>
+                <dd>{humanLabel(String(row.work_type), locale)}</dd>
               </>
             </div>
             <div>
@@ -254,7 +261,7 @@ const applicabilityLabel = (value: unknown) => {
                 <div>
                   <>
                     <dt>identity_status</dt>
-                    <dd>{String(row.identity_status)}</dd>
+                    <dd>{humanLabel(String(row.identity_status), locale)}</dd>
                   </>
                 </div>
                 <div>
@@ -423,7 +430,7 @@ const applicabilityLabel = (value: unknown) => {
                 <div>
                   <>
                     <dt>source_class</dt>
-                    <dd>{String(row.source_class)}</dd>
+                    <dd>{humanLabel(String(row.source_class), locale)}</dd>
                   </>
                 </div>
                 <div>
@@ -461,7 +468,7 @@ const applicabilityLabel = (value: unknown) => {
     collection === "groups" && (
       <>
         <p class="warning" role="note">
-          {page.workingHypothesis} · {String(row.status)}
+          {page.workingHypothesis} · {humanLabel(String(row.status), locale)}
         </p>
         <section>
           <>
@@ -471,13 +478,13 @@ const applicabilityLabel = (value: unknown) => {
                 <div>
                   <>
                     <dt>group_type</dt>
-                    <dd>{String(row.group_type)}</dd>
+                    <dd>{humanLabel(String(row.group_type), locale)}</dd>
                   </>
                 </div>
                 <div>
                   <>
                     <dt>status</dt>
-                    <dd>{String(row.status)}</dd>
+                    <dd>{humanLabel(String(row.status), locale)}</dd>
                   </>
                 </div>
               </>
@@ -510,7 +517,8 @@ const applicabilityLabel = (value: unknown) => {
                   {version.period.from ?? "…"}–{version.period.to ?? "…"}
                 </p>
                 <p>
-                  {copy.translationStatus}: {presentation.status}
+                  {copy.translationStatus}:{" "}
+                  {humanLabel(presentation.status, locale)}
                 </p>
                 <p>
                   {version.membership_ids.length} {page.memberships}
@@ -521,7 +529,8 @@ const applicabilityLabel = (value: unknown) => {
                   as="p"
                 />
                 <p>
-                  algorithm runs: {version.algorithm_run_ids.length} · evidence:{" "}
+                  {nextCopy.algorithmRuns}: {version.algorithm_run_ids.length} ·{" "}
+                  evidence:{" "}
                   {version.evidence_summary_ids.join(", ") || copy.noValue}
                 </p>
               </article>
@@ -588,7 +597,7 @@ const applicabilityLabel = (value: unknown) => {
             </div>
             <div>
               <dt>name_validation</dt>
-              <dd>{String(row.name_validation)}</dd>
+              <dd>{humanLabel(String(row.name_validation), locale)}</dd>
             </div>
           </dl>
           <LocalizedTextView
@@ -627,6 +636,66 @@ const applicabilityLabel = (value: unknown) => {
               </>
             </div>
           </dl>
+        </section>
+        <section>
+          <h2>{nextCopy.algorithmParameters}</h2>
+          {groupAlgorithm ? (
+            <>
+              <dl class="metadata-grid">
+                <div>
+                  <dt>{nextCopy.algorithmRuns}</dt>
+                  <dd>
+                    {groupAlgorithm.matchedRunCount}/
+                    {groupAlgorithm.requestedRunCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.algorithms}</dt>
+                  <dd>{groupAlgorithm.algorithms.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.implementation}</dt>
+                  <dd>
+                    {groupAlgorithm.implementations.join(", ")} ·{" "}
+                    {groupAlgorithm.packageVersions.join(", ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.seedsAndResolutions}</dt>
+                  <dd>
+                    {groupAlgorithm.seeds.join(", ")} ·{" "}
+                    {groupAlgorithm.resolutions.join(", ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.thresholds}</dt>
+                  <dd>
+                    {groupAlgorithm.coreThreshold} /{" "}
+                    {groupAlgorithm.peripheryThreshold}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.inputFingerprint}</dt>
+                  <dd>
+                    {groupAlgorithm.algorithmVersion} · analysis{" "}
+                    {groupAlgorithm.analysisVersion} ·{" "}
+                    <code>{groupAlgorithm.inputSha256}</code>
+                  </dd>
+                </div>
+              </dl>
+              <p>
+                <a
+                  href={withBase(
+                    `/${locale}/graphs/${groupAlgorithm.graphProjectionId}/`,
+                  )}
+                >
+                  <code>{groupAlgorithm.graphProjectionId}</code> →
+                </a>
+              </p>
+            </>
+          ) : (
+            <p class="warning">{nextCopy.algorithmParametersUnavailable}</p>
+          )}
         </section>
         <section>
           <h2>{page.memberships}</h2>
@@ -702,7 +771,8 @@ const applicabilityLabel = (value: unknown) => {
           <>
             {Boolean(row.working_hypothesis) && (
               <p class="warning" role="note">
-                {page.workingHypothesis} · {String(row.validation_status)}
+                {page.workingHypothesis} ·{" "}
+                {humanLabel(String(row.validation_status), locale)}
               </p>
             )}
             <section>
@@ -716,7 +786,7 @@ const applicabilityLabel = (value: unknown) => {
                 </div>
                 <div>
                   <dt>validation_status</dt>
-                  <dd>{String(row.validation_status)}</dd>
+                  <dd>{humanLabel(String(row.validation_status), locale)}</dd>
                 </div>
                 <div>
                   <dt>derivation</dt>
@@ -797,7 +867,8 @@ const applicabilityLabel = (value: unknown) => {
               <section>
                 <LocalizedTextView value={presentation} {locale} as="p" />
                 <p>
-                  {copy.translationStatus}: {presentation.status}
+                  {copy.translationStatus}:{" "}
+                  {humanLabel(presentation.status, locale)}
                 </p>
               </section>
               <section>
@@ -828,13 +899,15 @@ const applicabilityLabel = (value: unknown) => {
                   <div>
                     <>
                       <dt>organization_type</dt>
-                      <dd>{String(row.organization_type)}</dd>
+                      <dd>
+                        {humanLabel(String(row.organization_type), locale)}
+                      </dd>
                     </>
                   </div>
                   <div>
                     <>
                       <dt>status</dt>
-                      <dd>{String(row.status)}</dd>
+                      <dd>{humanLabel(String(row.status), locale)}</dd>
                     </>
                   </div>
                   <div>

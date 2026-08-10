@@ -1,5 +1,6 @@
 ---
 import { interfaceCopy, type Locale } from "../i18n/config";
+import { humanLabel } from "../i18n/domain-labels";
 import {
   recordId,
   recordLabel,
@@ -20,27 +21,41 @@ const copy = interfaceCopy[locale];
 function secondary(record: unknown): string {
   const row = record as Record<string, unknown>;
   if (collection === "works") {
-    return [row.publication_year, row.work_type, row.relation_layer]
+    return [
+      row.publication_year,
+      humanLabel(String(row.work_type), locale),
+      humanLabel(String(row.relation_layer), locale),
+    ]
       .filter(Boolean)
       .join(" · ");
   }
   if (collection === "persons") {
-    return `${String(row.identity_status)} · ${(row.work_ids as string[]).length} ${copy.works.toLocaleLowerCase(locale)}`;
+    return `${humanLabel(String(row.identity_status), locale)} · ${(row.work_ids as string[]).length} ${copy.works.toLocaleLowerCase(locale)}`;
   }
   if (collection === "sources") {
-    return [row.source_class, row.authority_level].filter(Boolean).join(" · ");
+    return [
+      humanLabel(String(row.source_class), locale),
+      humanLabel(String(row.authority_level), locale),
+    ]
+      .filter(Boolean)
+      .join(" · ");
   }
-  if (collection === "groups") return String(row.status);
+  if (collection === "groups") return humanLabel(String(row.status), locale);
   if (collection === "group_versions") {
     const period = row.period as { from: number | null; to: number | null };
-    return `${period.from ?? "…"}–${period.to ?? "…"} · ${String(row.name_validation)}`;
+    return `${period.from ?? "…"}–${period.to ?? "…"} · ${humanLabel(String(row.name_validation), locale)}`;
   }
   if (collection === "historical_stages") {
     const period = row.period as { from: number; to: number };
-    return `${period.from}–${period.to} · ${String(row.validation_status)}`;
+    return `${period.from}–${period.to} · ${humanLabel(String(row.validation_status), locale)}`;
   }
-  if (collection === "topics") return String(row.status);
-  return [row.organization_type, row.status].filter(Boolean).join(" · ");
+  if (collection === "topics") return humanLabel(String(row.status), locale);
+  return [
+    humanLabel(String(row.organization_type), locale),
+    humanLabel(String(row.status), locale),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 ---
 

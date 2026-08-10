@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../i18n/config";
+import { humanLabel } from "../i18n/domain-labels";
 import { evidenceCopy } from "../i18n/evidence-copy";
 import { vnextCopy } from "../i18n/vnext-copy";
 import { withBase } from "../lib/paths";
@@ -25,7 +26,8 @@ const evidence = evidenceCopy[locale];
   data-search={searchText}
 >
   <p class="eyebrow">
-    {item.claim_type} · <code>{item.evidence_summary_id}</code>
+    {humanLabel(item.claim_type, locale)} ·{" "}
+    <code>{item.evidence_summary_id}</code>
   </p>
   <h3>
     <LocalizedText value={localized(item.summary, locale)} {locale} />

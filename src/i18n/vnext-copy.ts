@@ -77,6 +77,14 @@ type VNextCopy = {
   replacement: string;
   mappingsTitle: string;
   rolesTitle: string;
+  algorithmParameters: string;
+  algorithmRuns: string;
+  algorithms: string;
+  implementation: string;
+  seedsAndResolutions: string;
+  thresholds: string;
+  inputFingerprint: string;
+  algorithmParametersUnavailable: string;
   publicEvidence: string;
   invalidView: string;
   development: string;
@@ -144,12 +152,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationCard: "Карточка публикации",
     evidenceSearchTitle: "Найти основание утверждения",
     evidenceSearchIntro:
-      "Без JavaScript ниже доступен полный список; фильтр является progressive enhancement.",
+      "Без JavaScript доступны первая страница реестра и пять подготовленных маршрутов вопросов; произвольный поиск — progressive enhancement.",
     evidenceSearchLabel: "Термин, ID, тип утверждения или источник",
     search: "Найти",
     records: "записей",
     publicSource: "Открыть публичный источник",
-    noMatches: "Совпадений нет. Измените запрос или просмотрите полный список.",
+    noMatches:
+      "Совпадений нет. Измените запрос или откройте подготовленный маршрут вопроса.",
     communityIntro:
       "Портал показывает только подтверждённые связи из снимка корпуса. Порядок авторов, сетевые метрики и членство в группе не превращаются в утверждение о лидерстве.",
     verifiedPeople: "Подтверждённые персоны и роли",
@@ -187,6 +196,15 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "Замена",
     mappingsTitle: "Связи с реализациями и темами",
     rolesTitle: "Подтверждённые роли",
+    algorithmParameters: "Параметры воспроизводимого алгоритма",
+    algorithmRuns: "Запуски",
+    algorithms: "Алгоритмы",
+    implementation: "Реализация",
+    seedsAndResolutions: "Seed и resolution",
+    thresholds: "Пороги core / periphery",
+    inputFingerprint: "Версия и входной отпечаток",
+    algorithmParametersUnavailable:
+      "Параметры указанных запусков отсутствуют в публичных graph-артефактах этого выпуска; портал их не восстанавливает.",
     publicEvidence: "Публичное основание",
     invalidView:
       "Запрошенное представление карты отсутствует в этом выпуске. Показано представление по умолчанию.",
@@ -260,12 +278,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationCard: "Publication record",
     evidenceSearchTitle: "Find the basis for a claim",
     evidenceSearchIntro:
-      "The full list remains available without JavaScript; filtering is progressive enhancement.",
+      "Without JavaScript, the first registry page and five prepared question routes remain available; arbitrary search is progressive enhancement.",
     evidenceSearchLabel: "Term, ID, claim type, or source",
     search: "Search",
     records: "records",
     publicSource: "Open public source",
-    noMatches: "No matches. Change the query or review the full list.",
+    noMatches:
+      "No matches. Change the query or open a prepared question route.",
     communityIntro:
       "The portal shows only evidenced relationships from the corpus snapshot. Author order, network metrics, and group membership do not become leadership claims.",
     verifiedPeople: "Verified people and roles",
@@ -303,6 +322,15 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "Replacement",
     mappingsTitle: "Links to implementations and topics",
     rolesTitle: "Evidenced roles",
+    algorithmParameters: "Reproducible algorithm parameters",
+    algorithmRuns: "Runs",
+    algorithms: "Algorithms",
+    implementation: "Implementation",
+    seedsAndResolutions: "Seeds and resolutions",
+    thresholds: "Core / periphery thresholds",
+    inputFingerprint: "Version and input fingerprint",
+    algorithmParametersUnavailable:
+      "Parameters for the listed runs are absent from this release's public graph artifacts; the portal does not reconstruct them.",
     publicEvidence: "Public evidence",
     invalidView:
       "The requested map view is absent from this release. The default view is shown.",
@@ -376,13 +404,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationCard: "Ficha de publicación",
     evidenceSearchTitle: "Encontrar la base de una afirmación",
     evidenceSearchIntro:
-      "La lista completa está disponible sin JavaScript; el filtro es una mejora progresiva.",
+      "Sin JavaScript están disponibles la primera página del registro y cinco rutas de preguntas preparadas; la búsqueda libre es una mejora progresiva.",
     evidenceSearchLabel: "Término, ID, tipo de afirmación o fuente",
     search: "Buscar",
     records: "registros",
     publicSource: "Abrir fuente pública",
     noMatches:
-      "No hay coincidencias. Cambie la consulta o revise la lista completa.",
+      "No hay coincidencias. Cambie la consulta o abra una ruta de pregunta preparada.",
     communityIntro:
       "El portal muestra solo relaciones documentadas de la instantánea. El orden de autoría, las métricas de red y la pertenencia a grupos no implican liderazgo.",
     verifiedPeople: "Personas y roles verificados",
@@ -420,6 +448,15 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "Reemplazo",
     mappingsTitle: "Vínculos con implementaciones y temas",
     rolesTitle: "Roles documentados",
+    algorithmParameters: "Parámetros reproducibles del algoritmo",
+    algorithmRuns: "Ejecuciones",
+    algorithms: "Algoritmos",
+    implementation: "Implementación",
+    seedsAndResolutions: "Semillas y resoluciones",
+    thresholds: "Umbrales de núcleo / periferia",
+    inputFingerprint: "Versión y huella de entrada",
+    algorithmParametersUnavailable:
+      "Los parámetros de las ejecuciones indicadas no están en los artefactos públicos del grafo de esta versión; el portal no los reconstruye.",
     publicEvidence: "Evidencia pública",
     invalidView:
       "La vista de mapa solicitada no existe en esta versión. Se muestra la vista predeterminada.",
@@ -489,12 +526,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationTranslationNote: "译文单独显示，绝不替代原始标题。",
     publicationCard: "出版物记录",
     evidenceSearchTitle: "查找主张的依据",
-    evidenceSearchIntro: "无 JavaScript 时仍提供完整列表；筛选仅为渐进增强。",
+    evidenceSearchIntro:
+      "无 JavaScript 时仍可访问登记表首页和五个预设问题路线；自由检索属于渐进增强。",
     evidenceSearchLabel: "术语、ID、主张类型或来源",
     search: "检索",
     records: "条记录",
     publicSource: "打开公共来源",
-    noMatches: "没有匹配项。请更改查询或查看完整列表。",
+    noMatches: "没有匹配项。请更改查询或打开预设问题路线。",
     communityIntro:
       "门户仅显示语料快照中有证据的关系。作者顺序、网络指标和群组成员身份不构成领导关系主张。",
     verifiedPeople: "已核实人员与角色",
@@ -530,6 +568,15 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "替代项",
     mappingsTitle: "与实现和主题的关联",
     rolesTitle: "有证据的角色",
+    algorithmParameters: "可复现算法参数",
+    algorithmRuns: "运行次数",
+    algorithms: "算法",
+    implementation: "实现",
+    seedsAndResolutions: "随机种子与分辨率",
+    thresholds: "核心 / 边缘阈值",
+    inputFingerprint: "版本与输入指纹",
+    algorithmParametersUnavailable:
+      "本版本的公共图谱工件不含所列运行的参数；门户不会重建这些参数。",
     publicEvidence: "公共证据",
     invalidView: "请求的地图视图不在此版本中，现已显示默认视图。",
     development: "AgroTool 发展",

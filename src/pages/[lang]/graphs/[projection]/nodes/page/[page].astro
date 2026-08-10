@@ -5,6 +5,7 @@ import {
   locales,
   type Locale,
 } from "../../../../../../i18n/config";
+import { humanLabel } from "../../../../../../i18n/domain-labels";
 import { pageCopy } from "../../../../../../i18n/page-copy";
 import { withBase } from "../../../../../../lib/paths";
 import {
@@ -82,7 +83,10 @@ const pagePath = (target: number) =>
                   <td>
                     <code>{node.id}</code>
                   </td>
-                  <td>{node.entity_type}</td>
+                  <td>
+                    {humanLabel(node.entity_type, locale)}{" "}
+                    <code>{node.entity_type}</code>
+                  </td>
                   <td>
                     <a
                       href={withBase(

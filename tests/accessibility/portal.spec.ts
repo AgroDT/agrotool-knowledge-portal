@@ -148,6 +148,32 @@ test("catalogue cards name their collections and works filters keep URL state", 
   expect(await results.count()).toBeLessThanOrEqual(50);
 });
 
+test("primary records localize enums and expose reproducible group parameters", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/catalog/works/W000001/`);
+  await expect(page.locator("main")).toContainText("Статья в журнале");
+  await expect(page.locator("main")).toContainText(
+    "Локальный полный текст проверен",
+  );
+  await expect(page.locator("main")).not.toContainText("journal_article");
+  await expect(page.locator("main")).not.toContainText(
+    "local_fulltext_verified",
+  );
+
+  await page.goto(`${base}/ru/catalog/group_versions/GV2D24B75E7A2E4F56/`);
+  const parameters = page.getByRole("heading", {
+    name: "Параметры воспроизводимого алгоритма",
+  });
+  await expect(parameters).toBeVisible();
+  const section = parameters.locator("xpath=ancestor::section");
+  await expect(section).toContainText("100/100");
+  await expect(section).toContainText("louvain");
+  await expect(section).toContainText("leiden");
+  await expect(section).toContainText("networkx");
+  await expect(section).toContainText("0.8 / 0.6");
+});
+
 test("community is paginated and zero Issue snapshot is explicit", async ({
   page,
 }) => {

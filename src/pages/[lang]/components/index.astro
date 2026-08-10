@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import LocalizedText from "../../../components/LocalizedText.astro";
 import VNextComponentMap from "../../../components/VNextComponentMap.astro";
 import { locales, type Locale } from "../../../i18n/config";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
 import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
@@ -64,7 +65,8 @@ const components = getComponents();
           return (
             <article class="vnext-record-card">
               <p class="eyebrow">
-                {component.component_id} · {component.lifecycle_status}
+                {component.component_id} ·{" "}
+                {humanLabel(component.lifecycle_status, locale)}
               </p>
               <h3>
                 <LocalizedText
@@ -80,13 +82,15 @@ const components = getComponents();
               <ul class="line-mini-list">
                 {states.map((state) => (
                   <li data-state={state.status}>
-                    <strong>{state.line}</strong>
+                    <strong>
+                      {humanLabel(state.line, locale)} <code>{state.line}</code>
+                    </strong>
                     <span>
                       {state.status === "unknown"
                         ? copy.unknown
                         : state.status === "conflict"
                           ? copy.conflict
-                          : `${copy.lastKnown}: ${state.events[0]?.state_value}`}
+                          : `${copy.lastKnown}: ${humanLabel(String(state.events[0]?.state_value), locale)}`}
                     </span>
                   </li>
                 ))}

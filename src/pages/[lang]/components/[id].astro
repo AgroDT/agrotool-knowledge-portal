@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import EvidenceCard from "../../../components/EvidenceCard.astro";
 import LocalizedText from "../../../components/LocalizedText.astro";
 import { locales } from "../../../i18n/config";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
 import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
@@ -63,7 +64,8 @@ const evidence = [
   <article class="content-shell vnext-component-detail">
     <header class="vnext-page-intro">
       <p class="eyebrow">
-        {component.component_id} · {component.lifecycle_status}
+        {component.component_id} ·{" "}
+        {humanLabel(component.lifecycle_status, locale)}
       </p>
       <h1>
         <LocalizedText value={localized(component.labels, locale)} {locale} />
@@ -99,7 +101,9 @@ const evidence = [
             <article class="line-state" data-state={state.status}>
               <header>
                 <span class="state-glyph" aria-hidden="true" />
-                <h3>{state.line}</h3>
+                <h3>
+                  {humanLabel(state.line, locale)} <code>{state.line}</code>
+                </h3>
                 <strong>
                   {state.status === "unknown"
                     ? copy.unknown
@@ -131,8 +135,9 @@ const evidence = [
                   {state.events.map((event) => (
                     <li>
                       <p>
-                        <strong>{event.state_value}</strong> ·{" "}
-                        {event.state_kind}
+                        <strong>{humanLabel(event.state_value, locale)}</strong>{" "}
+                        <code>{event.state_value}</code> ·{" "}
+                        {humanLabel(event.state_kind, locale)}
                       </p>
                       <dl class="inline-metadata">
                         <div>
@@ -153,7 +158,10 @@ const evidence = [
                         </div>
                         <div>
                           <dt>class</dt>
-                          <dd>{event.evidence_class}</dd>
+                          <dd>
+                            {humanLabel(event.evidence_class, locale)}{" "}
+                            <code>{event.evidence_class}</code>
+                          </dd>
                         </div>
                       </dl>
                       <LocalizedText
@@ -187,14 +195,17 @@ const evidence = [
                       <li>
                         <p>
                           <code>{event.component_state_event_id}</code> ·{" "}
-                          <strong>{event.state_value}</strong> ·{" "}
-                          {event.event_date}
+                          <strong>
+                            {humanLabel(event.state_value, locale)}
+                          </strong>{" "}
+                          <code>{event.state_value}</code> · {event.event_date}
                         </p>
                         <p>
                           {event.version_applicability.kind === "exact"
                             ? `version=${event.version_applicability.version}`
                             : `version=${event.version_applicability.from}…${event.version_applicability.to}`}{" "}
-                          · {event.evidence_class}
+                          · {humanLabel(event.evidence_class, locale)}{" "}
+                          <code>{event.evidence_class}</code>
                         </p>
                         <p>
                           {event.evidence_summary_ids.map((id) => (
@@ -251,10 +262,10 @@ const evidence = [
             <ul>
               {mappings.map((mapping) => (
                 <li>
-                  <code>{String(mapping.line)}</code> →{" "}
-                  {String(mapping.target_kind)}{" "}
+                  {humanLabel(String(mapping.line), locale)} →{" "}
+                  {humanLabel(String(mapping.target_kind), locale)}{" "}
                   <code>{String(mapping.target_id)}</code> ·{" "}
-                  {String(mapping.mapping_status)}
+                  {humanLabel(String(mapping.mapping_status), locale)}
                 </li>
               ))}
             </ul>
@@ -278,7 +289,8 @@ const evidence = [
                   >
                     {String(role.person_id)}
                   </a>{" "}
-                  · {String(role.role_type)} · {String(role.assertion_status)}
+                  · {humanLabel(String(role.role_type), locale)} ·{" "}
+                  {humanLabel(String(role.assertion_status), locale)}
                 </li>
               ))}
             </ul>

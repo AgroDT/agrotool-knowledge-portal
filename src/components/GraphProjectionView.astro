@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../i18n/config";
+import { humanLabel } from "../i18n/domain-labels";
 import { pageCopy } from "../i18n/page-copy";
 import {
   getGraph,
@@ -234,10 +235,20 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
   <details class="graph-provenance">
     <summary>{page.graphVersioned}</summary>
     <dl class="metadata-grid">
-      <div><dt>mode</dt><dd>{graph.mode}</dd></div>
-      <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div>
+      <div><dt>mode</dt><dd>{humanLabel(graph.mode, locale)}</dd></div>
       <div>
-        <dt>identity_statuses</dt><dd>{graph.identity_statuses.join(", ")}</dd>
+        <dt>layers</dt><dd>
+          {graph.layers.map((value) => humanLabel(value, locale)).join(", ")}
+        </dd>
+      </div>
+      <div>
+        <dt>identity_statuses</dt><dd>
+          {
+            graph.identity_statuses
+              .map((value) => humanLabel(value, locale))
+              .join(", ")
+          }
+        </dd>
       </div>
       <div><dt>period</dt><dd>{graph.period.from}–{graph.period.to}</dd></div>
       <div><dt>nodes</dt><dd>{graph.nodes.length}</dd></div>
@@ -395,7 +406,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
             <select name="group_status" multiple size="3" data-list-control>
               {
                 groupStatusOptions.map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -410,7 +421,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
             >
               {
                 membershipStatusOptions.map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -430,7 +441,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
             <select name="relation_types" multiple size="4" data-list-control>
               {
                 relationOptions.map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -450,7 +461,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
             <select name="evidence" multiple size="3" data-list-control>
               {
                 (["low", "medium", "high"] as const).map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -696,7 +707,10 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
                   <td>
                     <code>{node.id}</code>
                   </td>
-                  <td>{node.entity_type}</td>
+                  <td>
+                    {humanLabel(node.entity_type, locale)}{" "}
+                    <code>{node.entity_type}</code>
+                  </td>
                   <td>
                     <a href={entityUrl(node.entity_type, node.id)}>
                       {node.label}
@@ -790,6 +804,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
                           )}
                         </td>
                         <td>
+                          {humanLabel(edge.relation_type, locale)}{" "}
                           <code>{edge.relation_type}</code>
                         </td>
                         <td>
@@ -804,8 +819,8 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
                         <td>
                           {edge.directed ? page.directed : page.undirected}
                         </td>
-                        <td>{edge.status}</td>
-                        <td>{edge.confidence}</td>
+                        <td>{humanLabel(edge.status, locale)}</td>
+                        <td>{humanLabel(edge.confidence, locale)}</td>
                         <td>
                           {edge.period.from ?? "—"}–{edge.period.to ?? "—"}
                         </td>
@@ -856,8 +871,12 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
       </a>
       <figcaption>
         {page.staticCaption}
-        {RELEASE_ID}; {graph.layers.join(", ")}; {
-          graph.identity_statuses.join(", ")
+        {RELEASE_ID}; {
+          graph.layers.map((value) => humanLabel(value, locale)).join(", ")
+        }; {
+          graph.identity_statuses
+            .map((value) => humanLabel(value, locale))
+            .join(", ")
         }; {graph.period.from}–{graph.period.to}. <a href={staticPngUrl}
           >{page.downloadPng}</a
         > · <a href={graphMlUrl}>{page.downloadGraphMl}</a>

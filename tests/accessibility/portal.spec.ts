@@ -173,7 +173,7 @@ test("claim-first evidence search reaches records outside the initial page", asy
   expect(target).toBeTruthy();
 
   await page.goto(`${base}/en/evidence/`);
-  await expect(page.locator("[data-evidence-row]")).toHaveCount(12);
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(10);
   await page.locator("[data-evidence-query]").fill(target?.id ?? "");
   await expect(page.locator("[data-search-status]")).toContainText("1 /");
   await expect(page.locator("[data-evidence-row]")).toHaveCount(1);

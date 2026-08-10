@@ -2525,6 +2525,26 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  /* Keep the evidence task comfortably inside the first mobile viewport on
+     every supported CI platform. The section heading remains first in the DOM
+     for reading order, while the self-labelled form is visually prioritised. */
+  .evidence-search__form {
+    order: -1;
+  }
+
+  .prose-page.graph-page {
+    padding-top: 1rem;
+  }
+
+  .graph-page .graph-projection {
+    margin-top: 1rem;
+  }
+
+  .graph-page .graph-caveat {
+    margin-block: 0.75rem;
+    padding: 0.65rem 0.75rem;
+  }
+
   .line-mini-list li {
     grid-template-columns: 1fr;
   }

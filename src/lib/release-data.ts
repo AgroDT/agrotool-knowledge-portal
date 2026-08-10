@@ -59,7 +59,7 @@ export const IS_V3_RELEASE =
   v3ContractFixture || v3AllowlistPreview || /^3\./u.test(pointer.release_id);
 export const IS_V3_FIXTURE = v3ContractFixture;
 export const IS_V3_ALLOWLIST_PREVIEW = v3AllowlistPreview;
-export const PAGE_SIZE = 50;
+export const PAGE_SIZE = 40;
 
 export type PublicGraph = PublicGraphProjection | PublicGraphProjectionV2;
 export type PublicTableBundle = PublicDataBundle & {

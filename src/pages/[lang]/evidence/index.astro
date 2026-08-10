@@ -54,7 +54,7 @@ const questionIds = [
 const initialInputIds = entries
   .slice(0, 10)
   .map((entry) => entry.evidence_summary_id);
-const pageSize = 12;
+const pageSize = 10;
 const externalIndex = !IS_V3_FIXTURE && !IS_V3_ALLOWLIST_PREVIEW;
 const visibleEntries = externalIndex ? entries.slice(0, pageSize) : entries;
 const pages = Math.ceil(entries.length / pageSize);

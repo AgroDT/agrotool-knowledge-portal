@@ -17,6 +17,9 @@ type EvidenceCopy = {
   worksCatalogueIntro: string;
   sourceRecord: string;
   clearSearch: string;
+  advancedFilters: string;
+  entityType: string;
+  component: string;
   continueRoute: string;
   states: Record<EvidenceAnswerState, { title: string; message: string }>;
 };
@@ -40,6 +43,9 @@ export const evidenceCopy: Record<Locale, EvidenceCopy> = {
       "Публикации отделены от evidence search и доступны в постраничном каталоге с неизменёнными оригинальными названиями.",
     sourceRecord: "Карточка источника",
     clearSearch: "Сбросить поиск",
+    advancedFilters: "Расширенные фильтры",
+    entityType: "Тип сущности",
+    component: "Компонент",
     continueRoute: "Продолжить маршрут",
     states: {
       positive: {
@@ -81,6 +87,9 @@ export const evidenceCopy: Record<Locale, EvidenceCopy> = {
       "Publications are separate from evidence search and remain available in a paginated catalogue with unchanged original titles.",
     sourceRecord: "Source record",
     clearSearch: "Clear search",
+    advancedFilters: "Advanced filters",
+    entityType: "Entity type",
+    component: "Component",
     continueRoute: "Continue route",
     states: {
       positive: {
@@ -122,6 +131,9 @@ export const evidenceCopy: Record<Locale, EvidenceCopy> = {
       "Las publicaciones están separadas de la búsqueda de evidencia y siguen disponibles en un catálogo paginado con títulos originales sin cambios.",
     sourceRecord: "Registro de la fuente",
     clearSearch: "Borrar búsqueda",
+    advancedFilters: "Filtros avanzados",
+    entityType: "Tipo de entidad",
+    component: "Componente",
     continueRoute: "Continuar ruta",
     states: {
       positive: {
@@ -161,6 +173,9 @@ export const evidenceCopy: Record<Locale, EvidenceCopy> = {
       "出版物与证据搜索分开，并在分页目录中保留未改动的原始标题。",
     sourceRecord: "来源记录",
     clearSearch: "清除搜索",
+    advancedFilters: "高级筛选",
+    entityType: "实体类型",
+    component: "组件",
     continueRoute: "继续路径",
     states: {
       positive: {

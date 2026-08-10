@@ -34,9 +34,21 @@ export type StateEvent = {
 export type ResolutionReason =
   | "resolved"
   | "version_context_unavailable"
+  | "context_scope_mismatch"
+  | "unresolvable_version_range"
   | "no_applicable_evidence"
   | "ambiguous_unlinked_state"
   | "invalid_conflict_link";
+
+export const COMPONENT_STATE_RESOLVER_VERSION =
+  "component-state-resolver-v2.0.0";
+
+export type ResolutionDecisionStep = {
+  step: "scope" | "version_applicability" | "authority" | "date" | "conflict";
+  inputEventIds: string[];
+  outputEventIds: string[];
+  outcome: string;
+};
 
 export type StateResolution<T extends StateEvent> = {
   status: "unknown" | "last_known" | "conflict";
@@ -44,7 +56,10 @@ export type StateResolution<T extends StateEvent> = {
   context: VersionContext | null;
   events: T[];
   ledgerEvents: T[];
+  applicableEventIds: string[];
+  selectedEventIds: string[];
   excludedEventIds: string[];
+  decisionTrace: ResolutionDecisionStep[];
 };
 
 function parseSemver(version: string): {
@@ -120,6 +135,8 @@ export function resolveComponentState<T extends StateEvent>(options: {
   context?: VersionContext;
   evidenceHierarchy: string[];
 }): StateResolution<T> {
+  const eventIds = (events: T[]) =>
+    events.map((event) => event.component_state_event_id);
   const ledgerEvents = options.events
     .filter(
       (event) =>
@@ -128,23 +145,94 @@ export function resolveComponentState<T extends StateEvent>(options: {
         event.public_status !== "inactive",
     )
     .sort(eventOrder);
+  const decisionTrace: ResolutionDecisionStep[] = [
+    {
+      step: "scope",
+      inputEventIds: options.events.map(
+        (event) => event.component_state_event_id,
+      ),
+      outputEventIds: eventIds(ledgerEvents),
+      outcome: "active component-line events retained",
+    },
+  ];
   const context = options.context;
   if (!context) {
+    decisionTrace.push({
+      step: "version_applicability",
+      inputEventIds: eventIds(ledgerEvents),
+      outputEventIds: [],
+      outcome: "version context unavailable",
+    });
     return {
       status: "unknown",
       reason: "version_context_unavailable",
       context: null,
       events: [],
       ledgerEvents,
+      applicableEventIds: [],
+      selectedEventIds: [],
       excludedEventIds: ledgerEvents.map(
         (event) => event.component_state_event_id,
       ),
+      decisionTrace,
+    };
+  }
+
+  if (
+    context.componentId !== options.componentId ||
+    context.line !== options.line
+  ) {
+    decisionTrace.push({
+      step: "version_applicability",
+      inputEventIds: eventIds(ledgerEvents),
+      outputEventIds: [],
+      outcome: "context scope does not match component and line",
+    });
+    return {
+      status: "unknown",
+      reason: "context_scope_mismatch",
+      context,
+      events: [],
+      ledgerEvents,
+      applicableEventIds: [],
+      selectedEventIds: [],
+      excludedEventIds: eventIds(ledgerEvents),
+      decisionTrace,
+    };
+  }
+
+  if (
+    context.versionScheme === "opaque" &&
+    ledgerEvents.some((event) => event.version_applicability.kind === "range")
+  ) {
+    decisionTrace.push({
+      step: "version_applicability",
+      inputEventIds: eventIds(ledgerEvents),
+      outputEventIds: [],
+      outcome: "opaque version cannot be compared with a range",
+    });
+    return {
+      status: "unknown",
+      reason: "unresolvable_version_range",
+      context,
+      events: [],
+      ledgerEvents,
+      applicableEventIds: [],
+      selectedEventIds: [],
+      excludedEventIds: eventIds(ledgerEvents),
+      decisionTrace,
     };
   }
 
   const applicable = ledgerEvents.filter((event) =>
     appliesToVersion(event.version_applicability, context),
   );
+  decisionTrace.push({
+    step: "version_applicability",
+    inputEventIds: eventIds(ledgerEvents),
+    outputEventIds: eventIds(applicable),
+    outcome: "target version applied",
+  });
   const excludedEventIds = ledgerEvents
     .filter((event) => !applicable.includes(event))
     .map((event) => event.component_state_event_id);
@@ -155,7 +243,10 @@ export function resolveComponentState<T extends StateEvent>(options: {
       context,
       events: [],
       ledgerEvents,
+      applicableEventIds: [],
+      selectedEventIds: [],
       excludedEventIds,
+      decisionTrace,
     };
   }
 
@@ -169,12 +260,24 @@ export function resolveComponentState<T extends StateEvent>(options: {
     hierarchyRank.get(event.evidence_class) ?? Number.MAX_SAFE_INTEGER;
   const strongestRank = Math.min(...applicable.map(rank));
   const strongest = applicable.filter((event) => rank(event) === strongestRank);
+  decisionTrace.push({
+    step: "authority",
+    inputEventIds: eventIds(applicable),
+    outputEventIds: eventIds(strongest),
+    outcome: `evidence hierarchy rank ${strongestRank} retained`,
+  });
   const latestDate = strongest
     .map((event) => event.event_date)
     .sort((left, right) => right.localeCompare(left, "en"))[0];
   const winners = strongest
     .filter((event) => event.event_date === latestDate)
     .sort(eventOrder);
+  decisionTrace.push({
+    step: "date",
+    inputEventIds: eventIds(strongest),
+    outputEventIds: eventIds(winners),
+    outcome: `latest date ${latestDate} retained within one authority level`,
+  });
 
   const applicableById = new Map(
     applicable.map((event) => [event.component_state_event_id, event]),
@@ -187,13 +290,22 @@ export function resolveComponentState<T extends StateEvent>(options: {
       if (
         !conflict.conflict_event_ids.includes(winner.component_state_event_id)
       ) {
+        decisionTrace.push({
+          step: "conflict",
+          inputEventIds: eventIds(winners),
+          outputEventIds: [],
+          outcome: `non-reciprocal conflict ${winner.component_state_event_id} -> ${conflictId}`,
+        });
         return {
           status: "unknown",
           reason: "invalid_conflict_link",
           context,
           events: [],
           ledgerEvents,
-          excludedEventIds,
+          applicableEventIds: eventIds(applicable),
+          selectedEventIds: [],
+          excludedEventIds: eventIds(ledgerEvents),
+          decisionTrace,
         };
       }
       conflicts.set(winner.component_state_event_id, winner);
@@ -201,33 +313,68 @@ export function resolveComponentState<T extends StateEvent>(options: {
     }
   }
   if (conflicts.size > 0) {
+    const conflictEvents = [...conflicts.values()].sort(eventOrder);
+    const selectedEventIds = eventIds(conflictEvents);
+    decisionTrace.push({
+      step: "conflict",
+      inputEventIds: eventIds(winners),
+      outputEventIds: eventIds(conflictEvents),
+      outcome: "reciprocal applicable conflict retained",
+    });
     return {
       status: "conflict",
       reason: "resolved",
       context,
-      events: [...conflicts.values()].sort(eventOrder),
+      events: conflictEvents,
       ledgerEvents,
-      excludedEventIds,
+      applicableEventIds: eventIds(applicable),
+      selectedEventIds,
+      excludedEventIds: eventIds(ledgerEvents).filter(
+        (eventId) => !selectedEventIds.includes(eventId),
+      ),
+      decisionTrace,
     };
   }
 
   if (new Set(winners.map((event) => event.state_value)).size > 1) {
+    decisionTrace.push({
+      step: "conflict",
+      inputEventIds: eventIds(winners),
+      outputEventIds: [],
+      outcome:
+        "different equally authoritative states lack reciprocal conflict",
+    });
     return {
       status: "unknown",
       reason: "ambiguous_unlinked_state",
       context,
       events: [],
       ledgerEvents,
-      excludedEventIds,
+      applicableEventIds: eventIds(applicable),
+      selectedEventIds: [],
+      excludedEventIds: eventIds(ledgerEvents),
+      decisionTrace,
     };
   }
+
+  decisionTrace.push({
+    step: "conflict",
+    inputEventIds: eventIds(winners),
+    outputEventIds: eventIds(winners),
+    outcome: "no conflicting state",
+  });
 
   return {
     status: "last_known",
     reason: "resolved",
     context,
-    events: [winners[0]],
+    events: winners,
     ledgerEvents,
-    excludedEventIds,
+    applicableEventIds: eventIds(applicable),
+    selectedEventIds: eventIds(winners),
+    excludedEventIds: eventIds(ledgerEvents).filter(
+      (eventId) => !eventIds(winners).includes(eventId),
+    ),
+    decisionTrace,
   };
 }

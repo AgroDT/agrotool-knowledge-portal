@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import type { Locale } from "../src/i18n/config";
 import {
   classifyEvidenceQuery,
+  filterEvidenceEntries,
+  normalizeEvidenceSearchText,
   type EvidenceSearchEntry,
 } from "../src/lib/evidence-search-engine";
 
@@ -100,4 +102,98 @@ describe("evidence-aware query states", () => {
       );
     });
   }
+
+  it("uses stable field weights before the stable ID tie-breaker", () => {
+    const result = classifyEvidenceQuery(
+      "CMPWATER",
+      [
+        {
+          id: "E-SUMMARY",
+          searchText: "CMPWATER",
+          searchFields: {
+            id: "E-SUMMARY",
+            summary: "CMPWATER",
+            claimType: "component_state",
+            subjectId: "OTHER",
+            objectId: "",
+            sourceId: "SRC1",
+            locator: "",
+          },
+        },
+        {
+          id: "E-SUBJECT",
+          searchText: "CMPWATER",
+          searchFields: {
+            id: "E-SUBJECT",
+            summary: "Water component",
+            claimType: "component_state",
+            subjectId: "CMPWATER",
+            objectId: "",
+            sourceId: "SRC2",
+            locator: "",
+          },
+        },
+      ],
+      "en",
+    );
+    expect(result.matches).toEqual(["E-SUBJECT", "E-SUMMARY"]);
+  });
+
+  it("normalizes accents, cross-locale aliases and zh-Hans bigrams", () => {
+    expect(normalizeEvidenceSearchText("Método agrícola", "es")).toBe(
+      "metodo agricola",
+    );
+    expect(
+      classifyEvidenceQuery(
+        "history",
+        [{ id: "E-HISTORY", searchText: "история AgroTool" }],
+        "en",
+      ).matches,
+    ).toEqual(["E-HISTORY"]);
+    expect(
+      classifyEvidenceQuery(
+        "水量",
+        [{ id: "E-WATER", searchText: "水量平衡" }],
+        "zh-Hans",
+      ).matches,
+    ).toEqual(["E-WATER"]);
+  });
+
+  it("combines all evidence URL facets without weakening exact matches", () => {
+    const complete = {
+      id: "E-COMPLETE",
+      searchText: "water component",
+      facets: {
+        entityTypes: ["evidence", "component"],
+        years: ["2024"],
+        languages: ["en"],
+        documentTypes: ["journal_article"],
+        authorIds: ["P000001"],
+        authorTerms: ["Ada Researcher"],
+        layers: ["B_COMPONENT"],
+        componentIds: ["CMPWATER"],
+        statuses: ["relevance_status=included"],
+      },
+    } satisfies EvidenceSearchEntry;
+    const other = {
+      ...complete,
+      id: "E-OTHER",
+      facets: { ...complete.facets, years: ["2023"] },
+    } satisfies EvidenceSearchEntry;
+    const matches = filterEvidenceEntries(
+      [other, complete],
+      {
+        entity: "component",
+        year: "2024",
+        lang: "en",
+        type: "journal_article",
+        author: "Ada",
+        layer: "B_COMPONENT",
+        component: "CMPWATER",
+        status: "relevance_status=included",
+      },
+      "en",
+    );
+    expect(matches.map((entry) => entry.id)).toEqual(["E-COMPLETE"]);
+  });
 });

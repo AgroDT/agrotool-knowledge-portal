@@ -16,16 +16,76 @@ const portalBuildSchema = JSON.parse(
     "utf8",
   ),
 );
+const componentStateResolutions = JSON.parse(
+  await readFile(
+    new URL("../dist/component-state-resolutions.json", import.meta.url),
+    "utf8",
+  ),
+);
+const componentStateResolutionsSchema = JSON.parse(
+  await readFile(
+    new URL(
+      "../schemas/ui/component-state-resolutions.schema.json",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+);
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 if (!ajv.validate(portalBuildSchema, portalBuild)) {
   throw new Error(`Invalid portal-build.json: ${ajv.errorsText(ajv.errors)}`);
 }
-if (
-  portalBuild.data_release_id !==
-  (await readCurrentRelease()).pointer.release_id
-) {
+if (!ajv.validate(componentStateResolutionsSchema, componentStateResolutions)) {
+  throw new Error(
+    `Invalid component-state-resolutions.json: ${ajv.errorsText(ajv.errors)}`,
+  );
+}
+const currentRelease = await readCurrentRelease();
+if (portalBuild.data_release_id !== currentRelease.pointer.release_id) {
   throw new Error("portal-build.json data release differs from current.json");
+}
+if (
+  componentStateResolutions.data_release_id !==
+    currentRelease.pointer.release_id ||
+  componentStateResolutions.input_release_manifest_sha256 !==
+    currentRelease.pointer.release_manifest_sha256
+) {
+  throw new Error(
+    "Component state resolutions differ from the current release identity",
+  );
+}
+const stateEventsArtifact = currentRelease.manifest.artifacts.find(
+  (artifact) => artifact.path === "json/component_state_events.json",
+);
+if (
+  componentStateResolutions.input_component_state_events_sha256 !==
+  stateEventsArtifact?.sha256
+) {
+  throw new Error(
+    "Component state resolutions record the wrong state-event input hash",
+  );
+}
+const expectedResolutionCount = currentRelease.manifest.counts.components * 4;
+if (componentStateResolutions.resolutions.length !== expectedResolutionCount) {
+  throw new Error(
+    `Expected ${expectedResolutionCount} component-line resolutions`,
+  );
+}
+const hasVersionContexts = currentRelease.manifest.artifacts.some(
+  (artifact) => artifact.path === "json/component_version_contexts.json",
+);
+if (
+  !hasVersionContexts &&
+  componentStateResolutions.resolutions.some(
+    (resolution) =>
+      resolution.status !== "unknown" ||
+      resolution.reason !== "version_context_unavailable",
+  )
+) {
+  throw new Error(
+    "A release without component version contexts must fail closed with unknown resolutions",
+  );
 }
 if (
   portalBuild.channel !== "beta" ||
@@ -61,7 +121,7 @@ const releasePage = await readFile(
   new URL("../dist/ru/index.html", import.meta.url),
   "utf8",
 );
-const { manifest, pointer } = await readCurrentRelease();
+const { manifest, pointer } = currentRelease;
 const formatCount = new Intl.NumberFormat("ru-RU").format;
 const isV3Release = /^3\./u.test(pointer.release_id);
 const releaseExpectations = isV3Release
@@ -118,6 +178,8 @@ for (const path of [
   "schemas/v3/component_views.schema.json",
   "schemas/v3/component_state_events.schema.json",
   "schemas/v3/public-data.schema.json",
+  "schemas/v4/component_version_contexts.schema.json",
+  "schemas/ui/component-state-resolutions.schema.json",
   "schemas/ui/portal-build.schema.json",
 ]) {
   await access(new URL(`../dist/${path}`, import.meta.url));

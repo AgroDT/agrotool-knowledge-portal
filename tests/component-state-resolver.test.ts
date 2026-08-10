@@ -138,6 +138,61 @@ describe("component state resolver", () => {
         versionScheme: "opaque",
       }),
     ).toBe(false);
+    const result = resolveComponentState({
+      componentId: "CMPWATER",
+      line: "software",
+      context: {
+        ...context,
+        targetVersion: "release-one",
+        versionScheme: "opaque",
+      },
+      evidenceHierarchy: hierarchy,
+      events: [event("CSE-RANGE", { version_applicability: range })],
+    });
+    expect(result).toMatchObject({
+      status: "unknown",
+      reason: "unresolvable_version_range",
+      selectedEventIds: [],
+    });
+  });
+
+  it("returns unknown when a valid context has no event", () => {
+    const result = resolveComponentState({
+      componentId: "CMPWATER",
+      line: "software",
+      context,
+      evidenceHierarchy: hierarchy,
+      events: [],
+    });
+    expect(result).toMatchObject({
+      status: "unknown",
+      reason: "no_applicable_evidence",
+      applicableEventIds: [],
+      selectedEventIds: [],
+    });
+  });
+
+  it("retains equally authoritative same-state events in stable order", () => {
+    const result = resolveComponentState({
+      componentId: "CMPWATER",
+      line: "software",
+      context,
+      evidenceHierarchy: hierarchy,
+      events: [event("CSE-B"), event("CSE-A")],
+    });
+    expect(result.status).toBe("last_known");
+    expect(result.selectedEventIds).toEqual(["CSE-A", "CSE-B"]);
+    expect(result.events.map((row) => row.component_state_event_id)).toEqual([
+      "CSE-A",
+      "CSE-B",
+    ]);
+    expect(result.decisionTrace.map((step) => step.step)).toEqual([
+      "scope",
+      "version_applicability",
+      "authority",
+      "date",
+      "conflict",
+    ]);
   });
 
   it("returns unknown and retains the ledger when target context is absent", () => {

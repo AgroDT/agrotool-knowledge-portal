@@ -5,6 +5,7 @@ import type {
 } from "../types/public-data.generated";
 import {
   getTable,
+  getOptionalTable,
   IS_V3_FIXTURE,
   IS_V3_RELEASE,
   pickLocalized,
@@ -18,6 +19,11 @@ import {
   type VersionApplicability,
   type VersionContext,
 } from "./component-state-resolver";
+import {
+  toVersionContext,
+  validateComponentVersionContexts,
+  type PublicComponentVersionContext,
+} from "./component-version-contexts";
 
 export const systemLines = componentSystemLines;
 
@@ -143,16 +149,42 @@ export function componentLineStates(componentId: string): LineState[] {
     SystemLine,
     string[]
   >;
+  const contexts = getOptionalTable(
+    "component_version_contexts",
+  ) as PublicComponentVersionContext[];
+  if (contexts.length > 0) {
+    const validation = validateComponentVersionContexts({
+      contexts,
+      componentIds: getComponents().map((component) => component.component_id),
+      lines: systemLines,
+      evidenceHierarchyVersion: String(
+        config?.evidence_hierarchy_version ?? "0.0.0",
+      ),
+    });
+    if (!validation.valid) {
+      throw new Error(
+        `Invalid component version contexts: ${validation.errors.join("; ")}`,
+      );
+    }
+  }
   return systemLines.map((line) => {
-    const context: VersionContext | undefined = IS_V3_FIXTURE
-      ? {
-          contextId: `SYNTHETIC-${componentId}-${line}-1.0.0`,
-          componentId,
-          line,
-          targetVersion: "1.0.0",
-          versionScheme: "semver",
-        }
-      : undefined;
+    const publicContext = contexts.find(
+      (item) =>
+        item.component_id === componentId &&
+        item.line === line &&
+        item.is_default,
+    );
+    const context: VersionContext | undefined = publicContext
+      ? toVersionContext(publicContext)
+      : IS_V3_FIXTURE
+        ? {
+            contextId: `SYNTHETIC-${componentId}-${line}-1.0.0`,
+            componentId,
+            line,
+            targetVersion: "1.0.0",
+            versionScheme: "semver",
+          }
+        : undefined;
     return {
       line,
       ...resolveComponentState({

@@ -196,11 +196,24 @@ await artifactMaximum(
   limits.artifactsGzip.graphFacets,
   "graph_facets",
 );
+const searchRoot = join(dist, "search", portalBuild.data_release_id);
 await artifactMaximum(
-  join(dist, "search"),
-  /\.json$/u,
+  searchRoot,
+  /manifest\.json$/u,
   limits.artifactsGzip.searchIndex,
-  "search_indexes",
+  "search_manifests",
+);
+await artifactMaximum(
+  searchRoot,
+  /query-[0-9]+\.json$/u,
+  limits.artifactsGzip.searchIndex,
+  "search_query_shards",
+);
+await artifactMaximum(
+  searchRoot,
+  /answers[/\\].+\.json$/u,
+  limits.artifactsGzip.searchIndex,
+  "prepared_search_answers",
 );
 
 const contentTypes = {

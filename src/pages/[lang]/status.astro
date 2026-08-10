@@ -71,6 +71,9 @@ const portalBuild = getPortalBuild(manifest.release_id);
       </div>
     </dl><p>
       <a href={withBase("/portal-build.json")}>{uiCopy.buildMetadata}</a>
+      · <a href={withBase("/component-state-resolutions.json")}
+        >component state resolutions</a
+      >
     </p><h2>{page.releaseWarnings}</h2><ul>
       {manifest.warnings.map((warning) => <li>{warning}</li>)}
     </ul><h2>{uiCopy.limitations}</h2><ul>

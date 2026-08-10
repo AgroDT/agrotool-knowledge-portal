@@ -73,12 +73,14 @@ for (const { path } of auditPages) {
   });
 }
 
-test("canonical v1 and proposed v2 schemas are published at their IDs", async ({
+test("canonical and UI schemas are published at their IDs", async ({
   page,
 }) => {
   for (const path of [
     `${base}/schemas/v1/graphs.schema.json`,
     `${base}/schemas/v2/historical_stages.schema.json`,
+    `${base}/schemas/v4/component_version_contexts.schema.json`,
+    `${base}/schemas/ui/component-state-resolutions.schema.json`,
   ]) {
     const response = await page.goto(path);
     expect(response?.ok()).toBe(true);
@@ -164,12 +166,47 @@ test("community is paginated and zero Issue snapshot is explicit", async ({
 test("claim-first evidence search reaches records outside the initial page", async ({
   page,
 }) => {
-  const index = JSON.parse(
-    await readFile(resolve(distRoot, "search", "evidence-en.json"), "utf8"),
+  const portalBuild = JSON.parse(
+    await readFile(resolve(distRoot, "portal-build.json"), "utf8"),
+  ) as { data_release_id: string };
+  const manifestRoot = resolve(
+    distRoot,
+    "search",
+    portalBuild.data_release_id,
+    "en",
+  );
+  const manifest = JSON.parse(
+    await readFile(resolve(manifestRoot, "manifest.json"), "utf8"),
   ) as {
-    entries: Array<{ id: string; summary: { text: string } }>;
+    shards: Array<{ path: string; count: number }>;
   };
-  const target = index.entries.at(-1);
+  const entries = (
+    await Promise.all(
+      manifest.shards.map(async (descriptor) => {
+        const shard = JSON.parse(
+          await readFile(resolve(manifestRoot, descriptor.path), "utf8"),
+        ) as {
+          entries: Array<{
+            id: string;
+            summary: { text: string };
+            facets: {
+              entityTypes: string[];
+              years: string[];
+              languages: string[];
+              documentTypes: string[];
+              authorIds: string[];
+              layers: string[];
+              componentIds: string[];
+              statuses: string[];
+            };
+          }>;
+        };
+        expect(shard.entries).toHaveLength(descriptor.count);
+        return shard.entries;
+      }),
+    )
+  ).flat();
+  const target = entries.at(-1);
   expect(target).toBeTruthy();
 
   await page.goto(`${base}/en/evidence/`);
@@ -182,7 +219,63 @@ test("claim-first evidence search reaches records outside the initial page", asy
   );
 
   await page.goto(`${base}/en/evidence/page/2/`);
-  await expect(page.locator("[data-evidence-row]")).toHaveCount(12);
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(10);
+  await expect(page.locator("[data-evidence-row]").first()).toHaveAttribute(
+    "data-evidence-id",
+    entries[10]?.id ?? "",
+  );
+
+  const faceted = entries.find(
+    (entry) =>
+      entry.facets.years.length > 0 &&
+      entry.facets.languages.length > 0 &&
+      entry.facets.documentTypes.length > 0 &&
+      entry.facets.authorIds.length > 0 &&
+      entry.facets.layers.length > 0 &&
+      entry.facets.componentIds.length > 0 &&
+      entry.facets.statuses.length > 0,
+  );
+  expect(faceted).toBeTruthy();
+  await page.goto(`${base}/en/evidence/`);
+  await page.getByText("Advanced filters").click();
+  await page.locator('[name="entity"]').selectOption("evidence");
+  await page
+    .locator('[name="year"]')
+    .selectOption(faceted?.facets.years[0] ?? "");
+  await page
+    .locator('[name="lang"]')
+    .selectOption(faceted?.facets.languages[0] ?? "");
+  await page
+    .locator('[name="type"]')
+    .selectOption(faceted?.facets.documentTypes[0] ?? "");
+  await page
+    .locator('[name="author"]')
+    .fill(faceted?.facets.authorIds[0] ?? "");
+  await page
+    .locator('[name="layer"]')
+    .selectOption(faceted?.facets.layers[0] ?? "");
+  await page
+    .locator('[name="component"]')
+    .selectOption(faceted?.facets.componentIds[0] ?? "");
+  await page
+    .locator('[name="status"]')
+    .selectOption(faceted?.facets.statuses[0] ?? "");
+  await page.locator("[data-evidence-query]").fill(faceted?.id ?? "");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(1);
+  for (const parameter of [
+    "q",
+    "entity",
+    "year",
+    "lang",
+    "type",
+    "author",
+    "layer",
+    "component",
+    "status",
+  ]) {
+    await expect(page).toHaveURL(new RegExp(`[?&]${parameter}=`));
+  }
 });
 
 test("cluster-first graph loads an addressable detail chunk on demand", async ({

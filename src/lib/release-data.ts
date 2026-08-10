@@ -55,6 +55,7 @@ const pointer =
         readFileSync(resolve("public", "data", "current.json"), "utf8"),
       ) as ReleasePointer);
 export const RELEASE_ID = pointer.release_id;
+export const RELEASE_MANIFEST_SHA256 = pointer.release_manifest_sha256;
 export const IS_V3_RELEASE =
   v3ContractFixture || v3AllowlistPreview || /^3\./u.test(pointer.release_id);
 export const IS_V3_FIXTURE = v3ContractFixture;
@@ -68,6 +69,7 @@ export type PublicTableBundle = PublicDataBundle & {
   component_views: Array<Record<string, unknown>>;
   component_mappings: Array<Record<string, unknown>>;
   component_state_events: Array<Record<string, unknown>>;
+  component_version_contexts: Array<Record<string, unknown>>;
   person_role_assertions: Array<Record<string, unknown>>;
   gap_candidates: Array<Record<string, unknown>>;
   issue_snapshots: Array<Record<string, unknown>>;
@@ -117,6 +119,15 @@ export function getTable<K extends keyof PublicTableBundle>(
   name: K,
 ): PublicTableBundle[K] {
   return readJson<PublicTableBundle[K]>(`json/${name}.json`);
+}
+
+export function getOptionalTable<K extends keyof PublicTableBundle>(
+  name: K,
+): PublicTableBundle[K] {
+  const artifactPath = `json/${name}.json`;
+  return manifest.artifacts.some((artifact) => artifact.path === artifactPath)
+    ? getTable(name)
+    : ([] as unknown as PublicTableBundle[K]);
 }
 
 export function getVerifiedPersons(): PublicDataBundle["persons"] {

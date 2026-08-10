@@ -3,17 +3,24 @@ import EvidenceCard from "../../../components/EvidenceCard.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { locales } from "../../../i18n/config";
 import { evidenceCopy } from "../../../i18n/evidence-copy";
+import { catalogCopy } from "../../../i18n/catalog-copy";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { vnextCopy } from "../../../i18n/vnext-copy";
-import { EVIDENCE_SEARCH_ALGORITHM } from "../../../lib/evidence-search-engine";
+import {
+  EVIDENCE_PAGE_SIZE,
+  EVIDENCE_SEARCH_ALGORITHM,
+} from "../../../lib/evidence-search-engine";
 import { withBase } from "../../../lib/paths";
 import {
   IS_V3_FIXTURE,
   IS_V3_ALLOWLIST_PREVIEW,
   IS_V3_RELEASE,
   RELEASE_ID,
+  getTable,
 } from "../../../lib/release-data";
 import {
   getV3Table,
+  getComponents,
   localized,
   type EvidenceRecord,
 } from "../../../lib/vnext-data";
@@ -29,7 +36,35 @@ export function getStaticPaths() {
 const { locale } = Astro.props;
 const copy = vnextCopy[locale];
 const searchCopy = evidenceCopy[locale];
+const filtersCopy = catalogCopy[locale];
 const evidence = getV3Table("evidence_summaries") as EvidenceRecord[];
+const works = getTable("works");
+const components = getComponents();
+const unique = (values: Array<string | number | null>) =>
+  [...new Set(values.filter((value) => value !== null).map(String))].sort(
+    (left, right) => left.localeCompare(right, "en"),
+  );
+const filterOptions = {
+  entityTypes: ["evidence", "work", "person", "component", "group", "other"],
+  years: unique(works.map((work) => work.publication_year)).sort(
+    (left, right) => Number(right) - Number(left),
+  ),
+  languages: unique(works.flatMap((work) => work.languages)),
+  documentTypes: unique(works.map((work) => work.work_type)),
+  layers: unique(works.map((work) => work.relation_layer)),
+  statuses: unique(
+    works.flatMap((work) =>
+      [
+        "screening_status",
+        "relevance_status",
+        "body_status",
+        "doi_status",
+        "access_status",
+        "verification_status",
+      ].map((field) => `${field}=${String(work[field as keyof typeof work])}`),
+    ),
+  ),
+};
 const entries = evidence.map((item) => ({
   ...item,
   searchText: [
@@ -54,12 +89,12 @@ const questionIds = [
 const initialInputIds = entries
   .slice(0, 10)
   .map((entry) => entry.evidence_summary_id);
-const pageSize = 10;
+const pageSize = EVIDENCE_PAGE_SIZE;
 const externalIndex = !IS_V3_FIXTURE && !IS_V3_ALLOWLIST_PREVIEW;
 const visibleEntries = externalIndex ? entries.slice(0, pageSize) : entries;
 const pages = Math.ceil(entries.length / pageSize);
-const evidenceIndexUrl = externalIndex
-  ? withBase(`/search/evidence-${locale}.json`)
+const evidenceManifestUrl = externalIndex
+  ? withBase(`/search/${RELEASE_ID}/${locale}/manifest.json`)
   : "";
 ---
 
@@ -81,7 +116,9 @@ const evidenceIndexUrl = externalIndex
     data-evidence-search
     data-locale={locale}
     data-state-copy={JSON.stringify(searchCopy.states)}
-    data-index-url={evidenceIndexUrl}
+    data-manifest-url={evidenceManifestUrl}
+    data-release-id={RELEASE_ID}
+    data-algorithm-version={EVIDENCE_SEARCH_ALGORITHM}
     data-source-root={withBase(`/${locale}/catalog/sources/`)}
     data-source-label={searchCopy.sourceRecord}
     data-public-source-label={copy.publicSource}
@@ -113,6 +150,94 @@ const evidenceIndexUrl = externalIndex
           {searchCopy.clearSearch}
         </button>
       </div>
+      <details class="evidence-search__advanced">
+        <summary>{searchCopy.advancedFilters}</summary>
+        <div class="evidence-search__filter-grid">
+          <label
+            >{searchCopy.entityType}<select name="entity">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.entityTypes.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.year}<select name="year">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.years.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.language}<select name="lang">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.languages.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.documentType}<select name="type">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.documentTypes.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.author}<input
+              name="author"
+              type="search"
+              autocomplete="off"
+            /></label
+          >
+          <label
+            >{filtersCopy.layer}<select name="layer">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.layers.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{searchCopy.component}<select name="component">
+              <option value="">{filtersCopy.any}</option>{
+                components.map((component) => {
+                  const label = localized(component.labels, locale);
+                  return (
+                    <option
+                      value={component.component_id}
+                      lang={label.usedLocale}
+                    >
+                      {label.text}
+                    </option>
+                  );
+                })
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.evidenceStatus}<select name="status">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.statuses.map((value) => {
+                  const [field, status] = value.split("=", 2);
+                  return (
+                    <option value={value}>
+                      {humanLabel(field, locale)}: {humanLabel(status, locale)}
+                    </option>
+                  );
+                })
+              }
+            </select></label
+          >
+        </div>
+      </details>
       <p aria-live="polite" data-search-status>
         {entries.length}
         {copy.records}
@@ -215,7 +340,12 @@ const evidenceIndexUrl = externalIndex
 </BaseLayout>
 
 <script>
-  import { classifyEvidenceQuery } from "../../../lib/evidence-search-engine";
+  import {
+    classifyEvidenceQuery,
+    filterEvidenceEntries,
+    type EvidenceQueryFilters,
+    type EvidenceSearchFacets,
+  } from "../../../lib/evidence-search-engine";
   import type { Locale } from "../../../i18n/config";
 
   type IndexEntry = {
@@ -229,9 +359,23 @@ const evidenceIndexUrl = externalIndex
     checkedAt: string;
     confidence: string;
     publicUrl: string | null;
+    facets?: EvidenceSearchFacets;
     searchText: string;
+    searchFields?: Record<string, string>;
   };
-  type EvidenceIndex = { entries: IndexEntry[]; page_size: number };
+  type EvidenceShard = {
+    release_id: string;
+    locale: string;
+    algorithm_version: string;
+    entries: IndexEntry[];
+  };
+  type SearchManifest = {
+    release_id: string;
+    locale: string;
+    algorithm_version: string;
+    shards: Array<{ path: string; sha256: string; count: number }>;
+  };
+  type EvidenceIndex = { entries: IndexEntry[] };
 
   for (const root of document.querySelectorAll<HTMLElement>(
     "[data-evidence-search]",
@@ -283,19 +427,70 @@ const evidenceIndexUrl = externalIndex
       id: row.dataset.evidenceId ?? "",
       searchText: row.dataset.search ?? "",
     }));
+    const filterNames = [
+      "entity",
+      "year",
+      "lang",
+      "type",
+      "author",
+      "layer",
+      "component",
+      "status",
+    ] as const;
+    const field = (name: (typeof filterNames)[number]) =>
+      (
+        form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement
+      ).value.trim();
+    const filters = (): EvidenceQueryFilters => ({
+      entity: field("entity"),
+      year: field("year"),
+      lang: field("lang"),
+      type: field("type"),
+      author: field("author"),
+      layer: field("layer"),
+      component: field("component"),
+      status: field("status"),
+    });
     let indexPromise: Promise<EvidenceIndex> | null = null;
     const getIndex = () => {
-      const url = root.dataset.indexUrl;
+      const url = root.dataset.manifestUrl;
       if (!url) {
         return Promise.resolve({
           entries: domEntries as IndexEntry[],
-          page_size: domEntries.length,
         });
       }
-      return (indexPromise ??= fetch(url).then((response) => {
+      return (indexPromise ??= fetch(url).then(async (response) => {
         if (!response.ok)
-          throw new Error(`Evidence index HTTP ${response.status}`);
-        return response.json() as Promise<EvidenceIndex>;
+          throw new Error(`Evidence manifest HTTP ${response.status}`);
+        const manifest = (await response.json()) as SearchManifest;
+        if (
+          manifest.release_id !== root.dataset.releaseId ||
+          manifest.locale !== locale ||
+          manifest.algorithm_version !== root.dataset.algorithmVersion
+        ) {
+          throw new Error("Evidence manifest identity mismatch");
+        }
+        const shards = await Promise.all(
+          manifest.shards.map(async (descriptor) => {
+            const shardResponse = await fetch(
+              new URL(descriptor.path, response.url),
+            );
+            if (!shardResponse.ok) {
+              throw new Error(`Evidence shard HTTP ${shardResponse.status}`);
+            }
+            const shard = (await shardResponse.json()) as EvidenceShard;
+            if (
+              shard.release_id !== manifest.release_id ||
+              shard.locale !== locale ||
+              shard.algorithm_version !== manifest.algorithm_version ||
+              shard.entries.length !== descriptor.count
+            ) {
+              throw new Error("Evidence shard identity mismatch");
+            }
+            return shard.entries;
+          }),
+        );
+        return { entries: shards.flat() };
       }));
     };
 
@@ -360,22 +555,30 @@ const evidenceIndexUrl = externalIndex
 
     const render = async () => {
       const query = input.value.trim();
-      if (!query) {
+      const activeFilters = filters();
+      const hasFilters = Object.values(activeFilters).some(Boolean);
+      if (!query && !hasFilters) {
         resultsRoot.replaceChildren(...initialRows);
         pagination?.removeAttribute("hidden");
       }
-      const index = query ? await getIndex() : null;
-      const entries = index?.entries ?? domEntries;
+      const index = query || hasFilters ? await getIndex() : null;
+      const allEntries = index?.entries ?? domEntries;
+      const entries = filterEvidenceEntries(allEntries, activeFilters, locale);
       const result = query
         ? classifyEvidenceQuery(query, entries, locale)
         : {
-            state: "partial" as const,
+            state:
+              entries.length === 0
+                ? ("no_answer" as const)
+                : entries.length === 1
+                  ? ("positive" as const)
+                  : ("partial" as const),
             matches: entries.map((entry) => entry.id),
           };
       const visibleIds = new Set(result.matches);
       const showRows =
         result.state === "positive" || result.state === "partial";
-      if (query && root.dataset.indexUrl) {
+      if ((query || hasFilters) && root.dataset.manifestUrl) {
         const matchingEntries = showRows
           ? (index?.entries ?? []).filter((entry) => visibleIds.has(entry.id))
           : [];
@@ -397,17 +600,34 @@ const evidenceIndexUrl = externalIndex
       answerInputs.textContent = result.matches.length
         ? `${result.matches.slice(0, 10).join(", ")}${result.matches.length > 10 ? ` … +${result.matches.length - 10}` : ""}`
         : "—";
-      status.textContent = query
-        ? `${result.matches.length} / ${entries.length}`
-        : `${root.dataset.totalCount ?? entries.length}`;
+      status.textContent =
+        query || hasFilters
+          ? `${result.matches.length} / ${allEntries.length}`
+          : `${root.dataset.totalCount ?? entries.length}`;
       empty.hidden = showRows && result.matches.length > 0;
       const url = new URL(window.location.href);
+      url.searchParams.delete("q");
+      for (const name of filterNames) url.searchParams.delete(name);
       if (query) url.searchParams.set("q", query);
-      else url.searchParams.delete("q");
+      for (const name of filterNames) {
+        const value = activeFilters[name];
+        if (value) url.searchParams.set(name, value);
+      }
       window.history.replaceState({}, "", url);
     };
 
-    input.value = new URL(window.location.href).searchParams.get("q") ?? "";
+    const initialParams = new URL(window.location.href).searchParams;
+    input.value = initialParams.get("q") ?? "";
+    for (const name of filterNames) {
+      const control = form.elements.namedItem(name) as
+        HTMLInputElement | HTMLSelectElement;
+      control.value = initialParams.get(name) ?? "";
+    }
+    if (filterNames.some((name) => Boolean(initialParams.get(name)))) {
+      form
+        .querySelector<HTMLDetailsElement>(".evidence-search__advanced")
+        ?.setAttribute("open", "");
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       void render();

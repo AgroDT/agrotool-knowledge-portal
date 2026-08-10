@@ -2014,7 +2014,8 @@ footer {
 }
 
 .vnext-map__toolbar select,
-.evidence-search input {
+.evidence-search input,
+.evidence-search select {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--ink);
@@ -2311,6 +2312,29 @@ footer {
   color: var(--ink);
 }
 
+.evidence-search__advanced {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
+.evidence-search__advanced > summary {
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.evidence-search__filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.evidence-search__filter-grid input,
+.evidence-search__filter-grid select {
+  width: 100%;
+}
+
 .prepared-question-routes {
   padding: 1.25rem;
   border: 1px solid var(--line);
@@ -2525,6 +2549,7 @@ footer {
   }
 
   .evidence-search__form > div,
+  .evidence-search__filter-grid,
   .evidence-results .evidence-list {
     grid-template-columns: 1fr;
   }

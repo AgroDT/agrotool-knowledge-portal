@@ -75,7 +75,7 @@ const evidence = await readFile(
 );
 for (const required of [
   "Синтетический источник явно называет направленную роль.",
-  "evidence-substring-v1.0.0",
+  "evidence-weighted-extractive-v2.0.0",
   'data-answer-state="partial"',
   "ETEST012",
 ]) {

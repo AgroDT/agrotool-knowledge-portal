@@ -1,0 +1,980 @@
+{
+  "algorithm_version": "evidence-weighted-extractive-v2.0.0",
+  "entries": [
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000009"
+        ],
+        "authorTerms": [
+          "V.L. Badenko",
+          "Vladimir Badenko",
+          "Баденко Владимир Львович",
+          "В.Л. Баденко"
+        ],
+        "componentIds": [
+          "CMPSOILWATER"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ECE1AA3596BEF497B",
+      "locator": "Authorship metadata for W000432",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ECE1AA3596BEF497B",
+        "locator": "Authorship metadata for W000432",
+        "objectId": "CMPSOILWATER",
+        "sourceId": "S000540",
+        "subjectId": "P000009",
+        "summary": "The person is listed as an author of work W000432. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ece1aa3596bef497b the person is listed as an author of work w000432 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000009 cmpsoilwater s000540 authorship metadata for w000432",
+      "sourceId": "S000540",
+      "subjectId": "P000009",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000432. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000009"
+        ],
+        "authorTerms": [
+          "V.L. Badenko",
+          "Vladimir Badenko",
+          "Баденко Владимир Львович",
+          "В.Л. Баденко"
+        ],
+        "componentIds": [
+          "CMPSOILWATER"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ECE5DE97FF69D1E8A",
+      "locator": "Authorship metadata for W000567",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ECE5DE97FF69D1E8A",
+        "locator": "Authorship metadata for W000567",
+        "objectId": "CMPSOILWATER",
+        "sourceId": "S000718",
+        "subjectId": "P000009",
+        "summary": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ece5de97ff69d1e8a the person is listed as an author of work w000567 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000009 cmpsoilwater s000718 authorship metadata for w000567",
+      "sourceId": "S000718",
+      "subjectId": "P000009",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000567. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000005",
+          "P000277"
+        ],
+        "authorTerms": [
+          "Nikita Sergeevich Smirnov",
+          "V.V. Terleev",
+          "Vitalij Terleev",
+          "Vitaly Terleev",
+          "В.В. Терлеев",
+          "Н. С. Смирнов",
+          "Никита Сергеевич Смирнов",
+          "Смирнов Никита Сергеевич",
+          "Терлеев Виталий Викторович"
+        ],
+        "componentIds": [],
+        "documentTypes": [],
+        "entityTypes": [
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED1321A1F23A340B9",
+      "locator": "Bibliographic metadata for W000326",
+      "objectId": "P000005",
+      "publicUrl": "https://elib.spbstu.ru/dl/3/2023/vr/vr23-5883.pdf/info",
+      "searchFields": {
+        "claimType": "academic_supervision",
+        "id": "ED1321A1F23A340B9",
+        "locator": "Bibliographic metadata for W000326",
+        "objectId": "P000005",
+        "sourceId": "S000421",
+        "subjectId": "P000277",
+        "summary": "The record for W000326 explicitly identifies a supervisor."
+      },
+      "searchText": "ed1321a1f23a340b9 the record for w000326 explicitly identifies a supervisor academic supervision p000277 p000005 s000421 bibliographic metadata for w000326",
+      "sourceId": "S000421",
+      "subjectId": "P000277",
+      "summary": {
+        "status": "reviewed",
+        "text": "The record for W000326 explicitly identifies a supervisor.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000007"
+        ],
+        "authorTerms": [
+          "A.G. Topaj",
+          "A.G. Topazh",
+          "Alex Topaj",
+          "Alexander Topaj",
+          "А.Г. Топаж",
+          "Топаж Александр Григорьевич"
+        ],
+        "componentIds": [
+          "CMPEXPERIMENTAL"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED13C8E2CECE93249",
+      "locator": "Authorship metadata for W000560",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ED13C8E2CECE93249",
+        "locator": "Authorship metadata for W000560",
+        "objectId": "CMPEXPERIMENTAL",
+        "sourceId": "S000708",
+        "subjectId": "P000007",
+        "summary": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ed13c8e2cece93249 the person is listed as an author of work w000560 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000007 cmpexperimental s000708 authorship metadata for w000560",
+      "sourceId": "S000708",
+      "subjectId": "P000007",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000560. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000224"
+        ],
+        "authorTerms": [
+          "L. V. Kozyreva",
+          "Ludmila V. Kozyreva",
+          "Козырева Людмила Владимировна",
+          "Л. В. Козырева",
+          "Л.В. Козырева"
+        ],
+        "componentIds": [
+          "CMPBIOMASS"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED57D43C2F9D6850D",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPBIOMASS",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ED57D43C2F9D6850D",
+        "locator": "Authorship metadata for W000243",
+        "objectId": "CMPBIOMASS",
+        "sourceId": "S000328",
+        "subjectId": "P000224",
+        "summary": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ed57d43c2f9d6850d the person is listed as an author of work w000243 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000224 cmpbiomass s000328 authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000224",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "data_component_mapping",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000213",
+          "P000223",
+          "P000224",
+          "P000225"
+        ],
+        "authorTerms": [
+          "A. V. Dobrokhotov",
+          "Aleksey V. Dobrokhotov",
+          "E. G. Zinchuk",
+          "E. G. Zinczuk",
+          "Evgenia Zinczuk",
+          "K. G. Moiseev",
+          "L. V. Kozyreva",
+          "Ludmila V. Kozyreva",
+          "А. В. Доброхотов",
+          "А.В. Доброхотов",
+          "Доброхотов Алексей Вячеславович",
+          "Е. Г. Зинчук",
+          "Е.Г. Зинчук",
+          "Зинчук Евгения Геннадьевна",
+          "К. Г. Моисеев",
+          "К.Г. Моисеев",
+          "Козырева Людмила Владимировна",
+          "Л. В. Козырева",
+          "Л.В. Козырева",
+          "Моисеев Кирилл Геннадьевич"
+        ],
+        "componentIds": [
+          "CMPEXPERIMENTAL"
+        ],
+        "documentTypes": [
+          "conference_paper"
+        ],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "work"
+        ],
+        "languages": [
+          "en",
+          "ru"
+        ],
+        "layers": [
+          "A_CORE"
+        ],
+        "statuses": [
+          "access_status=metadata_only",
+          "body_status=local_fulltext_verified",
+          "doi_status=search_boundary",
+          "relevance_status=included",
+          "screening_status=included",
+          "verification_status=body_verified"
+        ],
+        "years": [
+          "2019"
+        ]
+      },
+      "id": "ED66E9E84F79BCCA1",
+      "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "objectId": "W000243",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchFields": {
+        "claimType": "data_component_mapping",
+        "id": "ED66E9E84F79BCCA1",
+        "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+        "objectId": "W000243",
+        "sourceId": "S000328",
+        "subjectId": "CMPEXPERIMENTAL",
+        "summary": "Canonical work W000243 is tagged with module experimental_basis and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "searchText": "ed66e9e84f79bcca1 canonical work w000243 is tagged with module experimental basis and relation supplies data this supports a bibliographic mapping not the implementation s current state data component mapping cmpexperimental w000243 s000328 canonical work w000243 relation supplies data version label core book 2006 component continuation",
+      "sourceId": "S000328",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "machine_draft",
+        "text": "Canonical work W000243 is tagged with module experimental_basis and relation supplies_data. This supports a bibliographic mapping, not the implementation's current state.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000109"
+        ],
+        "authorTerms": [
+          "V. I. Myan",
+          "Veronika I. Myan",
+          "Veronika Myan",
+          "В. И. Мян",
+          "Мян Вероника Игоревна"
+        ],
+        "componentIds": [
+          "CMPCALIBRATION"
+        ],
+        "documentTypes": [
+          "journal_article"
+        ],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "work"
+        ],
+        "languages": [
+          "en",
+          "ru"
+        ],
+        "layers": [
+          "A_CORE"
+        ],
+        "statuses": [
+          "access_status=metadata_only",
+          "body_status=local_fulltext_verified",
+          "doi_status=confirmed",
+          "relevance_status=included",
+          "screening_status=included",
+          "verification_status=body_verified"
+        ],
+        "years": [
+          "2024"
+        ]
+      },
+      "id": "ED673344AC8C97833",
+      "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchFields": {
+        "claimType": "software_component_mapping",
+        "id": "ED673344AC8C97833",
+        "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+        "objectId": "W000051",
+        "sourceId": "S000082",
+        "subjectId": "CMPCALIBRATION",
+        "summary": "Canonical work W000051 is tagged with module calibration_validation and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "searchText": "ed673344ac8c97833 canonical work w000051 is tagged with module calibration validation and relation implements this supports a bibliographic mapping not the implementation s current state software component mapping cmpcalibration w000051 s000082 canonical work w000051 relation implements version label agrotool v 4",
+      "sourceId": "S000082",
+      "subjectId": "CMPCALIBRATION",
+      "summary": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module calibration_validation and relation implements. This supports a bibliographic mapping, not the implementation's current state.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000011",
+          "P000138"
+        ],
+        "authorTerms": [
+          "L.A. Khvorova",
+          "Lubov A. Khvorova",
+          "Lyubov A. Khvorova",
+          "Y. O. Terekhova",
+          "Yu. O. Terekhova",
+          "Л.А. Хворова",
+          "Терехова Ю. О.",
+          "Хворова Любовь Анатольевна",
+          "Ю. О. Терехова",
+          "Ю.О. Терехова"
+        ],
+        "componentIds": [],
+        "documentTypes": [],
+        "entityTypes": [
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED7A394817CD6F007",
+      "locator": "Bibliographic metadata for W000555",
+      "objectId": "P000011",
+      "publicUrl": "https://web.archive.org/web/20161218191541id_/http://agrotool.ru/content/files/959002ihvorova.pptx",
+      "searchFields": {
+        "claimType": "academic_supervision",
+        "id": "ED7A394817CD6F007",
+        "locator": "Bibliographic metadata for W000555",
+        "objectId": "P000011",
+        "sourceId": "S000699",
+        "subjectId": "P000138",
+        "summary": "The record for W000555 explicitly identifies a supervisor."
+      },
+      "searchText": "ed7a394817cd6f007 the record for w000555 explicitly identifies a supervisor academic supervision p000138 p000011 s000699 bibliographic metadata for w000555",
+      "sourceId": "S000699",
+      "subjectId": "P000138",
+      "summary": {
+        "status": "reviewed",
+        "text": "The record for W000555 explicitly identifies a supervisor.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000005"
+        ],
+        "authorTerms": [
+          "V.V. Terleev",
+          "Vitalij Terleev",
+          "Vitaly Terleev",
+          "В.В. Терлеев",
+          "Терлеев Виталий Викторович"
+        ],
+        "componentIds": [
+          "CMPCALIBRATION"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED8288BB2697C3390",
+      "locator": "Authorship metadata for W000170",
+      "objectId": "CMPCALIBRATION",
+      "publicUrl": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ED8288BB2697C3390",
+        "locator": "Authorship metadata for W000170",
+        "objectId": "CMPCALIBRATION",
+        "sourceId": "S000222",
+        "subjectId": "P000005",
+        "summary": "The person is listed as an author of work W000170. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ed8288bb2697c3390 the person is listed as an author of work w000170 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000005 cmpcalibration s000222 authorship metadata for w000170",
+      "sourceId": "S000222",
+      "subjectId": "P000005",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000170. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000055"
+        ],
+        "authorTerms": [
+          "Domenico Ventrella"
+        ],
+        "componentIds": [
+          "CMPEXPERIMENTAL"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED82FF78D0867B58D",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ED82FF78D0867B58D",
+        "locator": "Authorship metadata for W000284",
+        "objectId": "CMPEXPERIMENTAL",
+        "sourceId": "S000378",
+        "subjectId": "P000055",
+        "summary": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ed82ff78d0867b58d the person is listed as an author of work w000284 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000055 cmpexperimental s000378 authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000055",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000284. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000015"
+        ],
+        "authorTerms": [
+          "V.V. Yakushev",
+          "В.В. Якушев",
+          "Якушев Виктор Викторович"
+        ],
+        "componentIds": [
+          "CMPSOILWATER"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "ED8B0696C44E53E42",
+      "locator": "Authorship metadata for W000600",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "ED8B0696C44E53E42",
+        "locator": "Authorship metadata for W000600",
+        "objectId": "CMPSOILWATER",
+        "sourceId": "S000776",
+        "subjectId": "P000015",
+        "summary": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ed8b0696c44e53e42 the person is listed as an author of work w000600 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000015 cmpsoilwater s000776 authorship metadata for w000600",
+      "sourceId": "S000776",
+      "subjectId": "P000015",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000600. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000007",
+          "P000010",
+          "P000022",
+          "P000333",
+          "P000341"
+        ],
+        "authorTerms": [
+          "A. V. Belov",
+          "A.G. Topaj",
+          "A.G. Topazh",
+          "Alex Topaj",
+          "Alexander Topaj",
+          "N.A. Glyadchenkova",
+          "P. V. Lekomtsev",
+          "S. Medvedev",
+          "Sergey Medvedev",
+          "А. В. Белов",
+          "А.Г. Топаж",
+          "Белов А. В.",
+          "Глядченкова Н. А.",
+          "Лекомцев П. В.",
+          "Медведев Сергей Алексеевич",
+          "Н.А. Глядченкова",
+          "П. В. Лекомцев",
+          "С.А. Медведев",
+          "Топаж Александр Григорьевич"
+        ],
+        "componentIds": [
+          "CMPEXPERIMENTAL"
+        ],
+        "documentTypes": [
+          "conference_presentation"
+        ],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "work"
+        ],
+        "languages": [
+          "ru"
+        ],
+        "layers": [
+          "A_CORE"
+        ],
+        "statuses": [
+          "access_status=metadata_only",
+          "body_status=local_fulltext_verified",
+          "doi_status=search_boundary",
+          "relevance_status=included",
+          "screening_status=included",
+          "verification_status=body_verified"
+        ],
+        "years": [
+          "2015"
+        ]
+      },
+      "id": "EDE7D632B4FFE51AC",
+      "locator": "Canonical work W000560; relation implements; version label AGROTOOL",
+      "objectId": "W000560",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchFields": {
+        "claimType": "software_component_mapping",
+        "id": "EDE7D632B4FFE51AC",
+        "locator": "Canonical work W000560; relation implements; version label AGROTOOL",
+        "objectId": "W000560",
+        "sourceId": "S000708",
+        "subjectId": "CMPEXPERIMENTAL",
+        "summary": "Canonical work W000560 is tagged with module experimental_basis and relation implements. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "searchText": "ede7d632b4ffe51ac canonical work w000560 is tagged with module experimental basis and relation implements this supports a bibliographic mapping not the implementation s current state software component mapping cmpexperimental w000560 s000708 canonical work w000560 relation implements version label agrotool",
+      "sourceId": "S000708",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "machine_draft",
+        "text": "Canonical work W000560 is tagged with module experimental_basis and relation implements. This supports a bibliographic mapping, not the implementation's current state.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "validation_component_mapping",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000109"
+        ],
+        "authorTerms": [
+          "V. I. Myan",
+          "Veronika I. Myan",
+          "Veronika Myan",
+          "В. И. Мян",
+          "Мян Вероника Игоревна"
+        ],
+        "componentIds": [
+          "CMPFORECASTING"
+        ],
+        "documentTypes": [
+          "journal_article"
+        ],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "work"
+        ],
+        "languages": [
+          "en",
+          "ru"
+        ],
+        "layers": [
+          "A_CORE"
+        ],
+        "statuses": [
+          "access_status=metadata_only",
+          "body_status=local_fulltext_verified",
+          "doi_status=confirmed",
+          "relevance_status=included",
+          "screening_status=included",
+          "verification_status=body_verified"
+        ],
+        "years": [
+          "2024"
+        ]
+      },
+      "id": "EE1E9D7FA79C865BA",
+      "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchFields": {
+        "claimType": "validation_component_mapping",
+        "id": "EE1E9D7FA79C865BA",
+        "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+        "objectId": "W000051",
+        "sourceId": "S000082",
+        "subjectId": "CMPFORECASTING",
+        "summary": "Canonical work W000051 is tagged with module forecasting_decision_support and relation compares. This supports a bibliographic mapping, not the implementation's current state."
+      },
+      "searchText": "ee1e9d7fa79c865ba canonical work w000051 is tagged with module forecasting decision support and relation compares this supports a bibliographic mapping not the implementation s current state validation component mapping cmpforecasting w000051 s000082 canonical work w000051 relation compares version label agrotool v 4",
+      "sourceId": "S000082",
+      "subjectId": "CMPFORECASTING",
+      "summary": {
+        "status": "machine_draft",
+        "text": "Canonical work W000051 is tagged with module forecasting_decision_support and relation compares. This supports a bibliographic mapping, not the implementation's current state.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000223"
+        ],
+        "authorTerms": [
+          "A. V. Dobrokhotov",
+          "Aleksey V. Dobrokhotov",
+          "А. В. Доброхотов",
+          "А.В. Доброхотов",
+          "Доброхотов Алексей Вячеславович"
+        ],
+        "componentIds": [
+          "CMPFORECASTING"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "EE90D9BF10E575825",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPFORECASTING",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "EE90D9BF10E575825",
+        "locator": "Authorship metadata for W000243",
+        "objectId": "CMPFORECASTING",
+        "sourceId": "S000328",
+        "subjectId": "P000223",
+        "summary": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "ee90d9bf10e575825 the person is listed as an author of work w000243 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000223 cmpforecasting s000328 authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000223",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000243. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000011",
+          "P000136"
+        ],
+        "authorTerms": [
+          "A. V. Boyarskaya",
+          "A.V. Boyarskaya",
+          "Alina V. Boyarskaya",
+          "L.A. Khvorova",
+          "Lubov A. Khvorova",
+          "Lyubov A. Khvorova",
+          "А. В. Боярская",
+          "А.В. Боярская",
+          "Боярская Алина Викторовна",
+          "Л.А. Хворова",
+          "Хворова Любовь Анатольевна"
+        ],
+        "componentIds": [],
+        "documentTypes": [],
+        "entityTypes": [
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "EF471DE1894AAC4A4",
+      "locator": "Bibliographic metadata for W000146",
+      "objectId": "P000011",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchFields": {
+        "claimType": "academic_supervision",
+        "id": "EF471DE1894AAC4A4",
+        "locator": "Bibliographic metadata for W000146",
+        "objectId": "P000011",
+        "sourceId": "S000110",
+        "subjectId": "P000136",
+        "summary": "The record for W000146 explicitly identifies a supervisor."
+      },
+      "searchText": "ef471de1894aac4a4 the record for w000146 explicitly identifies a supervisor academic supervision p000136 p000011 s000110 bibliographic metadata for w000146",
+      "sourceId": "S000110",
+      "subjectId": "P000136",
+      "summary": {
+        "status": "reviewed",
+        "text": "The record for W000146 explicitly identifies a supervisor.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000469",
+          "P000470"
+        ],
+        "authorTerms": [
+          "A. A. Seitova",
+          "Aliya Aydarovna Seitova",
+          "R. N. Zimin",
+          "Алия Айдаровна Сеитова",
+          "Зимин Р. Н.",
+          "Р. Н. Зимин",
+          "Сеитова А. А.",
+          "Сеитова Алия Айдаровна"
+        ],
+        "componentIds": [],
+        "documentTypes": [],
+        "entityTypes": [
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "EF9AE28626DDB25B1",
+      "locator": "Bibliographic metadata for W000629",
+      "objectId": "P000470",
+      "publicUrl": "https://official.satbayev.university/download/document/31967/%D0%A1%D0%B5%D0%B8%D1%82%D0%BE%D0%B2%D0%B0%20%D0%90%D0%BB%D0%B8%D1%8F%20%D0%94%D0%98%D0%9F%D0%9B%D0%9E%D0%9C%202023.pdf",
+      "searchFields": {
+        "claimType": "academic_supervision",
+        "id": "EF9AE28626DDB25B1",
+        "locator": "Bibliographic metadata for W000629",
+        "objectId": "P000470",
+        "sourceId": "S000840",
+        "subjectId": "P000469",
+        "summary": "The record for W000629 explicitly identifies a supervisor."
+      },
+      "searchText": "ef9ae28626ddb25b1 the record for w000629 explicitly identifies a supervisor academic supervision p000469 p000470 s000840 bibliographic metadata for w000629",
+      "sourceId": "S000840",
+      "subjectId": "P000469",
+      "summary": {
+        "status": "reviewed",
+        "text": "The record for W000629 explicitly identifies a supervisor.",
+        "usedLocale": "en"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "facets": {
+        "authorIds": [
+          "P000109"
+        ],
+        "authorTerms": [
+          "V. I. Myan",
+          "Veronika I. Myan",
+          "Veronika Myan",
+          "В. И. Мян",
+          "Мян Вероника Игоревна"
+        ],
+        "componentIds": [
+          "CMPCALIBRATION"
+        ],
+        "documentTypes": [],
+        "entityTypes": [
+          "component",
+          "evidence",
+          "person"
+        ],
+        "languages": [],
+        "layers": [],
+        "statuses": [],
+        "years": []
+      },
+      "id": "EFD3F73764DA3E046",
+      "locator": "Authorship metadata for W000051",
+      "objectId": "CMPCALIBRATION",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchFields": {
+        "claimType": "bibliographic_authorship",
+        "id": "EFD3F73764DA3E046",
+        "locator": "Authorship metadata for W000051",
+        "objectId": "CMPCALIBRATION",
+        "sourceId": "S000082",
+        "subjectId": "P000109",
+        "summary": "The person is listed as an author of work W000051. The record does not infer leadership or individual responsibility for the component."
+      },
+      "searchText": "efd3f73764da3e046 the person is listed as an author of work w000051 the record does not infer leadership or individual responsibility for the component bibliographic authorship p000109 cmpcalibration s000082 authorship metadata for w000051",
+      "sourceId": "S000082",
+      "subjectId": "P000109",
+      "summary": {
+        "status": "machine_draft",
+        "text": "The person is listed as an author of work W000051. The record does not infer leadership or individual responsibility for the component.",
+        "usedLocale": "en"
+      }
+    }
+  ],
+  "format_version": "1.0.0",
+  "locale": "en",
+  "normalization_version": "unicode-nfkd-alias-v1.0.0",
+  "release_id": "3.0.0+20260808",
+  "schema_version": "1.0.0",
+  "shard_id": "query-02"
+}

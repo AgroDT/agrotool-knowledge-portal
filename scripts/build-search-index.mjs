@@ -1,15 +1,41 @@
-import { readFile, mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import {
+  mkdir,
+  readFile,
+  readdir,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
-import { stableJson } from "./lib/stable-json.mjs";
+import { evidenceCopy } from "../src/i18n/evidence-copy.ts";
+import { vnextCopy } from "../src/i18n/vnext-copy.ts";
+import {
+  EVIDENCE_NORMALIZATION_ALGORITHM,
+  EVIDENCE_SEARCH_ALGORITHM,
+  normalizeEvidenceSearchText,
+} from "../src/lib/evidence-search-engine.ts";
+import { sha256, stableJson } from "./lib/stable-json.mjs";
 import { readCurrentRelease } from "./lib/current-release.mjs";
 
 const locales = ["ru", "en", "es", "zh-Hans"];
-const { manifest, releaseRoot: currentReleaseRoot } =
-  await readCurrentRelease();
+const {
+  manifest,
+  pointer,
+  releaseRoot: currentReleaseRoot,
+} = await readCurrentRelease();
 const releaseRoot = resolve(currentReleaseRoot, "json");
 const outputRoot = resolve("public", "search");
+const checkRoot = resolve(".cache", "search-index-check");
 const checkOnly = process.argv.includes("--check");
+const evidenceShardSize = 50;
+const preparedQuestionIds = [
+  "development-history",
+  "component-state",
+  "methods-publications",
+  "people-groups",
+  "open-work",
+];
 
 async function readTable(name) {
   return JSON.parse(
@@ -36,6 +62,10 @@ const [
   groupVersions,
   organizations,
   evidenceSummaries,
+  componentStateEvents,
+  personRoleAssertions,
+  gapCandidates,
+  componentMappings,
 ] = await Promise.all(
   [
     "works",
@@ -46,6 +76,10 @@ const [
     "group_versions",
     "organizations",
     "evidence_summaries",
+    "component_state_events",
+    "person_role_assertions",
+    "gap_candidates",
+    "component_mappings",
   ].map(readTable),
 );
 const topicsById = new Map(topics.map((topic) => [topic.topic_id, topic]));
@@ -61,6 +95,23 @@ const historicalStages = Object.hasOwn(
 )
   ? await readTable("historical_stages")
   : [];
+const worksById = new Map(works.map((work) => [work.work_id, work]));
+const mappingsByEvidenceId = new Map();
+for (const mapping of componentMappings) {
+  for (const evidenceId of mapping.evidence_summary_ids) {
+    const values = mappingsByEvidenceId.get(evidenceId) ?? [];
+    values.push(mapping);
+    mappingsByEvidenceId.set(evidenceId, values);
+  }
+}
+const rolesByEvidenceId = new Map();
+for (const role of personRoleAssertions) {
+  for (const evidenceId of role.evidence_summary_ids) {
+    const values = rolesByEvidenceId.get(evidenceId) ?? [];
+    values.push(role);
+    rolesByEvidenceId.set(evidenceId, values);
+  }
+}
 
 function topicTerms(ids, locale) {
   return ids.flatMap((id) => {
@@ -270,10 +321,85 @@ function makeWorksIndex(locale) {
   };
 }
 
-function makeEvidenceIndex(locale) {
-  const entries = evidenceSummaries
+function makeEvidenceEntries(locale) {
+  return evidenceSummaries
     .map((item) => {
       const summary = localized(item.summary, locale);
+      const searchFields = {
+        id: item.evidence_summary_id,
+        summary: summary.text,
+        claimType: item.claim_type,
+        subjectId: item.subject_id,
+        objectId: item.object_id ?? "",
+        sourceId: item.source_id,
+        locator: item.locator ?? "",
+      };
+      const mappings = mappingsByEvidenceId.get(item.evidence_summary_id) ?? [];
+      const roles = rolesByEvidenceId.get(item.evidence_summary_id) ?? [];
+      const directIds = [item.subject_id, item.object_id].filter(Boolean);
+      const workIds = uniqueSorted([
+        ...directIds.filter((id) => id.startsWith("W")),
+        ...mappings
+          .filter(
+            (mapping) =>
+              mapping.target_kind === "external_record" &&
+              String(mapping.target_id).startsWith("W"),
+          )
+          .map((mapping) => mapping.target_id),
+      ]);
+      const relatedWorks = workIds
+        .map((workId) => worksById.get(workId))
+        .filter(Boolean);
+      const componentIds = uniqueSorted([
+        ...directIds.filter((id) => id.startsWith("CMP")),
+        ...mappings.map((mapping) => mapping.component_id),
+        ...roles.flatMap((role) => role.component_ids),
+      ]);
+      const authorIds = uniqueSorted([
+        ...directIds.filter((id) => id.startsWith("P")),
+        ...roles.map((role) => role.person_id),
+        ...relatedWorks.flatMap((work) => work.person_ids),
+      ]);
+      const facets = {
+        entityTypes: uniqueSorted([
+          "evidence",
+          ...directIds.map((id) =>
+            id.startsWith("W")
+              ? "work"
+              : id.startsWith("P")
+                ? "person"
+                : id.startsWith("CMP")
+                  ? "component"
+                  : id.startsWith("G")
+                    ? "group"
+                    : "other",
+          ),
+        ]),
+        years: uniqueSorted(relatedWorks.map((work) => work.publication_year)),
+        languages: uniqueSorted(relatedWorks.flatMap((work) => work.languages)),
+        documentTypes: uniqueSorted(relatedWorks.map((work) => work.work_type)),
+        authorIds,
+        authorTerms: uniqueSorted(
+          authorIds.flatMap((personId) => {
+            const person = personsById.get(personId);
+            return person ? [person.display_name, ...person.aliases] : [];
+          }),
+        ),
+        layers: uniqueSorted(relatedWorks.map((work) => work.relation_layer)),
+        componentIds,
+        statuses: uniqueSorted(
+          relatedWorks.flatMap((work) =>
+            [
+              "screening_status",
+              "relevance_status",
+              "body_status",
+              "doi_status",
+              "access_status",
+              "verification_status",
+            ].map((field) => `${field}=${work[field]}`),
+          ),
+        ),
+      };
       return {
         id: item.evidence_summary_id,
         claimType: item.claim_type,
@@ -285,45 +411,206 @@ function makeEvidenceIndex(locale) {
         checkedAt: item.checked_at,
         confidence: item.confidence,
         publicUrl: item.public_url ?? null,
-        searchText: [
-          item.evidence_summary_id,
-          item.claim_type,
-          summary.text,
-          item.source_id,
-          item.subject_id,
-          item.object_id ?? "",
-          item.locator ?? "",
-        ]
-          .join(" ")
-          .toLocaleLowerCase(locale),
+        facets,
+        searchFields,
+        searchText: normalizeEvidenceSearchText(
+          Object.values(searchFields).join(" "),
+          locale,
+        ),
       };
     })
     .sort((left, right) => left.id.localeCompare(right.id, "en"));
+}
+
+function stableId(row) {
+  return String(
+    row.historical_stage_id ??
+      row.component_state_event_id ??
+      row.evidence_summary_id ??
+      row.person_role_assertion_id ??
+      row.gap_candidate_id ??
+      "",
+  );
+}
+
+function makePreparedAnswer(locale, questionId) {
+  const inputs = {
+    "development-history": historicalStages,
+    "component-state": componentStateEvents,
+    "methods-publications": evidenceSummaries.filter(
+      (row) =>
+        !["bibliographic_authorship", "academic_supervision"].includes(
+          row.claim_type,
+        ),
+    ),
+    "people-groups": personRoleAssertions,
+    "open-work": gapCandidates,
+  }[questionId];
+  const inputIds = inputs.map(stableId).filter(Boolean);
+  const evidenceIds = [
+    ...new Set(
+      inputs.flatMap((row) =>
+        Array.isArray(row.evidence_summary_ids)
+          ? row.evidence_summary_ids
+          : row.evidence_summary_id
+            ? [row.evidence_summary_id]
+            : [],
+      ),
+    ),
+  ].sort((left, right) => left.localeCompare(right, "en"));
+  const flowIndex = preparedQuestionIds.indexOf(questionId);
   return {
-    locale,
+    format_version: "1.0.0",
+    schema_version: "1.0.0",
     release_id: manifest.release_id,
-    algorithm_version: "evidence-substring-v1.0.0",
-    page_size: 25,
-    entries,
+    source_release_manifest_sha256: pointer.release_manifest_sha256,
+    locale,
+    question_id: questionId,
+    query: vnextCopy[locale].questions[flowIndex],
+    state: inputIds.length > 0 ? "partial" : "no_answer",
+    algorithm_version: "prepared-d30-v1.0.0",
+    input_ids: inputIds,
+    evidence_summary_ids: evidenceIds,
+    limitations: evidenceCopy[locale].searchLimitationsText,
+    destination: [
+      `/${locale}/development/`,
+      `/${locale}/components/`,
+      `/${locale}/evidence/#evidence-results`,
+      `/${locale}/community/`,
+      `/${locale}/open-work/`,
+    ][flowIndex],
   };
 }
 
-await mkdir(outputRoot, { recursive: true });
-for (const locale of locales) {
-  for (const [file, payload] of [
-    [`${locale}.json`, makeIndex(locale)],
-    [`works-${locale}.json`, makeWorksIndex(locale)],
-    [`evidence-${locale}.json`, makeEvidenceIndex(locale)],
-  ]) {
-    const content = stableJson(payload);
-    const path = resolve(outputRoot, file);
-    if (checkOnly) {
-      const current = await readFile(path, "utf8");
-      if (current !== content) throw new Error(`Search index drift: ${file}`);
-    } else {
-      await writeFile(path, content, "utf8");
-    }
+function artifact(path, payload) {
+  const content = stableJson(payload);
+  return { path, content, sha256: sha256(content) };
+}
+
+function makeEvidenceArtifacts(locale) {
+  const entries = makeEvidenceEntries(locale);
+  const root = join(manifest.release_id, locale);
+  const shards = [];
+  for (let start = 0; start < entries.length; start += evidenceShardSize) {
+    const shardEntries = entries.slice(start, start + evidenceShardSize);
+    const shardId = `query-${String(shards.length).padStart(2, "0")}`;
+    shards.push(
+      artifact(join(root, `${shardId}.json`), {
+        format_version: "1.0.0",
+        schema_version: "1.0.0",
+        release_id: manifest.release_id,
+        locale,
+        shard_id: shardId,
+        algorithm_version: EVIDENCE_SEARCH_ALGORITHM,
+        normalization_version: EVIDENCE_NORMALIZATION_ALGORITHM,
+        entries: shardEntries,
+      }),
+    );
+  }
+  const answers = preparedQuestionIds.map((questionId) =>
+    artifact(
+      join(root, "answers", `${questionId}.json`),
+      makePreparedAnswer(locale, questionId),
+    ),
+  );
+  const manifestArtifact = artifact(join(root, "manifest.json"), {
+    format_version: "1.0.0",
+    schema_version: "1.0.0",
+    release_id: manifest.release_id,
+    source_release_manifest_sha256: pointer.release_manifest_sha256,
+    locale,
+    algorithm_version: EVIDENCE_SEARCH_ALGORITHM,
+    normalization_version: EVIDENCE_NORMALIZATION_ALGORITHM,
+    stable_field_weights: {
+      id: 100,
+      subject_id: 80,
+      object_id: 80,
+      source_id: 60,
+      claim_type: 50,
+      summary: 40,
+      locator: 20,
+    },
+    input_count: entries.length,
+    input_ids_sha256: sha256(stableJson(entries.map((entry) => entry.id))),
+    shard_strategy: {
+      kind: "stable-id-pages",
+      maximum_entries: evidenceShardSize,
+    },
+    shards: shards.map((item) => ({
+      path: relative(root, item.path).split(sep).join("/"),
+      sha256: item.sha256,
+      count: JSON.parse(item.content).entries.length,
+    })),
+    answers: answers.map((item) => ({
+      question_id: item.path
+        .split(sep)
+        .at(-1)
+        .replace(/\.json$/u, ""),
+      path: relative(root, item.path).split(sep).join("/"),
+      sha256: item.sha256,
+    })),
+    limitations: evidenceCopy[locale].searchLimitationsText,
+  });
+  return [manifestArtifact, ...shards, ...answers];
+}
+
+async function writeArtifacts(root, artifacts) {
+  for (const item of artifacts) {
+    const path = resolve(root, item.path);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, item.content, "utf8");
   }
 }
 
-console.log(checkOnly ? "SEARCH_INDEX_CURRENT" : "SEARCH_INDEX_BUILT");
+async function tree(root) {
+  const values = new Map();
+  async function visit(directory) {
+    for (const name of (await readdir(directory)).sort()) {
+      const path = join(directory, name);
+      if ((await stat(path)).isDirectory()) await visit(path);
+      else {
+        values.set(
+          relative(root, path).split(sep).join("/"),
+          sha256(await readFile(path)),
+        );
+      }
+    }
+  }
+  await visit(root);
+  return values;
+}
+
+const artifacts = [];
+for (const locale of locales) {
+  artifacts.push(
+    artifact(`${locale}.json`, makeIndex(locale)),
+    artifact(`works-${locale}.json`, makeWorksIndex(locale)),
+    ...makeEvidenceArtifacts(locale),
+  );
+}
+
+if (checkOnly) {
+  await rm(checkRoot, { recursive: true, force: true });
+  await writeArtifacts(checkRoot, artifacts);
+  const [expected, current] = await Promise.all([
+    tree(checkRoot),
+    tree(outputRoot),
+  ]);
+  const paths = new Set([...expected.keys(), ...current.keys()]);
+  const differences = [...paths].filter(
+    (path) => expected.get(path) !== current.get(path),
+  );
+  await rm(checkRoot, { recursive: true, force: true });
+  if (differences.length > 0) {
+    throw new Error(`Search artifact drift: ${differences.join(", ")}`);
+  }
+  console.log(
+    `SEARCH_ARTIFACTS_CURRENT release=${manifest.release_id} files=${artifacts.length}`,
+  );
+} else {
+  await rm(outputRoot, { recursive: true, force: true });
+  await writeArtifacts(outputRoot, artifacts);
+  console.log(
+    `SEARCH_ARTIFACTS_BUILT release=${manifest.release_id} files=${artifacts.length}`,
+  );
+}

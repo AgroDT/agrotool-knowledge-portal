@@ -5,7 +5,7 @@
 Статус: **automated GO для публикации UI beta; NO-GO для accepted/stable UI**
 
 Проверяемая реализация: commit
-`5d5969a2099100790b5705445d38a416883fd0bf`
+`7758ae97e3ab9d852d7feb3d9f91978a6f012d1d`
 
 UI/data identity: `3.1.0-beta.1` / immutable `3.0.0+20260808`
 
@@ -71,7 +71,13 @@ transient `ENOENT` внутри синхронизируемого `tests/.tmp`.
 primary control оказывался ниже 844 px. Gate не ослаблялся. Commit
 `5d5969a2099100790b5705445d38a416883fd0bf` уменьшил catalogue page size с 50
 до 40, evidence page size с 12 до 10 и создал устойчивый mobile first-task
-запас. После исправления отдельно прошли:
+запас. Повторный Ubuntu run подтвердил исправление высоты и evidence, но
+выявил ещё один узкий запас: только русский legacy projection URL переносил
+длинный H1 и оставлял legend ниже первого viewport. Commit
+`7758ae97e3ab9d852d7feb3d9f91978a6f012d1d` сделал раннюю cluster-first ссылку
+реальной primary task вторичной technical projection page. На 390×844 её
+локальный `primaryTop` равен 560 px для RU и 437–544 px для других локалей;
+после skip link она достигается одним Tab. После исправлений отдельно прошли:
 
 - `npm run build`, включая route budgets и link integrity;
 - format, lint и Astro typecheck: 0 errors/warnings/hints;
@@ -89,7 +95,7 @@ primary control оказывался ниже 844 px. Gate не ослаблял
 | Метрика | Максимум | Budget |
 |---|---:|---:|
 | Core HTML raw/gzip | 135 220 / 26 098 bytes | 250 / 80 KiB |
-| Detail HTML raw/gzip | 387 639 / 70 569 bytes | 500 / 150 KiB |
+| Detail HTML raw/gzip | 387 874 / 70 633 bytes | 500 / 150 KiB |
 | Home initial JS gzip | 328 bytes | 150 KiB |
 | Evidence initial JS gzip | 1 930 bytes | 100 KiB |
 | Graph index initial JS gzip | 1 162 bytes | 100 KiB |

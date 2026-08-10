@@ -1219,6 +1219,10 @@ select:focus-visible {
   margin-top: 2.5rem;
 }
 
+.graph-page__cluster-action {
+  margin-block: 1.5rem 0;
+}
+
 .graph-caveat {
   display: grid;
   grid-template-columns: 1.75rem minmax(0, 1fr);

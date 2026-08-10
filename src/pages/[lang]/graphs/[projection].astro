@@ -4,6 +4,7 @@ import GraphProjectionView from "../../../components/GraphProjectionView.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
 import { pageCopy } from "../../../i18n/page-copy";
 import { graphCopy } from "../../../i18n/graph-copy";
+import { withBase } from "../../../lib/paths";
 import { getGraph, getGraphProjectionIds } from "../../../lib/release-data";
 
 export function getStaticPaths() {
@@ -46,6 +47,13 @@ const periodLabel =
       {modeTitle} · {graph.layers.join(" + ")} · {periodLabel}
     </h1><p class="lede">
       {page.graphStableUrl}
+    </p><p class="graph-page__cluster-action">
+      <a
+        class="button-link graph-page__cluster-link"
+        href={withBase(`/${locale}/graphs/`)}
+      >
+        {graphUi.clusterTitle} →
+      </a>
     </p><GraphProjectionView {locale} {graph} />
   </article>
 </BaseLayout>

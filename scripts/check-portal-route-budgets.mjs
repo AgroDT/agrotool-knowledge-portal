@@ -235,7 +235,7 @@ const routeSpecs = [
   {
     path: "graphs/GP_PP_AB_VERIFIED_ALL/",
     kind: "detail",
-    primary: ".graph-legend > summary",
+    primary: ".graph-page__cluster-link",
   },
 ];
 const viewports = [

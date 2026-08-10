@@ -238,6 +238,17 @@ const routeSpecs = [
     kind: "core",
     primary: "[data-evidence-query]",
   },
+  ...[
+    "development-history",
+    "component-state",
+    "methods-publications",
+    "people-groups",
+    "open-work",
+  ].map((question) => ({
+    path: `evidence/questions/${question}/`,
+    kind: "core",
+    primary: "[data-answer-state]",
+  })),
   {
     path: "community/",
     kind: "core",

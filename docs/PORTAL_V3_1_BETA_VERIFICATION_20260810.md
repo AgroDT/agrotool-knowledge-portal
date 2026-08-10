@@ -4,8 +4,8 @@
 
 Статус: **automated GO для публикации UI beta; NO-GO для accepted/stable UI**
 
-Проверяемая реализация: commit
-`7758ae97e3ab9d852d7feb3d9f91978a6f012d1d`
+Проверяемая реализация: code commit
+`e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091`
 
 UI/data identity: `3.1.0-beta.1` / immutable `3.0.0+20260808`
 
@@ -29,8 +29,8 @@ Beta остаётся `not_accepted`, потому что:
 |---|---|
 | Governance | data stable и UI beta разделены в `/portal-build.json`, release strip и authoritative docs |
 | Evidence | search расположен до результатов; summary, claim type, source, locator, applicability и limitations видимы |
-| FR-019 | единый deterministic engine имеет positive/partial/ambiguous/no-answer, 15 cases × 4 locales и пять prepared no-JS routes |
-| FR-018 | resolver применяет lifecycle/component/line, version applicability, line-specific authority, date и reciprocal conflicts |
+| FR-019 | release-scoped manifest, 12 query shards и 20 prepared answers; единый engine имеет четыре answer states, 15 cases × 4 locales и combined URL filters |
+| FR-018 | опубликованы schema входного version context и объяснимый `/component-state-resolutions.json`; resolver применяет lifecycle/component/line, applicability, authority, date и reciprocal conflicts |
 | Localization | `usedLocale`/status доходят до presentation; fallback получает `lang="ru"` и `fallback_ru` |
 | Catalogues/community | collection labels, FR-002 filters, shareable URL, single-facet no-JS routes и pagination |
 | Open work | явные zero/count/scope/snapshot/archive states без live GitHub claim |
@@ -84,8 +84,22 @@ primary control оказывался ниже 844 px. Gate не ослаблял
 - Vitest: 118/118;
 - production Playwright: 41/41.
 
-Новая production-сборка содержит 36 781 HTML pages и 1 310 701 локальное
-ссылочное разрешение. Exact-head Linux/Windows повтор выполняет GitHub CI.
+Финальный локальный `npm run check` на code commit
+`e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091` завершился с exit code `0` за
+647,3 секунды:
+
+- Vitest: 126/126 tests в 13 files;
+- production Playwright: 41/41;
+- v2 contract: 8/8;
+- production build: 36 789 HTML pages и 1 311 461 локальное ссылочное
+  разрешение;
+- resolver artifact: 20/20 component-line записей имеют честные
+  `unknown / version_context_unavailable`, input manifest hash
+  `b2cfd540e6d8ad7d163838dd093b365ae183440890ccc35fc7d90f4d91fd061c`
+  и state-events hash
+  `d23dc973476ca6238732209d869295ac9350c97e75610b9aaaa08a14f9e82eab`.
+
+Exact-head Linux/Windows повтор выполняет GitHub CI после push.
 
 ## Maintained-route budgets
 
@@ -97,13 +111,13 @@ primary control оказывался ниже 844 px. Gate не ослаблял
 | Core HTML raw/gzip | 135 220 / 26 098 bytes | 250 / 80 KiB |
 | Detail HTML raw/gzip | 387 874 / 70 633 bytes | 500 / 150 KiB |
 | Home initial JS gzip | 328 bytes | 150 KiB |
-| Evidence initial JS gzip | 1 930 bytes | 100 KiB |
+| Evidence initial JS gzip | 3 057 bytes | 100 KiB |
 | Graph index initial JS gzip | 1 162 bytes | 100 KiB |
 | Largest lazy JS asset gzip | 136 475 bytes | 250 KiB |
 | Cluster manifest gzip | 3 371 bytes | 500 KiB |
 | Largest cluster chunk gzip | 11 420 bytes | 250 KiB |
 | Largest graph facet gzip | 69 070 bytes | 250 KiB |
-| Largest search index gzip | 223 218 bytes | 750 KiB |
+| Largest search query shard gzip | 10 728 bytes | 750 KiB |
 
 DOM, visible focus targets, initial rows, page height, first-viewport task и
 не более трёх Tab после skip link также прошли для RU/EN/ES/ZH на 1440×900 и
@@ -114,6 +128,9 @@ DOM, visible focus targets, initial rows, page height, first-viewport task и
 - `public/data/**` не изменён;
 - cluster/search artifacts детерминированно производятся только из уже
   опубликованного allowlisted public release;
+- evidence query URL сохраняет `q`, entity, year, language, document type,
+  author, layer, component и status; facet joins используют только stable IDs
+  из публичных mappings/roles/works;
 - GitLab/private corpus/live API/GitHub App не читались и не вызывались;
 - overlapping group memberships не превращены в primary group или leadership;
 - component state `unknown` не повышается до availability, validation или

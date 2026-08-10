@@ -1,7 +1,7 @@
 # План remediation v3: UI beta → accepted stable
 
 Дата: 2026-08-10
-Статус: утверждён к реализации
+Статус: этапы A–B реализованы в PR #26; этап C ожидает внешние gates
 Начальная ветка: `feat/portal-ui-v3.1-remediation`
 Data baseline: immutable `3.0.0+20260808`
 
@@ -154,3 +154,15 @@ evidence/source, mobile, stable URL и no-JS equivalent. Любой critical blo
 
 Отдельная NVDA/JAWS-сессия, GitHub App, live GitHub fetch, GitLab и внешний
 biography crawl не являются gate или частью реализации.
+
+## 6. Статус выполнения на 2026-08-10
+
+Code commit `e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091` завершает автоматизируемую
+часть этапов A–B. Полный локальный `npm run check` прошёл с exit code `0` за
+647,3 секунды. Детальное сопоставление результата с этим планом сохранено в
+[PORTAL_V3_REMEDIATION_COMPLETION_AUDIT_20260810.md](./PORTAL_V3_REMEDIATION_COMPLETION_AUDIT_20260810.md).
+
+Этап C не начат и не может быть объявлен выполненным до одновременного
+появления нового allowlist package с `component_version_contexts` и подписанной
+датированной D-48/D-49 owner acceptance. До этого интерфейс остаётся
+`3.1.0-beta.1 / not_accepted`; stable tag/release не создаётся.

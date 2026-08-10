@@ -100,9 +100,9 @@ reproducibility report. Production data gate D-55/D-61 нельзя закрыт
 |---|---|---|
 | Data contract/privacy/provenance | `automated-pass` | immutable v3 release и CI подтверждены |
 | D-18/D-19 open-work semantics | `automated-pass` | нулевой snapshot имеет count, scope, immutable/stale explanation и archive state |
-| D-23/D-24/D-30/D-44/D-45 search | `automated-pass` | claim-first UI, видимый summary, четыре answer states, 15 cases × 4 locales и prepared no-JS routes |
+| D-23/D-24/D-30/D-44/D-45 search | `automated-pass` | release/locale manifests, query shards, visible summary, четыре answer states, 15 cases × 4 locales, combined URL filters и prepared no-JS routes |
 | D-27/D-28/D-51 expert graph | `automated-pass` | production начинает с 21 overlapping clusters и загружает адресуемые chunks; projection URLs сохранены |
-| D-32/D-33/D-34 resolver algorithm | `automated-pass` | applicability → line-specific authority → date → conflicts покрыты negative unit tests |
+| D-32/D-33/D-34 resolver algorithm | `automated-pass` | schema v4, build-time `/component-state-resolutions.json`, input hashes и applicability → line-specific authority → date → conflicts покрыты negative unit tests |
 | Production component version contexts | `blocked` | immutable data v3 не содержит нового allowlisted context; UI честно показывает `unknown` |
 | D-48/D-49 owner acceptance | `blocked` | signed dated review отсутствует |
 | D-50 scale/maintained-route budgets | `automated-pass` | 10× artifacts и production HTML/DOM/focus/height/JS budgets fail closed |

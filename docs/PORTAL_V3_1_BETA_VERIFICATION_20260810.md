@@ -99,7 +99,17 @@ primary control оказывался ниже 844 px. Gate не ослаблял
   и state-events hash
   `d23dc973476ca6238732209d869295ac9350c97e75610b9aaaa08a14f9e82eab`.
 
-Exact-head Linux/Windows повтор выполняет GitHub CI после push.
+Exact-head GitHub CI завершён на проверенном PR head
+`ba90d03d1f6210128728ae9f90eb75cd2c78f43e`, включающем проверенный code
+commit и документацию:
+
+- push run
+  [`31414456087`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31414456087):
+  Ubuntu `SUCCESS`, Windows `SUCCESS`;
+- PR run
+  [`31414461159`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31414461159):
+  Ubuntu `SUCCESS`, Windows `SUCCESS`;
+- после этих runs GitHub сообщил для PR #26 `mergeStateStatus: CLEAN`.
 
 ## Maintained-route budgets
 
@@ -139,15 +149,13 @@ DOM, visible focus targets, initial rows, page height, first-viewport task и
 
 ## Оставшиеся gates
 
-1. GitHub CI должен повторить `npm run check` на Windows и Linux для exact PR
-   head.
-2. После merge требуется развернуть Pages как `3.1.0-beta.1` и проверить
+1. После разрешённого merge требуется развернуть Pages как `3.1.0-beta.1` и проверить
    `/portal-build.json`, `/portal-route-budgets.json` и пять live routes.
-3. Владелец заполняет
+2. Владелец заполняет
    [PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md](./PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md).
-4. Accepted component states требуют нового allowlist release с explicit
+3. Accepted component states требуют нового allowlist release с explicit
    version contexts; immutable v3 нельзя переписывать.
 
-До выполнения пунктов 1–3 UI остаётся beta. Пункт 4 не блокирует честный beta
+До выполнения пунктов 1–2 UI остаётся beta. Пункт 3 не блокирует честный beta
 интерфейс с `unknown`, но блокирует заявление о version-resolved production
 состоянии компонентов.

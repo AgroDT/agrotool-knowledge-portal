@@ -4,7 +4,10 @@
 
 Проверяемый code commit: `e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091`
 
-Вердикт: **этапы A–B готовы к GitHub CI и beta deployment; этап C не выполнен и
+Проверенный CI head: `ba90d03d1f6210128728ae9f90eb75cd2c78f43e`
+
+Вердикт: **этапы A–B прошли локальные и GitHub CI gates и готовы к beta
+deployment; этап C не выполнен и
 остаётся NO-GO до внешнего allowlist context и owner acceptance**.
 
 ## 1. Что закрыто
@@ -37,24 +40,34 @@
 - production build: 36 789 HTML pages, 1 311 461 локальная ссылка;
 - максимальный search query shard: 10 728 bytes gzip при budget 750 KiB.
 
+GitHub Actions на exact проверенном head
+`ba90d03d1f6210128728ae9f90eb75cd2c78f43e`:
+
+- push run
+  [`31414456087`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31414456087):
+  Ubuntu `SUCCESS`, Windows `SUCCESS`;
+- PR run
+  [`31414461159`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31414461159):
+  Ubuntu `SUCCESS`, Windows `SUCCESS`;
+- после этих runs PR #26 имел `mergeStateStatus: CLEAN`.
+
 ## 3. Что намеренно не закрыто
 
 1. Immutable data v3 не содержит `component_version_contexts`. Публичный
    репозиторий не создаёт их самостоятельно и не читает private/GitLab systems.
 2. D-48/D-49 owner acceptance пяти flows не подписана. Автоматические browser
    tests не заменяют пользовательскую приёмку.
-3. PR #26 ещё не объединён, GitHub CI на новом exact head и Pages beta ещё не
-   проверены.
+3. PR #26 ещё не объединён, поэтому Pages beta на merged commit ещё не
+   развёрнут и не проверен.
 4. Tag/release `portal-ui-v3.1.0` запрещён до выполнения пунктов 1–2. Текущий
    immutable data tag не переписывается.
 
 ## 4. Следующая допустимая последовательность
 
-1. Push exact PR head и дождаться Linux/Windows GitHub CI.
-2. После отдельного разрешения владельца объединить PR #26 и проверить Pages
+1. После отдельного разрешения владельца объединить PR #26 и проверить Pages
    как beta.
-3. Принять новый allowlist package с version contexts отдельным release PR.
-4. Выполнить и подписать
+2. Принять новый allowlist package с version contexts отдельным release PR.
+3. Выполнить и подписать
    [owner acceptance](./PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md).
-5. Только затем создать accepted UI tag/release и финальный reproducibility
+4. Только затем создать accepted UI tag/release и финальный reproducibility
    report.

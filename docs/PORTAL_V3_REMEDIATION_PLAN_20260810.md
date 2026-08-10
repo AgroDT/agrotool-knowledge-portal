@@ -162,6 +162,11 @@ Code commit `e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091` завершает авт
 647,3 секунды. Детальное сопоставление результата с этим планом сохранено в
 [PORTAL_V3_REMEDIATION_COMPLETION_AUDIT_20260810.md](./PORTAL_V3_REMEDIATION_COMPLETION_AUDIT_20260810.md).
 
+Проверенный PR head `ba90d03d1f6210128728ae9f90eb75cd2c78f43e` прошёл обе exact-head
+GitHub Actions matrices: push run `31414456087` и PR run `31414461159` имеют
+`SUCCESS` на Ubuntu и Windows; PR #26 имеет merge state `CLEAN`. Следующий
+gate — разрешённый merge и live-проверка Pages beta.
+
 Этап C не начат и не может быть объявлен выполненным до одновременного
 появления нового allowlist package с `component_version_contexts` и подписанной
 датированной D-48/D-49 owner acceptance. До этого интерфейс остаётся

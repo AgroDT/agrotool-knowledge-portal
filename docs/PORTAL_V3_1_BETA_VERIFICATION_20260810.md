@@ -111,6 +111,27 @@ commit и документацию:
   Ubuntu `SUCCESS`, Windows `SUCCESS`;
 - после этих runs GitHub сообщил для PR #26 `mergeStateStatus: CLEAN`.
 
+### Fidelity follow-up: planned routes and community page size
+
+Дополнительная построчная сверка с исходным remediation-планом закрыла два
+расхождения:
+
+1. commit `53c9889b17a42f88732b8ca6cf86cce450c0dba2` добавил совместимый
+   `/[lang]/evidence/questions/history/`, использующий тот же canonical
+   prepared answer, что `development-history`;
+2. commit `b178768d29e0383586c545d789895dcbd40663bc` восстановил требуемые
+   30 verified persons на community page вместо 15.
+
+Чтобы 30 карточек не нарушали initial-load budget, secondary memberships и
+evidence-backed roles помещены в нативный keyboard/no-JS disclosure. Основные
+имя, verified status и переход к полной карточке остаются видимыми сразу.
+
+`npm run check` на `b178768d29e0383586c545d789895dcbd40663bc`
+завершился с exit code `0` за 655,4 секунды. Production Playwright:
+42/42. Build: 36 721 HTML pages и 1 309 513 локальных ссылок. Community
+budget: максимум 630 DOM nodes, 80 focusable, 9,27 viewport height и один Tab
+до primary task. Пороговые значения не менялись.
+
 ## Maintained-route budgets
 
 Источник: сгенерированный production `/portal-route-budgets.json`, status

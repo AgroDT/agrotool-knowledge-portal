@@ -97,7 +97,7 @@ summary присутствует в видимом `textContent`.
 - collection cards получают локализованные названия;
 - works поддерживает FR-002 filters, pagination и shareable URL;
 - no-JS сохраняет paginated catalogue и single-facet routes;
-- community показывает 15 verified persons на страницу, provisional — opt-in;
+- community показывает 30 verified persons на страницу, provisional — opt-in;
 - person/group pages показывают evidence-backed roles/memberships/limitations;
 - open-work получает zero/scope/stale/archive states;
 - raw enums заменяются централизованными human labels;

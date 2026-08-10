@@ -2,9 +2,14 @@
 
 Дата: 2026-08-10
 
-Проверяемый code commit: `e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091`
+Основной remediation code commit:
+`e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091`
 
-Проверенный CI head: `ba90d03d1f6210128728ae9f90eb75cd2c78f43e`
+Последний локально проверенный implementation commit:
+`b178768d29e0383586c545d789895dcbd40663bc`
+
+Предыдущий проверенный GitHub CI head:
+`53c9889b17a42f88732b8ca6cf86cce450c0dba2`
 
 Вердикт: **этапы A–B прошли локальные и GitHub CI gates и готовы к beta
 deployment; этап C не выполнен и
@@ -23,32 +28,36 @@ deployment; этап C не выполнен и
 | Evidence visibility | summary присутствует в visible `textContent`; source, locator, claim type, applicability и limitations доступны пользователю |
 | Pagination continuity | единый page size 10; page 2 начинается с записи index 10 без пропуска записей |
 | Localization | structured `{ text, usedLocale, status }`, `lang="ru"` и видимый `fallback_ru` |
-| Catalogues/community/open work/mobile | labels, FR-002 filters, pagination, zero state, native mobile disclosure и no-JS routes |
+| Catalogues/community/open work/mobile | labels, FR-002 filters, community 30 verified persons/page, pagination, zero state, native mobile disclosure и no-JS routes |
 | Graph/scale | cluster-first manifest, 21 overlapping clusters, lazy chunks, compatible projection routes и bounded tables |
 | Performance | 64 route × locale × viewport комбинации прошли HTML/DOM/focus/height/JS budgets |
 
 ## 2. Воспроизводимая проверка
 
-`npm run check` завершился с exit code `0` за 647,3 секунды.
+`npm run check` на implementation commit
+`b178768d29e0383586c545d789895dcbd40663bc` завершился с exit code `0` за
+655,4 секунды.
 
 - Vitest: 126/126 в 13 files;
-- production Playwright: 41/41;
+- production Playwright: 42/42, включая collapsed и expanded community states;
 - v2 contract: 8/8;
 - v3 synthetic contract и allowlist-preview contract: pass;
 - scale fixture: 12 220 works, 8 080 persons, 12 220 edges;
 - release determinism, schemas, privacy/policy/secret scan, links и route budgets:
   pass;
-- production build: 36 789 HTML pages, 1 311 461 локальная ссылка;
+- production build: 36 721 HTML pages, 1 309 513 локальных ссылок;
+- community: 30 verified cards; максимум 630 DOM nodes, 80 focusable,
+  9,27 viewport height и 1 Tab до primary task;
 - максимальный search query shard: 10 728 bytes gzip при budget 750 KiB.
 
-GitHub Actions на exact проверенном head
-`ba90d03d1f6210128728ae9f90eb75cd2c78f43e`:
+GitHub Actions на предыдущем exact проверенном head
+`53c9889b17a42f88732b8ca6cf86cce450c0dba2`:
 
 - push run
-  [`31414456087`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31414456087):
+  [`31418764965`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31418764965):
   Ubuntu `SUCCESS`, Windows `SUCCESS`;
 - PR run
-  [`31414461159`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31414461159):
+  [`31418765439`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31418765439):
   Ubuntu `SUCCESS`, Windows `SUCCESS`;
 - после этих runs PR #26 имел `mergeStateStatus: CLEAN`.
 

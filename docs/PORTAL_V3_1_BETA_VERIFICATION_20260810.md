@@ -173,6 +173,25 @@ Commit `95dcacd07b7013496ccd06d47c92f9e2b13b3cc6` закрыл оставший�
 schema, privacy, determinism, build, link, budget, accessibility и browser
 stages прошли.
 
+### CI follow-up: deterministic rendered route budgets
+
+На exact head `5ce19801c80d6bef460ff670766c1b0007c06640` push run
+[`31427842699`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31427842699)
+дал Ubuntu `SUCCESS`, но Windows `FAILURE`: четыре community measurement
+получили 81 focusable при budget 80. Одновременный PR run
+[`31427852533`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31427852533)
+на том же exact head завершился `SUCCESS` на Ubuntu и Windows. Различие между
+двумя одинаковыми Windows inputs подтвердило race измерителя, а не изменение
+HTML или ослабление budget.
+
+Причина: checker снимал focus/geometry на `DOMContentLoaded`, когда внешний CSS
+мог ещё не скрыть неактивный desktop/mobile navigation variant. Commit
+`986768c76734e627828bf9115f9873a2cdc3cd22` ждёт `load`, то есть измеряет
+отрисованный интерфейс. Порог 80 не изменён, ссылки не удалялись. Два
+последовательных route-budget прогона прошли для 36 721 HTML pages и 64
+route/locale/viewport cases; затем полный `npm run check` прошёл с exit code
+`0` за 635,9 секунды, Vitest 136/136.
+
 ## Maintained-route budgets
 
 Источник: сгенерированный production `/portal-route-budgets.json`, status

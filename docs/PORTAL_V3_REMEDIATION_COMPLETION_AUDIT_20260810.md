@@ -6,7 +6,7 @@
 `e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091`
 
 Последний локально проверенный implementation commit:
-`95dcacd07b7013496ccd06d47c92f9e2b13b3cc6`
+`986768c76734e627828bf9115f9873a2cdc3cd22`
 
 Предыдущий проверенный GitHub CI head:
 `a2ded90c23207fc2565a1534541987460e1f05e2`
@@ -36,8 +36,8 @@ deployment; этап C не выполнен и
 ## 2. Воспроизводимая проверка
 
 `npm run check` на implementation commit
-`95dcacd07b7013496ccd06d47c92f9e2b13b3cc6` завершился с exit code `0` за
-636,9 секунды.
+`986768c76734e627828bf9115f9873a2cdc3cd22` завершился с exit code `0` за
+635,9 секунды.
 
 - Vitest: 136/136 в 14 files;
 - production Playwright: 42/42, включая collapsed и expanded community states;

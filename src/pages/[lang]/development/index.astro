@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LocalizedContent from "../../../components/LocalizedText.astro";
 import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
@@ -54,8 +55,17 @@ const stages = getV3Table("historical_stages") as VNextRecord[];
               <p class="eyebrow">
                 {String(stage.historical_stage_id)} · {String(stage.event_type)}
               </p>
-              <h3>{localized(stage.labels as LocalizedText, locale)}</h3>
-              <p>{localized(stage.descriptions as LocalizedText, locale)}</p>
+              <h3>
+                <LocalizedContent
+                  value={localized(stage.labels as LocalizedText, locale)}
+                  {locale}
+                />
+              </h3>
+              <LocalizedContent
+                value={localized(stage.descriptions as LocalizedText, locale)}
+                {locale}
+                as="p"
+              />
               <dl class="inline-metadata">
                 <div>
                   <dt>{copy.period}</dt>
@@ -84,7 +94,11 @@ const stages = getV3Table("historical_stages") as VNextRecord[];
               {stage.working_hypothesis && (
                 <p class="warning">{copy.workingHypothesis}</p>
               )}
-              <p>{localized(stage.limitations as LocalizedText, locale)}</p>
+              <LocalizedContent
+                value={localized(stage.limitations as LocalizedText, locale)}
+                {locale}
+                as="p"
+              />
               <p>
                 {(stage.evidence_summary_ids as string[]).map((id) => (
                   <a

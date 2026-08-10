@@ -28,7 +28,7 @@ const entries = evidence.map((item) => ({
   searchText: [
     item.evidence_summary_id,
     item.claim_type,
-    localized(item.summary, locale),
+    localized(item.summary, locale).text,
     item.source_id,
     item.subject_id,
     item.object_id ?? "",

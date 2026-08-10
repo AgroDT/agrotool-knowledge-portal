@@ -22,6 +22,11 @@ type VNextCopy = {
   conflict: string;
   sourceEvidence: string;
   noEvidence: string;
+  versionContext: string;
+  contextUnavailable: string;
+  rawEventLedger: string;
+  rawEventLedgerIntro: string;
+  resolutionReason: string;
   capturedAt: string;
   notReadiness: string;
   archived: string;
@@ -104,6 +109,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "Есть противоречащие применимые свидетельства",
     sourceEvidence: "Проверить основание",
     noEvidence: "Портал не делает отрицательного вывода из отсутствия записи.",
+    versionContext: "Контекст версии",
+    contextUnavailable:
+      "Контекст целевой версии отсутствует в allowlist-пакете. Состояние не вычисляется только по дате.",
+    rawEventLedger: "Журнал исходных событий",
+    rawEventLedgerIntro:
+      "Полный журнал отделён от вычисленного состояния. При отсутствии контекста версии ни одно событие не выбирается только по дате.",
+    resolutionReason: "Причина результата",
     capturedAt: "Снимок получен",
     notReadiness:
       "Открытый issue или кандидат пробела — сигнал для исследования, а не оценка готовности задачи или приглашение новичку.",
@@ -204,6 +216,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "Applicable evidence conflicts",
     sourceEvidence: "Inspect evidence",
     noEvidence: "The portal makes no negative claim from a missing record.",
+    versionContext: "Version context",
+    contextUnavailable:
+      "The allowlist package has no target-version context. State is not resolved from date alone.",
+    rawEventLedger: "Source-event ledger",
+    rawEventLedgerIntro:
+      "The complete ledger is separate from resolved state. Without a version context, no event is selected by date alone.",
+    resolutionReason: "Resolution reason",
     capturedAt: "Captured at",
     notReadiness:
       "An open issue or gap candidate is a research signal, not a readiness assessment or a newcomer invitation.",
@@ -304,6 +323,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "La evidencia aplicable es contradictoria",
     sourceEvidence: "Examinar evidencia",
     noEvidence: "El portal no infiere una negación de un registro ausente.",
+    versionContext: "Contexto de versión",
+    contextUnavailable:
+      "El paquete allowlist no contiene el contexto de versión objetivo. El estado no se resuelve solo por fecha.",
+    rawEventLedger: "Registro de eventos fuente",
+    rawEventLedgerIntro:
+      "El registro completo se separa del estado resuelto. Sin contexto de versión, ningún evento se selecciona solo por fecha.",
+    resolutionReason: "Motivo de la resolución",
     capturedAt: "Capturado el",
     notReadiness:
       "Un issue abierto o candidato a vacío es una señal, no una evaluación de preparación ni una invitación.",
@@ -404,6 +430,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "适用证据存在冲突",
     sourceEvidence: "查看证据",
     noEvidence: "门户不会从缺失记录推导否定结论。",
+    versionContext: "版本上下文",
+    contextUnavailable:
+      "allowlist 数据包中没有目标版本上下文。门户不会仅按日期解析状态。",
+    rawEventLedger: "源事件记录",
+    rawEventLedgerIntro:
+      "完整事件记录与解析后的状态分开显示。没有版本上下文时，不会仅按日期选择事件。",
+    resolutionReason: "解析原因",
     capturedAt: "捕获时间",
     notReadiness: "开放 issue 或空白候选只是研究信号，不代表任务准备度或邀请。",
     archived: "生命周期档案",

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { interfaceCopy, isLocale, locales } from "../src/i18n/config";
 import { pageCopy } from "../src/i18n/page-copy";
 import { getTable, pickLocalized, recordLabel } from "../src/lib/release-data";
+import { localized } from "../src/lib/vnext-data";
 
 describe("locale contract", () => {
   it("keeps the four approved locales in stable order", () => {
@@ -70,6 +71,18 @@ describe("locale contract", () => {
       text: "Научное описание",
       status: "fallback_ru",
       usedLocale: "ru",
+    });
+  });
+
+  it("preserves fallback locale and status for the presentation layer", () => {
+    expect(
+      localized({ ru: { text: "Научное описание", status: "source" } }, "es"),
+    ).toEqual({
+      text: "Научное описание",
+      status: "fallback_ru",
+      requestedLocale: "es",
+      usedLocale: "ru",
+      isFallback: true,
     });
   });
 

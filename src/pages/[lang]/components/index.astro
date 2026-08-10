@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LocalizedText from "../../../components/LocalizedText.astro";
 import VNextComponentMap from "../../../components/VNextComponentMap.astro";
 import { locales, type Locale } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
@@ -65,8 +66,17 @@ const components = getComponents();
               <p class="eyebrow">
                 {component.component_id} · {component.lifecycle_status}
               </p>
-              <h3>{localized(component.labels, locale)}</h3>
-              <p>{localized(component.definitions, locale)}</p>
+              <h3>
+                <LocalizedText
+                  value={localized(component.labels, locale)}
+                  {locale}
+                />
+              </h3>
+              <LocalizedText
+                value={localized(component.definitions, locale)}
+                {locale}
+                as="p"
+              />
               <ul class="line-mini-list">
                 {states.map((state) => (
                   <li data-state={state.status}>

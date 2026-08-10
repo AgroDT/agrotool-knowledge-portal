@@ -618,6 +618,14 @@ h2 {
   font-weight: 700;
 }
 
+.translation-fallback {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 .correction-link {
   margin-top: 3rem;
   padding-top: 1rem;

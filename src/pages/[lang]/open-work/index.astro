@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LocalizedContent from "../../../components/LocalizedText.astro";
 import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
@@ -93,7 +94,11 @@ const issues = getV3Table("issue_snapshots") as VNextRecord[];
                   {(gap.component_ids as string[]).join(", ")} ·{" "}
                   {(gap.affected_lines as string[]).join(", ")}
                 </h3>
-                <p>{localized(gap.limitations as LocalizedText, locale)}</p>
+                <LocalizedContent
+                  value={localized(gap.limitations as LocalizedText, locale)}
+                  {locale}
+                  as="p"
+                />
                 <dl class="inline-metadata">
                   <>
                     <div>

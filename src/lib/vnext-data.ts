@@ -1,20 +1,27 @@
 import type { Locale } from "../i18n/config";
-import type { LocalizedText } from "../types/public-data.generated";
+import type {
+  LocalizedText,
+  TranslationEntry,
+} from "../types/public-data.generated";
 import {
   getTable,
+  IS_V3_FIXTURE,
   IS_V3_RELEASE,
   pickLocalized,
   type PublicTableBundle,
 } from "./release-data";
+import {
+  componentSystemLines,
+  resolveComponentState,
+  type ComponentSystemLine,
+  type ResolutionReason,
+  type VersionApplicability,
+  type VersionContext,
+} from "./component-state-resolver";
 
-export const systemLines = [
-  "scientific_model",
-  "software",
-  "data",
-  "validation",
-] as const;
+export const systemLines = componentSystemLines;
 
-export type SystemLine = (typeof systemLines)[number];
+export type SystemLine = ComponentSystemLine;
 export type VNextRecord = Record<string, unknown>;
 
 export type ComponentRecord = VNextRecord & {
@@ -51,7 +58,7 @@ export type ComponentStateRecord = VNextRecord & {
   state_value: string;
   event_date: string;
   observed_at: string;
-  version_applicability: { kind: string; version?: string };
+  version_applicability: VersionApplicability;
   evidence_class: string;
   assertion_status: string;
   conflict_event_ids: string[];
@@ -76,7 +83,17 @@ export type EvidenceRecord = VNextRecord & {
 export type LineState = {
   line: SystemLine;
   status: "unknown" | "last_known" | "conflict";
+  reason: ResolutionReason;
+  context: VersionContext | null;
   events: ComponentStateRecord[];
+  ledgerEvents: ComponentStateRecord[];
+  excludedEventIds: string[];
+};
+
+export type LocalizedPresentation = TranslationEntry & {
+  requestedLocale: Locale;
+  usedLocale: Locale;
+  isFallback: boolean;
 };
 
 export function getV3Table<K extends keyof PublicTableBundle>(
@@ -107,32 +124,44 @@ export function getComponent(id: string): ComponentRecord | undefined {
 export function localized(
   value: LocalizedText | undefined,
   locale: Locale,
-): string {
-  return value ? pickLocalized(value, locale).text : "";
+): LocalizedPresentation {
+  const selected = value
+    ? pickLocalized(value, locale)
+    : ({ text: "", status: "fallback_ru", usedLocale: "ru" } as const);
+  return {
+    ...selected,
+    requestedLocale: locale,
+    isFallback:
+      selected.status === "fallback_ru" || selected.usedLocale !== locale,
+  };
 }
 
 export function componentLineStates(componentId: string): LineState[] {
   const events = getV3Table("component_state_events") as ComponentStateRecord[];
+  const config = (getV3Table("portal_config") as VNextRecord[])[0];
+  const hierarchies = (config?.evidence_hierarchies ?? {}) as Record<
+    SystemLine,
+    string[]
+  >;
   return systemLines.map((line) => {
-    const lineEvents = events
-      .filter(
-        (event) =>
-          event.component_id === componentId &&
-          event.line === line &&
-          event.public_status === "active",
-      )
-      .sort((left, right) =>
-        right.event_date.localeCompare(left.event_date, "en"),
-      );
+    const context: VersionContext | undefined = IS_V3_FIXTURE
+      ? {
+          contextId: `SYNTHETIC-${componentId}-${line}-1.0.0`,
+          componentId,
+          line,
+          targetVersion: "1.0.0",
+          versionScheme: "semver",
+        }
+      : undefined;
     return {
       line,
-      status:
-        lineEvents.length === 0
-          ? "unknown"
-          : lineEvents.some((event) => event.conflict_event_ids.length > 0)
-            ? "conflict"
-            : "last_known",
-      events: lineEvents,
+      ...resolveComponentState({
+        componentId,
+        line,
+        events,
+        context,
+        evidenceHierarchy: hierarchies[line] ?? [],
+      }),
     };
   });
 }

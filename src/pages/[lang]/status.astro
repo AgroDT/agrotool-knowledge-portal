@@ -57,9 +57,15 @@ const portalBuild = getPortalBuild(manifest.release_id);
       </div>
     </dl><h2>{uiCopy.interface} · {uiCopy.beta}</h2><dl class="metadata-grid">
       <div><dt>ui_version</dt><dd>{portalBuild.ui_version}</dd></div><div>
-        <dt>channel</dt><dd>{portalBuild.channel}</dd>
+        <dt>channel</dt><dd>
+          {uiCopy.beta}
+          <code>{portalBuild.channel}</code>
+        </dd>
       </div><div>
-        <dt>acceptance_status</dt><dd>{portalBuild.acceptance_status}</dd>
+        <dt>acceptance_status</dt><dd>
+          {uiCopy.notAccepted}
+          <code>{portalBuild.acceptance_status}</code>
+        </dd>
       </div><div>
         <dt>source_commit</dt><dd><code>{portalBuild.source_commit}</code></dd>
       </div><div>

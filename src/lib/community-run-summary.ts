@@ -11,6 +11,7 @@ export type CommunityRunSummary = {
   algorithms: string[];
   implementations: string[];
   packageVersions: string[];
+  layers: string[];
   seeds: number[];
   resolutions: number[];
   coreThreshold: number;
@@ -71,6 +72,7 @@ export function communityRunSummary(
       algorithms: uniqueStrings(runs.map((run) => run.algorithm)),
       implementations: uniqueStrings(runs.map((run) => run.implementation)),
       packageVersions: uniqueStrings(runs.map((run) => run.package_version)),
+      layers: [...v2.layers],
       seeds: uniqueNumbers(runs.map((run) => run.seed)),
       resolutions: uniqueNumbers(runs.map((run) => run.resolution)),
       coreThreshold: analysis.core_threshold,

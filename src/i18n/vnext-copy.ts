@@ -55,6 +55,11 @@ type VNextCopy = {
   evidencedRoles: string;
   noRole: string;
   noMembership: string;
+  networkMetrics: string;
+  networkMetricsWarning: string;
+  metricFilters: string;
+  noMetrics: string;
+  nameVariants: string;
   fullCard: string;
   notRankingTitle: string;
   notRankingText: string;
@@ -77,6 +82,10 @@ type VNextCopy = {
   replacement: string;
   mappingsTitle: string;
   rolesTitle: string;
+  groupPredecessors: string;
+  groupSuccessors: string;
+  noGroupPredecessors: string;
+  noGroupSuccessors: string;
   algorithmParameters: string;
   algorithmRuns: string;
   algorithms: string;
@@ -168,6 +177,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     evidencedRoles: "Подтверждённые роли",
     noRole: "Применимое утверждение о роли отсутствует.",
     noMembership: "Подтверждённое членство в группе отсутствует.",
+    networkMetrics: "Описательные сетевые метрики",
+    networkMetricsWarning:
+      "Эти значения описывают только указанную проекцию и фильтры. Они не измеряют научное качество, вклад, руководство или лидерство и не образуют рейтинг.",
+    metricFilters: "Фильтры вычисления",
+    noMetrics:
+      "В этом публичном снимке для персоны нет опубликованных сетевых метрик.",
+    nameVariants: "Допустимые варианты имени",
     fullCard: "Полная карточка",
     notRankingTitle: "Не рейтинг и не биография",
     notRankingText:
@@ -196,6 +212,12 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "Замена",
     mappingsTitle: "Связи с реализациями и темами",
     rolesTitle: "Подтверждённые роли",
+    groupPredecessors: "Группы-предшественники",
+    groupSuccessors: "Группы-продолжатели",
+    noGroupPredecessors:
+      "В этом публичном снимке связи с группами-предшественниками не зафиксированы; это не доказывает их отсутствие.",
+    noGroupSuccessors:
+      "В этом публичном снимке связи с группами-продолжателями не зафиксированы; это не доказывает их отсутствие.",
     algorithmParameters: "Параметры воспроизводимого алгоритма",
     algorithmRuns: "Запуски",
     algorithms: "Алгоритмы",
@@ -294,6 +316,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     evidencedRoles: "Evidenced roles",
     noRole: "No applicable role claim is present.",
     noMembership: "No evidenced group membership is present.",
+    networkMetrics: "Descriptive network metrics",
+    networkMetricsWarning:
+      "These values describe only the stated projection and filters. They do not measure scientific quality, contribution, supervision or leadership and do not form a ranking.",
+    metricFilters: "Computation filters",
+    noMetrics:
+      "This public snapshot contains no published network metric for this person.",
+    nameVariants: "Recorded name variants",
     fullCard: "Full record",
     notRankingTitle: "Neither a ranking nor a biography",
     notRankingText:
@@ -322,6 +351,12 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "Replacement",
     mappingsTitle: "Links to implementations and topics",
     rolesTitle: "Evidenced roles",
+    groupPredecessors: "Predecessor groups",
+    groupSuccessors: "Successor groups",
+    noGroupPredecessors:
+      "This public snapshot records no predecessor-group links; it does not prove that none exist.",
+    noGroupSuccessors:
+      "This public snapshot records no successor-group links; it does not prove that none exist.",
     algorithmParameters: "Reproducible algorithm parameters",
     algorithmRuns: "Runs",
     algorithms: "Algorithms",
@@ -420,6 +455,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     evidencedRoles: "Roles documentados",
     noRole: "No existe una afirmación de rol aplicable.",
     noMembership: "No existe una pertenencia a grupo demostrada.",
+    networkMetrics: "Métricas descriptivas de red",
+    networkMetricsWarning:
+      "Estos valores describen solo la proyección y los filtros indicados. No miden calidad científica, contribución, supervisión o liderazgo ni forman una clasificación.",
+    metricFilters: "Filtros de cálculo",
+    noMetrics:
+      "Esta instantánea pública no contiene métricas de red publicadas para esta persona.",
+    nameVariants: "Variantes de nombre registradas",
     fullCard: "Ficha completa",
     notRankingTitle: "Ni clasificación ni biografía",
     notRankingText:
@@ -448,6 +490,12 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "Reemplazo",
     mappingsTitle: "Vínculos con implementaciones y temas",
     rolesTitle: "Roles documentados",
+    groupPredecessors: "Grupos predecesores",
+    groupSuccessors: "Grupos sucesores",
+    noGroupPredecessors:
+      "Esta instantánea pública no registra vínculos con grupos predecesores; no demuestra que no existan.",
+    noGroupSuccessors:
+      "Esta instantánea pública no registra vínculos con grupos sucesores; no demuestra que no existan.",
     algorithmParameters: "Parámetros reproducibles del algoritmo",
     algorithmRuns: "Ejecuciones",
     algorithms: "Algoritmos",
@@ -542,6 +590,12 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     evidencedRoles: "有证据的角色",
     noRole: "没有适用的角色主张。",
     noMembership: "没有有证据支持的群组成员关系。",
+    networkMetrics: "描述性网络指标",
+    networkMetricsWarning:
+      "这些数值仅描述所列图投影与筛选条件，不衡量科研质量、贡献、指导或领导力，也不构成排名。",
+    metricFilters: "计算筛选条件",
+    noMetrics: "此公共快照没有该人物的已发布网络指标。",
+    nameVariants: "已记录的姓名变体",
     fullCard: "完整记录",
     notRankingTitle: "既非排名，也非传记",
     notRankingText:
@@ -568,6 +622,10 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     replacement: "替代项",
     mappingsTitle: "与实现和主题的关联",
     rolesTitle: "有证据的角色",
+    groupPredecessors: "前身群组",
+    groupSuccessors: "后续群组",
+    noGroupPredecessors: "此公共快照未记录前身群组关联；这并不证明其不存在。",
+    noGroupSuccessors: "此公共快照未记录后续群组关联；这并不证明其不存在。",
     algorithmParameters: "可复现算法参数",
     algorithmRuns: "运行次数",
     algorithms: "算法",

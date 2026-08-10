@@ -135,6 +135,12 @@ for (const island of document.querySelectorAll<HTMLElement>(
   const projections = JSON.parse(
     island.dataset.projectionCatalog ?? "[]",
   ) as ProjectionDescriptor[];
+  const nodeTypeLabels = JSON.parse(
+    island.dataset.nodeTypeLabels ?? "{}",
+  ) as Record<string, string>;
+  const relationLabels = JSON.parse(
+    island.dataset.relationLabels ?? "{}",
+  ) as Record<string, string>;
   let facets: FacetBundle = {
     nodes: {},
     edgeEvidence: {},
@@ -534,12 +540,18 @@ for (const island of document.querySelectorAll<HTMLElement>(
     );
     if (nodeDetailLabel) nodeDetailLabel.textContent = node.label;
     if (nodeDetailId) nodeDetailId.textContent = node.id;
-    if (nodeDetailType) nodeDetailType.textContent = node.entity_type;
+    if (nodeDetailType) {
+      nodeDetailType.textContent =
+        nodeTypeLabels[node.entity_type] ?? node.entity_type;
+    }
     if (nodeDetailConnections) {
       nodeDetailConnections.textContent = String(adjacentEdges.length);
     }
     if (nodeDetailRelations) {
-      nodeDetailRelations.textContent = relationTypes.join(", ") || "—";
+      nodeDetailRelations.textContent =
+        relationTypes
+          .map((value) => relationLabels[value] ?? value)
+          .join(", ") || "—";
     }
     const row = rowsById.get(node.id);
     if (nodeDetailLink) {

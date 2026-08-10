@@ -87,7 +87,16 @@ const relationDirections = new Map(
     ),
   ]),
 );
+const relationLabels = Object.fromEntries(
+  relationOptions.map((relationType) => [
+    relationType,
+    humanLabel(relationType, locale),
+  ]),
+);
 const nodeTypes = unique(graph.nodes.map((node) => node.entity_type));
+const nodeTypeLabels = Object.fromEntries(
+  nodeTypes.map((nodeType) => [nodeType, humanLabel(nodeType, locale)]),
+);
 const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
 const graphV2 =
   manifest.schema_versions.graphs?.startsWith("2.") &&
@@ -159,6 +168,8 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
   data-visible-edges-label={page.visibleEdges}
   data-selected-nodes-label={page.selectedNodes}
   data-node-not-found-label={page.graphNodeNotFound}
+  data-node-type-labels={JSON.stringify(nodeTypeLabels)}
+  data-relation-labels={JSON.stringify(relationLabels)}
   data-release-id={RELEASE_ID}
   data-edge-count={graph.edges.length}
 >
@@ -176,7 +187,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
             nodeTypes.map((nodeType) => (
               <li>
                 <span class="graph-legend-node" data-node-type={nodeType} />
-                <code>{nodeType}</code>
+                {humanLabel(nodeType, locale)} <code>{nodeType}</code>
               </li>
             ))
           }
@@ -194,7 +205,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
                   data-directed={relationDirections.get(relationType)}
                   aria-hidden="true"
                 />
-                <code>{relationType}</code>
+                {humanLabel(relationType, locale)} <code>{relationType}</code>
                 <span class="visually-muted">
                   {relationDirections.get(relationType)
                     ? page.directed
@@ -217,10 +228,16 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
   </details>
   <div class="graph-state-strip" aria-label={page.graphVersioned}>
     <span><small>release</small><strong>{RELEASE_ID}</strong></span>
-    <span><small>{page.graphMode}</small><strong>{graph.mode}</strong></span>
+    <span
+      ><small>{page.graphMode}</small><strong
+        >{humanLabel(graph.mode, locale)}</strong
+      ></span
+    >
     <span
       ><small>{page.graphLayers}</small><strong
-        >{graph.layers.join(" + ")}</strong
+        >{
+          graph.layers.map((value) => humanLabel(value, locale)).join(" + ")
+        }</strong
       ></span
     >
     <span
@@ -693,6 +710,7 @@ const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
                   data-node-id={node.id}
                   data-node-label={node.label}
                   data-node-type={node.entity_type}
+                  data-node-type-label={humanLabel(node.entity_type, locale)}
                   data-entity-url={entityUrl(node.entity_type, node.id)}
                   data-node-facets={JSON.stringify(facets.nodes[node.id])}
                 >

@@ -13,6 +13,7 @@ describe("public community-run parameter ledger", () => {
     expect(summary?.requestedRunCount).toBe(version.algorithm_run_ids.length);
     expect(summary?.algorithms).toEqual(["leiden", "louvain"]);
     expect(summary?.implementations).toEqual(["igraph", "networkx"]);
+    expect(summary?.layers).toEqual(["A_CORE", "B_COMPONENT"]);
     expect(summary?.seeds.length).toBeGreaterThan(0);
     expect(summary?.resolutions.length).toBeGreaterThan(0);
     expect(summary?.inputSha256).toMatch(/^[a-f0-9]{64}$/u);

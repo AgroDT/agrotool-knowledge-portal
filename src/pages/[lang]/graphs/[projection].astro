@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import GraphProjectionView from "../../../components/GraphProjectionView.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { pageCopy } from "../../../i18n/page-copy";
 import { graphCopy } from "../../../i18n/graph-copy";
 import { withBase } from "../../../lib/paths";
@@ -44,7 +45,9 @@ const periodLabel =
 >
   <article class="content-shell prose-page graph-page">
     <p class="eyebrow">{page.graphVersioned} · <code>{projection}</code></p><h1>
-      {modeTitle} · {graph.layers.join(" + ")} · {periodLabel}
+      {modeTitle} · {
+        graph.layers.map((value) => humanLabel(value, locale)).join(" + ")
+      } · {periodLabel}
     </h1><p class="lede">
       {page.graphStableUrl}
     </p><p class="graph-page__cluster-action">

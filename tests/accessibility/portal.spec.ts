@@ -172,6 +172,42 @@ test("primary records localize enums and expose reproducible group parameters", 
   await expect(section).toContainText("leiden");
   await expect(section).toContainText("networkx");
   await expect(section).toContainText("0.8 / 0.6");
+  await expect(section).toContainText("A — ядро");
+
+  await page.goto(`${base}/ru/catalog/groups/G00EAD57F4521E0BE/`);
+  await expect(page.locator("main")).toContainText("Группы-предшественники");
+  await expect(page.locator("main")).toContainText("Группы-продолжатели");
+  await expect(page.locator("main")).toContainText(
+    "это не доказывает их отсутствие",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Публичное основание" }),
+  ).toBeVisible();
+  await expect(page.locator('a[href*="/catalog/sources/"]')).not.toHaveCount(0);
+
+  await page.goto(`${base}/ru/catalog/persons/P000001/`);
+  await expect(
+    page.getByRole("heading", { name: "Описательные сетевые метрики" }),
+  ).toBeVisible();
+  await expect(page.locator("main")).toContainText("Количество публикаций");
+  await expect(page.locator("main")).toContainText("не образуют рейтинг");
+  await expect(page.locator("main")).toContainText("R.A. Poluektov");
+  await expect(page.locator("main")).toContainText("Источники (36)");
+  await expect(
+    page.locator('a[href*="/graphs/GP_PP_AB_VERIFIED_ALL/"]'),
+  ).not.toHaveCount(0);
+
+  await page.goto(`${base}/ru/catalog/sources/S000001/`);
+  await expect(page.locator("main")).toContainText("Первичный источник");
+  await expect(page.locator("main")).not.toContainText("primary");
+
+  await page.goto(`${base}/ru/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await expect(page.locator(".graph-state-strip strong").nth(1)).toHaveText(
+    "Связи между персонами",
+  );
+  await expect(page.locator(".graph-state-strip strong").nth(2)).toContainText(
+    "A — ядро",
+  );
 });
 
 test("community is paginated and zero Issue snapshot is explicit", async ({
@@ -445,6 +481,10 @@ test("interactive graph navigation finds, focuses and clears a node", async ({
     page.locator('[data-node-selection][value="P000001"]'),
   ).toBeChecked();
   await expect(page.locator("[data-node-details]")).toContainText("P000001");
+  await expect(page.locator("[data-node-detail-type]")).toHaveText("Person");
+  await expect(page.locator("[data-node-detail-relations]")).not.toContainText(
+    "_",
+  );
   await expect(
     page.getByRole("link", { name: "Open entity profile" }),
   ).toHaveAttribute("href", /\/catalog\/persons\/P000001\/$/);

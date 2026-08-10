@@ -1,0 +1,174 @@
+---
+import EvidenceCard from "../../../../components/EvidenceCard.astro";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { locales, type Locale } from "../../../../i18n/config";
+import { evidenceCopy } from "../../../../i18n/evidence-copy";
+import { vnextCopy } from "../../../../i18n/vnext-copy";
+import { withBase } from "../../../../lib/paths";
+import { IS_V3_RELEASE, RELEASE_ID } from "../../../../lib/release-data";
+import {
+  evidenceForIds,
+  getV3Table,
+  type EvidenceRecord,
+  type VNextRecord,
+} from "../../../../lib/vnext-data";
+
+const questionIds = [
+  "development-history",
+  "component-state",
+  "methods-publications",
+  "people-groups",
+  "open-work",
+] as const;
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE) return [];
+  const ids = [
+    "development-history",
+    "component-state",
+    "methods-publications",
+    "people-groups",
+    "open-work",
+  ] as const;
+  return locales.flatMap((locale) =>
+    ids.map((id) => ({
+      params: { lang: locale, id },
+      props: { locale, questionId: id },
+    })),
+  );
+}
+
+interface Props {
+  locale: Locale;
+  questionId: (typeof questionIds)[number];
+}
+
+const { locale, questionId }: Props = Astro.props;
+const flowIndex = questionIds.indexOf(questionId);
+const copy = vnextCopy[locale];
+const searchCopy = evidenceCopy[locale];
+const allEvidence = getV3Table("evidence_summaries") as EvidenceRecord[];
+const stages = getV3Table("historical_stages") as VNextRecord[];
+const events = getV3Table("component_state_events") as VNextRecord[];
+const roles = getV3Table("person_role_assertions") as VNextRecord[];
+const gaps = getV3Table("gap_candidates") as VNextRecord[];
+
+const rawInputs: Record<(typeof questionIds)[number], VNextRecord[]> = {
+  "development-history": stages,
+  "component-state": events,
+  "methods-publications": allEvidence.filter(
+    (row) =>
+      !["bibliographic_authorship", "academic_supervision"].includes(
+        row.claim_type,
+      ),
+  ),
+  "people-groups": roles,
+  "open-work": gaps,
+};
+const inputRows = rawInputs[questionId];
+const stableId = (row: VNextRecord): string =>
+  String(
+    row.historical_stage_id ??
+      row.component_state_event_id ??
+      row.evidence_summary_id ??
+      row.person_role_assertion_id ??
+      row.gap_candidate_id ??
+      "",
+  );
+const inputIds = inputRows.map(stableId).filter(Boolean);
+const linkedEvidenceIds = [
+  ...new Set(
+    inputRows.flatMap((row) =>
+      Array.isArray(row.evidence_summary_ids)
+        ? (row.evidence_summary_ids as string[])
+        : row.evidence_summary_id
+          ? [String(row.evidence_summary_id)]
+          : [],
+    ),
+  ),
+];
+const routeEvidence = (
+  linkedEvidenceIds.length > 0
+    ? evidenceForIds(linkedEvidenceIds)
+    : allEvidence.filter((row) => inputIds.includes(row.evidence_summary_id))
+).slice(0, 10);
+const answerState = inputRows.length > 0 ? "partial" : "no_answer";
+const destination = [
+  `/${locale}/development/`,
+  `/${locale}/components/`,
+  `/${locale}/evidence/#evidence-results`,
+  `/${locale}/community/`,
+  `/${locale}/open-work/`,
+][flowIndex];
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.questions[flowIndex]} · ${copy.evidence}`}
+  active="evidence"
+  path={`/evidence/questions/${questionId}/`}
+>
+  <article class="content-shell prepared-answer-page">
+    <header class="vnext-page-intro">
+      <p class="eyebrow">
+        D-30 · {String(flowIndex + 1).padStart(2, "0")} · prepared route
+      </p>
+      <h1>{copy.questions[flowIndex]}</h1>
+      <p class="lede">{searchCopy.preparedQuestionsIntro}</p>
+    </header>
+
+    <section class="evidence-answer" data-answer-state={answerState}>
+      <p class="eyebrow">
+        {searchCopy.answerState}: <strong>{answerState}</strong>
+      </p>
+      <h2>{searchCopy.states[answerState].title}</h2>
+      <p>{searchCopy.states[answerState].message}</p>
+      <dl class="inline-metadata">
+        <div>
+          <dt>{searchCopy.algorithm}</dt><dd>
+            <code>prepared-d30-v1.0.0</code>
+          </dd>
+        </div>
+        <div><dt>release</dt><dd><code>{RELEASE_ID}</code></dd></div>
+        <div>
+          <dt>{searchCopy.inputIds}</dt>
+          <dd>
+            {inputIds.slice(0, 20).join(", ") || "—"}{
+              inputIds.length > 20 ? ` … +${inputIds.length - 20}` : ""
+            }
+          </dd>
+        </div>
+      </dl>
+      <details open>
+        <summary>{searchCopy.searchLimitations}</summary>
+        <p>{searchCopy.searchLimitationsText}</p>
+      </details>
+      <p>
+        <a class="button-link" href={withBase(destination)}
+          >{searchCopy.continueRoute} →</a
+        >
+      </p>
+    </section>
+
+    <section aria-labelledby="prepared-evidence">
+      <header class="vnext-section-heading">
+        <div>
+          <p class="eyebrow">{routeEvidence.length} linked evidence records</p>
+          <h2 id="prepared-evidence">{copy.sourceEvidence}</h2>
+        </div>
+        <p>{copy.noEvidence}</p>
+      </header>
+      {
+        routeEvidence.length > 0 ? (
+          <ol class="evidence-list">
+            {routeEvidence.map((item) => (
+              <EvidenceCard {item} {locale} />
+            ))}
+          </ol>
+        ) : (
+          <p class="empty-state">{searchCopy.states.no_answer.message}</p>
+        )
+      }
+    </section>
+  </article>
+</BaseLayout>

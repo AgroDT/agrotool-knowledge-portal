@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import EvidenceCard from "../../../components/EvidenceCard.astro";
 import LocalizedText from "../../../components/LocalizedText.astro";
 import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
@@ -299,19 +300,7 @@ const evidence = [
         </div>
       </header>
       <ol class="evidence-list">
-        {
-          evidence.map((item) => (
-            <li>
-              <p>
-                <code>{item.source_id}</code> ·{" "}
-                {item.locator ?? "locator unavailable"}
-              </p>
-              {item.public_url && (
-                <a href={item.public_url}>{copy.publicEvidence} ↗</a>
-              )}
-            </li>
-          ))
-        }
+        {evidence.map((item) => <EvidenceCard {item} {locale} />)}
       </ol>
     </section>
   </article>

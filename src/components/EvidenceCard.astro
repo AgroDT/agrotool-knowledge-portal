@@ -1,0 +1,51 @@
+---
+import type { Locale } from "../i18n/config";
+import { evidenceCopy } from "../i18n/evidence-copy";
+import { vnextCopy } from "../i18n/vnext-copy";
+import { withBase } from "../lib/paths";
+import { localized, type EvidenceRecord } from "../lib/vnext-data";
+import LocalizedText from "./LocalizedText.astro";
+
+interface Props {
+  item: EvidenceRecord;
+  locale: Locale;
+  searchText?: string;
+}
+
+const { item, locale, searchText } = Astro.props;
+const copy = vnextCopy[locale];
+const evidence = evidenceCopy[locale];
+---
+
+<li
+  class="evidence-card"
+  id={`evidence-${item.evidence_summary_id}`}
+  data-evidence-row
+  data-evidence-id={item.evidence_summary_id}
+  data-search={searchText}
+>
+  <p class="eyebrow">
+    {item.claim_type} · <code>{item.evidence_summary_id}</code>
+  </p>
+  <h3>
+    <LocalizedText value={localized(item.summary, locale)} {locale} />
+  </h3>
+  <dl class="inline-metadata">
+    <div><dt>subject</dt><dd><code>{item.subject_id}</code></dd></div>
+    <div><dt>object</dt><dd><code>{item.object_id ?? "—"}</code></dd></div>
+    <div><dt>source</dt><dd><code>{item.source_id}</code></dd></div>
+    <div><dt>locator</dt><dd>{item.locator ?? "—"}</dd></div>
+    <div><dt>checked</dt><dd>{item.checked_at}</dd></div>
+    <div><dt>confidence</dt><dd>{item.confidence}</dd></div>
+    <div>
+      <dt>{evidence.applicability}</dt>
+      <dd>{evidence.applicabilityUnavailable}</dd>
+    </div>
+  </dl>
+  <p class="evidence-card__actions">
+    <a href={withBase(`/${locale}/catalog/sources/${item.source_id}/`)}
+      >{evidence.sourceRecord} →</a
+    >
+    {item.public_url && <a href={item.public_url}>{copy.publicSource} ↗</a>}
+  </p>
+</li>

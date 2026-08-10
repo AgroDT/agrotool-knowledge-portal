@@ -8,6 +8,11 @@ const requiredPages = [
   "components/index.html",
   "components/CMPWATER/index.html",
   "evidence/index.html",
+  "evidence/questions/development-history/index.html",
+  "evidence/questions/component-state/index.html",
+  "evidence/questions/methods-publications/index.html",
+  "evidence/questions/people-groups/index.html",
+  "evidence/questions/open-work/index.html",
   "community/index.html",
   "open-work/index.html",
   "graphs/GPTEST001/index.html",
@@ -61,6 +66,21 @@ for (const required of [
 ]) {
   if (!openWork.includes(required)) {
     throw new Error(`v3 open-work page is missing ${required}`);
+  }
+}
+
+const evidence = await readFile(
+  join(distRoot, "ru", "evidence", "index.html"),
+  "utf8",
+);
+for (const required of [
+  "Синтетический источник явно называет направленную роль.",
+  "evidence-substring-v1.0.0",
+  'data-answer-state="partial"',
+  "ETEST012",
+]) {
+  if (!evidence.includes(required)) {
+    throw new Error(`v3 evidence page is missing ${required}`);
   }
 }
 

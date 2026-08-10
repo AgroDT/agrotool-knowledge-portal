@@ -76,7 +76,9 @@ test("home exposes five question-led routes and URL-addressable component views"
   ).toBeVisible();
   await expect(page.locator(".vnext-question-routes li")).toHaveCount(5);
   await expect(
-    page.locator('.vnext-question-routes a[href$="/ru/development/"]'),
+    page.locator(
+      '.vnext-question-routes a[href$="/ru/evidence/questions/development-history/"]',
+    ),
   ).toHaveCount(1);
   await expect(page.getByRole("note")).toContainText(
     "не описывают реальное состояние AgroTool",
@@ -176,31 +178,39 @@ test("component profile keeps four lines, unknown and conflicts distinct", async
   }
 });
 
-test("extractive evidence search preserves original publication titles", async ({
+test("extractive evidence search exposes the claim and explicit answer states", async ({
   page,
 }) => {
   await page.goto(`${base}/ru/evidence/`);
-  await expect(
-    page.getByRole("heading", {
-      name: "Synthetic study of a crop water process",
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Синтетическое исследование водного процесса культуры"),
-  ).toBeVisible();
+  await expect(page.locator(".prepared-question-routes li")).toHaveCount(5);
+  await expect(page.locator("[data-evidence-row]").first()).toContainText(
+    "Синтетический источник явно называет направленную роль.",
+  );
+  await expect(page.locator("[data-answer]")).toHaveAttribute(
+    "data-answer-state",
+    "partial",
+  );
 
   const query = page.getByLabel("Термин, ID, тип утверждения или источник");
   await query.fill("ETEST012");
   await expect(page.locator("[data-search-status]")).toHaveText("1 / 13");
   await expect(page.locator("[data-evidence-row]:visible")).toHaveCount(1);
   await expect(page.locator("[data-evidence-row]:visible")).toContainText(
-    "ETEST012",
+    "A second synthetic validation record reports mixed evidence.",
+  );
+  await expect(page.locator("[data-answer]")).toHaveAttribute(
+    "data-answer-state",
+    "positive",
   );
   await expect(page).toHaveURL(/q=ETEST012/u);
 
   await query.fill("NO_SUCH_EVIDENCE");
   await expect(page.locator("[data-search-status]")).toHaveText("0 / 13");
   await expect(page.locator("[data-search-empty]")).toBeVisible();
+  await expect(page.locator("[data-answer]")).toHaveAttribute(
+    "data-answer-state",
+    "no_answer",
+  );
 });
 
 test("people and open work avoid inferred leadership and readiness claims", async ({
@@ -251,9 +261,9 @@ test.describe("without JavaScript", () => {
 
     await page.goto(`${base}/en/evidence/`);
     await expect(page.locator("[data-evidence-row]")).toHaveCount(13);
-    await expect(
-      page.getByRole("heading", { name: /Synthetic study/u }),
-    ).toBeVisible();
+    await expect(page.locator("[data-evidence-row]").first()).toContainText(
+      "The synthetic source explicitly names the directed role.",
+    );
 
     await page.goto(`${base}/en/graphs/GPTEST001/`);
     await expect(

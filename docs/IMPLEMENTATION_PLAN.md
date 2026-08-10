@@ -10,6 +10,10 @@
 > основу, не изменяет immutable v2 release и использует WP0–WP8 и отдельный
 > production v3 gate.
 
+> После независимого аудита production v3 дальнейшая работа выполняется по
+> `PORTAL_V3_REMEDIATION_PLAN_20260810.md`. Data release v3 остаётся immutable
+> stable, а UI проходит отдельный путь beta → accepted stable.
+
 ## Этап 0. Принятие технического задания
 
 Задачи:

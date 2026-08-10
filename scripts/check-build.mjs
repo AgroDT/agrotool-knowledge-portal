@@ -1,8 +1,40 @@
 import { access, readFile } from "node:fs/promises";
 
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+
 import { readCurrentRelease } from "./lib/current-release.mjs";
 
 const locales = ["ru", "en", "es", "zh-Hans"];
+
+const portalBuild = JSON.parse(
+  await readFile(new URL("../dist/portal-build.json", import.meta.url), "utf8"),
+);
+const portalBuildSchema = JSON.parse(
+  await readFile(
+    new URL("../schemas/ui/portal-build.schema.json", import.meta.url),
+    "utf8",
+  ),
+);
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+if (!ajv.validate(portalBuildSchema, portalBuild)) {
+  throw new Error(`Invalid portal-build.json: ${ajv.errorsText(ajv.errors)}`);
+}
+if (
+  portalBuild.data_release_id !==
+  (await readCurrentRelease()).pointer.release_id
+) {
+  throw new Error("portal-build.json data release differs from current.json");
+}
+if (
+  portalBuild.channel !== "beta" ||
+  portalBuild.acceptance_status !== "not_accepted"
+) {
+  throw new Error(
+    "The remediated UI must remain beta until owner acceptance is recorded",
+  );
+}
 
 for (const locale of locales) {
   for (const page of [
@@ -86,6 +118,7 @@ for (const path of [
   "schemas/v3/component_views.schema.json",
   "schemas/v3/component_state_events.schema.json",
   "schemas/v3/public-data.schema.json",
+  "schemas/ui/portal-build.schema.json",
 ]) {
   await access(new URL(`../dist/${path}`, import.meta.url));
 }

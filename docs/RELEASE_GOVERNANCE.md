@@ -255,3 +255,29 @@ prototype и затем на release candidate. Проверка фиксиру�
 9. Проверить GitHub Pages на exact commit B.
 10. Сохранить датированный reproducibility report со ссылками на CI, tag,
     manifest, hashes, design acceptance и остающиеся ограничения.
+
+### 13.7. Независимые data и UI releases
+
+Stable data package доказывает схемы, безопасность, provenance,
+referential-integrity, детерминизм и двухкоммитную идентичность. Он не
+доказывает, что UI прошёл D-48/D-49.
+
+UI release использует tags `portal-ui-v<semver>` и `/portal-build.json`.
+Допустимые состояния:
+
+- `beta + not_accepted` — можно публиковать поверх stable data при явной
+  маркировке и known limitations;
+- `stable + accepted` — только при signed dated owner review пяти D-30 flows;
+- `stable + not_accepted` и `beta + accepted` — invalid и блокируют build.
+
+Редактирование release notes может уточнять эту классификацию, но tag/payload
+исторического data release не перемещается и не переписывается.
+
+### 13.8. Remediation gate 2026-08-10
+
+До accepted UI stable обязательны: видимый evidence summary, FR-019 answer
+states, build-time version-aware resolver, language-of-parts fallback,
+FR-002/003/004 catalogues, explicit empty states, compact mobile navigation,
+cluster-first graph и blocking maintained-route budgets. Полный список и
+порядок PR зафиксированы в
+[PORTAL_V3_REMEDIATION_PLAN_20260810.md](./PORTAL_V3_REMEDIATION_PLAN_20260810.md).

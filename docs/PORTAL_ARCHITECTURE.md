@@ -367,3 +367,25 @@ Production build публикует machine-readable budget report. CI блок�
 выше 150 KiB gzip, overview map JS выше 100 KiB, cluster manifest выше 500 KiB,
 detail chunk выше 250 KiB и search query shard выше 750 KiB. Scale tests
 генерируют минимум 12 220 works и 8 080 persons из fixed seed.
+
+### 14.10. UI release identity и acceptance boundary
+
+Data и UI имеют независимые release identities. Immutable data сохраняет
+`<semver>+<date>` и двухкоммитный protocol. UI использует `portal-ui-v<semver>`
+и публикует `/portal-build.json`, детерминированный для exact source commit.
+
+```text
+current.json + release.json ---> validated data snapshot
+             exact release ID ---> portal-build.json
+Git commit + UI config --------> UI version/channel/acceptance
+owner report ------------------> stable UI gate
+```
+
+`portal-build.json` не является scientific data и не входит в immutable data
+payload. `channel: stable` требует `acceptance_status: accepted` и ссылку на
+датированный owner report. Pages может публиковать stable data через beta UI,
+но должен явно показывать оба статуса.
+
+Production route budget report измеряет raw/gzip HTML, DOM nodes, focusable
+elements, initial rows, viewport height и primary-task visibility для четырёх
+локалей. Synthetic scale artifacts не заменяют рендер maintained templates.

@@ -2,7 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
 import { pageCopy } from "../../i18n/page-copy";
+import { uiReleaseCopy } from "../../i18n/ui-release-copy";
+import { getPortalBuild } from "../../lib/portal-build";
 import { manifest } from "../../lib/release-data";
+import { withBase } from "../../lib/paths";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -16,6 +19,8 @@ interface Props {
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
+const uiCopy = uiReleaseCopy[locale];
+const portalBuild = getPortalBuild(manifest.release_id);
 ---
 
 <BaseLayout
@@ -28,8 +33,13 @@ const page = pageCopy[locale];
     <p class="eyebrow">{manifest.release_id}</p><h1>{copy.statusHeading}</h1><p
       class="lede"
     >
-      {copy.statusIntro}
-    </p><dl class="metadata-grid">
+      {uiCopy.betaNotice}
+    </p><div class="status-callout status-callout--beta" role="status">
+      <strong
+        >{uiCopy.interface} {portalBuild.ui_version} · {uiCopy.beta}</strong
+      >
+      <span>{uiCopy.notAccepted}</span>
+    </div><h2>{uiCopy.data} · {uiCopy.stable}</h2><dl class="metadata-grid">
       <div><dt>snapshot_date</dt><dd>{manifest.snapshot_date}</dd></div><div>
         <dt>source_private_commit</dt><dd>
           <code>{manifest.source_private_commit}</code>
@@ -45,8 +55,26 @@ const page = pageCopy[locale];
       </div><div>
         <dt>graph projections</dt><dd>{manifest.counts.graph_projections}</dd>
       </div>
-    </dl><h2>{page.releaseWarnings}</h2><ul>
+    </dl><h2>{uiCopy.interface} · {uiCopy.beta}</h2><dl class="metadata-grid">
+      <div><dt>ui_version</dt><dd>{portalBuild.ui_version}</dd></div><div>
+        <dt>channel</dt><dd>{portalBuild.channel}</dd>
+      </div><div>
+        <dt>acceptance_status</dt><dd>{portalBuild.acceptance_status}</dd>
+      </div><div>
+        <dt>source_commit</dt><dd><code>{portalBuild.source_commit}</code></dd>
+      </div><div>
+        <dt>source_timestamp</dt><dd>{portalBuild.source_timestamp}</dd>
+      </div><div>
+        <dt>acceptance_report</dt><dd>
+          {portalBuild.acceptance_report_path ?? "—"}
+        </dd>
+      </div>
+    </dl><p>
+      <a href={withBase("/portal-build.json")}>{uiCopy.buildMetadata}</a>
+    </p><h2>{page.releaseWarnings}</h2><ul>
       {manifest.warnings.map((warning) => <li>{warning}</li>)}
+    </ul><h2>{uiCopy.limitations}</h2><ul>
+      {portalBuild.known_limitations.map((limitation) => <li>{limitation}</li>)}
     </ul>
   </section>
 </BaseLayout>

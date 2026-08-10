@@ -9,6 +9,7 @@
   --line: oklch(86% 0.008 95);
   --focus: #005fcc;
   --success: #24724b;
+  --warning: #8a5a00;
   --font-display: "Iowan Old Style", Charter, Georgia, "Noto Serif", serif;
   --font-interface: "Segoe UI", "Noto Sans", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
@@ -165,6 +166,39 @@ a:focus-visible,
   border: 1px solid var(--paper);
   border-radius: 50%;
   background: var(--success);
+}
+
+.status-mark--beta {
+  border-radius: 0;
+  background: var(--warning);
+  transform: rotate(45deg);
+}
+
+.status-callout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-block: 1.5rem 2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+}
+
+.status-callout--beta {
+  border-left: 0.35rem solid var(--warning);
+  background: color-mix(in oklch, var(--warning) 8%, var(--paper));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
+  clip: rect(0, 0, 0, 0);
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 [aria-current="page"] {

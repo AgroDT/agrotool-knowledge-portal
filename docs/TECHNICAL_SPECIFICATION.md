@@ -1,9 +1,10 @@
 # Техническое задание: AgroTool Knowledge Portal
 
-Версия документа: 1.1
+Версия документа: 1.2
 Статус: утверждённое ТЗ; реализация и приёмка фиксируются датированным
 reproducibility report
-Дата фиксации: 2026-08-03; дополнение vNext утверждено 2026-08-07
+Дата фиксации: 2026-08-03; дополнение vNext утверждено 2026-08-07; разделение
+data/UI release status утверждено 2026-08-10
 
 ## 1. Назначение
 
@@ -26,8 +27,9 @@ reproducibility report
 
 ## 2. Итоговый продукт
 
-Результатом является статический мультиязычный сайт и версионированный публичный
-набор данных. Сайт публикуется из
+Результатом является статический мультиязычный сайт и независимо
+версионированный публичный набор данных. Stable data snapshot не означает, что
+интерфейс прошёл UX-приёмку. Сайт публикуется из
 `https://github.com/AgroDT/agrotool-knowledge-portal` через GitHub Pages.
 
 Публичный продукт включает:
@@ -583,6 +585,12 @@ schema versions, algorithm versions, translation completeness и hashes.
 - minor — новые сущности/поля с обратной совместимостью;
 - patch — исправления без изменения совместимого контракта.
 
+Интерфейс имеет отдельную SemVer-версию и tag namespace `portal-ui-v*`.
+Machine-readable `/portal-build.json` связывает UI version/channel, exact
+source commit, data release и acceptance report. UI channel `stable` допустим
+только при `acceptance_status: accepted`; data release при этом не
+переписывается и не получает ложную UX-классификацию.
+
 ## 15. Выпуск и блокирующие проверки
 
 Публикация блокируется, если обнаружены:
@@ -770,6 +778,19 @@ gzip. Cytoscape и graph detail chunks не входят в initial home payload
 Граф является progressive enhancement. WCAG 2.2 AA, keyboard, reflow,
 reduced-motion и non-color semantics остаются critical gates.
 
+### UI-010. Независимый статус интерфейса
+
+Release strip и status page одновременно и раздельно показывают data release и
+UI release. До signed dated owner review пяти flows интерфейс маркируется
+`beta / usability not accepted`, даже если immutable data package и
+engineering CI стабильны. Предупреждение в data manifest не заменяет UI
+acceptance и не превращает `blocked` traceability row в warning.
+
+Критические UX budgets дополнительно ограничивают HTML, DOM, число focusable
+elements, initial rows и расстояние до primary task. Значения и route classes
+версионируются в утверждённом remediation plan; их превышение блокирует
+поддерживаемый UI release.
+
 ### SEC-006. Внешние снимки
 
 Public repository не читает внешний model repository и не использует GitHub
@@ -779,10 +800,12 @@ licence coverage. Scheduled harvest отсутствует.
 
 ### Приёмка vNext
 
-Stable v3 release требует реального allowlisted vertical slice 3–5
-компонентов, полного прохождения v1/v2 regression, v3 semantic gates, пяти
-эталонных flows, owner UX review, scale/accessibility budgets, двухкоммитного
-release protocol, GitHub Release и проверки Pages на точном release commit.
+Stable v3 **data release** требует реального allowlisted vertical slice 3–5
+компонентов, v1/v2 regression, v3 semantic gates и двухкоммитного release
+protocol. Stable/accepted **UI release** дополнительно требует пяти эталонных
+flows, owner UX review, scale/accessibility/route budgets, отдельного UI tag,
+GitHub Release и проверки Pages на точном UI commit. До закрытия UI gates
+stable data может обслуживаться только явно маркированным beta-интерфейсом.
 
 Детали и трассируемость:
 

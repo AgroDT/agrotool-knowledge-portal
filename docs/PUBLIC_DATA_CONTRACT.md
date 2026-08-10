@@ -615,3 +615,15 @@ algorithm version, input IDs/hashes, limitations и ссылки. Он не ст
 schema допускает пустоту и UI честно показывает `unknown`/fallback. Production
 vertical slice считается готовым лишь при наличии 3–5 реальных allowlisted
 components с достаточной сквозной трассировкой.
+
+### 20.11. UI build metadata вне immutable data package
+
+`/portal-build.json` описывает версию и acceptance channel поддерживаемого
+интерфейса. Он не является scientific record, не входит в
+`public/data/releases/<version>` и не изменяет data release status.
+
+Обязательные связи: exact UI source commit, текущий validated data release ID,
+UI SemVer, `beta|stable`, `not_accepted|accepted`, known limitations и optional
+dated acceptance report. `stable` разрешён только вместе с `accepted` и
+непустым report path. Изменение UI metadata не разрешает менять immutable
+payload, создавать version contexts или добавлять scientific facts.

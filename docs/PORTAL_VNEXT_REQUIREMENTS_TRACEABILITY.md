@@ -1,7 +1,7 @@
 # Трассируемость решений D-01—D-65 для vNext
 
-Дата: 2026-08-07
-Статус: обязательная карта реализации и приёмки
+Дата: 2026-08-07; аудит статусов обновлён 2026-08-10
+Статус: обязательная карта реализации и приёмки; data v3 stable, UI beta
 
 Источник решений —
 [продуктовое интервью](./PORTAL_PRODUCT_INTERVIEW_20260807.md), проверенное в
@@ -93,3 +93,22 @@
 Итоговая заполненная матрица и ссылки на CI включаются в датированный
 reproducibility report. Production data gate D-55/D-61 нельзя закрыть
 синтетическим fixture.
+
+## Аудит maintained UI от 2026-08-10
+
+| Блок | Статус | Причина |
+|---|---|---|
+| Data contract/privacy/provenance | `automated-pass` | immutable v3 release и CI подтверждены |
+| D-18/D-19 open-work semantics | `blocked` | нулевой snapshot не имеет явного empty/scope state |
+| D-23/D-24/D-30/D-44/D-45 search | `blocked` | нет видимого extractive overview и обязательных answer states |
+| D-27/D-28/D-51 expert graph | `blocked` | maintained UI остаётся projection-first |
+| D-32/D-33/D-34 resolver | `blocked` | runtime helper не учитывает version/authority order |
+| D-48/D-49 owner acceptance | `blocked` | signed dated review отсутствует |
+| D-50 scale artifacts | `automated-pass` | synthetic shards/chunks проходят budgets, но не доказывают maintained UI |
+| D-53 locale fallback | `blocked` | presentation теряет `usedLocale`/`fallback_ru` |
+| D-64 mobile | `blocked` | navigation занимает значительную часть первого viewport |
+
+`blocked` строки запрещают только accepted/stable UI classification. Они не
+отзывают уже опубликованный immutable data package. Актуальный порядок
+исправления задан в
+[PORTAL_V3_REMEDIATION_PLAN_20260810.md](./PORTAL_V3_REMEDIATION_PLAN_20260810.md).

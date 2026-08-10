@@ -1,5 +1,10 @@
 # Аудит переноса источника в preview v3
 
+> Исторический source/preview audit. Production data v3 впоследствии был
+> опубликован; UX-ограничения пунктов ниже не были закрыты и подтверждены
+> независимым аудитом 2026-08-10. Актуальный статус:
+> [PORTAL_V3_AUDIT_ASSESSMENT_20260810.md](./PORTAL_V3_AUDIT_ASSESSMENT_20260810.md).
+
 Дата: 2026-08-08
 
 Ветка: `release/v3-gitlab-source-preview`

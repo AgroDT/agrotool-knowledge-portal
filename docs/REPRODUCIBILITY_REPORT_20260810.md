@@ -64,3 +64,12 @@ allowlisted package. Private/GitLab source в ходе этой проверки
 Отчёт не утверждает текущую работоспособность software components, научную или
 полевую валидность модели, фактический небиблиографический вклад персон,
 официальность algorithmic groups либо полноту карты исследований.
+
+## Последующее remediation
+
+Этот отчёт сохраняет состояние audited release commit и не переписывается
+задним числом. Реализация beta-кандидата `3.1.0-beta.1`, новые route budgets и
+результаты повторного полного gate зафиксированы отдельно в
+[PORTAL_V3_1_BETA_VERIFICATION_20260810.md](./PORTAL_V3_1_BETA_VERIFICATION_20260810.md).
+Ручная D-48/D-49 приёмка остаётся незаполненной в
+[PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md](./PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md).

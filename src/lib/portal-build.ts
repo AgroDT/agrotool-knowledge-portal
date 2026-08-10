@@ -34,7 +34,7 @@ export function getPortalBuild(dataReleaseId: string) {
     acceptance_report_path: null,
     known_limitations: [
       "Owner acceptance for the five D-30 flows is not recorded.",
-      "Evidence-aware search and cluster-first graph navigation remain under remediation.",
+      "The v3 data release has no explicit component version contexts; production component-line resolution therefore remains unknown.",
       "Broad-audience usability has not been independently validated.",
     ],
   };

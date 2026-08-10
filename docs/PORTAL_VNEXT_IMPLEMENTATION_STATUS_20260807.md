@@ -4,7 +4,8 @@
 > release-status документом. После аудита 2026-08-10 data v3 остаётся stable,
 > UI — beta; см.
 > [PORTAL_V3_AUDIT_ASSESSMENT_20260810.md](./PORTAL_V3_AUDIT_ASSESSMENT_20260810.md)
-> и [план remediation](./PORTAL_V3_REMEDIATION_PLAN_20260810.md).
+> и
+> [аудит выполнения remediation](./PORTAL_V3_REMEDIATION_COMPLETION_AUDIT_20260810.md).
 
 Дата: 2026-08-07
 

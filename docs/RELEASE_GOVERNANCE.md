@@ -187,11 +187,15 @@ runtime/build/Pages gate.
 ### 13.2. V3 data gate
 
 Synthetic fixture разрешён для schemas, tests, scale и UI development, но не
-закрывает production gate. Stable v3 release запрещён без allowlisted package,
-который содержит 3–5 реальных компонентов с достаточной сквозной трассировкой.
+закрывает production gate. Первый stable v3 release был запрещён без
+allowlisted package с 3–5 реальными компонентами и достаточной сквозной
+трассировкой. Этот data gate выполнен выпуском `3.0.0+20260808`; его immutable
+release directory, current pointer и tag не переписываются.
 
-До этого момента `public/data/current.json` продолжает указывать на stable v2;
-его immutable release directory и tag не изменяются.
+Последующие UI beta releases используют этот stable data snapshot независимо
+от UI acceptance. Новые public fields, включая component version contexts,
+принимаются только новым allowlisted package и, если меняют data contract,
+новым immutable data release по тому же fail-closed protocol.
 
 ### 13.3. External snapshot package
 

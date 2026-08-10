@@ -96,3 +96,11 @@ Implementation commit: `330d916591dc466c089c14fb62e9fc0cb0502b13`.
 [дополнении от 2026-08-11](./PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md).
 Классификация не изменилась: automated GO для beta, NO-GO для accepted/stable
 до D-48/D-49 и нового allowlist context.
+
+Итоговая повторная сверка каждого пункта исходной цели обнаружила и закрыла
+ещё два пробела: FR-003 теперь показывает aliases, source-linked graph metrics
+и их no-ranking limitation, а FR-004 — public sources, evidence layers,
+predecessor/successor states и явное отсутствие evidence IDs. Implementation
+commit: `dfe3d23c64340aed1e7095d87fb7e993c32ad37b`. Полная матрица `proved /
+external gate / not applicable` опубликована в
+[objective completion audit](./PORTAL_V3_1_OBJECTIVE_COMPLETION_AUDIT_20260811.md).

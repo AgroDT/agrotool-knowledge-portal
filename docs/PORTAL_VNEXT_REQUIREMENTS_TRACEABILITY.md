@@ -51,8 +51,8 @@
 | D-34 | Каждая линия имеет свою evidence hierarchy | v3 config/schema | cross-line inheritance negative test | 1, 3 |
 | D-35 | Immutable snapshot и live activity различимы | release UI/architecture | no live read; snapshot timestamp | 1, 4 |
 | D-36 | External Releases/Issues поступают snapshot package | issue/mapping snapshot C | source identity/hash/licence tests | 1 |
-| D-37 | Person roles разделены и evidence-backed | person_role_assertions C/UI | author-order/centrality negative tests | 1, 6 |
-| D-38 | Algorithmic group всегда hypothesis | group page vocabulary + published run ledger | status/label/parameter locale tests | 6 |
+| D-37 | Person roles разделены и evidence-backed; metrics не становятся ranking | person_role_assertions C/UI + aliases/sources/metrics presentation | author-order/centrality/no-ranking negative tests | 1, 6 |
+| D-38 | Algorithmic group всегда hypothesis; lineage/evidence/run details не скрыты | group page vocabulary + sources/layers/lineage + published run ledger | status/label/parameter/source/zero-state locale tests | 6 |
 | D-39 | Contact не inferred; участие через Issue | group/open-work UI | no email/inferred-contact scan | 6 |
 | D-40 | Readiness новичка не оценивается | open-work card | forbidden copy/property test | 1, 6 |
 | D-41 | Gaps разделены по семантическим типам | gap_candidates C/UI | enum and no-composite-score tests | 1, 6 |
@@ -106,7 +106,8 @@ reproducibility report. Production data gate D-55/D-61 нельзя закрыт
 | Production component version contexts | `blocked` | immutable data v3 не содержит нового allowlisted context; UI честно показывает `unknown` |
 | D-48/D-49 owner acceptance | `blocked` | signed dated review отсутствует |
 | D-50 scale/maintained-route budgets | `automated-pass` | 10× artifacts и production HTML/DOM/focus/height/JS budgets fail closed |
-| D-38 group semantics | `automated-pass` | group остаётся `working_hypothesis`; allowlisted run IDs разрешаются в опубликованный ledger с algorithm, implementation, seed, resolution, thresholds, versions и input hash; отсутствие ledger показывается явно |
+| D-37 person evidence and metrics | `automated-pass` | profiles показывают aliases, works/memberships, evidence-backed roles, public sources и опубликованные graph metrics с definition/filters/projection; metrics явно не доказывают качество, вклад или лидерство и не образуют leaderboard |
+| D-38 group semantics | `automated-pass` | group остаётся `working_hypothesis`; видимы sources, evidence layers, lineage и honest zero states; allowlisted run IDs разрешаются в ledger с algorithm, implementation, seed, resolution, thresholds, versions и input hash |
 | D-53 locale fallback and labels | `automated-pass` | presentation сохраняет `usedLocale`, `lang` и видимый `fallback_ru`; raw enums имеют четырёхъязычные labels, неизвестные значения не повышают статус; ES/ZH editorial approval не заявлен |
 | D-64 mobile | `automated-pass` | native disclosure, 390×844 first-task и route budgets проходят; owner mobile flow остаётся в D-48/D-49 |
 

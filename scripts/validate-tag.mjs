@@ -1,4 +1,12 @@
+import { execFileSync } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
 import { readCurrentRelease } from "./lib/current-release.mjs";
+import {
+  validateDataReleaseTag,
+  validateUiReleaseTag,
+} from "./lib/tag-validation.mjs";
 
 const refType = process.env.GITHUB_REF_TYPE;
 const refName = process.env.GITHUB_REF_NAME;
@@ -7,19 +15,26 @@ if (refType !== "tag") {
   process.exit(0);
 }
 
+if (refName?.startsWith("portal-ui-v")) {
+  const distRoot = resolve(process.env.PORTAL_DIST_ROOT ?? "dist");
+  const portalBuild = JSON.parse(
+    await readFile(resolve(distRoot, "portal-build.json"), "utf8"),
+  );
+  const sourceCommit = process.env.GITHUB_SHA
+    ? execFileSync("git", ["rev-parse", `${process.env.GITHUB_SHA}^{commit}`], {
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+      }).trim()
+    : undefined;
+  console.log(
+    validateUiReleaseTag({
+      refName,
+      portalBuild,
+      sourceCommit,
+    }),
+  );
+  process.exit(0);
+}
+
 const { manifest, pointer } = await readCurrentRelease();
-if (pointer.channel !== "stable") {
-  throw new Error("Release tags require a stable current pointer");
-}
-const match = pointer.release_id.match(
-  /^([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]{8})$/,
-);
-if (!match) throw new Error("Stable release ID has an invalid tag mapping");
-const expectedTag = `v${match[1]}-${match[2]}`;
-if (refName !== expectedTag) {
-  throw new Error(`Tag mismatch: ${refName} != ${expectedTag}`);
-}
-if (manifest.release_id !== pointer.release_id) {
-  throw new Error("Tag manifest and current pointer differ");
-}
-console.log(`RELEASE_TAG_OK ${refName}`);
+console.log(validateDataReleaseTag({ refName, pointer, manifest }));

@@ -1,7 +1,7 @@
 # Трассируемость решений D-01—D-65 для vNext
 
-Дата: 2026-08-07
-Статус: обязательная карта реализации и приёмки
+Дата: 2026-08-07; аудит статусов обновлён 2026-08-11
+Статус: обязательная карта реализации и приёмки; data v3 stable, UI beta
 
 Источник решений —
 [продуктовое интервью](./PORTAL_PRODUCT_INTERVIEW_20260807.md), проверенное в
@@ -51,8 +51,8 @@
 | D-34 | Каждая линия имеет свою evidence hierarchy | v3 config/schema | cross-line inheritance negative test | 1, 3 |
 | D-35 | Immutable snapshot и live activity различимы | release UI/architecture | no live read; snapshot timestamp | 1, 4 |
 | D-36 | External Releases/Issues поступают snapshot package | issue/mapping snapshot C | source identity/hash/licence tests | 1 |
-| D-37 | Person roles разделены и evidence-backed | person_role_assertions C/UI | author-order/centrality negative tests | 1, 6 |
-| D-38 | Algorithmic group всегда hypothesis | group page vocabulary | status/label locale tests | 6 |
+| D-37 | Person roles разделены и evidence-backed; metrics не становятся ranking | person_role_assertions C/UI + aliases/sources/metrics presentation | author-order/centrality/no-ranking negative tests | 1, 6 |
+| D-38 | Algorithmic group всегда hypothesis; lineage/evidence/run details не скрыты | group page vocabulary + sources/layers/lineage + published run ledger | status/label/parameter/source/zero-state locale tests | 6 |
 | D-39 | Contact не inferred; участие через Issue | group/open-work UI | no email/inferred-contact scan | 6 |
 | D-40 | Readiness новичка не оценивается | open-work card | forbidden copy/property test | 1, 6 |
 | D-41 | Gaps разделены по семантическим типам | gap_candidates C/UI | enum and no-composite-score tests | 1, 6 |
@@ -67,7 +67,7 @@
 | D-50 | Архитектура выдерживает минимум 10× | scale fixture | CI scale report | 1, 5, 7–8 |
 | D-51 | Full graph использует aggregation и lazy details | cluster/chunk manifests | network/bundle scale assertions | 7–8 |
 | D-52 | Основной сценарий работает без graph/JS | static routes/tables/SVG | no-JS browser suite | 4–8 |
-| D-53 | Original content и fallback/status видимы | i18n/search/UI | locale/fallback/title tests | 4–5, 8 |
+| D-53 | Original content, labels и fallback/status видимы | i18n/search/UI | locale/enum/fallback/title tests | 4–5, 8 |
 | D-54 | Геофункциональность отсутствует в scope | product brief/non-goals | source/dependency review | 0, 8 |
 | D-55 | Первый slice содержит 3–5 evidence-rich components | production v3 package | end-to-end component trace test | production |
 | D-56 | Full graph находится в expert section | route/nav/home | link and initial-load test | 4, 7 |
@@ -93,3 +93,32 @@
 Итоговая заполненная матрица и ссылки на CI включаются в датированный
 reproducibility report. Production data gate D-55/D-61 нельзя закрыть
 синтетическим fixture.
+
+## Проверка beta-кандидата после remediation от 2026-08-10
+
+| Блок | Статус | Причина |
+|---|---|---|
+| Data contract/privacy/provenance | `automated-pass` | immutable v3 release и CI подтверждены |
+| D-18/D-19 open-work semantics | `automated-pass` | нулевой snapshot имеет count, scope, immutable/stale explanation и archive state |
+| D-23/D-24/D-30/D-44/D-45 search | `automated-pass` | release/locale manifests, query shards, visible summary, четыре answer states, 15 cases × 4 locales, combined URL filters и prepared no-JS routes |
+| D-27/D-28/D-51 expert graph | `automated-pass` | production начинает с 21 overlapping clusters и загружает адресуемые chunks; projection URLs сохранены |
+| D-32/D-33/D-34 resolver algorithm | `automated-pass` | schema v4, build-time `/component-state-resolutions.json`, input hashes и applicability → line-specific authority → date → conflicts покрыты negative unit tests |
+| Production component version contexts | `blocked` | immutable data v3 не содержит нового allowlisted context; UI честно показывает `unknown` |
+| D-48/D-49 owner acceptance | `blocked` | signed dated review отсутствует |
+| D-50 scale/maintained-route budgets | `automated-pass` | 10× artifacts и production HTML/DOM/focus/height/JS budgets fail closed |
+| D-37 person evidence and metrics | `automated-pass` | profiles показывают aliases, works/memberships, evidence-backed roles, public sources и опубликованные graph metrics с definition/filters/projection; metrics явно не доказывают качество, вклад или лидерство и не образуют leaderboard |
+| D-38 group semantics | `automated-pass` | group остаётся `working_hypothesis`; видимы sources, evidence layers, lineage и honest zero states; allowlisted run IDs разрешаются в ledger с algorithm, implementation, seed, resolution, thresholds, versions и input hash |
+| D-53 locale fallback and labels | `automated-pass` | presentation сохраняет `usedLocale`, `lang` и видимый `fallback_ru`; raw enums имеют четырёхъязычные labels, неизвестные значения не повышают статус; ES/ZH editorial approval не заявлен |
+| D-64 mobile | `automated-pass` | native disclosure, 390×844 first-task и route budgets проходят; owner mobile flow остаётся в D-48/D-49 |
+
+`blocked` строки запрещают только accepted/stable UI classification. Они не
+отзывают уже опубликованный immutable data package. Актуальный порядок
+исправления задан в
+[PORTAL_V3_REMEDIATION_PLAN_20260810.md](./PORTAL_V3_REMEDIATION_PLAN_20260810.md),
+автоматическое evidence — в
+[beta verification report](./PORTAL_V3_1_BETA_VERIFICATION_20260810.md), а
+ручной gate — в
+[owner acceptance checklist](./PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md).
+Follow-up по maintained Open Design handoff, публичным labels и параметрам групп
+зафиксирован в
+[PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md](./PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md).

@@ -1,5 +1,10 @@
 # План production release v3
 
+> Исторический release plan. По независимому аудиту 2026-08-10 data package
+> остаётся stable, а UI переклассифицирован в `beta / usability not accepted`.
+> Актуальные действия находятся в
+> [PORTAL_V3_REMEDIATION_PLAN_20260810.md](./PORTAL_V3_REMEDIATION_PLAN_20260810.md).
+
 Дата: 2026-08-08
 
 Release ID: `3.0.0+20260808`

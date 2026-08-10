@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import RecordList from "../../../../components/RecordList.astro";
+import WorksFilters from "../../../../components/WorksFilters.astro";
 import { interfaceCopy, locales, type Locale } from "../../../../i18n/config";
 import { pageCopy } from "../../../../i18n/page-copy";
 import {
@@ -56,10 +57,20 @@ const pages = Math.ceil(records.length / PAGE_SIZE);
         </>
       )
     }
-    <RecordList {locale} {collection} records={records.slice(0, PAGE_SIZE)} />
+    {collection === "works" && <WorksFilters {locale} />}
+    <div
+      data-work-results={collection === "works" ? "" : undefined}
+      tabindex={collection === "works" ? -1 : undefined}
+    >
+      <RecordList {locale} {collection} records={records.slice(0, PAGE_SIZE)} />
+    </div>
     {
       pages > 1 && (
-        <nav class="pagination" aria-label={copy.page}>
+        <nav
+          class="pagination"
+          aria-label={copy.page}
+          data-server-pagination={collection === "works" ? "" : undefined}
+        >
           <>
             <span>
               {copy.page} 1 {copy.of} {pages}
@@ -69,6 +80,16 @@ const pages = Math.ceil(records.length / PAGE_SIZE);
             </a>
           </>
         </nav>
+      )
+    }
+    {
+      collection === "works" && (
+        <nav
+          class="pagination client-pagination"
+          aria-label={copy.page}
+          data-client-pagination
+          hidden
+        />
       )
     }
   </section>

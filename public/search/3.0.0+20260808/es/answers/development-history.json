@@ -1,0 +1,33 @@
+{
+  "algorithm_version": "prepared-d30-v1.0.0",
+  "destination": "/es/development/",
+  "evidence_summary_ids": [
+    "E079C889FA1DE15C1",
+    "E19D622CA379D6D6D",
+    "E3CD75C36E6FFAC24",
+    "E613B1D7D93D4DF39",
+    "E623667A1C6A60BFA",
+    "E7D6AD3C98580DFB1",
+    "EC2B80D6FEE308F14",
+    "ECD7440CD255C6001"
+  ],
+  "format_version": "1.0.0",
+  "input_ids": [
+    "HS16492F1F4D858AEE",
+    "HS275E81BBE0542B40",
+    "HS29E7C1E022EDCF6B",
+    "HS5B0769C490C622A6",
+    "HS5E45624BB4648099",
+    "HS6DFDBB8F12272971",
+    "HS9791C8E26C542A73",
+    "HSF9652754EF4737C2"
+  ],
+  "limitations": "El resultado es una selección determinista de campos allowlisted de la versión actual, no una nueva síntesis científica. La ausencia de coincidencias no prueba que no exista investigación.",
+  "locale": "es",
+  "query": "¿Cómo se desarrolló AgroTool y qué etapas documentadas lo cambiaron?",
+  "question_id": "development-history",
+  "release_id": "3.0.0+20260808",
+  "schema_version": "1.0.0",
+  "source_release_manifest_sha256": "b2cfd540e6d8ad7d163838dd093b365ae183440890ccc35fc7d90f4d91fd061c",
+  "state": "partial"
+}

@@ -235,3 +235,29 @@
 97. UX-приёмку выполняет владелец без обязательного внешнего пользовательского
     исследования. Поэтому полезность для широкой аудитории остаётся явно
     указанной продуктовой гипотезой, а не доказанным результатом исследования.
+
+## Remediation по независимому аудиту 2026-08-10
+
+98. Data release `3.0.0+20260808` сохраняется как immutable stable snapshot;
+    его tag, payload и checksums не переписываются из-за UX-дефектов.
+99. UI release имеет независимую SemVer-версию и tags `portal-ui-v*`. До
+    закрытия D-48/D-49 текущий интерфейс называется
+    `beta / usability not accepted`.
+100. `/portal-build.json` является machine-readable источником UI version,
+     channel, acceptance status, exact source commit, data release и known
+     limitations. UI stable требует датированной ссылки на acceptance report.
+101. Пять D-30 flows принимает владелец на desktop 1440×900 и mobile 390×844;
+     любой critical block запрещает stable UI. Обязательного внешнего
+     пользовательского исследования по-прежнему нет.
+102. UX/performance budgets поддерживаемых routes fail closed. Они измеряют не
+     только JavaScript/chunks, но и HTML, DOM, focusable elements, initial rows,
+     page height и положение primary task.
+103. Допустимые version contexts и default для каждой пары component × line
+     поступают только в новом allowlist input с provenance. Public builder не
+     выводит этот product/scientific выбор из даты существующих events.
+104. State resolver работает build-time: applicability предшествует authority,
+     authority предшествует дате, а применимые конфликты сохраняются. Browser
+     получает готовый объяснимый resolution artifact.
+105. `/evidence/` является canonical evidence-aware search; `/search/`
+     использует тот же index/engine. No-JavaScript acceptance обеспечивается
+     prepared routes пяти вопросов, а не несуществующим server API.

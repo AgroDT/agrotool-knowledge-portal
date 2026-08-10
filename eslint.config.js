@@ -8,6 +8,7 @@ export default [
       "dist/**",
       "node_modules/**",
       "public/data/releases/**",
+      "public/graph/**",
       "tests/.tmp/**",
     ],
   },

@@ -1,14 +1,28 @@
 ---
+import EvidenceCard from "../../../components/EvidenceCard.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { locales } from "../../../i18n/config";
+import { evidenceCopy } from "../../../i18n/evidence-copy";
+import { catalogCopy } from "../../../i18n/catalog-copy";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { vnextCopy } from "../../../i18n/vnext-copy";
+import {
+  EVIDENCE_PAGE_SIZE,
+  EVIDENCE_SEARCH_ALGORITHM,
+} from "../../../lib/evidence-search-engine";
 import { withBase } from "../../../lib/paths";
-import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
+import {
+  IS_V3_FIXTURE,
+  IS_V3_ALLOWLIST_PREVIEW,
+  IS_V3_RELEASE,
+  RELEASE_ID,
+  getTable,
+} from "../../../lib/release-data";
 import {
   getV3Table,
+  getComponents,
   localized,
   type EvidenceRecord,
-  type VNextRecord,
 } from "../../../lib/vnext-data";
 
 export function getStaticPaths() {
@@ -21,14 +35,42 @@ export function getStaticPaths() {
 
 const { locale } = Astro.props;
 const copy = vnextCopy[locale];
+const searchCopy = evidenceCopy[locale];
+const filtersCopy = catalogCopy[locale];
 const evidence = getV3Table("evidence_summaries") as EvidenceRecord[];
-const works = getV3Table("works") as VNextRecord[];
+const works = getTable("works");
+const components = getComponents();
+const unique = (values: Array<string | number | null>) =>
+  [...new Set(values.filter((value) => value !== null).map(String))].sort(
+    (left, right) => left.localeCompare(right, "en"),
+  );
+const filterOptions = {
+  entityTypes: ["evidence", "work", "person", "component", "group", "other"],
+  years: unique(works.map((work) => work.publication_year)).sort(
+    (left, right) => Number(right) - Number(left),
+  ),
+  languages: unique(works.flatMap((work) => work.languages)),
+  documentTypes: unique(works.map((work) => work.work_type)),
+  layers: unique(works.map((work) => work.relation_layer)),
+  statuses: unique(
+    works.flatMap((work) =>
+      [
+        "screening_status",
+        "relevance_status",
+        "body_status",
+        "doi_status",
+        "access_status",
+        "verification_status",
+      ].map((field) => `${field}=${String(work[field as keyof typeof work])}`),
+    ),
+  ),
+};
 const entries = evidence.map((item) => ({
   ...item,
   searchText: [
     item.evidence_summary_id,
     item.claim_type,
-    localized(item.summary, locale),
+    localized(item.summary, locale).text,
     item.source_id,
     item.subject_id,
     item.object_id ?? "",
@@ -37,6 +79,23 @@ const entries = evidence.map((item) => ({
     .join(" ")
     .toLocaleLowerCase(locale),
 }));
+const questionIds = [
+  "development-history",
+  "component-state",
+  "methods-publications",
+  "people-groups",
+  "open-work",
+];
+const initialInputIds = entries
+  .slice(0, 10)
+  .map((entry) => entry.evidence_summary_id);
+const pageSize = EVIDENCE_PAGE_SIZE;
+const externalIndex = !IS_V3_FIXTURE && !IS_V3_ALLOWLIST_PREVIEW;
+const visibleEntries = externalIndex ? entries.slice(0, pageSize) : entries;
+const pages = Math.ceil(entries.length / pageSize);
+const evidenceManifestUrl = externalIndex
+  ? withBase(`/search/${RELEASE_ID}/${locale}/manifest.json`)
+  : "";
 ---
 
 <BaseLayout
@@ -45,7 +104,7 @@ const entries = evidence.map((item) => ({
   active="evidence"
   path="/evidence/"
 >
-  <section class="content-shell vnext-page-intro">
+  <section class="content-shell vnext-page-intro evidence-page-intro">
     <p class="eyebrow">extractive search · source links · immutable snapshot</p>
     <h1>{copy.evidence}</h1>
     <p class="lede">{copy.evidenceIntro}</p>
@@ -53,53 +112,28 @@ const entries = evidence.map((item) => ({
   </section>
 
   <section
-    class="content-shell publication-evidence"
-    aria-labelledby="publication-evidence"
+    class="content-shell evidence-search"
+    data-evidence-search
+    data-locale={locale}
+    data-state-copy={JSON.stringify(searchCopy.states)}
+    data-manifest-url={evidenceManifestUrl}
+    data-release-id={RELEASE_ID}
+    data-algorithm-version={EVIDENCE_SEARCH_ALGORITHM}
+    data-source-root={withBase(`/${locale}/catalog/sources/`)}
+    data-source-label={searchCopy.sourceRecord}
+    data-public-source-label={copy.publicSource}
+    data-applicability-label={searchCopy.applicability}
+    data-applicability-value={searchCopy.applicabilityUnavailable}
+    data-total-count={entries.length}
   >
     <header class="vnext-section-heading">
       <div>
-        <p class="eyebrow">original titles retained</p><h2
-          id="publication-evidence"
-        >
-          {copy.publicationsTitle}
-        </h2>
-      </div><p>{copy.publicationTranslationNote}</p>
+        <p class="eyebrow">{entries.length} evidence records</p>
+        <h2>{copy.evidenceSearchTitle}</h2>
+      </div>
+      <p>{copy.evidenceSearchIntro}</p>
     </header>
-    <ol>
-      {
-        works.map((work) => (
-          <li>
-            <h3>{String(work.title_original)}</h3>
-            {work.title_translated_ru && (
-              <p>
-                <strong>RU:</strong> {String(work.title_translated_ru)}
-              </p>
-            )}
-            <p>
-              {String(work.publication_year)} · {String(work.venue)} · DOI{" "}
-              {String(work.doi ?? "not available")}
-            </p>
-            <a
-              href={withBase(
-                `/${locale}/catalog/works/${String(work.work_id)}/`,
-              )}
-            >
-              {copy.publicationCard} →
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
 
-  <section class="content-shell evidence-search" data-evidence-search>
-    <header class="vnext-section-heading">
-      <div>
-        <p class="eyebrow">{entries.length} evidence records</p><h2>
-          {copy.evidenceSearchTitle}
-        </h2>
-      </div><p>{copy.evidenceSearchIntro}</p>
-    </header>
     <form class="evidence-search__form" role="search">
       <label for="evidence-query">{copy.evidenceSearchLabel}</label>
       <div>
@@ -108,110 +142,500 @@ const entries = evidence.map((item) => ({
           name="q"
           type="search"
           autocomplete="off"
+          minlength="2"
           data-evidence-query
-        /><button type="submit">{copy.search}</button>
+        />
+        <button type="submit">{copy.search}</button>
+        <button type="reset" class="secondary-button">
+          {searchCopy.clearSearch}
+        </button>
       </div>
+      <details class="evidence-search__advanced">
+        <summary>{searchCopy.advancedFilters}</summary>
+        <div class="evidence-search__filter-grid">
+          <label
+            >{searchCopy.entityType}<select name="entity">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.entityTypes.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.year}<select name="year">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.years.map((value) => (
+                  <option value={value}>{value}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.language}<select name="lang">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.languages.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.documentType}<select name="type">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.documentTypes.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.author}<input
+              name="author"
+              type="search"
+              autocomplete="off"
+            /></label
+          >
+          <label
+            >{filtersCopy.layer}<select name="layer">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.layers.map((value) => (
+                  <option value={value}>{humanLabel(value, locale)}</option>
+                ))
+              }
+            </select></label
+          >
+          <label
+            >{searchCopy.component}<select name="component">
+              <option value="">{filtersCopy.any}</option>{
+                components.map((component) => {
+                  const label = localized(component.labels, locale);
+                  return (
+                    <option
+                      value={component.component_id}
+                      lang={label.usedLocale}
+                    >
+                      {label.text}
+                    </option>
+                  );
+                })
+              }
+            </select></label
+          >
+          <label
+            >{filtersCopy.evidenceStatus}<select name="status">
+              <option value="">{filtersCopy.any}</option>{
+                filterOptions.statuses.map((value) => {
+                  const [field, status] = value.split("=", 2);
+                  return (
+                    <option value={value}>
+                      {humanLabel(field, locale)}: {humanLabel(status, locale)}
+                    </option>
+                  );
+                })
+              }
+            </select></label
+          >
+        </div>
+      </details>
       <p aria-live="polite" data-search-status>
         {entries.length}
         {copy.records}
       </p>
     </form>
+
+    <nav class="prepared-question-routes" aria-labelledby="prepared-questions">
+      <h3 id="prepared-questions">{searchCopy.preparedQuestions}</h3>
+      <p>{searchCopy.preparedQuestionsIntro}</p>
+      <ol>
+        {
+          copy.questions.map((question, index) => (
+            <li>
+              <a
+                href={withBase(
+                  `/${locale}/evidence/questions/${questionIds[index]}/`,
+                )}
+              >
+                {question}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <article class="evidence-answer" data-answer data-answer-state="partial">
+      <p class="eyebrow">
+        {searchCopy.answerState}: <strong data-answer-state-label
+          >partial</strong
+        >
+      </p>
+      <h3 data-answer-title>{searchCopy.states.partial.title}</h3>
+      <p data-answer-message>{searchCopy.states.partial.message}</p>
+      <dl class="inline-metadata">
+        <div>
+          <dt>{searchCopy.algorithm}</dt><dd>
+            <code>{EVIDENCE_SEARCH_ALGORITHM}</code>
+          </dd>
+        </div>
+        <div><dt>release</dt><dd><code>{RELEASE_ID}</code></dd></div>
+        <div>
+          <dt>{searchCopy.inputIds}</dt>
+          <dd data-answer-inputs>
+            {initialInputIds.join(", ")}{
+              entries.length > initialInputIds.length
+                ? ` … +${entries.length - initialInputIds.length}`
+                : ""
+            }
+          </dd>
+        </div>
+      </dl>
+      <details>
+        <summary>{searchCopy.searchLimitations}</summary>
+        <p>{searchCopy.searchLimitationsText}</p>
+      </details>
+    </article>
+  </section>
+
+  <section
+    class="content-shell evidence-results"
+    aria-labelledby="evidence-results"
+  >
+    <header class="vnext-section-heading">
+      <div>
+        <p class="eyebrow">visible summaries · point sources</p>
+        <h2 id="evidence-results">{copy.sourceEvidence}</h2>
+      </div>
+      <p>{copy.noEvidence}</p>
+    </header>
     <ol class="evidence-list" data-evidence-results>
       {
-        entries.map((item) => (
-          <li data-evidence-row data-search={item.searchText}>
-            <dl class="inline-metadata">
-              <>
-                <div>
-                  <>
-                    <dt>subject</dt>
-                    <dd>
-                      <code>{item.subject_id}</code>
-                    </dd>
-                  </>
-                </div>
-                <div>
-                  <>
-                    <dt>object</dt>
-                    <dd>
-                      <code>{item.object_id ?? "—"}</code>
-                    </dd>
-                  </>
-                </div>
-                <div>
-                  <>
-                    <dt>source</dt>
-                    <dd>
-                      <code>{item.source_id}</code>
-                    </dd>
-                  </>
-                </div>
-                <div>
-                  <>
-                    <dt>locator</dt>
-                    <dd>{item.locator ?? "—"}</dd>
-                  </>
-                </div>
-                <div>
-                  <>
-                    <dt>checked</dt>
-                    <dd>{item.checked_at}</dd>
-                  </>
-                </div>
-                <div>
-                  <>
-                    <dt>confidence</dt>
-                    <dd>{item.confidence}</dd>
-                  </>
-                </div>
-              </>
-            </dl>
-            {item.public_url && (
-              <a href={item.public_url}>{copy.publicSource} ↗</a>
-            )}
-          </li>
+        visibleEntries.map((item) => (
+          <EvidenceCard {item} {locale} searchText={item.searchText} />
         ))
       }
     </ol>
-    <p class="empty-state" hidden data-search-empty>
-      {copy.noMatches}
-    </p>
+    <p class="empty-state" hidden data-search-empty>{copy.noMatches}</p>
+    {
+      externalIndex && pages > 1 && (
+        <nav
+          class="pagination"
+          aria-label={copy.records}
+          data-evidence-pagination
+        >
+          <span>1 / {pages}</span>
+          <a href={withBase(`/${locale}/evidence/page/2/`)}>→</a>
+        </nav>
+      )
+    }
   </section>
+
+  <aside class="content-shell publication-catalogue-callout">
+    <h2>{searchCopy.worksCatalogue}</h2>
+    <p>{searchCopy.worksCatalogueIntro}</p>
+    <a class="button-link" href={withBase(`/${locale}/catalog/works/`)}>
+      {copy.publicationsTitle} →
+    </a>
+  </aside>
 </BaseLayout>
 
 <script>
+  import {
+    classifyEvidenceQuery,
+    filterEvidenceEntries,
+    type EvidenceQueryFilters,
+    type EvidenceSearchFacets,
+  } from "../../../lib/evidence-search-engine";
+  import type { Locale } from "../../../i18n/config";
+
+  type IndexEntry = {
+    id: string;
+    claimType: string;
+    summary: { text: string; status: string; usedLocale: string };
+    subjectId: string;
+    objectId: string | null;
+    sourceId: string;
+    locator: string | null;
+    checkedAt: string;
+    confidence: string;
+    publicUrl: string | null;
+    facets?: EvidenceSearchFacets;
+    searchText: string;
+    searchFields?: Record<string, string>;
+  };
+  type EvidenceShard = {
+    release_id: string;
+    locale: string;
+    algorithm_version: string;
+    entries: IndexEntry[];
+  };
+  type SearchManifest = {
+    release_id: string;
+    locale: string;
+    algorithm_version: string;
+    shards: Array<{ path: string; sha256: string; count: number }>;
+  };
+  type EvidenceIndex = { entries: IndexEntry[] };
+
   for (const root of document.querySelectorAll<HTMLElement>(
     "[data-evidence-search]",
   )) {
     const form = root.querySelector<HTMLFormElement>("form");
     const input = root.querySelector<HTMLInputElement>("[data-evidence-query]");
-    const rows = [...root.querySelectorAll<HTMLElement>("[data-evidence-row]")];
+    const resultsRoot = document.querySelector<HTMLElement>(
+      "[data-evidence-results]",
+    );
+    const initialRows = [
+      ...document.querySelectorAll<HTMLElement>("[data-evidence-row]"),
+    ];
+    const pagination = document.querySelector<HTMLElement>(
+      "[data-evidence-pagination]",
+    );
     const status = root.querySelector<HTMLElement>("[data-search-status]");
-    const empty = root.querySelector<HTMLElement>("[data-search-empty]");
-    if (!form || !input || !status || !empty) continue;
-    const apply = () => {
-      const query = input.value
-        .trim()
-        .toLocaleLowerCase(document.documentElement.lang);
-      let visible = 0;
-      for (const row of rows) {
-        const match = !query || (row.dataset.search ?? "").includes(query);
-        row.hidden = !match;
-        if (match) visible += 1;
+    const empty = document.querySelector<HTMLElement>("[data-search-empty]");
+    const answer = root.querySelector<HTMLElement>("[data-answer]");
+    const answerState = root.querySelector<HTMLElement>(
+      "[data-answer-state-label]",
+    );
+    const answerTitle = root.querySelector<HTMLElement>("[data-answer-title]");
+    const answerMessage = root.querySelector<HTMLElement>(
+      "[data-answer-message]",
+    );
+    const answerInputs = root.querySelector<HTMLElement>(
+      "[data-answer-inputs]",
+    );
+    if (
+      !form ||
+      !input ||
+      !resultsRoot ||
+      !status ||
+      !empty ||
+      !answer ||
+      !answerState ||
+      !answerTitle ||
+      !answerMessage ||
+      !answerInputs
+    ) {
+      continue;
+    }
+    const locale = (root.dataset.locale ?? "ru") as Locale;
+    const stateCopy = JSON.parse(root.dataset.stateCopy ?? "{}") as Record<
+      string,
+      { title: string; message: string }
+    >;
+    const domEntries = initialRows.map((row) => ({
+      id: row.dataset.evidenceId ?? "",
+      searchText: row.dataset.search ?? "",
+    }));
+    const filterNames = [
+      "entity",
+      "year",
+      "lang",
+      "type",
+      "author",
+      "layer",
+      "component",
+      "status",
+    ] as const;
+    const field = (name: (typeof filterNames)[number]) =>
+      (
+        form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement
+      ).value.trim();
+    const filters = (): EvidenceQueryFilters => ({
+      entity: field("entity"),
+      year: field("year"),
+      lang: field("lang"),
+      type: field("type"),
+      author: field("author"),
+      layer: field("layer"),
+      component: field("component"),
+      status: field("status"),
+    });
+    let indexPromise: Promise<EvidenceIndex> | null = null;
+    const getIndex = () => {
+      const url = root.dataset.manifestUrl;
+      if (!url) {
+        return Promise.resolve({
+          entries: domEntries as IndexEntry[],
+        });
       }
-      status.textContent = `${visible} / ${rows.length}`;
-      empty.hidden = visible !== 0;
+      return (indexPromise ??= fetch(url).then(async (response) => {
+        if (!response.ok)
+          throw new Error(`Evidence manifest HTTP ${response.status}`);
+        const manifest = (await response.json()) as SearchManifest;
+        if (
+          manifest.release_id !== root.dataset.releaseId ||
+          manifest.locale !== locale ||
+          manifest.algorithm_version !== root.dataset.algorithmVersion
+        ) {
+          throw new Error("Evidence manifest identity mismatch");
+        }
+        const shards = await Promise.all(
+          manifest.shards.map(async (descriptor) => {
+            const shardResponse = await fetch(
+              new URL(descriptor.path, response.url),
+            );
+            if (!shardResponse.ok) {
+              throw new Error(`Evidence shard HTTP ${shardResponse.status}`);
+            }
+            const shard = (await shardResponse.json()) as EvidenceShard;
+            if (
+              shard.release_id !== manifest.release_id ||
+              shard.locale !== locale ||
+              shard.algorithm_version !== manifest.algorithm_version ||
+              shard.entries.length !== descriptor.count
+            ) {
+              throw new Error("Evidence shard identity mismatch");
+            }
+            return shard.entries;
+          }),
+        );
+        return { entries: shards.flat() };
+      }));
+    };
+
+    const metadata = (term: string, value: string) => {
+      const wrapper = document.createElement("div");
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = term;
+      dd.textContent = value || "—";
+      wrapper.append(dt, dd);
+      return wrapper;
+    };
+
+    const renderCard = (entry: IndexEntry) => {
+      const item = document.createElement("li");
+      item.className = "evidence-card";
+      item.id = `evidence-${entry.id}`;
+      item.dataset.evidenceRow = "";
+      item.dataset.evidenceId = entry.id;
+      item.dataset.search = entry.searchText;
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "eyebrow";
+      eyebrow.textContent = `${entry.claimType} · ${entry.id}`;
+      const title = document.createElement("h3");
+      title.textContent = entry.summary.text;
+      title.lang = entry.summary.usedLocale;
+      if (entry.summary.status === "fallback_ru") {
+        const fallback = document.createElement("small");
+        fallback.className = "translation-status";
+        fallback.textContent = "fallback_ru";
+        title.append(" ", fallback);
+      }
+      const details = document.createElement("dl");
+      details.className = "inline-metadata";
+      details.append(
+        metadata("subject", entry.subjectId),
+        metadata("object", entry.objectId ?? "—"),
+        metadata("source", entry.sourceId),
+        metadata("locator", entry.locator ?? "—"),
+        metadata("checked", entry.checkedAt),
+        metadata("confidence", entry.confidence),
+        metadata(
+          root.dataset.applicabilityLabel ?? "applicability",
+          root.dataset.applicabilityValue ?? "—",
+        ),
+      );
+      const actions = document.createElement("p");
+      actions.className = "evidence-card__actions";
+      const source = document.createElement("a");
+      source.href = `${root.dataset.sourceRoot}${encodeURIComponent(entry.sourceId)}/`;
+      source.textContent = `${root.dataset.sourceLabel ?? "source"} →`;
+      actions.append(source);
+      if (entry.publicUrl) {
+        const publicSource = document.createElement("a");
+        publicSource.href = entry.publicUrl;
+        publicSource.textContent = `${root.dataset.publicSourceLabel ?? "public source"} ↗`;
+        actions.append(publicSource);
+      }
+      item.append(eyebrow, title, details, actions);
+      return item;
+    };
+
+    const render = async () => {
+      const query = input.value.trim();
+      const activeFilters = filters();
+      const hasFilters = Object.values(activeFilters).some(Boolean);
+      if (!query && !hasFilters) {
+        resultsRoot.replaceChildren(...initialRows);
+        pagination?.removeAttribute("hidden");
+      }
+      const index = query || hasFilters ? await getIndex() : null;
+      const allEntries = index?.entries ?? domEntries;
+      const entries = filterEvidenceEntries(allEntries, activeFilters, locale);
+      const result = query
+        ? classifyEvidenceQuery(query, entries, locale)
+        : {
+            state:
+              entries.length === 0
+                ? ("no_answer" as const)
+                : entries.length === 1
+                  ? ("positive" as const)
+                  : ("partial" as const),
+            matches: entries.map((entry) => entry.id),
+          };
+      const visibleIds = new Set(result.matches);
+      const showRows =
+        result.state === "positive" || result.state === "partial";
+      if ((query || hasFilters) && root.dataset.manifestUrl) {
+        const matchingEntries = showRows
+          ? (index?.entries ?? []).filter((entry) => visibleIds.has(entry.id))
+          : [];
+        resultsRoot.replaceChildren(
+          ...matchingEntries.slice(0, 50).map(renderCard),
+        );
+        pagination?.setAttribute("hidden", "");
+      } else {
+        for (const row of initialRows) {
+          row.hidden =
+            !showRows || !visibleIds.has(row.dataset.evidenceId ?? "");
+        }
+      }
+      const copy = stateCopy[result.state];
+      answer.dataset.answerState = result.state;
+      answerState.textContent = result.state;
+      answerTitle.textContent = copy?.title ?? result.state;
+      answerMessage.textContent = copy?.message ?? "";
+      answerInputs.textContent = result.matches.length
+        ? `${result.matches.slice(0, 10).join(", ")}${result.matches.length > 10 ? ` … +${result.matches.length - 10}` : ""}`
+        : "—";
+      status.textContent =
+        query || hasFilters
+          ? `${result.matches.length} / ${allEntries.length}`
+          : `${root.dataset.totalCount ?? entries.length}`;
+      empty.hidden = showRows && result.matches.length > 0;
       const url = new URL(window.location.href);
-      if (query) url.searchParams.set("q", input.value.trim());
-      else url.searchParams.delete("q");
+      url.searchParams.delete("q");
+      for (const name of filterNames) url.searchParams.delete(name);
+      if (query) url.searchParams.set("q", query);
+      for (const name of filterNames) {
+        const value = activeFilters[name];
+        if (value) url.searchParams.set(name, value);
+      }
       window.history.replaceState({}, "", url);
     };
-    input.value = new URL(window.location.href).searchParams.get("q") ?? "";
+
+    const initialParams = new URL(window.location.href).searchParams;
+    input.value = initialParams.get("q") ?? "";
+    for (const name of filterNames) {
+      const control = form.elements.namedItem(name) as
+        HTMLInputElement | HTMLSelectElement;
+      control.value = initialParams.get(name) ?? "";
+    }
+    if (filterNames.some((name) => Boolean(initialParams.get(name)))) {
+      form
+        .querySelector<HTMLDetailsElement>(".evidence-search__advanced")
+        ?.setAttribute("open", "");
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      apply();
+      void render();
     });
-    input.addEventListener("input", apply);
-    apply();
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => void render(), 0);
+    });
+    input.addEventListener("input", () => void render());
+    void render();
   }
 </script>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../../../../layouts/BaseLayout.astro";
+import { catalogCopy } from "../../../../../i18n/catalog-copy";
+import { humanLabel } from "../../../../../i18n/domain-labels";
+import { locales, type Locale } from "../../../../../i18n/config";
+import { withBase } from "../../../../../lib/paths";
+import {
+  workFacetKeys,
+  workFacetOptions,
+} from "../../../../../lib/work-facets";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = catalogCopy[locale];
+const options = workFacetOptions(locale);
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.facetRoutes} · AgroTool Knowledge Portal`}
+  active="catalog"
+  path="/catalog/works/filters/"
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">SSR · no JavaScript · single facet</p>
+    <h1>{copy.facetRoutes}</h1>
+    <p class="lede">{copy.facetRoutesIntro}</p>
+    <div class="facet-route-groups">
+      {
+        workFacetKeys.map((facet) => (
+          <section aria-labelledby={`facet-${facet}`}>
+            <h2 id={`facet-${facet}`}>{humanLabel(facet, locale)}</h2>
+            <ul class="tag-list facet-route-list">
+              {options
+                .filter((option) => option.facet === facet)
+                .map((option) => (
+                  <li>
+                    <a
+                      href={withBase(
+                        `/${locale}/catalog/works/filter/${facet}/${encodeURIComponent(option.value)}/`,
+                      )}
+                    >
+                      {option.label} ({option.count})
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

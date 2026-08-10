@@ -7,7 +7,8 @@ These flows operationalize decision D-30 from the [product interview](../../docs
 Question: «Как развивался AgroTool и какие подтверждённые этапы изменили модель?»
 
 1. Enter from the first question on home.
-2. Open the historical-stage catalogue or a prepared route.
+2. Open the prepared `/[lang]/evidence/questions/history/` route and continue
+   to the historical-stage catalogue.
 3. See exact period, date precision, validation status and `Рабочая гипотеза` where applicable.
 4. Follow links to component, work, group version and evidence records.
 5. Inspect the evidence summary and public source locator.
@@ -44,7 +45,8 @@ Acceptance:
 Question: «Какие методы используются для выбранной задачи и какие конкретные публикации это подтверждают?»
 
 1. Open evidence search from home or a component record.
-2. Search by phrase, stable ID, claim type, component or source.
+2. Search by phrase, stable ID, claim type, component or source on canonical
+   `/[lang]/evidence/`; `/search/` preserves the query and redirects here.
 3. Read an extractive result with subject, object, source ID, locator and checked date.
 4. Open the associated work record.
 5. Compare the unchanged original title with a separately labelled translation and translation status.
@@ -54,7 +56,8 @@ Acceptance:
 
 - search does not generate a new scientific answer;
 - partial and ambiguous results say what matched;
-- a no-answer result proposes filters or the full evidence list without filling the gap;
+- a no-answer result proposes filters, the paginated registry or another
+  prepared question without filling the gap;
 - a Russian fallback is marked `fallback_ru` and never styled as approved;
 - metadata-only and body-verified records remain distinguishable.
 
@@ -67,7 +70,9 @@ Question: «Кто внёс подтверждённый вклад в выбр�
 3. Distinguish bibliographic authorship, scientific contribution, software development and other role types.
 4. Inspect the role’s component, work, period, version applicability and evidence.
 5. See all group memberships without a forced primary group.
-6. Open a group version and review its hypothesis/validation wording.
+6. Open a group version and review its hypothesis/validation wording,
+   algorithm run coverage, algorithms, implementation/package, seeds,
+   resolutions, thresholds and input fingerprint.
 
 Acceptance:
 
@@ -75,6 +80,8 @@ Acceptance:
 - provisional identities are excluded by default and remain available only with a warning;
 - no external biography or contact crawl is present;
 - several memberships are both visually and textually represented.
+- a missing run ledger produces an explicit limitation and never reconstructed
+  algorithm parameters.
 
 ## Flow 5 — open directions and participation context
 
@@ -97,4 +104,17 @@ Acceptance:
 
 ## Cross-flow expert graph
 
-The graph is an optional expert route available from every major section. A+B and verified identities are the default. C/D, provisional identities and peripheral nodes require explicit opt-in. URL state, selected-node inspector, accessible tables, text summary and static SVG/PNG must share the same stable IDs.
+The graph is an optional expert route available from every major section. Its
+index is cluster-first and loads addressable detail chunks on demand; projection
+IDs remain secondary compatibility fields. A+B and verified identities are the
+default. C/D, provisional identities and peripheral nodes require explicit
+opt-in. URL state, selected-node inspector, paginated accessible tables, text
+summary and static SVG/PNG/GraphML must share the same stable IDs.
+
+## Cross-flow acceptance boundary
+
+Automated contracts demonstrate that each route exists and satisfies its
+technical/accessibility budget. Stable UI classification additionally requires
+the dated D-48/D-49 owner review on the exact deployed commit at desktop and
+390px mobile, including comprehension, task completion, evidence navigation,
+URL/locale retention and the no-JS equivalent.

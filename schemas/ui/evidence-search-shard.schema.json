@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/ui/evidence-search-shard.schema.json",
+  "title": "AgroTool Evidence Search Shard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "schema_version",
+    "release_id",
+    "locale",
+    "shard_id",
+    "algorithm_version",
+    "normalization_version",
+    "entries"
+  ],
+  "properties": {
+    "format_version": { "const": "1.0.0" },
+    "schema_version": { "const": "1.0.0" },
+    "release_id": { "type": "string", "minLength": 1 },
+    "locale": { "enum": ["ru", "en", "es", "zh-Hans"] },
+    "shard_id": { "type": "string", "pattern": "^query-[0-9]{2,}$" },
+    "algorithm_version": { "const": "evidence-weighted-extractive-v2.0.0" },
+    "normalization_version": { "const": "unicode-nfkd-alias-v1.0.0" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claimType",
+          "summary",
+          "subjectId",
+          "objectId",
+          "sourceId",
+          "locator",
+          "checkedAt",
+          "confidence",
+          "publicUrl",
+          "facets",
+          "searchFields",
+          "searchText"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "claimType": { "type": "string", "minLength": 1 },
+          "summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "status", "usedLocale"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "status": { "type": "string", "minLength": 1 },
+              "usedLocale": { "enum": ["ru", "en", "es", "zh-Hans"] }
+            }
+          },
+          "subjectId": { "type": "string", "minLength": 1 },
+          "objectId": { "type": ["string", "null"] },
+          "sourceId": { "type": "string", "minLength": 1 },
+          "locator": { "type": ["string", "null"] },
+          "checkedAt": { "type": "string", "format": "date" },
+          "confidence": { "type": "string", "minLength": 1 },
+          "publicUrl": { "type": ["string", "null"], "format": "uri" },
+          "facets": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entityTypes",
+              "years",
+              "languages",
+              "documentTypes",
+              "authorIds",
+              "authorTerms",
+              "layers",
+              "componentIds",
+              "statuses"
+            ],
+            "properties": {
+              "entityTypes": { "$ref": "#/$defs/stringSet" },
+              "years": { "$ref": "#/$defs/stringSet" },
+              "languages": { "$ref": "#/$defs/stringSet" },
+              "documentTypes": { "$ref": "#/$defs/stringSet" },
+              "authorIds": { "$ref": "#/$defs/stringSet" },
+              "authorTerms": { "$ref": "#/$defs/stringSet" },
+              "layers": { "$ref": "#/$defs/stringSet" },
+              "componentIds": { "$ref": "#/$defs/stringSet" },
+              "statuses": { "$ref": "#/$defs/stringSet" }
+            }
+          },
+          "searchFields": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "summary",
+              "claimType",
+              "subjectId",
+              "objectId",
+              "sourceId",
+              "locator"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "summary": { "type": "string" },
+              "claimType": { "type": "string" },
+              "subjectId": { "type": "string" },
+              "objectId": { "type": "string" },
+              "sourceId": { "type": "string" },
+              "locator": { "type": "string" }
+            }
+          },
+          "searchText": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stringSet": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    }
+  }
+}

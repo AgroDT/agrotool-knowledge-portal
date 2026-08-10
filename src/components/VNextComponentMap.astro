@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../i18n/config";
+import LocalizedText from "./LocalizedText.astro";
 import { vnextCopy } from "../i18n/vnext-copy";
 import { withBase } from "../lib/paths";
 import {
@@ -42,7 +43,7 @@ const defaultView = getDefaultComponentView() ?? views[0];
             value={view.component_view_id}
             selected={view.component_view_id === defaultView?.component_view_id}
           >
-            {localized(view.labels, locale)} · {view.view_version}
+            {localized(view.labels, locale).text} · {view.view_version}
           </option>
         ))
       }
@@ -64,8 +65,14 @@ const defaultView = getDefaultComponentView() ?? views[0];
             <p class="eyebrow">
               {view.purpose} · {view.audience}
             </p>
-            <h3>{localized(view.labels, locale)}</h3>
-            <p>{localized(view.descriptions, locale)}</p>
+            <h3>
+              <LocalizedText value={localized(view.labels, locale)} {locale} />
+            </h3>
+            <LocalizedText
+              value={localized(view.descriptions, locale)}
+              {locale}
+              as="p"
+            />
           </header>
           <ol class="component-map-list">
             {view.component_ids.map((componentId) => {
@@ -89,8 +96,17 @@ const defaultView = getDefaultComponentView() ?? views[0];
                   </span>
                   <div>
                     <p class="eyebrow">{component.component_id}</p>
-                    <h4>{localized(component.labels, locale)}</h4>
-                    <p>{localized(component.definitions, locale)}</p>
+                    <h4>
+                      <LocalizedText
+                        value={localized(component.labels, locale)}
+                        {locale}
+                      />
+                    </h4>
+                    <LocalizedText
+                      value={localized(component.definitions, locale)}
+                      {locale}
+                      as="p"
+                    />
                     <a href={withBase(componentHref(locale, componentId))}>
                       {copy.openComponent} →
                     </a>
@@ -101,7 +117,11 @@ const defaultView = getDefaultComponentView() ?? views[0];
           </ol>
           <details class="vnext-map__limitations">
             <summary>{copy.viewPurpose}</summary>
-            <p>{localized(view.limitations, locale)}</p>
+            <LocalizedText
+              value={localized(view.limitations, locale)}
+              {locale}
+              as="p"
+            />
             <dl class="inline-metadata">
               <div>
                 <dt>view_id</dt>

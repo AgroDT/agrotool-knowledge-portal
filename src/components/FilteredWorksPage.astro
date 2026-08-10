@@ -1,0 +1,57 @@
+---
+import { catalogCopy } from "../i18n/catalog-copy";
+import { interfaceCopy, type Locale } from "../i18n/config";
+import { withBase } from "../lib/paths";
+import { PAGE_SIZE } from "../lib/release-data";
+import type { WorkFacetKey, WorkRecord } from "../lib/work-facets";
+import RecordList from "./RecordList.astro";
+
+interface Props {
+  locale: Locale;
+  facet: WorkFacetKey;
+  value: string;
+  label: string;
+  records: WorkRecord[];
+  page: number;
+}
+
+const { locale, facet, value, label, records, page } = Astro.props as Props;
+const copy = catalogCopy[locale];
+const common = interfaceCopy[locale];
+const pages = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
+const start = (page - 1) * PAGE_SIZE;
+const root = `/${locale}/catalog/works/filter/${facet}/${encodeURIComponent(value)}/`;
+const pagePath = (target: number) =>
+  target === 1 ? root : `${root}page/${target}/`;
+---
+
+<section class="content-shell prose-page">
+  <p class="eyebrow">{copy.activeFacet} · {facet}</p>
+  <h1>{label}</h1>
+  <p>{records.length} {common.records.toLocaleLowerCase(locale)}</p>
+  <p>
+    <a href={withBase(`/${locale}/catalog/works/filters/`)}>
+      ← {copy.backToFilters}
+    </a>
+  </p>
+  <RecordList
+    {locale}
+    collection="works"
+    records={records.slice(start, start + PAGE_SIZE)}
+  />
+  {
+    pages > 1 && (
+      <nav class="pagination" aria-label={common.page}>
+        {page > 1 && (
+          <a href={withBase(pagePath(page - 1))}>{common.previous}</a>
+        )}
+        <span>
+          {common.page} {page} {common.of} {pages}
+        </span>
+        {page < pages && (
+          <a href={withBase(pagePath(page + 1))}>{common.next}</a>
+        )}
+      </nav>
+    )
+  }
+</section>

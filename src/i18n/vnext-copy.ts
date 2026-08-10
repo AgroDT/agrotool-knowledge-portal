@@ -22,6 +22,11 @@ type VNextCopy = {
   conflict: string;
   sourceEvidence: string;
   noEvidence: string;
+  versionContext: string;
+  contextUnavailable: string;
+  rawEventLedger: string;
+  rawEventLedgerIntro: string;
+  resolutionReason: string;
   capturedAt: string;
   notReadiness: string;
   archived: string;
@@ -49,23 +54,46 @@ type VNextCopy = {
   groupsNoPrimary: string;
   evidencedRoles: string;
   noRole: string;
+  noMembership: string;
+  networkMetrics: string;
+  networkMetricsWarning: string;
+  metricFilters: string;
+  noMetrics: string;
+  nameVariants: string;
   fullCard: string;
   notRankingTitle: string;
   notRankingText: string;
   limitations: string;
   openWorkIntro: string;
   issueSnapshots: string;
+  issueEmptyTitle: string;
+  issueEmptyText: string;
+  issueScope: string;
   componentsLabel: string;
   openIssue: string;
   activeGaps: string;
   componentContext: string;
   archiveIntro: string;
+  archiveEmpty: string;
+  snapshotNotLive: string;
   status: string;
   changed: string;
   reason: string;
   replacement: string;
   mappingsTitle: string;
   rolesTitle: string;
+  groupPredecessors: string;
+  groupSuccessors: string;
+  noGroupPredecessors: string;
+  noGroupSuccessors: string;
+  algorithmParameters: string;
+  algorithmRuns: string;
+  algorithms: string;
+  implementation: string;
+  seedsAndResolutions: string;
+  thresholds: string;
+  inputFingerprint: string;
+  algorithmParametersUnavailable: string;
   publicEvidence: string;
   invalidView: string;
   development: string;
@@ -104,6 +132,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "Есть противоречащие применимые свидетельства",
     sourceEvidence: "Проверить основание",
     noEvidence: "Портал не делает отрицательного вывода из отсутствия записи.",
+    versionContext: "Контекст версии",
+    contextUnavailable:
+      "Контекст целевой версии отсутствует в allowlist-пакете. Состояние не вычисляется только по дате.",
+    rawEventLedger: "Журнал исходных событий",
+    rawEventLedgerIntro:
+      "Полный журнал отделён от вычисленного состояния. При отсутствии контекста версии ни одно событие не выбирается только по дате.",
+    resolutionReason: "Причина результата",
     capturedAt: "Снимок получен",
     notReadiness:
       "Открытый issue или кандидат пробела — сигнал для исследования, а не оценка готовности задачи или приглашение новичку.",
@@ -126,12 +161,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationCard: "Карточка публикации",
     evidenceSearchTitle: "Найти основание утверждения",
     evidenceSearchIntro:
-      "Без JavaScript ниже доступен полный список; фильтр является progressive enhancement.",
+      "Без JavaScript доступны первая страница реестра и пять подготовленных маршрутов вопросов; произвольный поиск — progressive enhancement.",
     evidenceSearchLabel: "Термин, ID, тип утверждения или источник",
     search: "Найти",
     records: "записей",
     publicSource: "Открыть публичный источник",
-    noMatches: "Совпадений нет. Измените запрос или просмотрите полный список.",
+    noMatches:
+      "Совпадений нет. Измените запрос или откройте подготовленный маршрут вопроса.",
     communityIntro:
       "Портал показывает только подтверждённые связи из снимка корпуса. Порядок авторов, сетевые метрики и членство в группе не превращаются в утверждение о лидерстве.",
     verifiedPeople: "Подтверждённые персоны и роли",
@@ -140,6 +176,14 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "Группы (без primary)",
     evidencedRoles: "Подтверждённые роли",
     noRole: "Применимое утверждение о роли отсутствует.",
+    noMembership: "Подтверждённое членство в группе отсутствует.",
+    networkMetrics: "Описательные сетевые метрики",
+    networkMetricsWarning:
+      "Эти значения описывают только указанную проекцию и фильтры. Они не измеряют научное качество, вклад, руководство или лидерство и не образуют рейтинг.",
+    metricFilters: "Фильтры вычисления",
+    noMetrics:
+      "В этом публичном снимке для персоны нет опубликованных сетевых метрик.",
+    nameVariants: "Допустимые варианты имени",
     fullCard: "Полная карточка",
     notRankingTitle: "Не рейтинг и не биография",
     notRankingText:
@@ -148,18 +192,41 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "Два разных сигнала помогают увидеть, где продолжить исследование: зафиксированные GitHub Issues и воспроизводимые кандидаты пробелов. Ни один сигнал сам по себе не доказывает научную пустоту.",
     issueSnapshots: "Зафиксированные Issues",
+    issueEmptyTitle: "В этом снимке нет записей Issues",
+    issueEmptyText:
+      "Это означает только нулевое число allowlisted issue_snapshots в текущем неизменяемом выпуске. Портал не делает live-запрос к GitHub и не утверждает, что открытых Issues сейчас нет.",
+    issueScope: "Область снимка",
     componentsLabel: "Компоненты",
     openIssue: "Открыть исходный issue",
     activeGaps: "Активные кандидаты пробелов",
     componentContext: "Контекст компонента",
     archiveIntro:
       "Отклонённый или закрытый сигнал сохраняется, чтобы следующий выпуск объяснял изменение состояния.",
+    archiveEmpty:
+      "В текущем выпуске нет архивированных кандидатов. Это нулевое состояние выпуска, а не подтверждение отсутствия закрытых направлений вне снимка.",
+    snapshotNotLive:
+      "Статус относится только к captured_at; текущий статус GitHub не проверяется.",
     status: "Статус",
     changed: "Изменён",
     reason: "Причина",
     replacement: "Замена",
     mappingsTitle: "Связи с реализациями и темами",
     rolesTitle: "Подтверждённые роли",
+    groupPredecessors: "Группы-предшественники",
+    groupSuccessors: "Группы-продолжатели",
+    noGroupPredecessors:
+      "В этом публичном снимке связи с группами-предшественниками не зафиксированы; это не доказывает их отсутствие.",
+    noGroupSuccessors:
+      "В этом публичном снимке связи с группами-продолжателями не зафиксированы; это не доказывает их отсутствие.",
+    algorithmParameters: "Параметры воспроизводимого алгоритма",
+    algorithmRuns: "Запуски",
+    algorithms: "Алгоритмы",
+    implementation: "Реализация",
+    seedsAndResolutions: "Seed и resolution",
+    thresholds: "Пороги core / periphery",
+    inputFingerprint: "Версия и входной отпечаток",
+    algorithmParametersUnavailable:
+      "Параметры указанных запусков отсутствуют в публичных graph-артефактах этого выпуска; портал их не восстанавливает.",
     publicEvidence: "Публичное основание",
     invalidView:
       "Запрошенное представление карты отсутствует в этом выпуске. Показано представление по умолчанию.",
@@ -204,6 +271,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "Applicable evidence conflicts",
     sourceEvidence: "Inspect evidence",
     noEvidence: "The portal makes no negative claim from a missing record.",
+    versionContext: "Version context",
+    contextUnavailable:
+      "The allowlist package has no target-version context. State is not resolved from date alone.",
+    rawEventLedger: "Source-event ledger",
+    rawEventLedgerIntro:
+      "The complete ledger is separate from resolved state. Without a version context, no event is selected by date alone.",
+    resolutionReason: "Resolution reason",
     capturedAt: "Captured at",
     notReadiness:
       "An open issue or gap candidate is a research signal, not a readiness assessment or a newcomer invitation.",
@@ -226,12 +300,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationCard: "Publication record",
     evidenceSearchTitle: "Find the basis for a claim",
     evidenceSearchIntro:
-      "The full list remains available without JavaScript; filtering is progressive enhancement.",
+      "Without JavaScript, the first registry page and five prepared question routes remain available; arbitrary search is progressive enhancement.",
     evidenceSearchLabel: "Term, ID, claim type, or source",
     search: "Search",
     records: "records",
     publicSource: "Open public source",
-    noMatches: "No matches. Change the query or review the full list.",
+    noMatches:
+      "No matches. Change the query or open a prepared question route.",
     communityIntro:
       "The portal shows only evidenced relationships from the corpus snapshot. Author order, network metrics, and group membership do not become leadership claims.",
     verifiedPeople: "Verified people and roles",
@@ -240,6 +315,14 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "Groups (no primary group)",
     evidencedRoles: "Evidenced roles",
     noRole: "No applicable role claim is present.",
+    noMembership: "No evidenced group membership is present.",
+    networkMetrics: "Descriptive network metrics",
+    networkMetricsWarning:
+      "These values describe only the stated projection and filters. They do not measure scientific quality, contribution, supervision or leadership and do not form a ranking.",
+    metricFilters: "Computation filters",
+    noMetrics:
+      "This public snapshot contains no published network metric for this person.",
+    nameVariants: "Recorded name variants",
     fullCard: "Full record",
     notRankingTitle: "Neither a ranking nor a biography",
     notRankingText:
@@ -248,18 +331,41 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "Two distinct signals show where research may continue: captured GitHub Issues and reproducible gap candidates. Neither signal alone proves a scientific void.",
     issueSnapshots: "Captured Issues",
+    issueEmptyTitle: "This snapshot contains no Issue records",
+    issueEmptyText:
+      "This means only that the current immutable release has zero allowlisted issue_snapshots. The portal does not query GitHub live and does not claim that no Issues are open now.",
+    issueScope: "Snapshot scope",
     componentsLabel: "Components",
     openIssue: "Open source issue",
     activeGaps: "Active gap candidates",
     componentContext: "Component context",
     archiveIntro:
       "Rejected or closed signals are retained so the next release can explain the state change.",
+    archiveEmpty:
+      "This release has no archived candidates. This is a release-level zero state, not proof that no directions were closed outside the snapshot.",
+    snapshotNotLive:
+      "The status applies only at captured_at; the current GitHub state is not checked.",
     status: "Status",
     changed: "Changed",
     reason: "Reason",
     replacement: "Replacement",
     mappingsTitle: "Links to implementations and topics",
     rolesTitle: "Evidenced roles",
+    groupPredecessors: "Predecessor groups",
+    groupSuccessors: "Successor groups",
+    noGroupPredecessors:
+      "This public snapshot records no predecessor-group links; it does not prove that none exist.",
+    noGroupSuccessors:
+      "This public snapshot records no successor-group links; it does not prove that none exist.",
+    algorithmParameters: "Reproducible algorithm parameters",
+    algorithmRuns: "Runs",
+    algorithms: "Algorithms",
+    implementation: "Implementation",
+    seedsAndResolutions: "Seeds and resolutions",
+    thresholds: "Core / periphery thresholds",
+    inputFingerprint: "Version and input fingerprint",
+    algorithmParametersUnavailable:
+      "Parameters for the listed runs are absent from this release's public graph artifacts; the portal does not reconstruct them.",
     publicEvidence: "Public evidence",
     invalidView:
       "The requested map view is absent from this release. The default view is shown.",
@@ -304,6 +410,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "La evidencia aplicable es contradictoria",
     sourceEvidence: "Examinar evidencia",
     noEvidence: "El portal no infiere una negación de un registro ausente.",
+    versionContext: "Contexto de versión",
+    contextUnavailable:
+      "El paquete allowlist no contiene el contexto de versión objetivo. El estado no se resuelve solo por fecha.",
+    rawEventLedger: "Registro de eventos fuente",
+    rawEventLedgerIntro:
+      "El registro completo se separa del estado resuelto. Sin contexto de versión, ningún evento se selecciona solo por fecha.",
+    resolutionReason: "Motivo de la resolución",
     capturedAt: "Capturado el",
     notReadiness:
       "Un issue abierto o candidato a vacío es una señal, no una evaluación de preparación ni una invitación.",
@@ -326,13 +439,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationCard: "Ficha de publicación",
     evidenceSearchTitle: "Encontrar la base de una afirmación",
     evidenceSearchIntro:
-      "La lista completa está disponible sin JavaScript; el filtro es una mejora progresiva.",
+      "Sin JavaScript están disponibles la primera página del registro y cinco rutas de preguntas preparadas; la búsqueda libre es una mejora progresiva.",
     evidenceSearchLabel: "Término, ID, tipo de afirmación o fuente",
     search: "Buscar",
     records: "registros",
     publicSource: "Abrir fuente pública",
     noMatches:
-      "No hay coincidencias. Cambie la consulta o revise la lista completa.",
+      "No hay coincidencias. Cambie la consulta o abra una ruta de pregunta preparada.",
     communityIntro:
       "El portal muestra solo relaciones documentadas de la instantánea. El orden de autoría, las métricas de red y la pertenencia a grupos no implican liderazgo.",
     verifiedPeople: "Personas y roles verificados",
@@ -341,6 +454,14 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "Grupos (sin grupo principal)",
     evidencedRoles: "Roles documentados",
     noRole: "No existe una afirmación de rol aplicable.",
+    noMembership: "No existe una pertenencia a grupo demostrada.",
+    networkMetrics: "Métricas descriptivas de red",
+    networkMetricsWarning:
+      "Estos valores describen solo la proyección y los filtros indicados. No miden calidad científica, contribución, supervisión o liderazgo ni forman una clasificación.",
+    metricFilters: "Filtros de cálculo",
+    noMetrics:
+      "Esta instantánea pública no contiene métricas de red publicadas para esta persona.",
+    nameVariants: "Variantes de nombre registradas",
     fullCard: "Ficha completa",
     notRankingTitle: "Ni clasificación ni biografía",
     notRankingText:
@@ -349,18 +470,41 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "Dos señales distintas indican dónde continuar: Issues de GitHub capturados y candidatos reproducibles de vacíos. Ninguna señal demuestra por sí sola un vacío científico.",
     issueSnapshots: "Issues capturados",
+    issueEmptyTitle: "Este snapshot no contiene registros de Issues",
+    issueEmptyText:
+      "Esto solo significa que la versión inmutable actual tiene cero issue_snapshots allowlisted. El portal no consulta GitHub en vivo ni afirma que no haya Issues abiertos ahora.",
+    issueScope: "Alcance del snapshot",
     componentsLabel: "Componentes",
     openIssue: "Abrir issue original",
     activeGaps: "Candidatos activos de vacíos",
     componentContext: "Contexto del componente",
     archiveIntro:
       "Las señales rechazadas o cerradas se conservan para explicar el cambio de estado en la siguiente versión.",
+    archiveEmpty:
+      "Esta versión no contiene candidatos archivados. Es un estado cero de la versión, no una prueba de que no se cerraron direcciones fuera del snapshot.",
+    snapshotNotLive:
+      "El estado solo corresponde a captured_at; no se comprueba el estado actual de GitHub.",
     status: "Estado",
     changed: "Modificado",
     reason: "Motivo",
     replacement: "Reemplazo",
     mappingsTitle: "Vínculos con implementaciones y temas",
     rolesTitle: "Roles documentados",
+    groupPredecessors: "Grupos predecesores",
+    groupSuccessors: "Grupos sucesores",
+    noGroupPredecessors:
+      "Esta instantánea pública no registra vínculos con grupos predecesores; no demuestra que no existan.",
+    noGroupSuccessors:
+      "Esta instantánea pública no registra vínculos con grupos sucesores; no demuestra que no existan.",
+    algorithmParameters: "Parámetros reproducibles del algoritmo",
+    algorithmRuns: "Ejecuciones",
+    algorithms: "Algoritmos",
+    implementation: "Implementación",
+    seedsAndResolutions: "Semillas y resoluciones",
+    thresholds: "Umbrales de núcleo / periferia",
+    inputFingerprint: "Versión y huella de entrada",
+    algorithmParametersUnavailable:
+      "Los parámetros de las ejecuciones indicadas no están en los artefactos públicos del grafo de esta versión; el portal no los reconstruye.",
     publicEvidence: "Evidencia pública",
     invalidView:
       "La vista de mapa solicitada no existe en esta versión. Se muestra la vista predeterminada.",
@@ -404,6 +548,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     conflict: "适用证据存在冲突",
     sourceEvidence: "查看证据",
     noEvidence: "门户不会从缺失记录推导否定结论。",
+    versionContext: "版本上下文",
+    contextUnavailable:
+      "allowlist 数据包中没有目标版本上下文。门户不会仅按日期解析状态。",
+    rawEventLedger: "源事件记录",
+    rawEventLedgerIntro:
+      "完整事件记录与解析后的状态分开显示。没有版本上下文时，不会仅按日期选择事件。",
+    resolutionReason: "解析原因",
     capturedAt: "捕获时间",
     notReadiness: "开放 issue 或空白候选只是研究信号，不代表任务准备度或邀请。",
     archived: "生命周期档案",
@@ -423,12 +574,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     publicationTranslationNote: "译文单独显示，绝不替代原始标题。",
     publicationCard: "出版物记录",
     evidenceSearchTitle: "查找主张的依据",
-    evidenceSearchIntro: "无 JavaScript 时仍提供完整列表；筛选仅为渐进增强。",
+    evidenceSearchIntro:
+      "无 JavaScript 时仍可访问登记表首页和五个预设问题路线；自由检索属于渐进增强。",
     evidenceSearchLabel: "术语、ID、主张类型或来源",
     search: "检索",
     records: "条记录",
     publicSource: "打开公共来源",
-    noMatches: "没有匹配项。请更改查询或查看完整列表。",
+    noMatches: "没有匹配项。请更改查询或打开预设问题路线。",
     communityIntro:
       "门户仅显示语料快照中有证据的关系。作者顺序、网络指标和群组成员身份不构成领导关系主张。",
     verifiedPeople: "已核实人员与角色",
@@ -437,6 +589,13 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "群组（无主要群组）",
     evidencedRoles: "有证据的角色",
     noRole: "没有适用的角色主张。",
+    noMembership: "没有有证据支持的群组成员关系。",
+    networkMetrics: "描述性网络指标",
+    networkMetricsWarning:
+      "这些数值仅描述所列图投影与筛选条件，不衡量科研质量、贡献、指导或领导力，也不构成排名。",
+    metricFilters: "计算筛选条件",
+    noMetrics: "此公共快照没有该人物的已发布网络指标。",
+    nameVariants: "已记录的姓名变体",
     fullCard: "完整记录",
     notRankingTitle: "既非排名，也非传记",
     notRankingText:
@@ -445,17 +604,37 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "两类独立信号提示可继续研究之处：已捕获的 GitHub Issues 和可复现的空白候选。任何一种都不能单独证明科学空白。",
     issueSnapshots: "已捕获的 Issues",
+    issueEmptyTitle: "此快照不包含 Issue 记录",
+    issueEmptyText:
+      "这只表示当前不可变版本中的 allowlisted issue_snapshots 数量为零。门户不会实时查询 GitHub，也不声称现在没有开放的 Issues。",
+    issueScope: "快照范围",
     componentsLabel: "组件",
     openIssue: "打开原始 issue",
     activeGaps: "活跃空白候选",
     componentContext: "组件上下文",
     archiveIntro: "被拒绝或关闭的信号仍会保留，以便下一版本解释状态变化。",
+    archiveEmpty:
+      "当前版本没有已归档候选项。这只是版本中的零状态，并不证明快照之外没有已关闭方向。",
+    snapshotNotLive: "该状态仅对应 captured_at；门户不会检查 GitHub 当前状态。",
     status: "状态",
     changed: "变更时间",
     reason: "原因",
     replacement: "替代项",
     mappingsTitle: "与实现和主题的关联",
     rolesTitle: "有证据的角色",
+    groupPredecessors: "前身群组",
+    groupSuccessors: "后续群组",
+    noGroupPredecessors: "此公共快照未记录前身群组关联；这并不证明其不存在。",
+    noGroupSuccessors: "此公共快照未记录后续群组关联；这并不证明其不存在。",
+    algorithmParameters: "可复现算法参数",
+    algorithmRuns: "运行次数",
+    algorithms: "算法",
+    implementation: "实现",
+    seedsAndResolutions: "随机种子与分辨率",
+    thresholds: "核心 / 边缘阈值",
+    inputFingerprint: "版本与输入指纹",
+    algorithmParametersUnavailable:
+      "本版本的公共图谱工件不含所列运行的参数；门户不会重建这些参数。",
     publicEvidence: "公共证据",
     invalidView: "请求的地图视图不在此版本中，现已显示默认视图。",
     development: "AgroTool 发展",

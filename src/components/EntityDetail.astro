@@ -1,14 +1,24 @@
 ---
 import LinkedIds from "./LinkedIds.astro";
+import LocalizedTextView from "./LocalizedText.astro";
 import { interfaceCopy, type Locale } from "../i18n/config";
+import { humanLabel } from "../i18n/domain-labels";
 import { pageCopy } from "../i18n/page-copy";
+import { vnextCopy } from "../i18n/vnext-copy";
+import { withBase } from "../lib/paths";
+import { communityRunSummary } from "../lib/community-run-summary";
 import {
   getTable,
-  pickLocalized,
   recordId,
   recordLabel,
   type CollectionKey,
 } from "../lib/release-data";
+import {
+  getV3Table,
+  localized as localizeVNext,
+  type VNextRecord,
+} from "../lib/vnext-data";
+import type { LocalizedText } from "../types/public-data.generated";
 
 interface Props {
   locale: Locale;
@@ -20,6 +30,7 @@ const { locale, collection, record } = Astro.props;
 const row = record as Record<string, unknown>;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
+const nextCopy = vnextCopy[locale];
 const id = recordId(collection, record);
 const label = recordLabel(collection, record, locale);
 const githubTemplate =
@@ -40,6 +51,57 @@ const linkedWorks =
         .filter((work) => work.source_ids.includes(id))
         .map((work) => work.work_id)
     : [];
+const memberships = getV3Table("memberships") as VNextRecord[];
+const personMemberships =
+  collection === "persons"
+    ? memberships.filter((membership) => membership.person_id === id)
+    : [];
+const personRoleAssertions =
+  collection === "persons"
+    ? (getV3Table("person_role_assertions") as VNextRecord[]).filter(
+        (role) => role.person_id === id,
+      )
+    : [];
+const personMetrics =
+  collection === "persons"
+    ? getTable("metrics").filter((metric) => metric.entity_id === id)
+    : [];
+const groupMemberships =
+  collection === "groups"
+    ? memberships.filter((membership) =>
+        versions.some(
+          (version) => version.group_version_id === membership.group_version_id,
+        ),
+      )
+    : collection === "group_versions"
+      ? memberships.filter((membership) => membership.group_version_id === id)
+      : [];
+const personById = new Map(
+  getTable("persons").map((person) => [person.person_id, person]),
+);
+const applicabilityLabel = (value: unknown) => {
+  const applicability = value as
+    | { kind: "exact"; version: string }
+    | { kind: "range"; from: string; to: string };
+  return applicability.kind === "exact"
+    ? applicability.version
+    : `${applicability.from}…${applicability.to}`;
+};
+const groupAlgorithmRunIds =
+  collection === "group_versions" ? (row.algorithm_run_ids as string[]) : [];
+const groupAlgorithm =
+  groupAlgorithmRunIds.length > 0
+    ? communityRunSummary(groupAlgorithmRunIds)
+    : null;
+const metricFilterValue = (value: unknown) => {
+  if (value === null || value === undefined) return copy.noValue;
+  if (Array.isArray(value)) {
+    return value.length > 0
+      ? value.map((item) => humanLabel(String(item), locale)).join(", ")
+      : copy.noValue;
+  }
+  return humanLabel(String(value), locale);
+};
 ---
 
 <article class="entity-detail">
@@ -77,49 +139,49 @@ const linkedWorks =
             <div>
               <>
                 <dt>relation_layer</dt>
-                <dd>{String(row.relation_layer)}</dd>
+                <dd>{humanLabel(String(row.relation_layer), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>relation_confidence</dt>
-                <dd>{String(row.relation_confidence)}</dd>
+                <dd>{humanLabel(String(row.relation_confidence), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>relevance_status</dt>
-                <dd>{String(row.relevance_status)}</dd>
+                <dd>{humanLabel(String(row.relevance_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>body_status</dt>
-                <dd>{String(row.body_status)}</dd>
+                <dd>{humanLabel(String(row.body_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>doi_status</dt>
-                <dd>{String(row.doi_status)}</dd>
+                <dd>{humanLabel(String(row.doi_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>access_status</dt>
-                <dd>{String(row.access_status)}</dd>
+                <dd>{humanLabel(String(row.access_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>expert_review</dt>
-                <dd>{String(row.screening_status)}</dd>
+                <dd>{humanLabel(String(row.screening_status), locale)}</dd>
               </>
             </div>
             <div>
               <>
                 <dt>verification_status</dt>
-                <dd>{String(row.verification_status)}</dd>
+                <dd>{humanLabel(String(row.verification_status), locale)}</dd>
               </>
             </div>
           </dl>
@@ -136,7 +198,7 @@ const linkedWorks =
             <div>
               <>
                 <dt>type</dt>
-                <dd>{String(row.work_type)}</dd>
+                <dd>{humanLabel(String(row.work_type), locale)}</dd>
               </>
             </div>
             <div>
@@ -212,7 +274,7 @@ const linkedWorks =
                 <div>
                   <>
                     <dt>identity_status</dt>
-                    <dd>{String(row.identity_status)}</dd>
+                    <dd>{humanLabel(String(row.identity_status), locale)}</dd>
                   </>
                 </div>
                 <div>
@@ -232,6 +294,157 @@ const linkedWorks =
               </>
             </dl>
           </>
+        </section>
+        <section>
+          <h2>{nextCopy.nameVariants}</h2>
+          <ul>
+            {(row.aliases as string[]).map((alias) => (
+              <li>{alias}</li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2>{nextCopy.evidencedRoles}</h2>
+          {personRoleAssertions.length > 0 ? (
+            <ol class="evidence-assertion-list">
+              {personRoleAssertions.map((role) => (
+                <li>
+                  <h3>{humanLabel(String(role.role_type), locale)}</h3>
+                  <dl class="inline-metadata">
+                    <div>
+                      <dt>status</dt>
+                      <dd>
+                        {humanLabel(String(role.assertion_status), locale)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>period</dt>
+                      <dd>
+                        {String((role.period as VNextRecord).from)}–
+                        {String((role.period as VNextRecord).to)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>version</dt>
+                      <dd>{applicabilityLabel(role.version_applicability)}</dd>
+                    </div>
+                    <div>
+                      <dt>components</dt>
+                      <dd>{(role.component_ids as string[]).join(", ")}</dd>
+                    </div>
+                  </dl>
+                  <LocalizedTextView
+                    value={localizeVNext(
+                      role.limitations as LocalizedText,
+                      locale,
+                    )}
+                    {locale}
+                    as="p"
+                  />
+                  <p>
+                    {(role.evidence_summary_ids as string[]).map(
+                      (evidenceId) => (
+                        <a
+                          href={withBase(
+                            `/${locale}/evidence/?q=${encodeURIComponent(evidenceId)}`,
+                          )}
+                        >
+                          {evidenceId}
+                        </a>
+                      ),
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>{nextCopy.noRole}</p>
+          )}
+        </section>
+        <section>
+          <h2>{page.memberships}</h2>
+          {personMemberships.length > 0 ? (
+            <ol class="evidence-assertion-list">
+              {personMemberships.map((membership) => (
+                <li>
+                  <p>
+                    <a
+                      href={withBase(
+                        `/${locale}/catalog/group_versions/${String(membership.group_version_id)}/`,
+                      )}
+                    >
+                      {String(membership.group_version_id)}
+                    </a>{" "}
+                    · {humanLabel(String(membership.membership_status), locale)}
+                  </p>
+                  <p>
+                    {String((membership.period as VNextRecord).from)}–
+                    {String((membership.period as VNextRecord).to)}
+                  </p>
+                  <LocalizedTextView
+                    value={localizeVNext(
+                      membership.limitations as LocalizedText,
+                      locale,
+                    )}
+                    {locale}
+                    as="p"
+                  />
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>{nextCopy.noMembership}</p>
+          )}
+        </section>
+        <section>
+          <h2>{nextCopy.networkMetrics}</h2>
+          <p class="warning" role="note">
+            {nextCopy.networkMetricsWarning}
+          </p>
+          {personMetrics.length > 0 ? (
+            <ol class="evidence-assertion-list">
+              {personMetrics.map((metric) => (
+                <li>
+                  <h3>{humanLabel(metric.metric_type, locale)}</h3>
+                  <p>
+                    <strong>{metric.value}</strong> ·{" "}
+                    <a
+                      href={withBase(
+                        `/${locale}/graphs/${metric.graph_projection_id}/`,
+                      )}
+                    >
+                      <code>{metric.graph_projection_id}</code>
+                    </a>
+                  </p>
+                  <LocalizedTextView
+                    value={localizeVNext(metric.definition, locale)}
+                    {locale}
+                    as="p"
+                  />
+                  <details>
+                    <summary>{nextCopy.metricFilters}</summary>
+                    <dl class="inline-metadata">
+                      {Object.entries(metric.filters).map(([key, value]) => (
+                        <div>
+                          <dt>{humanLabel(key, locale)}</dt>
+                          <dd>{metricFilterValue(value)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </details>
+                  {metric.source_ids.length > 0 && (
+                    <LinkedIds
+                      locale={locale}
+                      collection="sources"
+                      ids={metric.source_ids}
+                    />
+                  )}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>{nextCopy.noMetrics}</p>
+          )}
         </section>
         <section>
           <>
@@ -273,6 +486,18 @@ const linkedWorks =
             />
           </>
         </section>
+        <section>
+          <details>
+            <summary>
+              {copy.sources} ({(row.source_ids as string[]).length})
+            </summary>
+            <LinkedIds
+              locale={locale}
+              collection="sources"
+              ids={row.source_ids as string[]}
+            />
+          </details>
+        </section>
       </>
     )
   }
@@ -288,13 +513,13 @@ const linkedWorks =
                 <div>
                   <>
                     <dt>source_class</dt>
-                    <dd>{String(row.source_class)}</dd>
+                    <dd>{humanLabel(String(row.source_class), locale)}</dd>
                   </>
                 </div>
                 <div>
                   <>
                     <dt>authority_level</dt>
-                    <dd>{String(row.authority_level)}</dd>
+                    <dd>{humanLabel(String(row.authority_level), locale)}</dd>
                   </>
                 </div>
                 <div>
@@ -326,7 +551,7 @@ const linkedWorks =
     collection === "groups" && (
       <>
         <p class="warning" role="note">
-          {page.workingHypothesis} · {String(row.status)}
+          {page.workingHypothesis} · {humanLabel(String(row.status), locale)}
         </p>
         <section>
           <>
@@ -336,13 +561,13 @@ const linkedWorks =
                 <div>
                   <>
                     <dt>group_type</dt>
-                    <dd>{String(row.group_type)}</dd>
+                    <dd>{humanLabel(String(row.group_type), locale)}</dd>
                   </>
                 </div>
                 <div>
                   <>
                     <dt>status</dt>
-                    <dd>{String(row.status)}</dd>
+                    <dd>{humanLabel(String(row.status), locale)}</dd>
                   </>
                 </div>
               </>
@@ -352,25 +577,131 @@ const linkedWorks =
         <section>
           <h2>{copy.groups}</h2>
           {versions.map((version) => {
-            const localized = pickLocalized(version.labels, locale);
+            const presentation = localizeVNext(version.labels, locale);
             return (
               <article class="subrecord">
-                <h3>{localized.text}</h3>
-                {localized.status === "fallback_ru" && (
+                <h3>
+                  <a
+                    href={withBase(
+                      `/${locale}/catalog/group_versions/${version.group_version_id}/`,
+                    )}
+                  >
+                    <LocalizedTextView
+                      value={presentation}
+                      {locale}
+                      showStatus={false}
+                    />
+                  </a>
+                </h3>
+                {presentation.isFallback && (
                   <p class="translation-status">{copy.fallbackNotice}</p>
                 )}
                 <p>
                   {version.period.from ?? "…"}–{version.period.to ?? "…"}
                 </p>
                 <p>
-                  {copy.translationStatus}: {localized.status}
+                  {copy.translationStatus}:{" "}
+                  {humanLabel(presentation.status, locale)}
                 </p>
                 <p>
                   {version.membership_ids.length} {page.memberships}
                 </p>
+                <LocalizedTextView
+                  value={localizeVNext(version.limitations, locale)}
+                  {locale}
+                  as="p"
+                />
+                <p>
+                  {nextCopy.algorithmRuns}: {version.algorithm_run_ids.length}
+                </p>
+                <div>
+                  <strong>{page.evidence}</strong>
+                  {version.evidence_summary_ids.length > 0 ? (
+                    <ul class="linked-ids">
+                      {version.evidence_summary_ids.map((evidenceId) => (
+                        <li>
+                          <a
+                            href={withBase(
+                              `/${locale}/evidence/?q=${encodeURIComponent(evidenceId)}`,
+                            )}
+                          >
+                            {evidenceId}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p>{nextCopy.noEvidence}</p>
+                  )}
+                </div>
               </article>
             );
           })}
+        </section>
+        <section>
+          <h2>{page.memberships}</h2>
+          {groupMemberships.length > 0 ? (
+            <ol class="evidence-assertion-list">
+              {groupMemberships.map((membership) => {
+                const person = personById.get(String(membership.person_id));
+                return (
+                  <li>
+                    <a
+                      href={withBase(
+                        `/${locale}/catalog/persons/${String(membership.person_id)}/`,
+                      )}
+                    >
+                      {person?.display_name ?? String(membership.person_id)}
+                    </a>{" "}
+                    · {humanLabel(String(membership.membership_status), locale)}{" "}
+                    · {String(membership.group_version_id)}
+                    <LocalizedTextView
+                      value={localizeVNext(
+                        membership.limitations as LocalizedText,
+                        locale,
+                      )}
+                      {locale}
+                      as="p"
+                    />
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p>{nextCopy.noMembership}</p>
+          )}
+        </section>
+        <section>
+          <h2>{nextCopy.groupPredecessors}</h2>
+          {(row.predecessor_ids as string[]).length > 0 ? (
+            <LinkedIds
+              locale={locale}
+              collection="groups"
+              ids={row.predecessor_ids as string[]}
+            />
+          ) : (
+            <p>{nextCopy.noGroupPredecessors}</p>
+          )}
+        </section>
+        <section>
+          <h2>{nextCopy.groupSuccessors}</h2>
+          {(row.successor_ids as string[]).length > 0 ? (
+            <LinkedIds
+              locale={locale}
+              collection="groups"
+              ids={row.successor_ids as string[]}
+            />
+          ) : (
+            <p>{nextCopy.noGroupSuccessors}</p>
+          )}
+        </section>
+        <section>
+          <h2>{nextCopy.publicEvidence}</h2>
+          <LinkedIds
+            locale={locale}
+            collection="sources"
+            ids={row.source_ids as string[]}
+          />
         </section>
       </>
     )
@@ -399,9 +730,164 @@ const linkedWorks =
             </div>
             <div>
               <dt>name_validation</dt>
-              <dd>{String(row.name_validation)}</dd>
+              <dd>{humanLabel(String(row.name_validation), locale)}</dd>
             </div>
           </dl>
+          <LocalizedTextView
+            value={localizeVNext(
+              row.change_explanation as LocalizedText,
+              locale,
+            )}
+            {locale}
+            as="p"
+          />
+          <LocalizedTextView
+            value={localizeVNext(row.limitations as LocalizedText, locale)}
+            {locale}
+            as="p"
+          />
+          <dl class="inline-metadata">
+            <div>
+              <>
+                <dt>algorithm runs</dt>
+                <dd>{(row.algorithm_run_ids as string[]).length}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>evidence</dt>
+                <dd>{(row.evidence_summary_ids as string[]).length}</dd>
+              </>
+            </div>
+            <div>
+              <>
+                <dt>components</dt>
+                <dd>{(row.component_ids as string[]).join(", ")}</dd>
+              </>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>{nextCopy.algorithmParameters}</h2>
+          {groupAlgorithm ? (
+            <>
+              <dl class="metadata-grid">
+                <div>
+                  <dt>{nextCopy.algorithmRuns}</dt>
+                  <dd>
+                    {groupAlgorithm.matchedRunCount}/
+                    {groupAlgorithm.requestedRunCount}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.algorithms}</dt>
+                  <dd>{groupAlgorithm.algorithms.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.implementation}</dt>
+                  <dd>
+                    {groupAlgorithm.implementations.join(", ")} ·{" "}
+                    {groupAlgorithm.packageVersions.join(", ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.seedsAndResolutions}</dt>
+                  <dd>
+                    {groupAlgorithm.seeds.join(", ")} ·{" "}
+                    {groupAlgorithm.resolutions.join(", ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.thresholds}</dt>
+                  <dd>
+                    {groupAlgorithm.coreThreshold} /{" "}
+                    {groupAlgorithm.peripheryThreshold}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{page.evidenceLayersHeading}</dt>
+                  <dd>
+                    {groupAlgorithm.layers
+                      .map((value) => humanLabel(value, locale))
+                      .join(", ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{nextCopy.inputFingerprint}</dt>
+                  <dd>
+                    {groupAlgorithm.algorithmVersion} · analysis{" "}
+                    {groupAlgorithm.analysisVersion} ·{" "}
+                    <code>{groupAlgorithm.inputSha256}</code>
+                  </dd>
+                </div>
+              </dl>
+              <p>
+                <a
+                  href={withBase(
+                    `/${locale}/graphs/${groupAlgorithm.graphProjectionId}/`,
+                  )}
+                >
+                  <code>{groupAlgorithm.graphProjectionId}</code> →
+                </a>
+              </p>
+            </>
+          ) : (
+            <p class="warning">{nextCopy.algorithmParametersUnavailable}</p>
+          )}
+        </section>
+        <section>
+          <h2>{page.evidence}</h2>
+          {(row.evidence_summary_ids as string[]).length > 0 ? (
+            <ul class="linked-ids">
+              {(row.evidence_summary_ids as string[]).map((evidenceId) => (
+                <li>
+                  <a
+                    href={withBase(
+                      `/${locale}/evidence/?q=${encodeURIComponent(evidenceId)}`,
+                    )}
+                  >
+                    {evidenceId}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{nextCopy.noEvidence}</p>
+          )}
+        </section>
+        <section>
+          <h2>{page.memberships}</h2>
+          {groupMemberships.length > 0 ? (
+            <ol class="evidence-assertion-list">
+              {groupMemberships.map((membership) => {
+                const person = personById.get(String(membership.person_id));
+                return (
+                  <li>
+                    <a
+                      href={withBase(
+                        `/${locale}/catalog/persons/${String(membership.person_id)}/`,
+                      )}
+                    >
+                      {person?.display_name ?? String(membership.person_id)}
+                    </a>{" "}
+                    · {humanLabel(String(membership.membership_status), locale)}{" "}
+                    · {String((membership.period as VNextRecord).from)}–
+                    {String((membership.period as VNextRecord).to)}
+                    <LocalizedTextView
+                      value={localizeVNext(
+                        membership.limitations as LocalizedText,
+                        locale,
+                      )}
+                      {locale}
+                      as="p"
+                    />
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p>{nextCopy.noMembership}</p>
+          )}
         </section>
         <section>
           <h2>{copy.groups}</h2>
@@ -434,20 +920,21 @@ const linkedWorks =
   {
     collection === "historical_stages" &&
       (() => {
-        const description = pickLocalized(row.descriptions as never, locale);
+        const description = localizeVNext(
+          row.descriptions as LocalizedText,
+          locale,
+        );
         const period = row.period as { from: number; to: number };
         return (
           <>
             {Boolean(row.working_hypothesis) && (
               <p class="warning" role="note">
-                {page.workingHypothesis} · {String(row.validation_status)}
+                {page.workingHypothesis} ·{" "}
+                {humanLabel(String(row.validation_status), locale)}
               </p>
             )}
             <section>
-              <p>{description.text}</p>
-              {description.status === "fallback_ru" && (
-                <p class="translation-status">{copy.fallbackNotice}</p>
-              )}
+              <LocalizedTextView value={description} {locale} as="p" />
               <dl class="metadata-grid">
                 <div>
                   <dt>period</dt>
@@ -457,7 +944,7 @@ const linkedWorks =
                 </div>
                 <div>
                   <dt>validation_status</dt>
-                  <dd>{String(row.validation_status)}</dd>
+                  <dd>{humanLabel(String(row.validation_status), locale)}</dd>
                 </div>
                 <div>
                   <dt>derivation</dt>
@@ -528,17 +1015,18 @@ const linkedWorks =
   {
     collection === "topics" &&
       (() => {
-        const localized = pickLocalized(row.definition as never, locale);
+        const presentation = localizeVNext(
+          row.definition as LocalizedText,
+          locale,
+        );
         return (
           <>
             <>
               <section>
-                <p>{localized.text}</p>
-                {localized.status === "fallback_ru" && (
-                  <p class="translation-status">{copy.fallbackNotice}</p>
-                )}
+                <LocalizedTextView value={presentation} {locale} as="p" />
                 <p>
-                  {copy.translationStatus}: {localized.status}
+                  {copy.translationStatus}:{" "}
+                  {humanLabel(presentation.status, locale)}
                 </p>
               </section>
               <section>
@@ -569,13 +1057,15 @@ const linkedWorks =
                   <div>
                     <>
                       <dt>organization_type</dt>
-                      <dd>{String(row.organization_type)}</dd>
+                      <dd>
+                        {humanLabel(String(row.organization_type), locale)}
+                      </dd>
                     </>
                   </div>
                   <div>
                     <>
                       <dt>status</dt>
-                      <dd>{String(row.status)}</dd>
+                      <dd>{humanLabel(String(row.status), locale)}</dd>
                     </>
                   </div>
                   <div>

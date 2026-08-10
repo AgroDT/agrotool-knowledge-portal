@@ -1,0 +1,144 @@
+---
+import { interfaceCopy, type Locale } from "../i18n/config";
+import { humanLabel } from "../i18n/domain-labels";
+import { vnextCopy } from "../i18n/vnext-copy";
+import { COMMUNITY_PAGE_SIZE } from "../lib/pagination";
+import { withBase } from "../lib/paths";
+import { getV3Table, localized, type VNextRecord } from "../lib/vnext-data";
+import type { LocalizedText } from "../types/public-data.generated";
+import LocalizedTextView from "./LocalizedText.astro";
+
+interface Props {
+  locale: Locale;
+  page: number;
+}
+
+const { locale, page }: Props = Astro.props;
+const copy = vnextCopy[locale];
+const common = interfaceCopy[locale];
+const allPersons = getV3Table("persons") as VNextRecord[];
+const persons = allPersons.filter(
+  (person) => person.identity_status === "verified",
+);
+const provisionalCount = allPersons.length - persons.length;
+const roles = getV3Table("person_role_assertions") as VNextRecord[];
+const rolesByPerson = new Map<string, VNextRecord[]>();
+for (const role of roles) {
+  const personId = String(role.person_id);
+  rolesByPerson.set(personId, [...(rolesByPerson.get(personId) ?? []), role]);
+}
+const groups = getV3Table("groups") as VNextRecord[];
+const groupVersions = getV3Table("group_versions") as VNextRecord[];
+const groupLabels = new Map(
+  groups.map((group) => {
+    const versionId = (group.version_ids as string[] | undefined)?.[0];
+    const version = groupVersions.find(
+      (row) => row.group_version_id === versionId,
+    );
+    return [
+      String(group.group_id),
+      version
+        ? localized(version.labels as LocalizedText, locale)
+        : localized(undefined, locale),
+    ] as const;
+  }),
+);
+const pages = Math.max(1, Math.ceil(persons.length / COMMUNITY_PAGE_SIZE));
+const start = (page - 1) * COMMUNITY_PAGE_SIZE;
+const visiblePersons = persons.slice(start, start + COMMUNITY_PAGE_SIZE);
+const pagePath = (target: number) =>
+  target === 1
+    ? `/${locale}/community/`
+    : `/${locale}/community/page/${target}/`;
+---
+
+<section
+  class="content-shell community-ledger"
+  aria-labelledby="verified-people"
+>
+  <header class="vnext-section-heading">
+    <div>
+      <p class="eyebrow">
+        {persons.length} verified · {common.page}
+        {page}/{pages}
+      </p>
+      <h2 id="verified-people">{copy.verifiedPeople}</h2>
+    </div>
+    <p>
+      {provisionalCount}
+      {copy.provisionalExcluded}
+      <a href={withBase(`/${locale}/catalog/persons/provisional/`)}>
+        {common.details} →
+      </a>
+    </p>
+  </header>
+  <div class="vnext-record-grid community-record-grid">
+    {
+      visiblePersons.map((person) => {
+        const personId = String(person.person_id);
+        const personRoles = rolesByPerson.get(personId) ?? [];
+        const groupIds = (person.group_ids as string[]) ?? [];
+        return (
+          <article class="vnext-record-card">
+            <p class="eyebrow">{personId} · verified</p>
+            <h3>{String(person.display_name)}</h3>
+            <details class="community-card-details">
+              <summary>
+                {copy.groupsNoPrimary}: {groupIds.length} ·{" "}
+                {copy.evidencedRoles}: {personRoles.length}
+              </summary>
+              <p>
+                <strong>{copy.groupsNoPrimary}:</strong>
+              </p>
+              {groupIds.length > 0 ? (
+                <ul class="tag-list">
+                  {groupIds.map((id) => (
+                    <li>
+                      <LocalizedTextView
+                        value={
+                          groupLabels.get(id) ?? localized(undefined, locale)
+                        }
+                        {locale}
+                        showStatus={false}
+                      />{" "}
+                      · <code>{id}</code>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="empty-inline">{copy.noMembership}</p>
+              )}
+              <p>
+                <strong>{copy.evidencedRoles}:</strong>
+              </p>
+              {personRoles.length > 0 ? (
+                <ul>
+                  {personRoles.map((role) => (
+                    <li>
+                      {humanLabel(String(role.role_type), locale)} ·{" "}
+                      {(role.component_ids as string[]).join(", ")} ·{" "}
+                      {String(
+                        role.period &&
+                          `${(role.period as VNextRecord).from}–${(role.period as VNextRecord).to}`,
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{copy.noRole}</p>
+              )}
+            </details>
+            <a href={withBase(`/${locale}/catalog/persons/${personId}/`)}>
+              {copy.fullCard} →
+            </a>
+          </article>
+        );
+      })
+    }
+  </div>
+  <nav class="pagination" aria-label={common.page}>
+    {page > 1 && <a href={withBase(pagePath(page - 1))}>{common.previous}</a>}
+    <span>{common.page} {page} {common.of} {pages}</span>
+    {page < pages && <a href={withBase(pagePath(page + 1))}>{common.next}</a>}
+  </nav>
+</section>

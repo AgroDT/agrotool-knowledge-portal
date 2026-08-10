@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import EvidenceCard from "../../../components/EvidenceCard.astro";
+import LocalizedText from "../../../components/LocalizedText.astro";
 import { locales } from "../../../i18n/config";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
 import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
@@ -38,7 +41,9 @@ const roles = (getV3Table("person_role_assertions") as VNextRecord[]).filter(
 );
 const directEvidence = evidenceForIds(component.evidence_summary_ids);
 const stateEvidence = states.flatMap((state) =>
-  evidenceForIds(state.events.flatMap((event) => event.evidence_summary_ids)),
+  evidenceForIds(
+    state.ledgerEvents.flatMap((event) => event.evidence_summary_ids),
+  ),
 );
 const evidence = [
   ...new Map(
@@ -52,17 +57,26 @@ const evidence = [
 
 <BaseLayout
   {locale}
-  title={`${localized(component.labels, locale)} · ${copy.components}`}
+  title={`${localized(component.labels, locale).text} · ${copy.components}`}
   active="components"
   path={`/components/${component.component_id}/`}
 >
   <article class="content-shell vnext-component-detail">
     <header class="vnext-page-intro">
       <p class="eyebrow">
-        {component.component_id} · {component.lifecycle_status}
+        {component.component_id} ·{" "}
+        {humanLabel(component.lifecycle_status, locale)}
       </p>
-      <h1>{localized(component.labels, locale)}</h1>
-      <p class="lede">{localized(component.definitions, locale)}</p>
+      <h1>
+        <LocalizedText value={localized(component.labels, locale)} {locale} />
+      </h1>
+      <div class="lede">
+        <LocalizedText
+          value={localized(component.definitions, locale)}
+          {locale}
+          as="p"
+        />
+      </div>
       {
         IS_V3_FIXTURE && (
           <p class="fixture-inline">SYN · {copy.syntheticLong}</p>
@@ -87,7 +101,9 @@ const evidence = [
             <article class="line-state" data-state={state.status}>
               <header>
                 <span class="state-glyph" aria-hidden="true" />
-                <h3>{state.line}</h3>
+                <h3>
+                  {humanLabel(state.line, locale)} <code>{state.line}</code>
+                </h3>
                 <strong>
                   {state.status === "unknown"
                     ? copy.unknown
@@ -96,6 +112,22 @@ const evidence = [
                       : copy.lastKnown}
                 </strong>
               </header>
+              <dl class="inline-metadata">
+                <div>
+                  <dt>{copy.versionContext}</dt>
+                  <dd>
+                    {state.context
+                      ? `${state.context.targetVersion} · ${state.context.versionScheme}`
+                      : copy.contextUnavailable}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{copy.resolutionReason}</dt>
+                  <dd>
+                    <code>{state.reason}</code>
+                  </dd>
+                </div>
+              </dl>
               {state.events.length === 0 ? (
                 <p>{copy.noEvidence}</p>
               ) : (
@@ -103,8 +135,9 @@ const evidence = [
                   {state.events.map((event) => (
                     <li>
                       <p>
-                        <strong>{event.state_value}</strong> ·{" "}
-                        {event.state_kind}
+                        <strong>{humanLabel(event.state_value, locale)}</strong>{" "}
+                        <code>{event.state_value}</code> ·{" "}
+                        {humanLabel(event.state_kind, locale)}
                       </p>
                       <dl class="inline-metadata">
                         <div>
@@ -118,15 +151,24 @@ const evidence = [
                         <div>
                           <dt>version</dt>
                           <dd>
-                            {event.version_applicability.version ?? "range"}
+                            {event.version_applicability.kind === "exact"
+                              ? event.version_applicability.version
+                              : `${event.version_applicability.from}…${event.version_applicability.to}`}
                           </dd>
                         </div>
                         <div>
                           <dt>class</dt>
-                          <dd>{event.evidence_class}</dd>
+                          <dd>
+                            {humanLabel(event.evidence_class, locale)}{" "}
+                            <code>{event.evidence_class}</code>
+                          </dd>
                         </div>
                       </dl>
-                      <p>{localized(event.limitations, locale)}</p>
+                      <LocalizedText
+                        value={localized(event.limitations, locale)}
+                        {locale}
+                        as="p"
+                      />
                       <p>
                         {event.evidence_summary_ids.map((id) => (
                           <a
@@ -141,6 +183,45 @@ const evidence = [
                     </li>
                   ))}
                 </ol>
+              )}
+              {state.ledgerEvents.length > 0 && (
+                <details class="state-event-ledger">
+                  <summary>
+                    {copy.rawEventLedger} ({state.ledgerEvents.length})
+                  </summary>
+                  <p>{copy.rawEventLedgerIntro}</p>
+                  <ol>
+                    {state.ledgerEvents.map((event) => (
+                      <li>
+                        <p>
+                          <code>{event.component_state_event_id}</code> ·{" "}
+                          <strong>
+                            {humanLabel(event.state_value, locale)}
+                          </strong>{" "}
+                          <code>{event.state_value}</code> · {event.event_date}
+                        </p>
+                        <p>
+                          {event.version_applicability.kind === "exact"
+                            ? `version=${event.version_applicability.version}`
+                            : `version=${event.version_applicability.from}…${event.version_applicability.to}`}{" "}
+                          · {humanLabel(event.evidence_class, locale)}{" "}
+                          <code>{event.evidence_class}</code>
+                        </p>
+                        <p>
+                          {event.evidence_summary_ids.map((id) => (
+                            <a
+                              href={withBase(
+                                `/${locale}/evidence/?q=${encodeURIComponent(id)}`,
+                              )}
+                            >
+                              {id}
+                            </a>
+                          ))}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
               )}
             </article>
           ))
@@ -161,7 +242,12 @@ const evidence = [
                     `/${locale}/components/?component_view=${view.component_view_id}#view-${view.component_view_id}`,
                   )}
                 >
-                  {localized(view.labels, locale)} · {view.view_version}
+                  <LocalizedText
+                    value={localized(view.labels, locale)}
+                    {locale}
+                    showStatus={false}
+                  />{" "}
+                  · {view.view_version}
                 </a>
               </li>
             ))
@@ -176,10 +262,10 @@ const evidence = [
             <ul>
               {mappings.map((mapping) => (
                 <li>
-                  <code>{String(mapping.line)}</code> →{" "}
-                  {String(mapping.target_kind)}{" "}
+                  {humanLabel(String(mapping.line), locale)} →{" "}
+                  {humanLabel(String(mapping.target_kind), locale)}{" "}
                   <code>{String(mapping.target_id)}</code> ·{" "}
-                  {String(mapping.mapping_status)}
+                  {humanLabel(String(mapping.mapping_status), locale)}
                 </li>
               ))}
             </ul>
@@ -203,7 +289,8 @@ const evidence = [
                   >
                     {String(role.person_id)}
                   </a>{" "}
-                  · {String(role.role_type)} · {String(role.assertion_status)}
+                  · {humanLabel(String(role.role_type), locale)} ·{" "}
+                  {humanLabel(String(role.assertion_status), locale)}
                 </li>
               ))}
             </ul>
@@ -225,19 +312,7 @@ const evidence = [
         </div>
       </header>
       <ol class="evidence-list">
-        {
-          evidence.map((item) => (
-            <li>
-              <p>
-                <code>{item.source_id}</code> ·{" "}
-                {item.locator ?? "locator unavailable"}
-              </p>
-              {item.public_url && (
-                <a href={item.public_url}>{copy.publicEvidence} ↗</a>
-              )}
-            </li>
-          ))
-        }
+        {evidence.map((item) => <EvidenceCard {item} {locale} />)}
       </ol>
     </section>
   </article>

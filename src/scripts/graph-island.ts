@@ -52,6 +52,16 @@ type FilterResult = {
   edgeIds: Set<string>;
 };
 
+const collectionByEntityType: Record<string, string> = {
+  person: "persons",
+  work: "works",
+  topic: "topics",
+  organization: "organizations",
+  group: "groups",
+  group_version: "group_versions",
+  historical_stage: "historical_stages",
+};
+
 const listParameters = [
   "group",
   "group_status",
@@ -125,7 +135,17 @@ for (const island of document.querySelectorAll<HTMLElement>(
   const projections = JSON.parse(
     island.dataset.projectionCatalog ?? "[]",
   ) as ProjectionDescriptor[];
-  const facets = JSON.parse(island.dataset.graphFacets ?? "{}") as FacetBundle;
+  const nodeTypeLabels = JSON.parse(
+    island.dataset.nodeTypeLabels ?? "{}",
+  ) as Record<string, string>;
+  const relationLabels = JSON.parse(
+    island.dataset.relationLabels ?? "{}",
+  ) as Record<string, string>;
+  let facets: FacetBundle = {
+    nodes: {},
+    edgeEvidence: {},
+    workYears: {},
+  };
   const currentProjection = projections.find(
     (item) => item.graph_projection_id === island.dataset.currentProjection,
   );
@@ -220,15 +240,20 @@ for (const island of document.querySelectorAll<HTMLElement>(
 
   const loadGraphData = (): Promise<GraphData> => {
     if (!graphPromise) {
-      graphPromise = fetch(island.dataset.graphUrl ?? "")
-        .then((response) => {
+      graphPromise = Promise.all([
+        fetch(island.dataset.graphUrl ?? "").then((response) => {
           if (!response.ok) throw new Error(`Graph HTTP ${response.status}`);
           return response.json() as Promise<GraphData>;
-        })
-        .then((loaded) => {
-          graphData = loaded;
-          return loaded;
-        });
+        }),
+        fetch(island.dataset.graphFacetsUrl ?? "").then((response) => {
+          if (!response.ok) throw new Error(`Facets HTTP ${response.status}`);
+          return response.json() as Promise<FacetBundle>;
+        }),
+      ]).then(([loaded, loadedFacets]) => {
+        facets = loadedFacets;
+        graphData = loaded;
+        return loaded;
+      });
     }
     return graphPromise;
   };
@@ -342,8 +367,11 @@ for (const island of document.querySelectorAll<HTMLElement>(
       to !== currentProjection.period.to;
     const nodeIds = new Set<string>();
 
-    for (const row of rows) {
-      const nodeId = row.dataset.nodeId ?? "";
+    const candidateNodeIds = loadedGraph
+      ? loadedGraph.nodes.map((node) => node.id)
+      : rows.map((row) => row.dataset.nodeId ?? "");
+    for (const nodeId of candidateNodeIds) {
+      const row = rowsById.get(nodeId);
       const node = facets.nodes[nodeId];
       if (!node) continue;
       const inPeriod =
@@ -361,7 +389,7 @@ for (const island of document.querySelectorAll<HTMLElement>(
         intersects(organizations, node.organizations) &&
         intersects(evidence, node.evidence) &&
         intersects(works, node.works);
-      row.hidden = !matches;
+      if (row) row.hidden = !matches;
       if (matches) nodeIds.add(nodeId);
     }
 
@@ -464,7 +492,6 @@ for (const island of document.querySelectorAll<HTMLElement>(
       .then((loaded) => applyFilters(loaded))
       .catch(() => applyFilters(null));
   } else {
-    applyFilters(null);
     filterResult.edgeIds = new Set(
       Array.from(
         { length: Number(island.dataset.edgeCount ?? 0) },
@@ -513,16 +540,27 @@ for (const island of document.querySelectorAll<HTMLElement>(
     );
     if (nodeDetailLabel) nodeDetailLabel.textContent = node.label;
     if (nodeDetailId) nodeDetailId.textContent = node.id;
-    if (nodeDetailType) nodeDetailType.textContent = node.entity_type;
+    if (nodeDetailType) {
+      nodeDetailType.textContent =
+        nodeTypeLabels[node.entity_type] ?? node.entity_type;
+    }
     if (nodeDetailConnections) {
       nodeDetailConnections.textContent = String(adjacentEdges.length);
     }
     if (nodeDetailRelations) {
-      nodeDetailRelations.textContent = relationTypes.join(", ") || "—";
+      nodeDetailRelations.textContent =
+        relationTypes
+          .map((value) => relationLabels[value] ?? value)
+          .join(", ") || "—";
     }
     const row = rowsById.get(node.id);
-    if (nodeDetailLink && row?.dataset.entityUrl) {
-      nodeDetailLink.href = row.dataset.entityUrl;
+    if (nodeDetailLink) {
+      const collection = collectionByEntityType[node.entity_type];
+      nodeDetailLink.href =
+        row?.dataset.entityUrl ??
+        (collection
+          ? `${import.meta.env.BASE_URL}${document.documentElement.lang}/catalog/${collection}/${encodeURIComponent(node.id)}/`
+          : "#node-table");
     }
     nodeDetails.hidden = false;
   };

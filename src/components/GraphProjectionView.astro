@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../i18n/config";
+import { humanLabel } from "../i18n/domain-labels";
 import { pageCopy } from "../i18n/page-copy";
 import {
   getGraph,
@@ -22,6 +23,9 @@ const { locale, graph } = Astro.props;
 const page = pageCopy[locale];
 const graphUrl = withBase(
   `/data/releases/${RELEASE_ID}/json/graphs/${graph.graph_projection_id.toLocaleLowerCase("en")}.json`,
+);
+const graphFacetsUrl = withBase(
+  `/graph/${RELEASE_ID}/facets/${graph.graph_projection_id}.json`,
 );
 const artifactName = graph.graph_projection_id.toLocaleLowerCase("en");
 const staticSvgUrl = withBase(
@@ -83,7 +87,16 @@ const relationDirections = new Map(
     ),
   ]),
 );
+const relationLabels = Object.fromEntries(
+  relationOptions.map((relationType) => [
+    relationType,
+    humanLabel(relationType, locale),
+  ]),
+);
 const nodeTypes = unique(graph.nodes.map((node) => node.entity_type));
+const nodeTypeLabels = Object.fromEntries(
+  nodeTypes.map((nodeType) => [nodeType, humanLabel(nodeType, locale)]),
+);
 const nodesById = new Map(graph.nodes.map((node) => [node.id, node]));
 const graphV2 =
   manifest.schema_versions.graphs?.startsWith("2.") &&
@@ -131,16 +144,21 @@ const periodMin = Math.min(...periodYears);
 const periodMax = Math.max(...periodYears);
 const selectedPeriodFrom = graph.period.from ?? periodMin;
 const selectedPeriodTo = graph.period.to ?? periodMax;
+const tablePageSize = 18;
+const visibleNodeRows = graph.nodes.slice(0, tablePageSize);
+const visibleEdgeRows = graphV2?.edges.slice(0, tablePageSize) ?? [];
+const nodeTablePages = Math.ceil(graph.nodes.length / tablePageSize);
+const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
 ---
 
 <section
   class="graph-projection"
   data-graph-island
   data-graph-url={graphUrl}
+  data-graph-facets-url={graphFacetsUrl}
   data-graph-root={graphRoot}
   data-current-projection={graph.graph_projection_id}
   data-projection-catalog={JSON.stringify(projectionCatalog)}
-  data-graph-facets={JSON.stringify(facets)}
   data-loading-label={page.loading}
   data-loaded-label={page.graphLoaded}
   data-unavailable-label={page.graphUnavailable}
@@ -150,6 +168,8 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
   data-visible-edges-label={page.visibleEdges}
   data-selected-nodes-label={page.selectedNodes}
   data-node-not-found-label={page.graphNodeNotFound}
+  data-node-type-labels={JSON.stringify(nodeTypeLabels)}
+  data-relation-labels={JSON.stringify(relationLabels)}
   data-release-id={RELEASE_ID}
   data-edge-count={graph.edges.length}
 >
@@ -157,7 +177,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
     <span class="graph-caveat__mark" aria-hidden="true">i</span>
     <p>{page.graphWarning}</p>
   </div>
-  <details class="graph-legend" open>
+  <details class="graph-legend">
     <summary>{page.graphLegend}</summary>
     <div class="graph-legend-groups">
       <div>
@@ -167,7 +187,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
             nodeTypes.map((nodeType) => (
               <li>
                 <span class="graph-legend-node" data-node-type={nodeType} />
-                <code>{nodeType}</code>
+                {humanLabel(nodeType, locale)} <code>{nodeType}</code>
               </li>
             ))
           }
@@ -185,7 +205,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                   data-directed={relationDirections.get(relationType)}
                   aria-hidden="true"
                 />
-                <code>{relationType}</code>
+                {humanLabel(relationType, locale)} <code>{relationType}</code>
                 <span class="visually-muted">
                   {relationDirections.get(relationType)
                     ? page.directed
@@ -208,10 +228,16 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
   </details>
   <div class="graph-state-strip" aria-label={page.graphVersioned}>
     <span><small>release</small><strong>{RELEASE_ID}</strong></span>
-    <span><small>{page.graphMode}</small><strong>{graph.mode}</strong></span>
+    <span
+      ><small>{page.graphMode}</small><strong
+        >{humanLabel(graph.mode, locale)}</strong
+      ></span
+    >
     <span
       ><small>{page.graphLayers}</small><strong
-        >{graph.layers.join(" + ")}</strong
+        >{
+          graph.layers.map((value) => humanLabel(value, locale)).join(" + ")
+        }</strong
       ></span
     >
     <span
@@ -226,10 +252,20 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
   <details class="graph-provenance">
     <summary>{page.graphVersioned}</summary>
     <dl class="metadata-grid">
-      <div><dt>mode</dt><dd>{graph.mode}</dd></div>
-      <div><dt>layers</dt><dd>{graph.layers.join(", ")}</dd></div>
+      <div><dt>mode</dt><dd>{humanLabel(graph.mode, locale)}</dd></div>
       <div>
-        <dt>identity_statuses</dt><dd>{graph.identity_statuses.join(", ")}</dd>
+        <dt>layers</dt><dd>
+          {graph.layers.map((value) => humanLabel(value, locale)).join(", ")}
+        </dd>
+      </div>
+      <div>
+        <dt>identity_statuses</dt><dd>
+          {
+            graph.identity_statuses
+              .map((value) => humanLabel(value, locale))
+              .join(", ")
+          }
+        </dd>
       </div>
       <div><dt>period</dt><dd>{graph.period.from}–{graph.period.to}</dd></div>
       <div><dt>nodes</dt><dd>{graph.nodes.length}</dd></div>
@@ -387,7 +423,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
             <select name="group_status" multiple size="3" data-list-control>
               {
                 groupStatusOptions.map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -402,7 +438,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
             >
               {
                 membershipStatusOptions.map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -422,7 +458,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
             <select name="relation_types" multiple size="4" data-list-control>
               {
                 relationOptions.map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -442,7 +478,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
             <select name="evidence" multiple size="3" data-list-control>
               {
                 (["low", "medium", "high"] as const).map((value) => (
-                  <option value={value}>{value}</option>
+                  <option value={value}>{humanLabel(value, locale)}</option>
                 ))
               }
             </select>
@@ -668,12 +704,13 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
           </thead>
           <tbody>
             {
-              graph.nodes.map((node) => (
+              visibleNodeRows.map((node) => (
                 <tr
                   data-node-row
                   data-node-id={node.id}
                   data-node-label={node.label}
                   data-node-type={node.entity_type}
+                  data-node-type-label={humanLabel(node.entity_type, locale)}
                   data-entity-url={entityUrl(node.entity_type, node.id)}
                   data-node-facets={JSON.stringify(facets.nodes[node.id])}
                 >
@@ -688,7 +725,10 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                   <td>
                     <code>{node.id}</code>
                   </td>
-                  <td>{node.entity_type}</td>
+                  <td>
+                    {humanLabel(node.entity_type, locale)}{" "}
+                    <code>{node.entity_type}</code>
+                  </td>
                   <td>
                     <a href={entityUrl(node.entity_type, node.id)}>
                       {node.label}
@@ -716,6 +756,19 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
           </tbody>
         </table>
       </div>
+      {
+        nodeTablePages > 1 && (
+          <p>
+            <a
+              href={withBase(
+                `/${locale}/graphs/${graph.graph_projection_id}/nodes/page/2/`,
+              )}
+            >
+              {page.accessibleTable} · 2/{nodeTablePages} →
+            </a>
+          </p>
+        )
+      }
       {
         graphV2 && (
           <section class="graph-relation-table">
@@ -746,7 +799,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                   </tr>
                 </thead>
                 <tbody>
-                  {graphV2.edges.map((edge) => {
+                  {visibleEdgeRows.map((edge) => {
                     const source = nodesById.get(edge.source);
                     const target = nodesById.get(edge.target);
                     return (
@@ -769,6 +822,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                           )}
                         </td>
                         <td>
+                          {humanLabel(edge.relation_type, locale)}{" "}
                           <code>{edge.relation_type}</code>
                         </td>
                         <td>
@@ -783,8 +837,8 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                         <td>
                           {edge.directed ? page.directed : page.undirected}
                         </td>
-                        <td>{edge.status}</td>
-                        <td>{edge.confidence}</td>
+                        <td>{humanLabel(edge.status, locale)}</td>
+                        <td>{humanLabel(edge.confidence, locale)}</td>
                         <td>
                           {edge.period.from ?? "—"}–{edge.period.to ?? "—"}
                         </td>
@@ -808,6 +862,17 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                 </tbody>
               </table>
             </div>
+            {edgeTablePages > 1 && (
+              <p>
+                <a
+                  href={withBase(
+                    `/${locale}/graphs/${graph.graph_projection_id}/edges/page/2/`,
+                  )}
+                >
+                  {page.accessibleRelationTable} · 2/{edgeTablePages} →
+                </a>
+              </p>
+            )}
           </section>
         )
       }
@@ -824,8 +889,12 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
       </a>
       <figcaption>
         {page.staticCaption}
-        {RELEASE_ID}; {graph.layers.join(", ")}; {
-          graph.identity_statuses.join(", ")
+        {RELEASE_ID}; {
+          graph.layers.map((value) => humanLabel(value, locale)).join(", ")
+        }; {
+          graph.identity_statuses
+            .map((value) => humanLabel(value, locale))
+            .join(", ")
         }; {graph.period.from}–{graph.period.to}. <a href={staticPngUrl}
           >{page.downloadPng}</a
         > · <a href={graphMlUrl}>{page.downloadGraphMl}</a>

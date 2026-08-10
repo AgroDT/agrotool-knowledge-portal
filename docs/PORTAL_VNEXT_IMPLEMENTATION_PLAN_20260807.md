@@ -1,7 +1,8 @@
 # План итерации vNext «Карта и доказательства»
 
 Дата: 2026-08-07
-Статус: утверждён к реализации
+Статус: исторический план vNext; после production-аудита продолжен планом
+`PORTAL_V3_REMEDIATION_PLAN_20260810.md`
 Рабочая ветка: `feat/portal-vnext-map-evidence`
 Production baseline: `main` `55e2a25ab7df7470fd974ef7ac08d3f71a22c054`,
 public release `2.0.0+20260807`

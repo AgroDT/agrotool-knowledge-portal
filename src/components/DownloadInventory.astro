@@ -1,0 +1,67 @@
+---
+import { interfaceCopy, type Locale } from "../i18n/config";
+import { pageCopy } from "../i18n/page-copy";
+import { withBase } from "../lib/paths";
+import { RELEASE_ID, type ReleaseManifest } from "../lib/release-data";
+
+interface Props {
+  locale: Locale;
+  artifacts: ReleaseManifest["artifacts"];
+  page: number;
+  pages: number;
+}
+
+const { locale, artifacts, page, pages } = Astro.props as Props;
+const common = interfaceCopy[locale];
+const copy = pageCopy[locale];
+const root = `/data/releases/${RELEASE_ID}`;
+const pagePath = (target: number) =>
+  target === 1
+    ? `/${locale}/downloads/`
+    : `/${locale}/downloads/page/${target}/`;
+---
+
+<section aria-labelledby="artifact-inventory">
+  <h2 id="artifact-inventory">{copy.artifactInventory}</h2>
+  <p>{common.page} {page} {common.of} {pages}</p>
+  <div
+    class="table-scroll"
+    tabindex="0"
+    role="region"
+    aria-labelledby="artifact-inventory"
+  >
+    <table>
+      <thead>
+        <tr>
+          <th>{copy.artifactPath}</th>
+          <th>{copy.artifactType}</th>
+          <th>{copy.artifactBytes}</th>
+          <th>SHA-256</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          artifacts.map((artifact) => (
+            <tr>
+              <td>
+                <a href={withBase(`${root}/${artifact.path}`)}>
+                  {artifact.path}
+                </a>
+              </td>
+              <td>{artifact.media_type}</td>
+              <td>{artifact.bytes.toLocaleString(locale)}</td>
+              <td>
+                <code>{artifact.sha256}</code>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <nav class="pagination" aria-label={common.page}>
+    {page > 1 && <a href={withBase(pagePath(page - 1))}>{common.previous}</a>}
+    <span>{common.page} {page} {common.of} {pages}</span>
+    {page < pages && <a href={withBase(pagePath(page + 1))}>{common.next}</a>}
+  </nav>
+</section>

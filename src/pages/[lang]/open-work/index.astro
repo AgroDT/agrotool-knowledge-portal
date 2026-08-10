@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LocalizedContent from "../../../components/LocalizedText.astro";
 import { locales } from "../../../i18n/config";
+import { humanLabel } from "../../../i18n/domain-labels";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
 import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
@@ -25,6 +27,9 @@ const gaps = getV3Table("gap_candidates") as VNextRecord[];
 const activeGaps = gaps.filter((gap) => gap.lifecycle_status === "active");
 const archivedGaps = gaps.filter((gap) => gap.lifecycle_status !== "active");
 const issues = getV3Table("issue_snapshots") as VNextRecord[];
+const portalConfig = (getV3Table("portal_config") as VNextRecord[])[0];
+const issueRepositories =
+  (portalConfig?.allowed_issue_repositories as string[] | undefined) ?? [];
 ---
 
 <BaseLayout
@@ -50,32 +55,46 @@ const issues = getV3Table("issue_snapshots") as VNextRecord[];
       <p class="eyebrow">external activity snapshot</p><h2 id="issue-snapshots">
         {copy.issueSnapshots}
       </h2>
-      <ol class="open-work-list">
-        {
-          issues.map((issue) => (
-            <li>
-              <>
-                <p class="eyebrow">
-                  {String(issue.issue_snapshot_id)} · {String(issue.repository)}{" "}
-                  #{String(issue.issue_number)} · {String(issue.state)}
-                </p>
-                <h3>{String(issue.title)}</h3>
-                <p>
-                  {copy.capturedAt}:{" "}
-                  <time datetime={String(issue.captured_at)}>
-                    {String(issue.captured_at)}
-                  </time>
-                </p>
-                <p>
-                  {copy.componentsLabel}:{" "}
-                  {(issue.component_ids as string[]).join(", ")}
-                </p>
-                <a href={String(issue.url)}>{copy.openIssue} ↗</a>
-              </>
-            </li>
-          ))
-        }
-      </ol>
+      {
+        issues.length > 0 ? (
+          <ol class="open-work-list">
+            {issues.map((issue) => (
+              <li id={`issue-${String(issue.issue_snapshot_id)}`}>
+                <>
+                  <p class="eyebrow">
+                    {String(issue.issue_snapshot_id)} ·{" "}
+                    {String(issue.repository)} #{String(issue.issue_number)} ·{" "}
+                    {String(issue.state)}
+                  </p>
+                  <h3>{String(issue.title)}</h3>
+                  <p>
+                    {copy.capturedAt}:{" "}
+                    <time datetime={String(issue.captured_at)}>
+                      {String(issue.captured_at)}
+                    </time>
+                  </p>
+                  <p class="warning">{copy.snapshotNotLive}</p>
+                  <p>
+                    {copy.componentsLabel}:{" "}
+                    {(issue.component_ids as string[]).join(", ")}
+                  </p>
+                  <a href={String(issue.url)}>{copy.openIssue} ↗</a>
+                </>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div class="empty-state open-work-empty" role="status">
+            <p class="eyebrow">0 issue_snapshots</p>
+            <h3>{copy.issueEmptyTitle}</h3>
+            <p>{copy.issueEmptyText}</p>
+            <p>
+              <strong>{copy.issueScope}:</strong>{" "}
+              {issueRepositories.join(", ") || "—"}
+            </p>
+          </div>
+        )
+      }
     </article>
     <article>
       <p class="eyebrow">deterministic candidates</p><h2>
@@ -84,16 +103,24 @@ const issues = getV3Table("issue_snapshots") as VNextRecord[];
       <ol class="open-work-list">
         {
           activeGaps.map((gap) => (
-            <li>
+            <li id={`gap-${String(gap.gap_candidate_id)}`}>
               <>
                 <p class="eyebrow">
-                  {String(gap.gap_candidate_id)} · {String(gap.gap_type)}
+                  {String(gap.gap_candidate_id)} ·{" "}
+                  {humanLabel(String(gap.gap_type), locale)}
                 </p>
                 <h3>
                   {(gap.component_ids as string[]).join(", ")} ·{" "}
-                  {(gap.affected_lines as string[]).join(", ")}
+                  {(gap.affected_lines as string[])
+                    .map((line) => humanLabel(line, locale))
+                    .join(", ")}{" "}
+                  <code>{(gap.affected_lines as string[]).join(", ")}</code>
                 </h3>
-                <p>{localized(gap.limitations as LocalizedText, locale)}</p>
+                <LocalizedContent
+                  value={localized(gap.limitations as LocalizedText, locale)}
+                  {locale}
+                  as="p"
+                />
                 <dl class="inline-metadata">
                   <>
                     <div>
@@ -145,32 +172,37 @@ const issues = getV3Table("issue_snapshots") as VNextRecord[];
         </h2>
       </div><p>{copy.archiveIntro}</p>
     </header>
-    <table>
-      <thead
-        ><tr
-          ><th>ID</th><th>{copy.status}</th><th>{copy.changed}</th><th
-            >{copy.reason}</th
-          ><th>{copy.replacement}</th></tr
-        ></thead
-      ><tbody
-        >{
-          archivedGaps.map((gap) => (
+    {
+      archivedGaps.length > 0 ? (
+        <table>
+          <thead>
             <tr>
-              <>
+              <th>ID</th>
+              <th>{copy.status}</th>
+              <th>{copy.changed}</th>
+              <th>{copy.reason}</th>
+              <th>{copy.replacement}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {archivedGaps.map((gap) => (
+              <tr>
                 <td>
                   <code>{String(gap.gap_candidate_id)}</code>
                 </td>
-                <td>{String(gap.lifecycle_status)}</td>
+                <td>{humanLabel(String(gap.lifecycle_status), locale)}</td>
                 <td>{String(gap.status_changed_at ?? "—")}</td>
                 <td>{String(gap.archive_reason ?? "—")}</td>
                 <td>
                   {(gap.replacement_gap_ids as string[]).join(", ") || "—"}
                 </td>
-              </>
-            </tr>
-          ))
-        }</tbody
-      >
-    </table>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p class="empty-state">{copy.archiveEmpty}</p>
+      )
+    }
   </section>
 </BaseLayout>

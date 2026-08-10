@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { interfaceCopy, isLocale, locales } from "../src/i18n/config";
+import { humanLabel } from "../src/i18n/domain-labels";
 import { pageCopy } from "../src/i18n/page-copy";
 import { getTable, pickLocalized, recordLabel } from "../src/lib/release-data";
+import { localized } from "../src/lib/vnext-data";
 
 describe("locale contract", () => {
   it("keeps the four approved locales in stable order", () => {
@@ -73,6 +75,18 @@ describe("locale contract", () => {
     });
   });
 
+  it("preserves fallback locale and status for the presentation layer", () => {
+    expect(
+      localized({ ru: { text: "Научное описание", status: "source" } }, "es"),
+    ).toEqual({
+      text: "Научное описание",
+      status: "fallback_ru",
+      requestedLocale: "es",
+      usedLocale: "ru",
+      isFallback: true,
+    });
+  });
+
   it("keeps publication titles original in every locale", () => {
     const work = getTable("works")[0];
     for (const locale of locales) {
@@ -97,6 +111,32 @@ describe("locale contract", () => {
         stage.labels[locale].text,
       );
     }
+  });
+
+  it("localizes public domain enums instead of exposing raw values", () => {
+    const values = [
+      "metadata_or_citation_only",
+      "source_asserted",
+      "coverage_gap_candidate",
+      "algorithmic_collaboration_community",
+      "bibliographic_signal_validation",
+      "conference_or_collection_paper",
+      "member_of_group_version",
+      "software_release_change",
+    ];
+
+    for (const value of values) {
+      for (const locale of locales) {
+        expect(humanLabel(value, locale)).not.toBe(value);
+        expect(humanLabel(value, locale)).not.toContain("_");
+      }
+    }
+  });
+
+  it("keeps unknown future enum values readable without inventing semantics", () => {
+    expect(humanLabel("future_public_status", "en")).toBe(
+      "Future public status",
+    );
   });
 });
 import { readFileSync } from "node:fs";

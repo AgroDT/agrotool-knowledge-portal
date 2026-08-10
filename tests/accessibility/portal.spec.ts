@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -57,6 +57,7 @@ const auditPages = [
     path: `${base}/ru/catalog/group_versions/GV2D24B75E7A2E4F56/`,
   },
   { path: `${base}/ru/search/` },
+  { path: `${base}/ru/community/` },
   { path: `${base}/ru/graphs/` },
   { path: `${base}/ru/routes/` },
   { path: `${base}/ru/methodology/` },
@@ -73,12 +74,14 @@ for (const { path } of auditPages) {
   });
 }
 
-test("canonical v1 and proposed v2 schemas are published at their IDs", async ({
+test("canonical and UI schemas are published at their IDs", async ({
   page,
 }) => {
   for (const path of [
     `${base}/schemas/v1/graphs.schema.json`,
     `${base}/schemas/v2/historical_stages.schema.json`,
+    `${base}/schemas/v4/component_version_contexts.schema.json`,
+    `${base}/schemas/ui/component-state-resolutions.schema.json`,
   ]) {
     const response = await page.goto(path);
     expect(response?.ok()).toBe(true);
@@ -125,6 +128,270 @@ test("skip link moves keyboard focus to main content", async ({ page }) => {
   await expect(page.locator("main")).toBeFocused();
 });
 
+test("catalogue cards name their collections and works filters keep URL state", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/catalog/`);
+  await expect(page.locator(".catalogue-grid article h2")).toHaveCount(8);
+  await expect(page.locator(".catalogue-grid")).toContainText("Публикации");
+  await expect(page.locator(".catalogue-grid")).toContainText("Персоны");
+
+  await page.goto(`${base}/ru/catalog/works/`);
+  await page.getByLabel("Год").selectOption("2002");
+  await page.getByRole("button", { name: "Применить" }).click();
+  await expect(page.locator("[data-works-filter-status]")).toContainText(
+    "публикаций найдено",
+  );
+  await expect(page).toHaveURL(/year=2002/u);
+  const results = page.locator("[data-work-results] .record-list li");
+  await expect(results.first()).toContainText("2002");
+  expect(await results.count()).toBeLessThanOrEqual(50);
+});
+
+test("primary records localize enums and expose reproducible group parameters", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/catalog/works/W000001/`);
+  await expect(page.locator("main")).toContainText("Статья в журнале");
+  await expect(page.locator("main")).toContainText(
+    "Локальный полный текст проверен",
+  );
+  await expect(page.locator("main")).not.toContainText("journal_article");
+  await expect(page.locator("main")).not.toContainText(
+    "local_fulltext_verified",
+  );
+
+  await page.goto(`${base}/ru/catalog/group_versions/GV2D24B75E7A2E4F56/`);
+  const parameters = page.getByRole("heading", {
+    name: "Параметры воспроизводимого алгоритма",
+  });
+  await expect(parameters).toBeVisible();
+  const section = parameters.locator("xpath=ancestor::section");
+  await expect(section).toContainText("100/100");
+  await expect(section).toContainText("louvain");
+  await expect(section).toContainText("leiden");
+  await expect(section).toContainText("networkx");
+  await expect(section).toContainText("0.8 / 0.6");
+  await expect(section).toContainText("A — ядро");
+
+  await page.goto(`${base}/ru/catalog/groups/G00EAD57F4521E0BE/`);
+  await expect(page.locator("main")).toContainText("Группы-предшественники");
+  await expect(page.locator("main")).toContainText("Группы-продолжатели");
+  await expect(page.locator("main")).toContainText(
+    "это не доказывает их отсутствие",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Публичное основание" }),
+  ).toBeVisible();
+  await expect(page.locator('a[href*="/catalog/sources/"]')).not.toHaveCount(0);
+
+  await page.goto(`${base}/ru/catalog/persons/P000001/`);
+  await expect(
+    page.getByRole("heading", { name: "Описательные сетевые метрики" }),
+  ).toBeVisible();
+  await expect(page.locator("main")).toContainText("Количество публикаций");
+  await expect(page.locator("main")).toContainText("не образуют рейтинг");
+  await expect(page.locator("main")).toContainText("R.A. Poluektov");
+  await expect(page.locator("main")).toContainText("Источники (36)");
+  await expect(
+    page.locator('a[href*="/graphs/GP_PP_AB_VERIFIED_ALL/"]'),
+  ).not.toHaveCount(0);
+
+  await page.goto(`${base}/ru/catalog/sources/S000001/`);
+  await expect(page.locator("main")).toContainText("Первичный источник");
+  await expect(page.locator("main")).not.toContainText("primary");
+
+  await page.goto(`${base}/ru/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await expect(page.locator(".graph-state-strip strong").nth(1)).toHaveText(
+    "Связи между персонами",
+  );
+  await expect(page.locator(".graph-state-strip strong").nth(2)).toContainText(
+    "A — ядро",
+  );
+});
+
+test("community is paginated and zero Issue snapshot is explicit", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/community/`);
+  await expect(page.locator(".community-record-grid article")).toHaveCount(30);
+  await expect(page.locator(".pagination")).toContainText("1");
+  const firstCard = page.locator(".community-record-grid article").first();
+  const detail = firstCard.locator(".community-card-details");
+  await detail.locator("summary").click();
+  await expect(detail).toHaveAttribute("open", "");
+  await expect(detail).toContainText("Подтверждённые роли");
+  const results = await new AxeBuilder({ page })
+    .include(".community-record-grid")
+    .withTags(wcagTags)
+    .analyze();
+  expect(results.violations).toEqual([]);
+
+  await page.goto(`${base}/ru/open-work/`);
+  await expect(page.locator(".open-work-empty")).toContainText(
+    "В этом снимке нет записей Issues",
+  );
+  await expect(page.locator(".open-work-empty")).toContainText(
+    "не делает live-запрос к GitHub",
+  );
+});
+
+test("claim-first evidence search reaches records outside the initial page", async ({
+  page,
+}) => {
+  const portalBuild = JSON.parse(
+    await readFile(resolve(distRoot, "portal-build.json"), "utf8"),
+  ) as { data_release_id: string };
+  const manifestRoot = resolve(
+    distRoot,
+    "search",
+    portalBuild.data_release_id,
+    "en",
+  );
+  const manifest = JSON.parse(
+    await readFile(resolve(manifestRoot, "manifest.json"), "utf8"),
+  ) as {
+    shards: Array<{ path: string; count: number }>;
+  };
+  const entries = (
+    await Promise.all(
+      manifest.shards.map(async (descriptor) => {
+        const shard = JSON.parse(
+          await readFile(resolve(manifestRoot, descriptor.path), "utf8"),
+        ) as {
+          entries: Array<{
+            id: string;
+            summary: { text: string };
+            facets: {
+              entityTypes: string[];
+              years: string[];
+              languages: string[];
+              documentTypes: string[];
+              authorIds: string[];
+              layers: string[];
+              componentIds: string[];
+              statuses: string[];
+            };
+          }>;
+        };
+        expect(shard.entries).toHaveLength(descriptor.count);
+        return shard.entries;
+      }),
+    )
+  ).flat();
+  const target = entries.at(-1);
+  expect(target).toBeTruthy();
+
+  await page.goto(`${base}/en/evidence/`);
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(10);
+  await page.locator("[data-evidence-query]").fill(target?.id ?? "");
+  await expect(page.locator("[data-search-status]")).toContainText("1 /");
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(1);
+  await expect(page.locator("[data-evidence-row] h3")).toContainText(
+    target?.summary.text ?? "",
+  );
+
+  await page.goto(`${base}/en/evidence/page/2/`);
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(10);
+  await expect(page.locator("[data-evidence-row]").first()).toHaveAttribute(
+    "data-evidence-id",
+    entries[10]?.id ?? "",
+  );
+
+  const faceted = entries.find(
+    (entry) =>
+      entry.facets.years.length > 0 &&
+      entry.facets.languages.length > 0 &&
+      entry.facets.documentTypes.length > 0 &&
+      entry.facets.authorIds.length > 0 &&
+      entry.facets.layers.length > 0 &&
+      entry.facets.componentIds.length > 0 &&
+      entry.facets.statuses.length > 0,
+  );
+  expect(faceted).toBeTruthy();
+  await page.goto(`${base}/en/evidence/`);
+  await page.getByText("Advanced filters").click();
+  await page.locator('[name="entity"]').selectOption("evidence");
+  await page
+    .locator('[name="year"]')
+    .selectOption(faceted?.facets.years[0] ?? "");
+  await page
+    .locator('[name="lang"]')
+    .selectOption(faceted?.facets.languages[0] ?? "");
+  await page
+    .locator('[name="type"]')
+    .selectOption(faceted?.facets.documentTypes[0] ?? "");
+  await page
+    .locator('[name="author"]')
+    .fill(faceted?.facets.authorIds[0] ?? "");
+  await page
+    .locator('[name="layer"]')
+    .selectOption(faceted?.facets.layers[0] ?? "");
+  await page
+    .locator('[name="component"]')
+    .selectOption(faceted?.facets.componentIds[0] ?? "");
+  await page
+    .locator('[name="status"]')
+    .selectOption(faceted?.facets.statuses[0] ?? "");
+  await page.locator("[data-evidence-query]").fill(faceted?.id ?? "");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(1);
+  for (const parameter of [
+    "q",
+    "entity",
+    "year",
+    "lang",
+    "type",
+    "author",
+    "layer",
+    "component",
+    "status",
+  ]) {
+    await expect(page).toHaveURL(new RegExp(`[?&]${parameter}=`));
+  }
+});
+
+test("cluster-first graph loads an addressable detail chunk on demand", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/`);
+  await expect(page.locator("main h1")).toContainText(
+    "Research graph by thematic cluster",
+  );
+  await expect(page.locator("[data-cluster-card]")).toHaveCount(21);
+  const first = page.locator("[data-cluster-card]").first();
+  const clusterId = await first.getAttribute("data-cluster-id");
+  await first
+    .getByRole("button", { name: "Show short membership preview" })
+    .click();
+  await expect(first.locator("[data-cluster-preview]")).toBeVisible();
+  await expect(
+    first.locator("[data-cluster-preview] li").first(),
+  ).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`expanded=${clusterId}`));
+
+  await first.getByRole("link", { name: /Open cluster/u }).click();
+  await expect(page.locator(".cluster-detail h1")).toBeVisible();
+  await expect(page.locator(".cluster-detail table").first()).toBeVisible();
+});
+
+test("large inventories and graph equivalents expose bounded first pages", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/downloads/`);
+  await expect(page.locator("#artifact-inventory + p")).toContainText("1");
+  await expect(
+    page.locator("#artifact-inventory ~ .table-scroll tbody tr"),
+  ).toHaveCount(50);
+  await expect(page.locator(".pagination")).toContainText("Next");
+
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await expect(page.locator("[data-node-row]")).toHaveCount(18);
+  await expect(page.locator("[data-edge-row]")).toHaveCount(18);
+  await expect(page.locator('a[href*="/nodes/page/2/"]')).toBeVisible();
+  await expect(page.locator('a[href*="/edges/page/2/"]')).toBeVisible();
+});
+
 test("interactive graph is optional, lazy and keeps its table alternative", async ({
   page,
 }) => {
@@ -150,6 +417,7 @@ test("multiple memberships use deterministic segmented outlines with a text equi
   await page.goto(
     `${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/?include_peripheral=1`,
   );
+  await page.locator(".graph-legend > summary").click();
   await expect(page.getByText("Solid segment: core membership.")).toBeVisible();
   await expect(
     page.getByText("Dashed segment: peripheral membership."),
@@ -213,6 +481,10 @@ test("interactive graph navigation finds, focuses and clears a node", async ({
     page.locator('[data-node-selection][value="P000001"]'),
   ).toBeChecked();
   await expect(page.locator("[data-node-details]")).toContainText("P000001");
+  await expect(page.locator("[data-node-detail-type]")).toHaveText("Person");
+  await expect(page.locator("[data-node-detail-relations]")).not.toContainText(
+    "_",
+  );
   await expect(
     page.getByRole("link", { name: "Open entity profile" }),
   ).toHaveAttribute("href", /\/catalog\/persons\/P000001\/$/);
@@ -411,7 +683,7 @@ test("keyboard table selection synchronizes the selected node URL state", async 
   await expect(page).toHaveURL(new RegExp(`selected=${selectedId}`));
 });
 
-test("filtered SVG export contains the same visible node IDs as the table", async ({
+test("filtered SVG export covers the visible node-table page", async ({
   page,
 }) => {
   await page.goto(
@@ -440,7 +712,8 @@ test("filtered SVG export contains the same visible node IDs as the table", asyn
     .map((match) => match[1])
     .sort();
 
-  expect(exportedIds).toEqual(visibleIds);
+  expect(exportedIds.length).toBeGreaterThanOrEqual(visibleIds.length);
+  expect(visibleIds.every((id) => exportedIds.includes(id ?? ""))).toBe(true);
 });
 
 for (const { label, width } of [
@@ -516,7 +789,10 @@ test("graph exposes a coherent screen-reader accessibility tree", async ({
 }) => {
   await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
   const snapshot = await page.locator("main").ariaSnapshot();
-  expect(snapshot).toContain('heading "GP_PP_AB_VERIFIED_ALL" [level=1]');
+  expect(snapshot).toContain(
+    'heading "Person ↔ person · A — core + B — component · 1959–2026" [level=1]',
+  );
+  expect(snapshot).toContain("GP_PP_AB_VERIFIED_ALL");
   expect(snapshot).toContain('group "Filters and reproducible URL"');
   expect(snapshot).toContain('region "Accessible node table"');
   expect(snapshot).toContain('checkbox "Select:');
@@ -529,6 +805,12 @@ test.describe("without JavaScript", () => {
     page,
   }) => {
     await page.goto(`${base}/ru/`);
+    const navigationDisclosure = page.locator(
+      ".navigation-disclosure > summary",
+    );
+    if (await navigationDisclosure.isVisible()) {
+      await navigationDisclosure.click();
+    }
     await page
       .getByRole("navigation", { name: "Основная навигация" })
       .getByRole("link", { name: "Компоненты", exact: true })
@@ -536,11 +818,25 @@ test.describe("without JavaScript", () => {
     await expect(page).toHaveURL(new RegExp(`${base}/ru/components/$`));
     await expect(page.locator("main h1")).toContainText("Компоненты");
 
-    await page.getByRole("link", { name: "Графы", exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${base}/ru/graphs/$`));
+    await page.goto(`${base}/ru/catalog/works/`);
     await page
-      .locator('a[href*="/graphs/GP_PP_AB_VERIFIED_ALL/"]')
-      .first()
+      .getByRole("link", { name: "Фильтры без JavaScript", exact: false })
+      .click();
+    await page.getByRole("link", { name: /^2002 \(/u }).click();
+    await expect(page).toHaveURL(/\/catalog\/works\/filter\/year\/2002\/$/u);
+    const facetRows = page.locator(".record-list > li");
+    await expect(facetRows.first()).toBeVisible();
+    expect(await facetRows.count()).toBeLessThanOrEqual(50);
+    for (const value of await facetRows.locator("p").allTextContents()) {
+      expect(value).toContain("2002");
+    }
+
+    await page.goto(`${base}/ru/graphs/`);
+    await expect(page).toHaveURL(new RegExp(`${base}/ru/graphs/$`));
+    await page.locator("[data-cluster-card] a").first().click();
+    await expect(page.locator(".cluster-detail table").first()).toBeVisible();
+    await page
+      .getByRole("link", { name: /Открыть интерактивную проекцию/u })
       .click();
     await expect(page.locator("#node-table")).toBeVisible();
     await expect(

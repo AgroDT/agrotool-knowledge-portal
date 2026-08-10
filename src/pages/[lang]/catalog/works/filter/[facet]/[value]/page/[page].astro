@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../../../../../../../layouts/BaseLayout.astro";
+import FilteredWorksPage from "../../../../../../../../components/FilteredWorksPage.astro";
+import { locales, type Locale } from "../../../../../../../../i18n/config";
+import { PAGE_SIZE } from "../../../../../../../../lib/release-data";
+import {
+  filteredWorks,
+  workFacetOptions,
+  type WorkFacetKey,
+} from "../../../../../../../../lib/work-facets";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    workFacetOptions(locale).flatMap((option) => {
+      const pages = Math.ceil(
+        filteredWorks(option.facet, option.value).length / PAGE_SIZE,
+      );
+      return Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({
+        params: {
+          lang: locale,
+          facet: option.facet,
+          value: option.value,
+          page: String(index + 2),
+        },
+        props: { locale, ...option, page: index + 2 },
+      }));
+    }),
+  );
+}
+
+const { locale, facet, value, label, page } = Astro.props as {
+  locale: Locale;
+  facet: WorkFacetKey;
+  value: string;
+  label: string;
+  page: number;
+};
+const records = filteredWorks(facet, value);
+---
+
+<BaseLayout
+  {locale}
+  title={`${label} · AgroTool Knowledge Portal`}
+  active="catalog"
+  path={`/catalog/works/filter/${facet}/${encodeURIComponent(value)}/page/${page}/`}
+>
+  <FilteredWorksPage {locale} {facet} {value} {label} {records} {page} />
+</BaseLayout>

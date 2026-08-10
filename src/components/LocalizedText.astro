@@ -1,0 +1,39 @@
+---
+import { interfaceCopy, type Locale } from "../i18n/config";
+import type { LocalizedPresentation } from "../lib/vnext-data";
+
+interface Props {
+  value: LocalizedPresentation;
+  locale: Locale;
+  as?: "span" | "p";
+  showStatus?: boolean;
+}
+
+const {
+  value,
+  locale,
+  as: Tag = "span",
+  showStatus = true,
+}: Props = Astro.props;
+const fallbackLabel = `${interfaceCopy[locale].fallbackNotice} [${value.status} · ${value.usedLocale}]`;
+---
+
+<Tag
+  lang={value.usedLocale}
+  data-translation-status={value.status}
+  data-used-locale={value.usedLocale}
+>
+  {value.text}
+</Tag>
+{
+  showStatus && value.isFallback && (
+    <span
+      class="translation-fallback"
+      role="note"
+      lang={locale}
+      title={fallbackLabel}
+    >
+      {fallbackLabel}
+    </span>
+  )
+}

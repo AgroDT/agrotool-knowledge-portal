@@ -4,6 +4,7 @@ node_modules/
 public/data/releases/
 public/data/current.json
 public/search/
+public/graph/
 tests/fixtures/
 # Preserve the byte-exact Open Design handoff artifacts.
 design/portal-vnext/prototype/

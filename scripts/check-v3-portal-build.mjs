@@ -8,6 +8,7 @@ const requiredPages = [
   "components/index.html",
   "components/CMPWATER/index.html",
   "evidence/index.html",
+  "evidence/questions/history/index.html",
   "evidence/questions/development-history/index.html",
   "evidence/questions/component-state/index.html",
   "evidence/questions/methods-publications/index.html",
@@ -33,6 +34,23 @@ for (const required of [
 ]) {
   if (!home.includes(required)) {
     throw new Error(`v3 home is missing ${required}`);
+  }
+}
+
+const historyAlias = await readFile(
+  join(distRoot, "ru", "evidence", "questions", "history", "index.html"),
+  "utf8",
+);
+for (const required of [
+  "D-30 · 01 · prepared route",
+  "HSTEST001",
+  "ETEST003",
+  "/ru/development/",
+]) {
+  if (!historyAlias.includes(required)) {
+    throw new Error(
+      `v3 history alias is missing canonical answer content ${required}`,
+    );
   }
 }
 

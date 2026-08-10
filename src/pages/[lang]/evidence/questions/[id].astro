@@ -38,20 +38,29 @@ export function getStaticPaths() {
     "people-groups",
     "open-work",
   ] as const;
-  return locales.flatMap((locale) =>
-    ids.map((id) => ({
+  return locales.flatMap((locale) => [
+    ...ids.map((id) => ({
       params: { lang: locale, id },
-      props: { locale, questionId: id },
+      props: { locale, questionId: id, routeId: id },
     })),
-  );
+    {
+      params: { lang: locale, id: "history" },
+      props: {
+        locale,
+        questionId: "development-history" as const,
+        routeId: "history" as const,
+      },
+    },
+  ]);
 }
 
 interface Props {
   locale: Locale;
   questionId: (typeof questionIds)[number];
+  routeId: (typeof questionIds)[number] | "history";
 }
 
-const { locale, questionId }: Props = Astro.props;
+const { locale, questionId, routeId }: Props = Astro.props;
 const flowIndex = questionIds.indexOf(questionId);
 const copy = vnextCopy[locale];
 const searchCopy = evidenceCopy[locale];
@@ -139,7 +148,7 @@ const answerLimitations =
   {locale}
   title={`${copy.questions[flowIndex]} · ${copy.evidence}`}
   active="evidence"
-  path={`/evidence/questions/${questionId}/`}
+  path={`/evidence/questions/${routeId}/`}
 >
   <article class="content-shell prepared-answer-page">
     <header class="vnext-page-intro">

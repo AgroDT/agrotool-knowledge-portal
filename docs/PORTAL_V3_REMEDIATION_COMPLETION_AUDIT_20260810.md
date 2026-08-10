@@ -18,6 +18,7 @@ deployment; этап C не выполнен и
 | FR-018 resolver | schema `component_version_contexts`, semantic default validator, resolver v2, `/component-state-resolutions.json` с input hashes и decision trace |
 | Fail-closed current state | 5 components × 4 lines = 20 resolutions; все 20 `unknown / version_context_unavailable` для immutable v3 |
 | FR-019 search | 4 locale manifests, 12 deterministic query shards, 20 prepared answers, четыре answer states и 15 cases × 4 locales |
+| FR-019 history route | canonical `development-history` и требуемый исходным планом совместимый alias `history` используют один prepared answer |
 | Search URL | combined `q/entity/year/lang/type/author/layer/component/status` filters восстанавливаются из URL и проверены в браузере |
 | Evidence visibility | summary присутствует в visible `textContent`; source, locator, claim type, applicability и limitations доступны пользователю |
 | Pagination continuity | единый page size 10; page 2 начинается с записи index 10 без пропуска записей |

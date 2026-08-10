@@ -27,7 +27,9 @@ prepared/static route.
 
 ## Flow 1 — история развития
 
-Routes: `/ru/evidence/questions/development-history/`, `/ru/development/`.
+Routes: `/ru/evidence/questions/development-history/` (canonical),
+`/ru/evidence/questions/history/` (compatible plan alias),
+`/ru/development/`.
 
 - [ ] Могу объяснить ключевые стадии и их evidence boundary.
 - [ ] Могу открыть публикацию/источник для выбранного утверждения.

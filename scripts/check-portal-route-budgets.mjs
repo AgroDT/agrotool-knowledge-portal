@@ -295,7 +295,10 @@ try {
       for (const spec of routeSpecs) {
         const url = `${base}/${locale}/${spec.path}`;
         await page.goto(`http://portal${url}`, {
-          waitUntil: "domcontentloaded",
+          // Focus and geometry budgets describe the rendered interface. Waiting
+          // only for DOMContentLoaded races the external stylesheet and can
+          // momentarily count both desktop and mobile navigation variants.
+          waitUntil: "load",
         });
         const metrics = await page.evaluate(
           ({ primary, viewportHeight }) => {

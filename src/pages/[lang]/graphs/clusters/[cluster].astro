@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import LocalizedText from "../../../../components/LocalizedText.astro";
+import { locales, type Locale } from "../../../../i18n/config";
+import { graphCopy } from "../../../../i18n/graph-copy";
+import {
+  clusterManifest,
+  getClusterChunk,
+  type ClusterManifestRow,
+} from "../../../../lib/cluster-data";
+import { withBase } from "../../../../lib/paths";
+import { localized } from "../../../../lib/vnext-data";
+import { RELEASE_ID } from "../../../../lib/release-data";
+
+export function getStaticPaths() {
+  const manifest = clusterManifest;
+  if (!manifest) return [];
+  return locales.flatMap((locale) =>
+    manifest.clusters.map((row) => ({
+      params: { lang: locale, cluster: row.cluster_id },
+      props: { locale, row, chunk: getClusterChunk(row.cluster_id) },
+    })),
+  );
+}
+
+const { locale, row, chunk } = Astro.props as {
+  locale: Locale;
+  row: ClusterManifestRow;
+  chunk: ReturnType<typeof getClusterChunk>;
+};
+const copy = graphCopy[locale];
+const memberIds = new Set(chunk.member_ids);
+const memberNodes = chunk.nodes.filter((node) => memberIds.has(node.id));
+const contextNodes = chunk.nodes.filter((node) => !memberIds.has(node.id));
+const collectionByType: Record<string, string> = {
+  person: "persons",
+  work: "works",
+  topic: "topics",
+  organization: "organizations",
+  group: "groups",
+  group_version: "group_versions",
+  historical_stage: "historical_stages",
+};
+const entityUrl = (type: string, id: string) => {
+  const collection = collectionByType[type];
+  return collection
+    ? withBase(`/${locale}/catalog/${collection}/${encodeURIComponent(id)}/`)
+    : null;
+};
+const chunkUrl = withBase(`/graph/${RELEASE_ID}/${row.detail.path}`);
+const interactiveUrl = withBase(
+  `/${locale}/graphs/${chunk.source_projection_id}/${
+    row.group_version_id
+      ? `?group=${encodeURIComponent(row.group_version_id)}`
+      : ""
+  }`,
+);
+const title = row.labels ? localized(row.labels, locale).text : copy.ungrouped;
+---
+
+<BaseLayout
+  {locale}
+  title={`${title} · AgroTool Knowledge Portal`}
+  active="graph"
+  path={`/graphs/clusters/${row.cluster_id}/`}
+>
+  <article class="content-shell prose-page cluster-detail">
+    <p class="eyebrow">
+      {row.working_hypothesis && `${copy.workingHypothesis} · `}<code
+        >{row.cluster_id}</code
+      >
+    </p>
+    <h1>
+      {
+        row.labels ? (
+          <LocalizedText value={localized(row.labels, locale)} {locale} />
+        ) : (
+          copy.ungrouped
+        )
+      }
+    </h1>
+    <p class="lede">{copy.clusterDetailIntro}</p>
+    <p class="warning">{copy.clusterWarning}</p>
+    {
+      row.limitations && (
+        <LocalizedText
+          value={localized(row.limitations, locale)}
+          {locale}
+          as="p"
+        />
+      )
+    }
+    <dl class="inline-metadata">
+      <div><dt>{copy.members}</dt><dd>{chunk.summary.member_count}</dd></div>
+      <div>
+        <dt>{copy.contextNodes}</dt><dd>{chunk.summary.context_node_count}</dd>
+      </div>
+      <div><dt>{copy.connections}</dt><dd>{chunk.summary.edge_count}</dd></div>
+      <div>
+        <dt>{copy.sourceProjection}</dt><dd>
+          <code>{chunk.source_projection_id}</code>
+        </dd>
+      </div>
+    </dl>
+    <p class="cluster-card__actions">
+      <a class="button-link" href={interactiveUrl}>{copy.openInteractive} →</a>
+      <a href={chunkUrl}
+        >chunk JSON · SHA-256 {row.detail.sha256.slice(0, 12)}…</a
+      >
+    </p>
+
+    <section aria-labelledby="cluster-members">
+      <h2 id="cluster-members">{copy.members}</h2>
+      <div
+        class="table-scroll"
+        tabindex="0"
+        role="region"
+        aria-labelledby="cluster-members"
+      >
+        <table>
+          <thead><tr><th>ID</th><th>label</th><th>type</th></tr></thead>
+          <tbody>
+            {
+              memberNodes.map((node) => {
+                const href = entityUrl(node.entity_type, node.id);
+                return (
+                  <tr>
+                    <td>
+                      <code>{node.id}</code>
+                    </td>
+                    <td>
+                      {href ? <a href={href}>{node.label}</a> : node.label}
+                    </td>
+                    <td>{node.entity_type}</td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <details>
+      <summary>{copy.contextNodes} ({contextNodes.length})</summary>
+      <ul class="record-list compact-record-list">
+        {
+          contextNodes.slice(0, 100).map((node) => {
+            const href = entityUrl(node.entity_type, node.id);
+            return (
+              <li>
+                <span>
+                  {href ? <a href={href}>{node.label}</a> : node.label}
+                </span>
+                <code>{node.id}</code>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </details>
+
+    <details>
+      <summary>{copy.connections} ({chunk.edges.length})</summary>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>source</th><th>relation</th><th>target</th></tr>
+          </thead>
+          <tbody>
+            {
+              chunk.edges.slice(0, 50).map((edge) => (
+                <tr>
+                  <td>
+                    <code>{edge.id}</code>
+                  </td>
+                  <td>
+                    <code>{edge.source}</code>
+                  </td>
+                  <td>
+                    <code>{edge.relation_type}</code>
+                  </td>
+                  <td>
+                    <code>{edge.target}</code>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      {
+        chunk.edges.length > 50 && (
+          <p>
+            {chunk.edges.length - 50} {copy.additionalRecords}:{" "}
+            <a href={chunkUrl}>chunk JSON</a>.
+          </p>
+        )
+      }
+    </details>
+  </article>
+</BaseLayout>

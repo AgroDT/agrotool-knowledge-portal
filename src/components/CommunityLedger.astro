@@ -15,7 +15,7 @@ interface Props {
 const { locale, page }: Props = Astro.props;
 const copy = vnextCopy[locale];
 const common = interfaceCopy[locale];
-const pageSize = 30;
+const pageSize = 15;
 const allPersons = getV3Table("persons") as VNextRecord[];
 const persons = allPersons.filter(
   (person) => person.identity_status === "verified",

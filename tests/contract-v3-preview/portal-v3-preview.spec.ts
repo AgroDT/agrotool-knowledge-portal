@@ -99,9 +99,7 @@ test("real open-work page exposes all bounded gap candidates", async ({
   page,
 }) => {
   await page.goto(`${base}/ru/open-work/`);
-  await expect(
-    page.locator(".open-work-list").nth(1).locator("li"),
-  ).toHaveCount(5);
+  await expect(page.locator('.open-work-list > li[id^="gap-"]')).toHaveCount(5);
   await expect(page.locator("main")).toContainText("не оценка готовности");
   await expect(page.locator("main")).toContainText("GAP0B250BAEEBA41575");
 });

@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../../../../../../layouts/BaseLayout.astro";
+import {
+  interfaceCopy,
+  locales,
+  type Locale,
+} from "../../../../../../i18n/config";
+import { pageCopy } from "../../../../../../i18n/page-copy";
+import { withBase } from "../../../../../../lib/paths";
+import {
+  getGraph,
+  getGraphProjectionIds,
+} from "../../../../../../lib/release-data";
+
+const pageSize = 18;
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    getGraphProjectionIds().flatMap((projection) => {
+      const pages = Math.ceil(getGraph(projection).edges.length / 18);
+      return Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({
+        params: { lang: locale, projection, page: String(index + 2) },
+        props: { locale, projection, page: index + 2 },
+      }));
+    }),
+  );
+}
+
+const { locale, projection, page } = Astro.props as {
+  locale: Locale;
+  projection: string;
+  page: number;
+};
+const common = interfaceCopy[locale];
+const copy = pageCopy[locale];
+const graph = getGraph(projection);
+const pages = Math.ceil(graph.edges.length / pageSize);
+const edges = graph.edges.slice((page - 1) * pageSize, page * pageSize);
+const pagePath = (target: number) =>
+  target === 1
+    ? `/${locale}/graphs/${projection}/#relation-table`
+    : `/${locale}/graphs/${projection}/edges/page/${target}/`;
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.accessibleRelationTable} · ${page}/${pages}`}
+  active="graph"
+  path={`/graphs/${projection}/edges/page/${page}/`}
+>
+  <article class="content-shell prose-page">
+    <p class="eyebrow"><code>{projection}</code> · {page}/{pages}</p>
+    <h1>{copy.accessibleRelationTable}</h1>
+    <div
+      class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label={copy.accessibleRelationTable}
+    >
+      <table>
+        <thead
+          ><tr
+            ><th>{copy.id}</th><th>{copy.sourceNode}</th><th
+              >{copy.graphRelationTypes}</th
+            ><th>{copy.targetNode}</th><th>{copy.relationDirection}</th></tr
+          ></thead
+        >
+        <tbody>
+          {
+            edges.map((edge) => (
+              <tr>
+                <td>
+                  <code>{edge.id}</code>
+                </td>
+                <td>
+                  <code>{edge.source}</code>
+                </td>
+                <td>
+                  <code>{edge.relation_type}</code>
+                </td>
+                <td>
+                  <code>{edge.target}</code>
+                </td>
+                <td>{edge.directed ? copy.directed : copy.undirected}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <nav class="pagination" aria-label={common.page}>
+      <a href={withBase(pagePath(page - 1))}>{common.previous}</a>
+      <span>{common.page} {page} {common.of} {pages}</span>
+      {page < pages && <a href={withBase(pagePath(page + 1))}>{common.next}</a>}
+    </nav>
+  </article>
+</BaseLayout>

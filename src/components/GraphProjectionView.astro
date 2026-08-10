@@ -23,6 +23,9 @@ const page = pageCopy[locale];
 const graphUrl = withBase(
   `/data/releases/${RELEASE_ID}/json/graphs/${graph.graph_projection_id.toLocaleLowerCase("en")}.json`,
 );
+const graphFacetsUrl = withBase(
+  `/graph/${RELEASE_ID}/facets/${graph.graph_projection_id}.json`,
+);
 const artifactName = graph.graph_projection_id.toLocaleLowerCase("en");
 const staticSvgUrl = withBase(
   `/data/releases/${RELEASE_ID}/static/${artifactName}.svg`,
@@ -131,16 +134,21 @@ const periodMin = Math.min(...periodYears);
 const periodMax = Math.max(...periodYears);
 const selectedPeriodFrom = graph.period.from ?? periodMin;
 const selectedPeriodTo = graph.period.to ?? periodMax;
+const tablePageSize = 18;
+const visibleNodeRows = graph.nodes.slice(0, tablePageSize);
+const visibleEdgeRows = graphV2?.edges.slice(0, tablePageSize) ?? [];
+const nodeTablePages = Math.ceil(graph.nodes.length / tablePageSize);
+const edgeTablePages = Math.ceil(graph.edges.length / tablePageSize);
 ---
 
 <section
   class="graph-projection"
   data-graph-island
   data-graph-url={graphUrl}
+  data-graph-facets-url={graphFacetsUrl}
   data-graph-root={graphRoot}
   data-current-projection={graph.graph_projection_id}
   data-projection-catalog={JSON.stringify(projectionCatalog)}
-  data-graph-facets={JSON.stringify(facets)}
   data-loading-label={page.loading}
   data-loaded-label={page.graphLoaded}
   data-unavailable-label={page.graphUnavailable}
@@ -157,7 +165,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
     <span class="graph-caveat__mark" aria-hidden="true">i</span>
     <p>{page.graphWarning}</p>
   </div>
-  <details class="graph-legend" open>
+  <details class="graph-legend">
     <summary>{page.graphLegend}</summary>
     <div class="graph-legend-groups">
       <div>
@@ -668,7 +676,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
           </thead>
           <tbody>
             {
-              graph.nodes.map((node) => (
+              visibleNodeRows.map((node) => (
                 <tr
                   data-node-row
                   data-node-id={node.id}
@@ -717,6 +725,19 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
         </table>
       </div>
       {
+        nodeTablePages > 1 && (
+          <p>
+            <a
+              href={withBase(
+                `/${locale}/graphs/${graph.graph_projection_id}/nodes/page/2/`,
+              )}
+            >
+              {page.accessibleTable} · 2/{nodeTablePages} →
+            </a>
+          </p>
+        )
+      }
+      {
         graphV2 && (
           <section class="graph-relation-table">
             <h2 id="relation-table">{page.accessibleRelationTable}</h2>
@@ -746,7 +767,7 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                   </tr>
                 </thead>
                 <tbody>
-                  {graphV2.edges.map((edge) => {
+                  {visibleEdgeRows.map((edge) => {
                     const source = nodesById.get(edge.source);
                     const target = nodesById.get(edge.target);
                     return (
@@ -808,6 +829,17 @@ const selectedPeriodTo = graph.period.to ?? periodMax;
                 </tbody>
               </table>
             </div>
+            {edgeTablePages > 1 && (
+              <p>
+                <a
+                  href={withBase(
+                    `/${locale}/graphs/${graph.graph_projection_id}/edges/page/2/`,
+                  )}
+                >
+                  {page.accessibleRelationTable} · 2/{edgeTablePages} →
+                </a>
+              </p>
+            )}
           </section>
         )
       }

@@ -1,0 +1,78 @@
+---
+import EvidenceCard from "../../../../components/EvidenceCard.astro";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { locales, type Locale } from "../../../../i18n/config";
+import { vnextCopy } from "../../../../i18n/vnext-copy";
+import { withBase } from "../../../../lib/paths";
+import {
+  IS_V3_ALLOWLIST_PREVIEW,
+  IS_V3_FIXTURE,
+  IS_V3_RELEASE,
+} from "../../../../lib/release-data";
+import {
+  getV3Table,
+  localized,
+  type EvidenceRecord,
+} from "../../../../lib/vnext-data";
+
+const pageSize = 12;
+
+export function getStaticPaths() {
+  if (!IS_V3_RELEASE || IS_V3_FIXTURE || IS_V3_ALLOWLIST_PREVIEW) return [];
+  const count = (getV3Table("evidence_summaries") as EvidenceRecord[]).length;
+  const pages = Math.ceil(count / 12);
+  return locales.flatMap((locale) =>
+    Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({
+      params: { lang: locale, page: String(index + 2) },
+      props: { locale, page: index + 2 },
+    })),
+  );
+}
+
+const { locale, page } = Astro.props as { locale: Locale; page: number };
+const copy = vnextCopy[locale];
+const evidence = getV3Table("evidence_summaries") as EvidenceRecord[];
+const pages = Math.ceil(evidence.length / pageSize);
+const start = (page - 1) * pageSize;
+const entries = evidence.slice(start, start + pageSize).map((item) => ({
+  ...item,
+  searchText: [
+    item.evidence_summary_id,
+    item.claim_type,
+    localized(item.summary, locale).text,
+    item.source_id,
+    item.subject_id,
+    item.object_id ?? "",
+    item.locator ?? "",
+  ]
+    .join(" ")
+    .toLocaleLowerCase(locale),
+}));
+const pagePath = (target: number) =>
+  target === 1 ? `/${locale}/evidence/` : `/${locale}/evidence/page/${target}/`;
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.evidence} · ${page}/${pages}`}
+  active="evidence"
+  path={`/evidence/page/${page}/`}
+>
+  <section class="content-shell prose-page">
+    <p class="eyebrow">{page} / {pages} · {evidence.length} evidence records</p>
+    <h1>{copy.sourceEvidence}</h1>
+    <p>{copy.noEvidence}</p>
+    <ol class="evidence-list">
+      {
+        entries.map((item) => (
+          <EvidenceCard {item} {locale} searchText={item.searchText} />
+        ))
+      }
+    </ol>
+    <nav class="pagination" aria-label={copy.records}>
+      <a href={withBase(pagePath(page - 1))}>←</a>
+      <span>{page} / {pages}</span>
+      {page < pages && <a href={withBase(pagePath(page + 1))}>→</a>}
+    </nav>
+  </section>
+</BaseLayout>

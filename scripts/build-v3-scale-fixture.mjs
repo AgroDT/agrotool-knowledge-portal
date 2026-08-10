@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 import { sha256, stableJson } from "./lib/stable-json.mjs";
+import { buildClusterArtifactSet } from "./lib/cluster-artifacts.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const scaleFixtureDirectory = join(
@@ -179,59 +180,37 @@ export async function buildV3ScaleFixture(
     },
   );
 
+  const graphArtifacts = buildClusterArtifactSet({
+    releaseId: "synthetic-v3-scale",
+    projectionId: "GPSCALE001",
+    sourceAlgorithmVersion: "synthetic-scale-1.0.0",
+    nodes: persons.map((person) => ({ ...person, id: person.person_id })),
+    edges,
+    partitions: clusters.map((cluster) => ({
+      ...cluster,
+      partition_key: cluster.cluster_id,
+    })),
+    partitionAlgorithm: "offline_fixture_partition",
+    seed: 20260807,
+  });
   const graphFiles = [];
-  for (const cluster of clusters) {
-    const memberSet = new Set(cluster.member_ids);
-    const clusterEdges = edges.filter(
-      (edge) => memberSet.has(edge.source) || memberSet.has(edge.target),
-    );
-    const relatedIds = new Set(
-      clusterEdges.flatMap((edge) => [edge.source, edge.target]),
-    );
-    const nodes = persons.filter((person) => relatedIds.has(person.person_id));
+  for (const chunk of graphArtifacts.chunks) {
     graphFiles.push(
       await writeDerivedArtifact(
         output,
-        join("graph", "clusters", `${cluster.cluster_id}.json`),
-        {
-          chunk_version: "v3-graph-1.0.0",
-          cluster_id: cluster.cluster_id,
-          focus_depth: 1,
-          nodes,
-          edges: clusterEdges,
-          summary: {
-            member_count: cluster.member_ids.length,
-            context_node_count: nodes.length - cluster.member_ids.length,
-            edge_count: clusterEdges.length,
-          },
-        },
+        join("graph", chunk.path),
+        JSON.parse(chunk.content),
       ),
     );
   }
+  const graphManifestValue = JSON.parse(graphArtifacts.manifest.content);
+  graphManifestValue.clusters = graphManifestValue.clusters.map(
+    (cluster, index) => ({ ...cluster, detail: graphFiles[index] }),
+  );
   const graphManifest = await writeDerivedArtifact(
     output,
     join("graph", "manifest.json"),
-    {
-      graph_version: "v3-graph-1.0.0",
-      clustering: {
-        mode: "offline_fixture_partition",
-        seed: 20260807,
-        browser_clustering: false,
-      },
-      initial_state: {
-        mode: "cluster_first",
-        layers: ["A_CORE", "B_COMPONENT"],
-        identity_statuses: ["verified"],
-        expanded_clusters: [],
-        focus_depth: 1,
-      },
-      clusters: clusters.map((cluster, index) => ({
-        cluster_id: cluster.cluster_id,
-        component_ids: cluster.component_ids,
-        member_count: cluster.member_ids.length,
-        detail: graphFiles[index],
-      })),
-    },
+    graphManifestValue,
   );
   const manifest = {
     fixture_kind: "synthetic_v3_scale",

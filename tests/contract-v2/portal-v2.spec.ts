@@ -149,6 +149,7 @@ test("directed and project relations expose accessible cross-format semantics", 
   page,
 }) => {
   await page.goto(`${base}/ru/graphs/GPTEST001/`);
+  await page.locator(".graph-legend > summary").click();
 
   const directedLegend = page.locator(
     '.graph-legend li:has([data-relation-type="supervised_by"])',

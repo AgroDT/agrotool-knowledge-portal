@@ -580,6 +580,93 @@ h2 {
   gap: 0.9rem;
 }
 
+.cluster-browser {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.cluster-search {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 48rem;
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.cluster-search > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.cluster-search input {
+  min-height: 2.75rem;
+  width: 100%;
+}
+
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+
+.cluster-card {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-top: 0.3rem solid var(--accent);
+  background: var(--paper);
+}
+
+.cluster-card > * {
+  margin-block: 0;
+}
+
+.cluster-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.cluster-preview {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.cluster-preview ul {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.25rem;
+}
+
+.technical-projections {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+
+.technical-projections > summary {
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.cluster-detail {
+  display: grid;
+  gap: 1rem;
+}
+
+.compact-record-list {
+  max-height: 40rem;
+  overflow-y: auto;
+}
+
 .works-filter-panel label {
   display: grid;
   gap: 0.35rem;
@@ -1746,6 +1833,10 @@ footer {
   .record-list li {
     flex-direction: column;
   }
+
+  .cluster-search > div {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2160,7 +2251,19 @@ footer {
 }
 
 .evidence-page-intro {
-  padding-bottom: 1.5rem;
+  padding-block: 1.25rem 0.75rem;
+}
+
+.community-page-intro {
+  padding-block: 2rem 1rem;
+}
+
+.community-page-intro + .community-ledger {
+  padding-top: 1rem;
+}
+
+.prose-page.graph-page {
+  padding-top: 2rem;
 }
 
 .evidence-search {

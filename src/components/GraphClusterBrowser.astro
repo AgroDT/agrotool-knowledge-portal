@@ -1,0 +1,261 @@
+---
+import type { Locale } from "../i18n/config";
+import { graphCopy } from "../i18n/graph-copy";
+import type { ClusterManifest } from "../lib/cluster-data";
+import { localized } from "../lib/vnext-data";
+import { RELEASE_ID } from "../lib/release-data";
+import { withBase } from "../lib/paths";
+import LocalizedText from "./LocalizedText.astro";
+
+interface Props {
+  locale: Locale;
+  manifest: ClusterManifest;
+}
+
+const { locale, manifest } = Astro.props as Props;
+const copy = graphCopy[locale];
+const manifestUrl = withBase(`/graph/${RELEASE_ID}/manifest.json`);
+const searchText = (cluster: ClusterManifest["clusters"][number]) =>
+  [
+    cluster.cluster_id,
+    cluster.group_version_id ?? "",
+    cluster.partition_key,
+    ...cluster.component_ids,
+    ...Object.values(cluster.labels ?? {}).map((entry) => entry.text),
+  ]
+    .join(" ")
+    .normalize("NFKC")
+    .toLocaleLowerCase(locale);
+---
+
+<section
+  class="cluster-browser"
+  data-cluster-browser
+  data-locale={locale}
+  data-members-label={copy.members}
+  data-context-label={copy.contextNodes}
+  data-connections-label={copy.connections}
+  data-loading-label={copy.loadingPreview}
+  data-error-label={copy.previewUnavailable}
+  data-status-label={copy.clusterSearchStatus}
+>
+  <form class="cluster-search" role="search">
+    <label for="cluster-query">{copy.clusterSearch}</label>
+    <div>
+      <input id="cluster-query" type="search" name="cluster_q" />
+      <button type="submit">{copy.search}</button>
+    </div>
+    <p aria-live="polite" data-cluster-status>
+      {manifest.clusters.length}
+      {copy.clusterSearchStatus}
+    </p>
+  </form>
+  <p class="warning">{copy.clusterWarning}</p>
+  <p class="visually-muted">{copy.noPrimary}</p>
+  <div class="cluster-grid" id="clusters">
+    {
+      manifest.clusters.map((cluster) => {
+        const detailUrl = withBase(
+          `/graph/${RELEASE_ID}/${cluster.detail.path}`,
+        );
+        const routeUrl = withBase(
+          `/${locale}/graphs/clusters/${cluster.cluster_id}/`,
+        );
+        return (
+          <article
+            class="cluster-card"
+            data-cluster-card
+            data-cluster-id={cluster.cluster_id}
+            data-search={searchText(cluster)}
+            data-detail-url={detailUrl}
+            data-route-url={routeUrl}
+          >
+            <p class="eyebrow">
+              {cluster.working_hypothesis && `${copy.workingHypothesis} · `}
+              <code>{cluster.cluster_id}</code>
+            </p>
+            <h2>
+              {cluster.labels ? (
+                <LocalizedText
+                  value={localized(cluster.labels, locale)}
+                  {locale}
+                />
+              ) : (
+                copy.ungrouped
+              )}
+            </h2>
+            <p>
+              {cluster.member_count} {copy.members.toLocaleLowerCase(locale)}
+            </p>
+            <ul class="tag-list">
+              {cluster.component_ids.map((component) => (
+                <li>{component}</li>
+              ))}
+            </ul>
+            <div class="cluster-card__actions">
+              <button
+                type="button"
+                data-cluster-expand
+                aria-expanded="false"
+                aria-controls={`preview-${cluster.cluster_id}`}
+              >
+                {copy.loadPreview}
+              </button>
+              <a href={routeUrl}>{copy.openCluster} →</a>
+            </div>
+            <div
+              id={`preview-${cluster.cluster_id}`}
+              class="cluster-preview"
+              data-cluster-preview
+              hidden
+            />
+          </article>
+        );
+      })
+    }
+  </div>
+  <p><a href={manifestUrl}>{copy.manifest} · JSON</a></p>
+</section>
+
+<script>
+  type ClusterChunk = {
+    member_ids: string[];
+    nodes: Array<{ id: string; label: string; entity_type: string }>;
+    summary: {
+      member_count: number;
+      context_node_count: number;
+      edge_count: number;
+    };
+  };
+
+  const collectionByType: Record<string, string> = {
+    person: "persons",
+    work: "works",
+    topic: "topics",
+    organization: "organizations",
+    group: "groups",
+    group_version: "group_versions",
+    historical_stage: "historical_stages",
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-cluster-browser]",
+  )) {
+    const locale = root.dataset.locale ?? "ru";
+    const form = root.querySelector<HTMLFormElement>("form");
+    const input = form?.elements.namedItem("cluster_q") as HTMLInputElement;
+    const status = root.querySelector<HTMLElement>("[data-cluster-status]");
+    const cards = [
+      ...root.querySelectorAll<HTMLElement>("[data-cluster-card]"),
+    ];
+    const expanded = new Set(
+      new URL(window.location.href).searchParams
+        .get("expanded")
+        ?.split(",")
+        .filter(Boolean) ?? [],
+    );
+
+    const syncUrl = () => {
+      const url = new URL(window.location.href);
+      const query = input?.value.trim() ?? "";
+      if (query) url.searchParams.set("cluster_q", query);
+      else url.searchParams.delete("cluster_q");
+      if (expanded.size)
+        url.searchParams.set("expanded", [...expanded].sort().join(","));
+      else url.searchParams.delete("expanded");
+      window.history.replaceState({}, "", url);
+    };
+
+    const load = async (card: HTMLElement) => {
+      const button = card.querySelector<HTMLButtonElement>(
+        "[data-cluster-expand]",
+      );
+      const preview = card.querySelector<HTMLElement>("[data-cluster-preview]");
+      if (!button || !preview) return;
+      if (preview.dataset.loaded === "true") {
+        preview.hidden = !preview.hidden;
+        button.setAttribute("aria-expanded", String(!preview.hidden));
+        if (preview.hidden) expanded.delete(card.dataset.clusterId ?? "");
+        else expanded.add(card.dataset.clusterId ?? "");
+        syncUrl();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = root.dataset.loadingLabel ?? "";
+      try {
+        const response = await fetch(card.dataset.detailUrl ?? "");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const chunk = (await response.json()) as ClusterChunk;
+        const summary = document.createElement("p");
+        summary.textContent = `${root.dataset.membersLabel}: ${chunk.summary.member_count} · ${root.dataset.contextLabel}: ${chunk.summary.context_node_count} · ${root.dataset.connectionsLabel}: ${chunk.summary.edge_count}`;
+        const members = new Set(chunk.member_ids);
+        const list = document.createElement("ul");
+        for (const node of chunk.nodes
+          .filter((item) => members.has(item.id))
+          .slice(0, 12)) {
+          const item = document.createElement("li");
+          const anchor = document.createElement("a");
+          const collection = collectionByType[node.entity_type];
+          anchor.href = collection
+            ? `${import.meta.env.BASE_URL}${locale}/catalog/${collection}/${encodeURIComponent(node.id)}/`
+            : (card.dataset.routeUrl ?? "");
+          anchor.textContent = `${node.label} · ${node.id}`;
+          item.append(anchor);
+          list.append(item);
+        }
+        preview.replaceChildren(summary, list);
+        preview.dataset.loaded = "true";
+        preview.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+        expanded.add(card.dataset.clusterId ?? "");
+        syncUrl();
+      } catch (error) {
+        preview.textContent = `${root.dataset.errorLabel}: ${String(error)}`;
+        preview.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = button.dataset.label ?? button.textContent;
+      }
+    };
+
+    for (const card of cards) {
+      const button = card.querySelector<HTMLButtonElement>(
+        "[data-cluster-expand]",
+      );
+      if (!button) continue;
+      button.dataset.label = button.textContent?.trim() ?? "";
+      button.addEventListener("click", () => void load(card));
+    }
+
+    const filter = () => {
+      const query = (input?.value ?? "")
+        .trim()
+        .normalize("NFKC")
+        .toLocaleLowerCase(locale);
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden =
+          Boolean(query) && !(card.dataset.search ?? "").includes(query);
+        if (!card.hidden) visible += 1;
+      }
+      if (status)
+        status.textContent = `${visible} ${root.dataset.statusLabel ?? ""}`;
+      syncUrl();
+    };
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      filter();
+    });
+    input?.addEventListener("input", filter);
+    if (input) {
+      input.value =
+        new URL(window.location.href).searchParams.get("cluster_q") ?? "";
+      filter();
+    }
+    for (const card of cards.filter((item) =>
+      expanded.has(item.dataset.clusterId ?? ""),
+    )) {
+      void load(card);
+    }
+  }
+</script>

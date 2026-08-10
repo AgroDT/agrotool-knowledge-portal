@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../../../../../layouts/BaseLayout.astro";
+import {
+  interfaceCopy,
+  locales,
+  type Locale,
+} from "../../../../../../i18n/config";
+import { pageCopy } from "../../../../../../i18n/page-copy";
+import { withBase } from "../../../../../../lib/paths";
+import {
+  getGraph,
+  getGraphProjectionIds,
+} from "../../../../../../lib/release-data";
+
+const pageSize = 18;
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    getGraphProjectionIds().flatMap((projection) => {
+      const pages = Math.ceil(getGraph(projection).nodes.length / 18);
+      return Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({
+        params: { lang: locale, projection, page: String(index + 2) },
+        props: { locale, projection, page: index + 2 },
+      }));
+    }),
+  );
+}
+
+const { locale, projection, page } = Astro.props as {
+  locale: Locale;
+  projection: string;
+  page: number;
+};
+const common = interfaceCopy[locale];
+const copy = pageCopy[locale];
+const graph = getGraph(projection);
+const pages = Math.ceil(graph.nodes.length / pageSize);
+const nodes = graph.nodes.slice((page - 1) * pageSize, page * pageSize);
+const collectionByType: Record<string, string> = {
+  person: "persons",
+  work: "works",
+  topic: "topics",
+  organization: "organizations",
+  group: "groups",
+  group_version: "group_versions",
+  historical_stage: "historical_stages",
+};
+const pagePath = (target: number) =>
+  target === 1
+    ? `/${locale}/graphs/${projection}/#node-table`
+    : `/${locale}/graphs/${projection}/nodes/page/${target}/`;
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.accessibleTable} · ${page}/${pages}`}
+  active="graph"
+  path={`/graphs/${projection}/nodes/page/${page}/`}
+>
+  <article class="content-shell prose-page">
+    <p class="eyebrow"><code>{projection}</code> · {page}/{pages}</p>
+    <h1>{copy.accessibleTable}</h1>
+    <div
+      class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label={copy.accessibleTable}
+    >
+      <table>
+        <thead
+          ><tr
+            ><th>{copy.id}</th><th>{copy.entityType}</th><th>{copy.label}</th
+            ><th>{copy.groupVersions}</th></tr
+          ></thead
+        >
+        <tbody>
+          {
+            nodes.map((node) => {
+              const collection = collectionByType[node.entity_type];
+              return (
+                <tr>
+                  <td>
+                    <code>{node.id}</code>
+                  </td>
+                  <td>{node.entity_type}</td>
+                  <td>
+                    <a
+                      href={withBase(
+                        `/${locale}/catalog/${collection}/${node.id}/`,
+                      )}
+                    >
+                      {node.label}
+                    </a>
+                  </td>
+                  <td>{node.group_version_ids.join(", ") || "—"}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <nav class="pagination" aria-label={common.page}>
+      <a href={withBase(pagePath(page - 1))}>{common.previous}</a>
+      <span>{common.page} {page} {common.of} {pages}</span>
+      {page < pages && <a href={withBase(pagePath(page + 1))}>{common.next}</a>}
+    </nav>
+  </article>
+</BaseLayout>

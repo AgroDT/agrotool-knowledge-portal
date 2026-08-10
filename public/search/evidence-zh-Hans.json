@@ -1,0 +1,1997 @@
+{
+  "algorithm_version": "evidence-substring-v1.0.0",
+  "entries": [
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "data_component_mapping",
+      "confidence": "high",
+      "id": "E01DF461A87834CDE",
+      "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "objectId": "W000243",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e01df461a87834cde data_component_mapping в каноническом корпусе работа w000243 размечена модулем biomass_yield и отношением supplies_data. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000328 cmpbiomass w000243 canonical work w000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "sourceId": "S000328",
+      "subjectId": "CMPBIOMASS",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000243 размечена модулем biomass_yield и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E03055F083F365E1E",
+      "locator": "Authorship metadata for W000600",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "e03055f083f365e1e bibliographic_authorship персона указана автором работы w000600. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000776 p000009 cmpsoilwater authorship metadata for w000600",
+      "sourceId": "S000776",
+      "subjectId": "P000009",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E03AD6AA22C2379E8",
+      "locator": "Bibliographic metadata for W000138",
+      "objectId": "P000112",
+      "publicUrl": "https://elibrary.asu.ru/xmlui/handle/asu/1692",
+      "searchText": "e03ad6aa22c2379e8 academic_supervision в записи w000138 явно указан научный руководитель. s000162 p000134 p000112 bibliographic metadata for w000138",
+      "sourceId": "S000162",
+      "subjectId": "P000134",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000138 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E045F1C9E600A57FD",
+      "locator": "Authorship metadata for W000560",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "e045f1c9e600a57fd bibliographic_authorship персона указана автором работы w000560. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000708 p000022 cmpexperimental authorship metadata for w000560",
+      "sourceId": "S000708",
+      "subjectId": "P000022",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E053122DA6E6D3F05",
+      "locator": "Bibliographic metadata for W000465",
+      "objectId": "P000011",
+      "publicUrl": "https://web.archive.org/web/20181024144533id_/http://agrotool.ru:80/content/files/Materials.pdf",
+      "searchText": "e053122da6e6d3f05 academic_supervision в записи w000465 явно указан научный руководитель. s000563 p000012 p000011 bibliographic metadata for w000465",
+      "sourceId": "S000563",
+      "subjectId": "P000012",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000465 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "E079C889FA1DE15C1",
+      "locator": "Publication year and canonical relations for W000170",
+      "objectId": "W000170",
+      "publicUrl": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+      "searchText": "e079c889fa1de15c1 historical_evidence_event работа w000170 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000222 hsf9652754ef4737c2 w000170 publication year and canonical relations for w000170",
+      "sourceId": "S000222",
+      "subjectId": "HSF9652754EF4737C2",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000170 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "scientific_model_component_mapping",
+      "confidence": "high",
+      "id": "E0CF4E2C691379C6F",
+      "locator": "Canonical work W000051; relation extends; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e0cf4e2c691379c6f scientific_model_component_mapping в каноническом корпусе работа w000051 размечена модулем biomass_yield и отношением extends. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpbiomass w000051 canonical work w000051; relation extends; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPBIOMASS",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем biomass_yield и отношением extends. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E144766FEF0093C2D",
+      "locator": "Authorship metadata for W000170",
+      "objectId": "CMPCALIBRATION",
+      "publicUrl": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+      "searchText": "e144766fef0093c2d bibliographic_authorship персона указана автором работы w000170. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000222 p000016 cmpcalibration authorship metadata for w000170",
+      "sourceId": "S000222",
+      "subjectId": "P000016",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000170. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E19C58A68CC6103AE",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e19c58a68cc6103ae bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000224 cmpexperimental authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000224",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "E19D622CA379D6D6D",
+      "locator": "Publication year and canonical relations for W000567",
+      "objectId": "W000567",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "e19d622ca379d6d6d historical_evidence_event работа w000567 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000718 hs6dfdbb8f12272971 w000567 publication year and canonical relations for w000567",
+      "sourceId": "S000718",
+      "subjectId": "HS6DFDBB8F12272971",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000567 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-30",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E1E048198B18DF8EB",
+      "locator": "Bibliographic metadata for W000375",
+      "objectId": "P000220",
+      "publicUrl": "https://www.bio-conferences.org/articles/bioconf/pdf/2024/60/bioconf_AgriculturalScience2024_02008.pdf",
+      "searchText": "e1e048198b18df8eb academic_supervision в записи w000375 явно указан научный руководитель. s000441 p000227 p000220 bibliographic metadata for w000375",
+      "sourceId": "S000441",
+      "subjectId": "P000227",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000375 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "data_component_mapping",
+      "confidence": "high",
+      "id": "E1FE0B4FAF85B01F1",
+      "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "objectId": "W000243",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e1fe0b4faf85b01f1 data_component_mapping в каноническом корпусе работа w000243 размечена модулем forecasting_decision_support и отношением supplies_data. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000328 cmpforecasting w000243 canonical work w000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "sourceId": "S000328",
+      "subjectId": "CMPFORECASTING",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000243 размечена модулем forecasting_decision_support и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "component_definition",
+      "confidence": "high",
+      "id": "E230A0A8DC09A77EB",
+      "locator": "Canonical work W000051; module biomass_yield",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e230a0a8dc09a77eb component_definition компонент является проектным представлением модуля корпуса biomass_yield; работа w000051 служит доказательным маршрутом, а не единственным определением компонента. s000082 cmpbiomass w000051 canonical work w000051; module biomass_yield",
+      "sourceId": "S000082",
+      "subjectId": "CMPBIOMASS",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Компонент является проектным представлением модуля корпуса biomass_yield; работа W000051 служит доказательным маршрутом, а не единственным определением компонента.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E29D118189DDCA4D6",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e29d118189ddca4d6 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000010 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000010",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E2B1518EDF90477F8",
+      "locator": "Bibliographic metadata for W001214",
+      "objectId": "P000005",
+      "publicUrl": "https://elib.spbstu.ru/dl/3/2021/vr/vr21-4179.pdf/info",
+      "searchText": "e2b1518edf90477f8 academic_supervision в записи w001214 явно указан научный руководитель. s001289 p000463 p000005 bibliographic metadata for w001214",
+      "sourceId": "S001289",
+      "subjectId": "P000463",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W001214 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E2DE374C2190CF9D7",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e2de374c2190cf9d7 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000053 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000053",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E31FC45ACE58386FF",
+      "locator": "Bibliographic metadata for W000144",
+      "objectId": "P000011",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchText": "e31fc45ace58386ff academic_supervision в записи w000144 явно указан научный руководитель. s000110 p000012 p000011 bibliographic metadata for w000144",
+      "sourceId": "S000110",
+      "subjectId": "P000012",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000144 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E34AEF31210892A08",
+      "locator": "Bibliographic metadata for W000464",
+      "objectId": "P000011",
+      "publicUrl": "https://web.archive.org/web/20181024144533id_/http://agrotool.ru:80/content/files/Materials.pdf",
+      "searchText": "e34aef31210892a08 academic_supervision в записи w000464 явно указан научный руководитель. s000563 p000136 p000011 bibliographic metadata for w000464",
+      "sourceId": "S000563",
+      "subjectId": "P000136",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000464 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E3538990E1CB74493",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e3538990e1cb74493 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000040 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000040",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E35F765D45DCD2A00",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e35f765d45dcd2a00 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000017 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000017",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E363387A7425C516B",
+      "locator": "Authorship metadata for W000600",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "e363387a7425c516b bibliographic_authorship персона указана автором работы w000600. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000776 p000007 cmpsoilwater authorship metadata for w000600",
+      "sourceId": "S000776",
+      "subjectId": "P000007",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E366EA9D55838ACFD",
+      "locator": "Bibliographic metadata for W001193",
+      "objectId": "P000646",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Dissertations/Uskov/Avtoref_UskovAO.pdf",
+      "searchText": "e366ea9d55838acfd academic_supervision в записи w001193 явно указан научный руководитель. s001273 p000807 p000646 bibliographic metadata for w001193",
+      "sourceId": "S001273",
+      "subjectId": "P000807",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W001193 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "scientific_model_component_mapping",
+      "confidence": "high",
+      "id": "E3797FED3E66BF3A4",
+      "locator": "Canonical work W000051; relation extends; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e3797fed3e66bf3a4 scientific_model_component_mapping в каноническом корпусе работа w000051 размечена модулем calibration_validation и отношением extends. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpcalibration w000051 canonical work w000051; relation extends; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPCALIBRATION",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем calibration_validation и отношением extends. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "validation_component_mapping",
+      "confidence": "high",
+      "id": "E387671FB2C9C40A6",
+      "locator": "Canonical work W000600; relation validates; version label AGROTOOL",
+      "objectId": "W000600",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "e387671fb2c9c40a6 validation_component_mapping в каноническом корпусе работа w000600 размечена модулем soil_water и отношением validates. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000776 cmpsoilwater w000600 canonical work w000600; relation validates; version label agrotool",
+      "sourceId": "S000776",
+      "subjectId": "CMPSOILWATER",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000600 размечена модулем soil_water и отношением validates. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E396F3A281C5557B9",
+      "locator": "Bibliographic metadata for W000138",
+      "objectId": "P000011",
+      "publicUrl": "https://elibrary.asu.ru/xmlui/handle/asu/1692",
+      "searchText": "e396f3a281c5557b9 academic_supervision в записи w000138 явно указан научный руководитель. s000162 p000134 p000011 bibliographic metadata for w000138",
+      "sourceId": "S000162",
+      "subjectId": "P000134",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000138 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E3B2465A824CCFA83",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e3b2465a824ccfa83 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000044 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000044",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E3B8B6047727BD3EC",
+      "locator": "Authorship metadata for W000567",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "e3b8b6047727bd3ec bibliographic_authorship персона указана автором работы w000567. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000718 p000016 cmpsoilwater authorship metadata for w000567",
+      "sourceId": "S000718",
+      "subjectId": "P000016",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "E3CD75C36E6FFAC24",
+      "locator": "Publication year and canonical relations for W000284",
+      "objectId": "W000284",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e3cd75c36e6ffac24 historical_evidence_event работа w000284 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000378 hs5b0769c490c622a6 w000284 publication year and canonical relations for w000284",
+      "sourceId": "S000378",
+      "subjectId": "HS5B0769C490C622A6",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000284 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E43ADAAB1ED69AF71",
+      "locator": "Bibliographic metadata for W000743",
+      "objectId": "P000123",
+      "publicUrl": "https://www.asu.ru/files/documents/00005640.pdf",
+      "searchText": "e43adaab1ed69af71 academic_supervision в записи w000743 явно указан научный руководитель. s000963 p000581 p000123 bibliographic metadata for w000743",
+      "sourceId": "S000963",
+      "subjectId": "P000581",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000743 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E44647DD095A0BC19",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e44647dd095a0bc19 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000042 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000042",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E4556B86552585419",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e4556b86552585419 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000223 cmpsoilwater authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000223",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E47333791404FEF76",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e47333791404fef76 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000041 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000041",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E4C9C22155D6D9E94",
+      "locator": "Authorship metadata for W000560",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "e4c9c22155d6d9e94 bibliographic_authorship персона указана автором работы w000560. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000708 p000333 cmpexperimental authorship metadata for w000560",
+      "sourceId": "S000708",
+      "subjectId": "P000333",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E4E6D1077480BFDAC",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e4e6d1077480bfdac bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000213 cmpexperimental authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000213",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E4F7FC10696E44CD9",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPBIOMASS",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e4f7fc10696e44cd9 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000213 cmpbiomass authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000213",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E4FAADE1278FC5AD9",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e4faade1278fc5ad9 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000048 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000048",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E50DA8C0A0778A379",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e50da8c0a0778a379 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000051 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000051",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E5109BA9DBCED6051",
+      "locator": "Authorship metadata for W000567",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "e5109ba9dbced6051 bibliographic_authorship персона указана автором работы w000567. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000718 p000005 cmpsoilwater authorship metadata for w000567",
+      "sourceId": "S000718",
+      "subjectId": "P000005",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E53B12D2208C233F1",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e53b12d2208c233f1 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000043 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000043",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E550EAEDDACC17FE6",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e550eaeddacc17fe6 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000047 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000047",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E55F14CCF3BE64905",
+      "locator": "Authorship metadata for W000600",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "e55f14ccf3be64905 bibliographic_authorship персона указана автором работы w000600. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000776 p000017 cmpsoilwater authorship metadata for w000600",
+      "sourceId": "S000776",
+      "subjectId": "P000017",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E56C671D7F92B239E",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e56c671d7f92b239e bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000052 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000052",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E574D0FED6E699C79",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e574d0fed6e699c79 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000261 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000261",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E57F747D0BF2A442E",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e57f747d0bf2a442e bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000223 cmpexperimental authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000223",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E59D5441FDC544A44",
+      "locator": "Authorship metadata for W000560",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "e59d5441fdc544a44 bibliographic_authorship персона указана автором работы w000560. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000708 p000010 cmpexperimental authorship metadata for w000560",
+      "sourceId": "S000708",
+      "subjectId": "P000010",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E5D44B11A31DD6339",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e5d44b11a31dd6339 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000059 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000059",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E5E4D8198219AEBA5",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e5e4d8198219aeba5 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000225 cmpexperimental authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000225",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "E613B1D7D93D4DF39",
+      "locator": "Publication year and canonical relations for W000600",
+      "objectId": "W000600",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "e613b1d7d93d4df39 historical_evidence_event работа w000600 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000776 hs16492f1f4d858aee w000600 publication year and canonical relations for w000600",
+      "sourceId": "S000776",
+      "subjectId": "HS16492F1F4D858AEE",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000600 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E61A068189CAA619D",
+      "locator": "Bibliographic metadata for W000145",
+      "objectId": "P000011",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchText": "e61a068189caa619d academic_supervision в записи w000145 явно указан научный руководитель. s000110 p000136 p000011 bibliographic metadata for w000145",
+      "sourceId": "S000110",
+      "subjectId": "P000136",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000145 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "E623667A1C6A60BFA",
+      "locator": "Publication year and canonical relations for W000243",
+      "objectId": "W000243",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e623667a1c6a60bfa historical_evidence_event работа w000243 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000328 hs5e45624bb4648099 w000243 publication year and canonical relations for w000243",
+      "sourceId": "S000328",
+      "subjectId": "HS5E45624BB4648099",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000243 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E631D381F0ECD7707",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e631d381f0ecd7707 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000260 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000260",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E67C2BFEB5C442E9B",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e67c2bfeb5c442e9b bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000007 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000007",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "data_component_mapping",
+      "confidence": "high",
+      "id": "E68ACDA1B335D2155",
+      "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "objectId": "W000243",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e68acda1b335d2155 data_component_mapping в каноническом корпусе работа w000243 размечена модулем soil_water и отношением supplies_data. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000328 cmpsoilwater w000243 canonical work w000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "sourceId": "S000328",
+      "subjectId": "CMPSOILWATER",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000243 размечена модулем soil_water и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "component_definition",
+      "confidence": "high",
+      "id": "E6A8E23928C6EE62E",
+      "locator": "Canonical work W000051; module calibration_validation",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e6a8e23928c6ee62e component_definition компонент является проектным представлением модуля корпуса calibration_validation; работа w000051 служит доказательным маршрутом, а не единственным определением компонента. s000082 cmpcalibration w000051 canonical work w000051; module calibration_validation",
+      "sourceId": "S000082",
+      "subjectId": "CMPCALIBRATION",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Компонент является проектным представлением модуля корпуса calibration_validation; работа W000051 служит доказательным маршрутом, а не единственным определением компонента.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "scientific_model_component_mapping",
+      "confidence": "high",
+      "id": "E6B91248519EDDF2D",
+      "locator": "Canonical work W000432; relation develops; version label AGROTOOL_v3.5_current_lineage_1973_ongoing",
+      "objectId": "W000432",
+      "publicUrl": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+      "searchText": "e6b91248519eddf2d scientific_model_component_mapping в каноническом корпусе работа w000432 размечена модулем soil_water и отношением develops. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000540 cmpsoilwater w000432 canonical work w000432; relation develops; version label agrotool_v3.5_current_lineage_1973_ongoing",
+      "sourceId": "S000540",
+      "subjectId": "CMPSOILWATER",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000432 размечена модулем soil_water и отношением develops. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E70E7FEA2BF472242",
+      "locator": "Authorship metadata for W000051",
+      "objectId": "CMPFORECASTING",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e70e7fea2bf472242 bibliographic_authorship персона указана автором работы w000051. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000082 p000109 cmpforecasting authorship metadata for w000051",
+      "sourceId": "S000082",
+      "subjectId": "P000109",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000051. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E7756430305F76785",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e7756430305f76785 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000062 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000062",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E778853E6CD1D043A",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e778853e6cd1d043a bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000054 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000054",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-02",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E7A4483DE508C785C",
+      "locator": "Bibliographic metadata for W000652",
+      "objectId": "P000011",
+      "publicUrl": "https://elibrary.asu.ru/xmlui/handle/asu/14867",
+      "searchText": "e7a4483de508c785c academic_supervision в записи w000652 явно указан научный руководитель. s000864 p000519 p000011 bibliographic metadata for w000652",
+      "sourceId": "S000864",
+      "subjectId": "P000519",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000652 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "id": "E7C717B9FFB11EC06",
+      "locator": "Canonical work W000567; relation implements; version label AGROTOOL_soil_water_component",
+      "objectId": "W000567",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "e7c717b9ffb11ec06 software_component_mapping в каноническом корпусе работа w000567 размечена модулем soil_water и отношением implements. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000718 cmpsoilwater w000567 canonical work w000567; relation implements; version label agrotool_soil_water_component",
+      "sourceId": "S000718",
+      "subjectId": "CMPSOILWATER",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000567 размечена модулем soil_water и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "E7D6AD3C98580DFB1",
+      "locator": "Publication year and canonical relations for W000051",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e7d6ad3c98580dfb1 historical_evidence_event работа w000051 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000082 hs29e7c1e022edcf6b w000051 publication year and canonical relations for w000051",
+      "sourceId": "S000082",
+      "subjectId": "HS29E7C1E022EDCF6B",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000051 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E7E22C91342C20B09",
+      "locator": "Authorship metadata for W000567",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "e7e22c91342c20b09 bibliographic_authorship персона указана автором работы w000567. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000718 p000007 cmpsoilwater authorship metadata for w000567",
+      "sourceId": "S000718",
+      "subjectId": "P000007",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E7F884272550F58AA",
+      "locator": "Bibliographic metadata for W000555",
+      "objectId": "P000011",
+      "publicUrl": "https://web.archive.org/web/20161218191541id_/http://agrotool.ru/content/files/959002ihvorova.pptx",
+      "searchText": "e7f884272550f58aa academic_supervision в записи w000555 явно указан научный руководитель. s000699 p000136 p000011 bibliographic metadata for w000555",
+      "sourceId": "S000699",
+      "subjectId": "P000136",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000555 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E825CB5FD6315AD29",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPBIOMASS",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e825cb5fd6315ad29 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000225 cmpbiomass authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000225",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "component_definition",
+      "confidence": "high",
+      "id": "E837092CAC443AE47",
+      "locator": "Canonical work W000051; module forecasting_decision_support",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e837092cac443ae47 component_definition компонент является проектным представлением модуля корпуса forecasting_decision_support; работа w000051 служит доказательным маршрутом, а не единственным определением компонента. s000082 cmpforecasting w000051 canonical work w000051; module forecasting_decision_support",
+      "sourceId": "S000082",
+      "subjectId": "CMPFORECASTING",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Компонент является проектным представлением модуля корпуса forecasting_decision_support; работа W000051 служит доказательным маршрутом, а не единственным определением компонента.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E83F34C6AF6DC4911",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e83f34c6af6dc4911 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000225 cmpsoilwater authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000225",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "id": "E846C2512709E4975",
+      "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e846c2512709e4975 software_component_mapping в каноническом корпусе работа w000051 размечена модулем biomass_yield и отношением implements. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpbiomass w000051 canonical work w000051; relation implements; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPBIOMASS",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем biomass_yield и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "id": "E85201ED2C9215053",
+      "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e85201ed2c9215053 software_component_mapping в каноническом корпусе работа w000051 размечена модулем forecasting_decision_support и отношением implements. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpforecasting w000051 canonical work w000051; relation implements; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPFORECASTING",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем forecasting_decision_support и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E87A150100406F461",
+      "locator": "Authorship metadata for W000051",
+      "objectId": "CMPBIOMASS",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e87a150100406f461 bibliographic_authorship персона указана автором работы w000051. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000082 p000109 cmpbiomass authorship metadata for w000051",
+      "sourceId": "S000082",
+      "subjectId": "P000109",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000051. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E87FB618FA854F7E4",
+      "locator": "Bibliographic metadata for W000738",
+      "objectId": "P000123",
+      "publicUrl": "https://www.lib.tsu.ru/mminfo/2011/000414294/000414294.pdf",
+      "searchText": "e87fb618fa854f7e4 academic_supervision в записи w000738 явно указан научный руководитель. s000956 p000552 p000123 bibliographic metadata for w000738",
+      "sourceId": "S000956",
+      "subjectId": "P000552",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000738 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E8966D33561AB2703",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e8966d33561ab2703 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000045 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000045",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "scientific_model_component_mapping",
+      "confidence": "high",
+      "id": "E8D4125B890217387",
+      "locator": "Canonical work W000051; relation extends; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "e8d4125b890217387 scientific_model_component_mapping в каноническом корпусе работа w000051 размечена модулем forecasting_decision_support и отношением extends. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpforecasting w000051 canonical work w000051; relation extends; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPFORECASTING",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем forecasting_decision_support и отношением extends. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E8EB47B43052495F7",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "e8eb47b43052495f7 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000213 cmpsoilwater authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000213",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E9353CFE1D534621D",
+      "locator": "Bibliographic metadata for W000464",
+      "objectId": "P000011",
+      "publicUrl": "https://web.archive.org/web/20181024144533id_/http://agrotool.ru:80/content/files/Materials.pdf",
+      "searchText": "e9353cfe1d534621d academic_supervision в записи w000464 явно указан научный руководитель. s000563 p000137 p000011 bibliographic metadata for w000464",
+      "sourceId": "S000563",
+      "subjectId": "P000137",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000464 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E93CC5175E755FBD6",
+      "locator": "Authorship metadata for W000560",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "e93cc5175e755fbd6 bibliographic_authorship персона указана автором работы w000560. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000708 p000341 cmpexperimental authorship metadata for w000560",
+      "sourceId": "S000708",
+      "subjectId": "P000341",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "E99CDF7796D0B195A",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "e99cdf7796d0b195a bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000065 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000065",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "E9C5373B06D1E40C5",
+      "locator": "Bibliographic metadata for W000143",
+      "objectId": "P000011",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchText": "e9c5373b06d1e40c5 academic_supervision в записи w000143 явно указан научный руководитель. s000110 p000112 p000011 bibliographic metadata for w000143",
+      "sourceId": "S000110",
+      "subjectId": "P000112",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000143 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "component_definition",
+      "confidence": "high",
+      "id": "E9F09715B3C075BD2",
+      "locator": "Canonical work W000432; module soil_water",
+      "objectId": "W000432",
+      "publicUrl": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+      "searchText": "e9f09715b3c075bd2 component_definition компонент является проектным представлением модуля корпуса soil_water; работа w000432 служит доказательным маршрутом, а не единственным определением компонента. s000540 cmpsoilwater w000432 canonical work w000432; module soil_water",
+      "sourceId": "S000540",
+      "subjectId": "CMPSOILWATER",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Компонент является проектным представлением модуля корпуса soil_water; работа W000432 служит доказательным маршрутом, а не единственным определением компонента.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "validation_component_mapping",
+      "confidence": "high",
+      "id": "EA2DD20E7C1436716",
+      "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "ea2dd20e7c1436716 validation_component_mapping в каноническом корпусе работа w000051 размечена модулем calibration_validation и отношением compares. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpcalibration w000051 canonical work w000051; relation compares; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPCALIBRATION",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем calibration_validation и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EA35BAB3C9197ED1E",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPBIOMASS",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "ea35bab3c9197ed1e bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000223 cmpbiomass authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000223",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-02",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "EA829F283C7BF2A82",
+      "locator": "Bibliographic metadata for W001173",
+      "objectId": "P000005",
+      "publicUrl": "https://elib.spbstu.ru/dl/3/2019/vr/vr19-2761.pdf/en/info",
+      "searchText": "ea829f283c7bf2a82 academic_supervision в записи w001173 явно указан научный руководитель. s001218 p000463 p000005 bibliographic metadata for w001173",
+      "sourceId": "S001218",
+      "subjectId": "P000463",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W001173 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EAEBF66913392BA15",
+      "locator": "Authorship metadata for W000600",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "eaebf66913392ba15 bibliographic_authorship персона указана автором работы w000600. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000776 p000016 cmpsoilwater authorship metadata for w000600",
+      "sourceId": "S000776",
+      "subjectId": "P000016",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "EAFCC20D744D2B460",
+      "locator": "Bibliographic metadata for W000194",
+      "objectId": "P000160",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Dissertations/2024/Gemonov/Avtoref_Gemonov.pdf",
+      "searchText": "eafcc20d744d2b460 academic_supervision в записи w000194 явно указан научный руководитель. s000252 p000182 p000160 bibliographic metadata for w000194",
+      "sourceId": "S000252",
+      "subjectId": "P000182",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000194 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EB1863A63FF9C456B",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "eb1863a63ff9c456b bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000049 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000049",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EB1E1E7A8CAED3B28",
+      "locator": "Authorship metadata for W000567",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "eb1e1e7a8caed3b28 bibliographic_authorship персона указана автором работы w000567. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000718 p000272 cmpsoilwater authorship metadata for w000567",
+      "sourceId": "S000718",
+      "subjectId": "P000272",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "EB408518C1D35B94B",
+      "locator": "Bibliographic metadata for W000325",
+      "objectId": "P000005",
+      "publicUrl": "https://elib.spbstu.ru/dl/3/2021/vr/vr21-4206.pdf/info",
+      "searchText": "eb408518c1d35b94b academic_supervision в записи w000325 явно указан научный руководитель. s000420 p000099 p000005 bibliographic metadata for w000325",
+      "sourceId": "S000420",
+      "subjectId": "P000099",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000325 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EB7FA9EDE731E3177",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPFORECASTING",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "eb7fa9ede731e3177 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000213 cmpforecasting authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000213",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EB8D754D114C166F6",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPFORECASTING",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "eb8d754d114c166f6 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000225 cmpforecasting authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000225",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "EBA8FF9908A8831D3",
+      "locator": "Bibliographic metadata for W000145",
+      "objectId": "P000011",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchText": "eba8ff9908a8831d3 academic_supervision в записи w000145 явно указан научный руководитель. s000110 p000137 p000011 bibliographic metadata for w000145",
+      "sourceId": "S000110",
+      "subjectId": "P000137",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000145 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EBBE43DDD56B81604",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPFORECASTING",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "ebbe43ddd56b81604 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000224 cmpforecasting authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000224",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "scientific_model_component_mapping",
+      "confidence": "high",
+      "id": "EC0EE801D8E50E441",
+      "locator": "Canonical work W000284; relation develops; version label AGROTOOL_MACSUR_CropM_calibration_ensemble_2017",
+      "objectId": "W000284",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "ec0ee801d8e50e441 scientific_model_component_mapping в каноническом корпусе работа w000284 размечена модулем experimental_basis и отношением develops. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000378 cmpexperimental w000284 canonical work w000284; relation develops; version label agrotool_macsur_cropm_calibration_ensemble_2017",
+      "sourceId": "S000378",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000284 размечена модулем experimental_basis и отношением develops. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "EC2B80D6FEE308F14",
+      "locator": "Publication year and canonical relations for W000432",
+      "objectId": "W000432",
+      "publicUrl": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+      "searchText": "ec2b80d6fee308f14 historical_evidence_event работа w000432 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000540 hs275e81bbe0542b40 w000432 publication year and canonical relations for w000432",
+      "sourceId": "S000540",
+      "subjectId": "HS275E81BBE0542B40",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000432 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "data_component_mapping",
+      "confidence": "high",
+      "id": "EC52C9C7CA1A9FA8E",
+      "locator": "Canonical work W000170; relation supplies_data; version label version_not_stated",
+      "objectId": "W000170",
+      "publicUrl": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+      "searchText": "ec52c9c7ca1a9fa8e data_component_mapping в каноническом корпусе работа w000170 размечена модулем calibration_validation и отношением supplies_data. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000222 cmpcalibration w000170 canonical work w000170; relation supplies_data; version label version_not_stated",
+      "sourceId": "S000222",
+      "subjectId": "CMPCALIBRATION",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000170 размечена модулем calibration_validation и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "validation_component_mapping",
+      "confidence": "high",
+      "id": "EC9271B4631933924",
+      "locator": "Canonical work W000284; relation compares; version label AGROTOOL_MACSUR_CropM_calibration_ensemble_2017",
+      "objectId": "W000284",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "ec9271b4631933924 validation_component_mapping в каноническом корпусе работа w000284 размечена модулем experimental_basis и отношением compares. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000378 cmpexperimental w000284 canonical work w000284; relation compares; version label agrotool_macsur_cropm_calibration_ensemble_2017",
+      "sourceId": "S000378",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000284 размечена модулем experimental_basis и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ECA75901921B0C735",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "eca75901921b0c735 bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000058 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000058",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ECADC4E4AE62EBCAB",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "ecadc4e4ae62ebcab bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000224 cmpsoilwater authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000224",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "validation_component_mapping",
+      "confidence": "high",
+      "id": "ECB39642E17B367A2",
+      "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "ecb39642e17b367a2 validation_component_mapping в каноническом корпусе работа w000051 размечена модулем biomass_yield и отношением compares. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpbiomass w000051 canonical work w000051; relation compares; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPBIOMASS",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем biomass_yield и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "component_definition",
+      "confidence": "high",
+      "id": "ECC125C8323436D5B",
+      "locator": "Canonical work W000284; module experimental_basis",
+      "objectId": "W000284",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "ecc125c8323436d5b component_definition компонент является проектным представлением модуля корпуса experimental_basis; работа w000284 служит доказательным маршрутом, а не единственным определением компонента. s000378 cmpexperimental w000284 canonical work w000284; module experimental_basis",
+      "sourceId": "S000378",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Компонент является проектным представлением модуля корпуса experimental_basis; работа W000284 служит доказательным маршрутом, а не единственным определением компонента.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "ECCE796B8E2176FC2",
+      "locator": "Bibliographic metadata for W000687",
+      "objectId": "P000550",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchText": "ecce796b8e2176fc2 academic_supervision в записи w000687 явно указан научный руководитель. s000110 p000111 p000550 bibliographic metadata for w000687",
+      "sourceId": "S000110",
+      "subjectId": "P000111",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000687 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "historical_evidence_event",
+      "confidence": "high",
+      "id": "ECD7440CD255C6001",
+      "locator": "Publication year and canonical relations for W000560",
+      "objectId": "W000560",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "ecd7440cd255c6001 historical_evidence_event работа w000560 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой. s000708 hs9791c8e26c542a73 w000560 publication year and canonical relations for w000560",
+      "sourceId": "S000708",
+      "subjectId": "HS9791C8E26C542A73",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Работа W000560 фиксирует датированное доказательное событие для выбранных компонентов и линий; событие не объявляется самостоятельной научной школой или эпохой.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ECE1AA3596BEF497B",
+      "locator": "Authorship metadata for W000432",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://2023.xn-----6kcrgowfacphb7atx6ae9a6eg.xn--p1ai/",
+      "searchText": "ece1aa3596bef497b bibliographic_authorship персона указана автором работы w000432. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000540 p000009 cmpsoilwater authorship metadata for w000432",
+      "sourceId": "S000540",
+      "subjectId": "P000009",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000432. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ECE5DE97FF69D1E8A",
+      "locator": "Authorship metadata for W000567",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20161208132510id_/http://agrotool.ru/content/files/4528tiagrophysicsi2014i4.pdf",
+      "searchText": "ece5de97ff69d1e8a bibliographic_authorship персона указана автором работы w000567. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000718 p000009 cmpsoilwater authorship metadata for w000567",
+      "sourceId": "S000718",
+      "subjectId": "P000009",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000567. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "ED1321A1F23A340B9",
+      "locator": "Bibliographic metadata for W000326",
+      "objectId": "P000005",
+      "publicUrl": "https://elib.spbstu.ru/dl/3/2023/vr/vr23-5883.pdf/info",
+      "searchText": "ed1321a1f23a340b9 academic_supervision в записи w000326 явно указан научный руководитель. s000421 p000277 p000005 bibliographic metadata for w000326",
+      "sourceId": "S000421",
+      "subjectId": "P000277",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000326 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ED13C8E2CECE93249",
+      "locator": "Authorship metadata for W000560",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "ed13c8e2cece93249 bibliographic_authorship персона указана автором работы w000560. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000708 p000007 cmpexperimental authorship metadata for w000560",
+      "sourceId": "S000708",
+      "subjectId": "P000007",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000560. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ED57D43C2F9D6850D",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPBIOMASS",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "ed57d43c2f9d6850d bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000224 cmpbiomass authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000224",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "data_component_mapping",
+      "confidence": "high",
+      "id": "ED66E9E84F79BCCA1",
+      "locator": "Canonical work W000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "objectId": "W000243",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "ed66e9e84f79bcca1 data_component_mapping в каноническом корпусе работа w000243 размечена модулем experimental_basis и отношением supplies_data. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000328 cmpexperimental w000243 canonical work w000243; relation supplies_data; version label core_book_2006_component_continuation",
+      "sourceId": "S000328",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000243 размечена модулем experimental_basis и отношением supplies_data. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "id": "ED673344AC8C97833",
+      "locator": "Canonical work W000051; relation implements; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "ed673344ac8c97833 software_component_mapping в каноническом корпусе работа w000051 размечена модулем calibration_validation и отношением implements. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpcalibration w000051 canonical work w000051; relation implements; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPCALIBRATION",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем calibration_validation и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "ED7A394817CD6F007",
+      "locator": "Bibliographic metadata for W000555",
+      "objectId": "P000011",
+      "publicUrl": "https://web.archive.org/web/20161218191541id_/http://agrotool.ru/content/files/959002ihvorova.pptx",
+      "searchText": "ed7a394817cd6f007 academic_supervision в записи w000555 явно указан научный руководитель. s000699 p000138 p000011 bibliographic metadata for w000555",
+      "sourceId": "S000699",
+      "subjectId": "P000138",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000555 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ED8288BB2697C3390",
+      "locator": "Authorship metadata for W000170",
+      "objectId": "CMPCALIBRATION",
+      "publicUrl": "https://publications.zalf.de/publications/14cb1c6e-a7e2-4d39-8065-62cd0d715bcc.pdf",
+      "searchText": "ed8288bb2697c3390 bibliographic_authorship персона указана автором работы w000170. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000222 p000005 cmpcalibration authorship metadata for w000170",
+      "sourceId": "S000222",
+      "subjectId": "P000005",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000170. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ED82FF78D0867B58D",
+      "locator": "Authorship metadata for W000284",
+      "objectId": "CMPEXPERIMENTAL",
+      "publicUrl": "https://ojs.macsur.eu/index.php/Reports/article/download/C1.3-D/334",
+      "searchText": "ed82ff78d0867b58d bibliographic_authorship персона указана автором работы w000284. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000378 p000055 cmpexperimental authorship metadata for w000284",
+      "sourceId": "S000378",
+      "subjectId": "P000055",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000284. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "ED8B0696C44E53E42",
+      "locator": "Authorship metadata for W000600",
+      "objectId": "CMPSOILWATER",
+      "publicUrl": "https://web.archive.org/web/20190322181751id_/http://agrotool.ru/content/files/3213.pdf",
+      "searchText": "ed8b0696c44e53e42 bibliographic_authorship персона указана автором работы w000600. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000776 p000015 cmpsoilwater authorship metadata for w000600",
+      "sourceId": "S000776",
+      "subjectId": "P000015",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000600. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "software_component_mapping",
+      "confidence": "high",
+      "id": "EDE7D632B4FFE51AC",
+      "locator": "Canonical work W000560; relation implements; version label AGROTOOL",
+      "objectId": "W000560",
+      "publicUrl": "https://web.archive.org/web/20161209072511id_/http://agrotool.ru/content/files/2584_soprovozhdenie_polevih_opitov_v_mennkovo.ppt",
+      "searchText": "ede7d632b4ffe51ac software_component_mapping в каноническом корпусе работа w000560 размечена модулем experimental_basis и отношением implements. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000708 cmpexperimental w000560 canonical work w000560; relation implements; version label agrotool",
+      "sourceId": "S000708",
+      "subjectId": "CMPEXPERIMENTAL",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000560 размечена модулем experimental_basis и отношением implements. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "validation_component_mapping",
+      "confidence": "high",
+      "id": "EE1E9D7FA79C865BA",
+      "locator": "Canonical work W000051; relation compares; version label AGROTOOL V.4",
+      "objectId": "W000051",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "ee1e9d7fa79c865ba validation_component_mapping в каноническом корпусе работа w000051 размечена модулем forecasting_decision_support и отношением compares. это подтверждает библиографическое отображение, но не текущее состояние реализации. s000082 cmpforecasting w000051 canonical work w000051; relation compares; version label agrotool v.4",
+      "sourceId": "S000082",
+      "subjectId": "CMPFORECASTING",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В каноническом корпусе работа W000051 размечена модулем forecasting_decision_support и отношением compares. Это подтверждает библиографическое отображение, но не текущее состояние реализации.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EE90D9BF10E575825",
+      "locator": "Authorship metadata for W000243",
+      "objectId": "CMPFORECASTING",
+      "publicUrl": "https://www.agrophys.ru/Media/Default/Conferences/2019/progr/Conference%20Program.pdf",
+      "searchText": "ee90d9bf10e575825 bibliographic_authorship персона указана автором работы w000243. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000328 p000223 cmpforecasting authorship metadata for w000243",
+      "sourceId": "S000328",
+      "subjectId": "P000223",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000243. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-28",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "EF471DE1894AAC4A4",
+      "locator": "Bibliographic metadata for W000146",
+      "objectId": "P000011",
+      "publicUrl": "https://www.math.asu.ru/wp-content/uploads/2020/04/40_let_FMiIT.pdf",
+      "searchText": "ef471de1894aac4a4 academic_supervision в записи w000146 явно указан научный руководитель. s000110 p000136 p000011 bibliographic metadata for w000146",
+      "sourceId": "S000110",
+      "subjectId": "P000136",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000146 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-07-29",
+      "claimType": "academic_supervision",
+      "confidence": "high",
+      "id": "EF9AE28626DDB25B1",
+      "locator": "Bibliographic metadata for W000629",
+      "objectId": "P000470",
+      "publicUrl": "https://official.satbayev.university/download/document/31967/%D0%A1%D0%B5%D0%B8%D1%82%D0%BE%D0%B2%D0%B0%20%D0%90%D0%BB%D0%B8%D1%8F%20%D0%94%D0%98%D0%9F%D0%9B%D0%9E%D0%9C%202023.pdf",
+      "searchText": "ef9ae28626ddb25b1 academic_supervision в записи w000629 явно указан научный руководитель. s000840 p000469 p000470 bibliographic metadata for w000629",
+      "sourceId": "S000840",
+      "subjectId": "P000469",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "В записи W000629 явно указан научный руководитель.",
+        "usedLocale": "ru"
+      }
+    },
+    {
+      "checkedAt": "2026-08-01",
+      "claimType": "bibliographic_authorship",
+      "confidence": "high",
+      "id": "EFD3F73764DA3E046",
+      "locator": "Authorship metadata for W000051",
+      "objectId": "CMPCALIBRATION",
+      "publicUrl": "https://economy.spbstu.ru/userfiles/files/articles/2024/1-2024/02_Myan.pdf",
+      "searchText": "efd3f73764da3e046 bibliographic_authorship персона указана автором работы w000051. запись не приписывает ей руководство или индивидуальную ответственность за компонент. s000082 p000109 cmpcalibration authorship metadata for w000051",
+      "sourceId": "S000082",
+      "subjectId": "P000109",
+      "summary": {
+        "status": "fallback_ru",
+        "text": "Персона указана автором работы W000051. Запись не приписывает ей руководство или индивидуальную ответственность за компонент.",
+        "usedLocale": "ru"
+      }
+    }
+  ],
+  "locale": "zh-Hans",
+  "page_size": 25,
+  "release_id": "3.0.0+20260808"
+}

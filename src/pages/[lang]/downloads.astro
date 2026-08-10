@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import DownloadInventory from "../../components/DownloadInventory.astro";
 import { interfaceCopy, locales, type Locale } from "../../i18n/config";
 import { pageCopy } from "../../i18n/page-copy";
 import { manifest, RELEASE_ID } from "../../lib/release-data";
@@ -17,6 +18,8 @@ const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
 const root = `/data/releases/${RELEASE_ID}`;
+const pageSize = 50;
+const pages = Math.ceil(manifest.artifacts.length / pageSize);
 ---
 
 <BaseLayout
@@ -39,33 +42,11 @@ const root = `/data/releases/${RELEASE_ID}`;
       </li><li>
         <a href={withBase(`/${locale}/provenance/`)}>{page.provenance}</a>
       </li>
-    </ul><h2>{page.artifactInventory}</h2><table>
-      <thead
-        ><tr
-          ><th>{page.artifactPath}</th><th>{page.artifactType}</th><th
-            >{page.artifactBytes}</th
-          ><th>SHA-256</th></tr
-        ></thead
-      ><tbody
-        >{
-          manifest.artifacts.map((artifact) => (
-            <tr>
-              <>
-                <td>
-                  <a href={withBase(`${root}/${artifact.path}`)}>
-                    {artifact.path}
-                  </a>
-                </td>
-                <td>{artifact.media_type}</td>
-                <td>{artifact.bytes.toLocaleString(locale)}</td>
-                <td>
-                  <code>{artifact.sha256}</code>
-                </td>
-              </>
-            </tr>
-          ))
-        }</tbody
-      >
-    </table>
+    </ul><DownloadInventory
+      {locale}
+      artifacts={manifest.artifacts.slice(0, pageSize)}
+      page={1}
+      {pages}
+    />
   </article></BaseLayout
 >

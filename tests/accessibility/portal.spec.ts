@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -149,7 +149,7 @@ test("community is paginated and zero Issue snapshot is explicit", async ({
   page,
 }) => {
   await page.goto(`${base}/ru/community/`);
-  await expect(page.locator(".community-record-grid article")).toHaveCount(30);
+  await expect(page.locator(".community-record-grid article")).toHaveCount(15);
   await expect(page.locator(".pagination")).toContainText("1");
 
   await page.goto(`${base}/ru/open-work/`);
@@ -159,6 +159,71 @@ test("community is paginated and zero Issue snapshot is explicit", async ({
   await expect(page.locator(".open-work-empty")).toContainText(
     "не делает live-запрос к GitHub",
   );
+});
+
+test("claim-first evidence search reaches records outside the initial page", async ({
+  page,
+}) => {
+  const index = JSON.parse(
+    await readFile(resolve(distRoot, "search", "evidence-en.json"), "utf8"),
+  ) as {
+    entries: Array<{ id: string; summary: { text: string } }>;
+  };
+  const target = index.entries.at(-1);
+  expect(target).toBeTruthy();
+
+  await page.goto(`${base}/en/evidence/`);
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(12);
+  await page.locator("[data-evidence-query]").fill(target?.id ?? "");
+  await expect(page.locator("[data-search-status]")).toContainText("1 /");
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(1);
+  await expect(page.locator("[data-evidence-row] h3")).toContainText(
+    target?.summary.text ?? "",
+  );
+
+  await page.goto(`${base}/en/evidence/page/2/`);
+  await expect(page.locator("[data-evidence-row]")).toHaveCount(12);
+});
+
+test("cluster-first graph loads an addressable detail chunk on demand", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/graphs/`);
+  await expect(page.locator("main h1")).toContainText(
+    "Research graph by thematic cluster",
+  );
+  await expect(page.locator("[data-cluster-card]")).toHaveCount(21);
+  const first = page.locator("[data-cluster-card]").first();
+  const clusterId = await first.getAttribute("data-cluster-id");
+  await first
+    .getByRole("button", { name: "Show short membership preview" })
+    .click();
+  await expect(first.locator("[data-cluster-preview]")).toBeVisible();
+  await expect(
+    first.locator("[data-cluster-preview] li").first(),
+  ).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`expanded=${clusterId}`));
+
+  await first.getByRole("link", { name: /Open cluster/u }).click();
+  await expect(page.locator(".cluster-detail h1")).toBeVisible();
+  await expect(page.locator(".cluster-detail table").first()).toBeVisible();
+});
+
+test("large inventories and graph equivalents expose bounded first pages", async ({
+  page,
+}) => {
+  await page.goto(`${base}/en/downloads/`);
+  await expect(page.locator("#artifact-inventory + p")).toContainText("1");
+  await expect(
+    page.locator("#artifact-inventory ~ .table-scroll tbody tr"),
+  ).toHaveCount(50);
+  await expect(page.locator(".pagination")).toContainText("Next");
+
+  await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
+  await expect(page.locator("[data-node-row]")).toHaveCount(18);
+  await expect(page.locator("[data-edge-row]")).toHaveCount(18);
+  await expect(page.locator('a[href*="/nodes/page/2/"]')).toBeVisible();
+  await expect(page.locator('a[href*="/edges/page/2/"]')).toBeVisible();
 });
 
 test("interactive graph is optional, lazy and keeps its table alternative", async ({
@@ -186,6 +251,7 @@ test("multiple memberships use deterministic segmented outlines with a text equi
   await page.goto(
     `${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/?include_peripheral=1`,
   );
+  await page.locator(".graph-legend > summary").click();
   await expect(page.getByText("Solid segment: core membership.")).toBeVisible();
   await expect(
     page.getByText("Dashed segment: peripheral membership."),
@@ -447,7 +513,7 @@ test("keyboard table selection synchronizes the selected node URL state", async 
   await expect(page).toHaveURL(new RegExp(`selected=${selectedId}`));
 });
 
-test("filtered SVG export contains the same visible node IDs as the table", async ({
+test("filtered SVG export covers the visible node-table page", async ({
   page,
 }) => {
   await page.goto(
@@ -476,7 +542,8 @@ test("filtered SVG export contains the same visible node IDs as the table", asyn
     .map((match) => match[1])
     .sort();
 
-  expect(exportedIds).toEqual(visibleIds);
+  expect(exportedIds.length).toBeGreaterThanOrEqual(visibleIds.length);
+  expect(visibleIds.every((id) => exportedIds.includes(id ?? ""))).toBe(true);
 });
 
 for (const { label, width } of [
@@ -552,7 +619,10 @@ test("graph exposes a coherent screen-reader accessibility tree", async ({
 }) => {
   await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
   const snapshot = await page.locator("main").ariaSnapshot();
-  expect(snapshot).toContain('heading "GP_PP_AB_VERIFIED_ALL" [level=1]');
+  expect(snapshot).toContain(
+    'heading "Person ↔ person · A_CORE + B_COMPONENT · 1959–2026" [level=1]',
+  );
+  expect(snapshot).toContain("GP_PP_AB_VERIFIED_ALL");
   expect(snapshot).toContain('group "Filters and reproducible URL"');
   expect(snapshot).toContain('region "Accessible node table"');
   expect(snapshot).toContain('checkbox "Select:');
@@ -593,9 +663,10 @@ test.describe("without JavaScript", () => {
 
     await page.goto(`${base}/ru/graphs/`);
     await expect(page).toHaveURL(new RegExp(`${base}/ru/graphs/$`));
+    await page.locator("[data-cluster-card] a").first().click();
+    await expect(page.locator(".cluster-detail table").first()).toBeVisible();
     await page
-      .locator('a[href*="/graphs/GP_PP_AB_VERIFIED_ALL/"]')
-      .first()
+      .getByRole("link", { name: /Открыть интерактивную проекцию/u })
       .click();
     await expect(page.locator("#node-table")).toBeVisible();
     await expect(

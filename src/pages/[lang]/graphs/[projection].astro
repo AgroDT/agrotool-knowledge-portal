@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import GraphProjectionView from "../../../components/GraphProjectionView.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
 import { pageCopy } from "../../../i18n/page-copy";
+import { graphCopy } from "../../../i18n/graph-copy";
 import { getGraph, getGraphProjectionIds } from "../../../lib/release-data";
 
 export function getStaticPaths() {
@@ -21,6 +22,17 @@ interface Props {
 const { locale, projection, graph } = Astro.props;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
+const graphUi = graphCopy[locale];
+const modeTitle = {
+  person_person: page.graphModePerson,
+  person_work: page.graphModeWork,
+  person_component: page.graphModeComponent,
+  person_organization: page.graphModeOrganization,
+}[graph.mode];
+const periodLabel =
+  graph.period.from === null && graph.period.to === null
+    ? graphUi.allPeriods
+    : `${graph.period.from ?? "…"}–${graph.period.to ?? "…"}`;
 ---
 
 <BaseLayout
@@ -30,9 +42,9 @@ const page = pageCopy[locale];
   path={`/graphs/${projection}/`}
 >
   <article class="content-shell prose-page graph-page">
-    <p class="eyebrow">{page.graphVersioned}</p><h1>{projection}</h1><p
-      class="lede"
-    >
+    <p class="eyebrow">{page.graphVersioned} · <code>{projection}</code></p><h1>
+      {modeTitle} · {graph.layers.join(" + ")} · {periodLabel}
+    </h1><p class="lede">
       {page.graphStableUrl}
     </p><GraphProjectionView {locale} {graph} />
   </article>

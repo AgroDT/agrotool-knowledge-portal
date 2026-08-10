@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import GraphClusterBrowser from "../../../components/GraphClusterBrowser.astro";
 import { interfaceCopy, locales, type Locale } from "../../../i18n/config";
+import { graphCopy } from "../../../i18n/graph-copy";
 import { pageCopy } from "../../../i18n/page-copy";
+import { clusterManifest } from "../../../lib/cluster-data";
 import {
   getGraphProjectionIds,
   IS_V3_FIXTURE,
@@ -21,6 +24,7 @@ interface Props {
 const { locale } = Astro.props;
 const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
+const graphUi = graphCopy[locale];
 const projectionIds = getGraphProjectionIds();
 const defaultProjection = IS_V3_FIXTURE
   ? projectionIds[0]
@@ -43,21 +47,19 @@ const modes = [
     <p class="eyebrow">
       {manifest.release_id} · {projectionIds.length} projections
     </p>
-    <h1>{copy.graph}</h1>
+    <h1>{IS_V3_FIXTURE ? copy.graph : graphUi.clusterTitle}</h1>
     <p class="lede">
-      {page.graphIntro}
+      {IS_V3_FIXTURE ? page.graphIntro : graphUi.clusterIntro}
     </p>
-    <p class="warning">
-      {page.graphWarning}
-    </p>
-    <p>
-      <a
-        class="button-link"
-        href={withBase(`/${locale}/graphs/${defaultProjection}/`)}
-        >{page.defaultGraph}</a
-      >
-    </p>
-    <div class="catalogue-grid">
+    {IS_V3_FIXTURE && <p class="warning">{page.graphWarning}</p>}
+    {
+      !IS_V3_FIXTURE && clusterManifest && (
+        <GraphClusterBrowser {locale} manifest={clusterManifest} />
+      )
+    }
+    <div
+      class:list={["catalogue-grid", { "fixture-graph-grid": IS_V3_FIXTURE }]}
+    >
       {
         IS_V3_FIXTURE && (
           <article>
@@ -79,32 +81,45 @@ const modes = [
         )
       }
       {
-        !IS_V3_FIXTURE &&
-          modes.map((mode) => {
-            const ids = projectionIds.filter((id) =>
-              id.startsWith(mode.prefix),
-            );
-            return (
-              <article>
-                <>
-                  <h2>{mode.title}</h2>
-                  <p>
-                    {ids.length}{" "}
-                    {page.graphProjection.toLocaleLowerCase(locale)}
-                  </p>
-                  <ul>
-                    {ids.map((id) => (
-                      <li>
-                        <a href={withBase(`/${locale}/graphs/${id}/`)}>
-                          <code>{id}</code>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              </article>
-            );
-          })
+        !IS_V3_FIXTURE && (
+          <details class="technical-projections">
+            <summary>{graphUi.technicalProjections}</summary>
+            <p>{graphUi.technicalProjectionsIntro}</p>
+            <p>
+              <a
+                class="button-link"
+                href={withBase(`/${locale}/graphs/${defaultProjection}/`)}
+              >
+                {page.defaultGraph}
+              </a>
+            </p>
+            <div class="catalogue-grid">
+              {modes.map((mode) => {
+                const ids = projectionIds.filter((id) =>
+                  id.startsWith(mode.prefix),
+                );
+                return (
+                  <section>
+                    <h2>{mode.title}</h2>
+                    <p>
+                      {ids.length}{" "}
+                      {page.graphProjection.toLocaleLowerCase(locale)}
+                    </p>
+                    <ul>
+                      {ids.map((id) => (
+                        <li>
+                          <a href={withBase(`/${locale}/graphs/${id}/`)}>
+                            <code>{id}</code>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          </details>
+        )
       }
     </div>
   </section>

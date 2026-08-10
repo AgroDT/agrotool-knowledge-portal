@@ -18,24 +18,36 @@ async function readTable(name) {
 }
 
 function localized(value, locale) {
-  if (value?.[locale]) return value[locale];
-  if (value?.ru) return { ...value.ru, status: "fallback_ru" };
-  const first = Object.values(value ?? {})[0];
-  return first ?? { text: "", status: "fallback_ru" };
+  if (value?.[locale]) return { ...value[locale], usedLocale: locale };
+  if (value?.ru)
+    return { ...value.ru, status: "fallback_ru", usedLocale: "ru" };
+  const first = Object.entries(value ?? {})[0];
+  return first
+    ? { ...first[1], usedLocale: first[0] }
+    : { text: "", status: "fallback_ru", usedLocale: "ru" };
 }
 
-const [works, persons, sources, topics, groups, groupVersions, organizations] =
-  await Promise.all(
-    [
-      "works",
-      "persons",
-      "sources",
-      "topics",
-      "groups",
-      "group_versions",
-      "organizations",
-    ].map(readTable),
-  );
+const [
+  works,
+  persons,
+  sources,
+  topics,
+  groups,
+  groupVersions,
+  organizations,
+  evidenceSummaries,
+] = await Promise.all(
+  [
+    "works",
+    "persons",
+    "sources",
+    "topics",
+    "groups",
+    "group_versions",
+    "organizations",
+    "evidence_summaries",
+  ].map(readTable),
+);
 const topicsById = new Map(topics.map((topic) => [topic.topic_id, topic]));
 const personsById = new Map(
   persons.map((person) => [person.person_id, person]),
@@ -258,11 +270,50 @@ function makeWorksIndex(locale) {
   };
 }
 
+function makeEvidenceIndex(locale) {
+  const entries = evidenceSummaries
+    .map((item) => {
+      const summary = localized(item.summary, locale);
+      return {
+        id: item.evidence_summary_id,
+        claimType: item.claim_type,
+        summary,
+        subjectId: item.subject_id,
+        objectId: item.object_id ?? null,
+        sourceId: item.source_id,
+        locator: item.locator ?? null,
+        checkedAt: item.checked_at,
+        confidence: item.confidence,
+        publicUrl: item.public_url ?? null,
+        searchText: [
+          item.evidence_summary_id,
+          item.claim_type,
+          summary.text,
+          item.source_id,
+          item.subject_id,
+          item.object_id ?? "",
+          item.locator ?? "",
+        ]
+          .join(" ")
+          .toLocaleLowerCase(locale),
+      };
+    })
+    .sort((left, right) => left.id.localeCompare(right.id, "en"));
+  return {
+    locale,
+    release_id: manifest.release_id,
+    algorithm_version: "evidence-substring-v1.0.0",
+    page_size: 25,
+    entries,
+  };
+}
+
 await mkdir(outputRoot, { recursive: true });
 for (const locale of locales) {
   for (const [file, payload] of [
     [`${locale}.json`, makeIndex(locale)],
     [`works-${locale}.json`, makeWorksIndex(locale)],
+    [`evidence-${locale}.json`, makeEvidenceIndex(locale)],
   ]) {
     const content = stableJson(payload);
     const path = resolve(outputRoot, file);

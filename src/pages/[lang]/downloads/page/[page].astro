@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import DownloadInventory from "../../../../components/DownloadInventory.astro";
+import { interfaceCopy, locales, type Locale } from "../../../../i18n/config";
+import { manifest } from "../../../../lib/release-data";
+
+const pageSize = 50;
+
+export function getStaticPaths() {
+  const pages = Math.ceil(manifest.artifacts.length / 50);
+  return locales.flatMap((locale) =>
+    Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({
+      params: { lang: locale, page: String(index + 2) },
+      props: { locale, page: index + 2 },
+    })),
+  );
+}
+
+const { locale, page } = Astro.props as { locale: Locale; page: number };
+const copy = interfaceCopy[locale];
+const pages = Math.ceil(manifest.artifacts.length / pageSize);
+const start = (page - 1) * pageSize;
+---
+
+<BaseLayout
+  {locale}
+  title={`${copy.downloadsHeading} · ${page}/${pages}`}
+  active="downloads"
+  path={`/downloads/page/${page}/`}
+>
+  <article class="content-shell prose-page">
+    <p class="eyebrow">{manifest.release_id}</p>
+    <h1>{copy.downloadsHeading}</h1>
+    <DownloadInventory
+      {locale}
+      artifacts={manifest.artifacts.slice(start, start + pageSize)}
+      {page}
+      {pages}
+    />
+  </article>
+</BaseLayout>

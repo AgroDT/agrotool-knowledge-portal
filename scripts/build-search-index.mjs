@@ -37,6 +37,9 @@ const [works, persons, sources, topics, groups, groupVersions, organizations] =
     ].map(readTable),
   );
 const topicsById = new Map(topics.map((topic) => [topic.topic_id, topic]));
+const personsById = new Map(
+  persons.map((person) => [person.person_id, person]),
+);
 const versionsById = new Map(
   groupVersions.map((version) => [version.group_version_id, version]),
 );
@@ -188,15 +191,87 @@ function makeIndex(locale) {
   };
 }
 
+function uniqueSorted(values) {
+  return [...new Set(values.filter((value) => value !== null && value !== ""))]
+    .map(String)
+    .sort((left, right) => left.localeCompare(right, "en"));
+}
+
+function makeWorksIndex(locale) {
+  const statusFields = [
+    "screening_status",
+    "relevance_status",
+    "body_status",
+    "doi_status",
+    "access_status",
+    "verification_status",
+  ];
+  const entries = works
+    .map((work) => ({
+      id: work.work_id,
+      label: work.title_original,
+      secondary: [work.publication_year, work.work_type, work.relation_layer]
+        .filter(Boolean)
+        .join(" · "),
+      year: work.publication_year,
+      languages: work.languages,
+      workType: work.work_type,
+      personIds: work.person_ids,
+      personTerms: work.person_ids.flatMap((id) => {
+        const person = personsById.get(id);
+        return person ? [person.display_name, ...person.aliases] : [id];
+      }),
+      relationLayer: work.relation_layer,
+      topicIds: work.topic_ids,
+      topicTerms: topicTerms(work.topic_ids, locale),
+      statuses: statusFields.map((field) => `${field}=${work[field]}`),
+      terms: [
+        work.work_id,
+        work.title_original,
+        work.title_translated_ru,
+        work.doi,
+        work.venue,
+      ].filter(Boolean),
+    }))
+    .sort((left, right) => left.id.localeCompare(right.id, "en"));
+  return {
+    locale,
+    release_id: manifest.release_id,
+    algorithm_version: "works-facets-v1.0.0",
+    page_size: 50,
+    facets: {
+      years: uniqueSorted(works.map((work) => work.publication_year)).sort(
+        (left, right) => Number(right) - Number(left),
+      ),
+      languages: uniqueSorted(works.flatMap((work) => work.languages)),
+      workTypes: uniqueSorted(works.map((work) => work.work_type)),
+      relationLayers: uniqueSorted(works.map((work) => work.relation_layer)),
+      topics: topics
+        .map((topic) => ({
+          id: topic.topic_id,
+          label: localized(topic.labels, locale).text,
+        }))
+        .sort((left, right) => left.label.localeCompare(right.label, locale)),
+      statuses: uniqueSorted(entries.flatMap((entry) => entry.statuses)),
+    },
+    entries,
+  };
+}
+
 await mkdir(outputRoot, { recursive: true });
 for (const locale of locales) {
-  const content = stableJson(makeIndex(locale));
-  const path = resolve(outputRoot, `${locale}.json`);
-  if (checkOnly) {
-    const current = await readFile(path, "utf8");
-    if (current !== content) throw new Error(`Search index drift: ${locale}`);
-  } else {
-    await writeFile(path, content, "utf8");
+  for (const [file, payload] of [
+    [`${locale}.json`, makeIndex(locale)],
+    [`works-${locale}.json`, makeWorksIndex(locale)],
+  ]) {
+    const content = stableJson(payload);
+    const path = resolve(outputRoot, file);
+    if (checkOnly) {
+      const current = await readFile(path, "utf8");
+      if (current !== content) throw new Error(`Search index drift: ${file}`);
+    } else {
+      await writeFile(path, content, "utf8");
+    }
   }
 }
 

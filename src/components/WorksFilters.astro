@@ -1,0 +1,339 @@
+---
+import type { Locale } from "../i18n/config";
+import { catalogCopy } from "../i18n/catalog-copy";
+import { humanLabel } from "../i18n/domain-labels";
+import { withBase } from "../lib/paths";
+import { getTable, pickLocalized } from "../lib/release-data";
+
+interface Props {
+  locale: Locale;
+}
+const { locale }: Props = Astro.props;
+const copy = catalogCopy[locale];
+const works = getTable("works");
+const topics = getTable("topics")
+  .map((topic) => ({
+    id: topic.topic_id,
+    label: pickLocalized(topic.labels, locale),
+  }))
+  .sort((left, right) =>
+    left.label.text.localeCompare(right.label.text, locale),
+  );
+const unique = (values: Array<string | number | null>) =>
+  [
+    ...new Set(
+      values.filter((value): value is string | number => value !== null),
+    ),
+  ]
+    .map(String)
+    .sort((left, right) => left.localeCompare(right, "en"));
+const years = unique(works.map((work) => work.publication_year)).sort(
+  (left, right) => Number(right) - Number(left),
+);
+const languages = unique(works.flatMap((work) => work.languages));
+const workTypes = unique(works.map((work) => work.work_type));
+const layers = unique(works.map((work) => work.relation_layer));
+const statusFields = [
+  "screening_status",
+  "relevance_status",
+  "body_status",
+  "doi_status",
+  "access_status",
+  "verification_status",
+] as const;
+const statuses = unique(
+  works.flatMap((work) =>
+    statusFields.map((field) => `${field}=${work[field]}`),
+  ),
+);
+const indexUrl = withBase(`/search/works-${locale}.json`);
+const catalogueRoot = withBase(`/${locale}/catalog/works/`);
+---
+
+<section
+  class="works-filter-panel"
+  data-works-filter
+  data-index-url={indexUrl}
+  data-catalogue-root={catalogueRoot}
+  data-result-label={copy.resultCount}
+  data-loading-label={copy.loading}
+>
+  <header>
+    <h2>{copy.filters}</h2>
+    <p>{copy.filterIntro}</p>
+  </header>
+  <form role="search">
+    <label>{copy.query}<input name="q" type="search" /></label>
+    <label
+      >{copy.year}<select name="year"
+        ><option value="">{copy.any}</option>{
+          years.map((value) => <option value={value}>{value}</option>)
+        }</select
+      ></label
+    >
+    <label
+      >{copy.language}<select name="lang"
+        ><option value="">{copy.any}</option>{
+          languages.map((value) => <option value={value}>{value}</option>)
+        }</select
+      ></label
+    >
+    <label
+      >{copy.documentType}<select name="type"
+        ><option value="">{copy.any}</option>{
+          workTypes.map((value) => (
+            <option value={value}>{humanLabel(value, locale)}</option>
+          ))
+        }</select
+      ></label
+    >
+    <label
+      >{copy.author}<input
+        name="author"
+        type="search"
+        autocomplete="off"
+      /></label
+    >
+    <label
+      >{copy.layer}<select name="layer"
+        ><option value="">{copy.any}</option>{
+          layers.map((value) => (
+            <option value={value}>{humanLabel(value, locale)}</option>
+          ))
+        }</select
+      ></label
+    >
+    <label
+      >{copy.module}<select name="topic"
+        ><option value="">{copy.any}</option>{
+          topics.map((topic) => (
+            <option value={topic.id} lang={topic.label.usedLocale}>
+              {topic.label.text}
+            </option>
+          ))
+        }</select
+      ></label
+    >
+    <label
+      >{copy.evidenceStatus}<select name="status"
+        ><option value="">{copy.any}</option>{
+          statuses.map((value) => {
+            const [field, status] = value.split("=");
+            return (
+              <option value={value}>
+                {humanLabel(field, locale)}: {humanLabel(status, locale)}
+              </option>
+            );
+          })
+        }</select
+      ></label
+    >
+    <div class="works-filter-actions">
+      <button type="submit">{copy.apply}</button>
+      <button type="reset" class="secondary-button">{copy.reset}</button>
+    </div>
+  </form>
+  <p data-works-filter-status aria-live="polite"></p>
+  <noscript>
+    <p class="warning">
+      {copy.filterNoScript}{" "}
+      <a href={withBase(`/${locale}/catalog/works/filters/`)}>
+        {copy.facetRoutes} →
+      </a>
+    </p>
+  </noscript>
+</section>
+
+<script>
+  type WorkEntry = {
+    id: string;
+    label: string;
+    secondary: string;
+    year: number | null;
+    languages: string[];
+    workType: string;
+    personIds: string[];
+    personTerms: string[];
+    relationLayer: string;
+    topicIds: string[];
+    statuses: string[];
+    terms: string[];
+  };
+  type WorksIndex = { page_size: number; entries: WorkEntry[] };
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-works-filter]",
+  )) {
+    const form = root.querySelector<HTMLFormElement>("form");
+    const resultList = document.querySelector<HTMLOListElement>(
+      "[data-work-results] .record-list",
+    );
+    const status = root.querySelector<HTMLElement>(
+      "[data-works-filter-status]",
+    );
+    const serverPagination = document.querySelector<HTMLElement>(
+      "[data-server-pagination]",
+    );
+    const clientPagination = document.querySelector<HTMLElement>(
+      "[data-client-pagination]",
+    );
+    if (!form || !resultList || !status || !clientPagination) continue;
+    let indexPromise: Promise<WorksIndex> | undefined;
+    let currentPage = 1;
+
+    const getIndex = () =>
+      (indexPromise ??= fetch(root.dataset.indexUrl ?? "").then((response) => {
+        if (!response.ok) throw new Error(`Index HTTP ${response.status}`);
+        return response.json() as Promise<WorksIndex>;
+      }));
+
+    const field = (name: string) =>
+      (
+        form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement
+      ).value.trim();
+    const setFromUrl = () => {
+      const params = new URL(window.location.href).searchParams;
+      for (const name of [
+        "q",
+        "year",
+        "lang",
+        "type",
+        "author",
+        "layer",
+        "topic",
+        "status",
+      ]) {
+        const control = form.elements.namedItem(name) as
+          HTMLInputElement | HTMLSelectElement;
+        control.value = params.get(name) ?? "";
+      }
+      currentPage = Math.max(1, Number(params.get("page") ?? "1") || 1);
+    };
+    const updateUrl = () => {
+      const url = new URL(window.location.href);
+      url.search = "";
+      for (const name of [
+        "q",
+        "year",
+        "lang",
+        "type",
+        "author",
+        "layer",
+        "topic",
+        "status",
+      ]) {
+        const value = field(name);
+        if (value) url.searchParams.set(name, value);
+      }
+      if (currentPage > 1) url.searchParams.set("page", String(currentPage));
+      window.history.replaceState({}, "", url);
+    };
+    const renderItem = (entry: WorkEntry) => {
+      const item = document.createElement("li");
+      const block = document.createElement("div");
+      const link = document.createElement("a");
+      link.href = `${root.dataset.catalogueRoot}${encodeURIComponent(entry.id)}/`;
+      link.textContent = entry.label;
+      const secondary = document.createElement("p");
+      secondary.textContent = entry.secondary;
+      const id = document.createElement("code");
+      id.textContent = entry.id;
+      block.append(link, secondary);
+      item.append(block, id);
+      return item;
+    };
+    const renderPagination = (
+      page: number,
+      pages: number,
+      rerender: (page: number) => void,
+    ) => {
+      clientPagination.replaceChildren();
+      clientPagination.hidden = pages <= 1;
+      for (const [label, target] of [
+        ["←", page - 1],
+        [`${page} / ${pages}`, page],
+        ["→", page + 1],
+      ] as const) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(label);
+        button.disabled = target < 1 || target > pages || target === page;
+        if (!button.disabled)
+          button.addEventListener("click", () => rerender(target));
+        clientPagination.append(button);
+      }
+    };
+    const apply = async () => {
+      status.textContent = root.dataset.loadingLabel ?? "";
+      const index = await getIndex();
+      const query = field("q").toLocaleLowerCase();
+      const author = field("author").toLocaleLowerCase();
+      const matches = index.entries.filter((entry) => {
+        if (
+          query &&
+          ![...entry.terms, entry.label, entry.secondary]
+            .join(" ")
+            .toLocaleLowerCase()
+            .includes(query)
+        )
+          return false;
+        if (field("year") && String(entry.year) !== field("year")) return false;
+        if (field("lang") && !entry.languages.includes(field("lang")))
+          return false;
+        if (field("type") && entry.workType !== field("type")) return false;
+        if (
+          author &&
+          ![...entry.personIds, ...entry.personTerms]
+            .join(" ")
+            .toLocaleLowerCase()
+            .includes(author)
+        )
+          return false;
+        if (field("layer") && entry.relationLayer !== field("layer"))
+          return false;
+        if (field("topic") && !entry.topicIds.includes(field("topic")))
+          return false;
+        if (field("status") && !entry.statuses.includes(field("status")))
+          return false;
+        return true;
+      });
+      const pages = Math.max(1, Math.ceil(matches.length / index.page_size));
+      currentPage = Math.min(currentPage, pages);
+      const renderPage = (target: number) => {
+        currentPage = target;
+        const start = (currentPage - 1) * index.page_size;
+        resultList.replaceChildren(
+          ...matches.slice(start, start + index.page_size).map(renderItem),
+        );
+        status.textContent = `${matches.length} ${root.dataset.resultLabel ?? ""}`;
+        serverPagination?.setAttribute("hidden", "");
+        renderPagination(currentPage, pages, renderPage);
+        updateUrl();
+        resultList.focus({ preventScroll: true });
+      };
+      renderPage(currentPage);
+    };
+
+    setFromUrl();
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      currentPage = 1;
+      apply().catch((error) => {
+        status.textContent = String(error);
+      });
+    });
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        currentPage = 1;
+        apply().catch((error) => {
+          status.textContent = String(error);
+        });
+      }, 0);
+    });
+    if (new URL(window.location.href).search) {
+      apply().catch((error) => {
+        status.textContent = String(error);
+      });
+    }
+  }
+</script>

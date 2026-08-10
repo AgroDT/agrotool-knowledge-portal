@@ -54,17 +54,23 @@ type VNextCopy = {
   groupsNoPrimary: string;
   evidencedRoles: string;
   noRole: string;
+  noMembership: string;
   fullCard: string;
   notRankingTitle: string;
   notRankingText: string;
   limitations: string;
   openWorkIntro: string;
   issueSnapshots: string;
+  issueEmptyTitle: string;
+  issueEmptyText: string;
+  issueScope: string;
   componentsLabel: string;
   openIssue: string;
   activeGaps: string;
   componentContext: string;
   archiveIntro: string;
+  archiveEmpty: string;
+  snapshotNotLive: string;
   status: string;
   changed: string;
   reason: string;
@@ -152,6 +158,7 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "Группы (без primary)",
     evidencedRoles: "Подтверждённые роли",
     noRole: "Применимое утверждение о роли отсутствует.",
+    noMembership: "Подтверждённое членство в группе отсутствует.",
     fullCard: "Полная карточка",
     notRankingTitle: "Не рейтинг и не биография",
     notRankingText:
@@ -160,12 +167,20 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "Два разных сигнала помогают увидеть, где продолжить исследование: зафиксированные GitHub Issues и воспроизводимые кандидаты пробелов. Ни один сигнал сам по себе не доказывает научную пустоту.",
     issueSnapshots: "Зафиксированные Issues",
+    issueEmptyTitle: "В этом снимке нет записей Issues",
+    issueEmptyText:
+      "Это означает только нулевое число allowlisted issue_snapshots в текущем неизменяемом выпуске. Портал не делает live-запрос к GitHub и не утверждает, что открытых Issues сейчас нет.",
+    issueScope: "Область снимка",
     componentsLabel: "Компоненты",
     openIssue: "Открыть исходный issue",
     activeGaps: "Активные кандидаты пробелов",
     componentContext: "Контекст компонента",
     archiveIntro:
       "Отклонённый или закрытый сигнал сохраняется, чтобы следующий выпуск объяснял изменение состояния.",
+    archiveEmpty:
+      "В текущем выпуске нет архивированных кандидатов. Это нулевое состояние выпуска, а не подтверждение отсутствия закрытых направлений вне снимка.",
+    snapshotNotLive:
+      "Статус относится только к captured_at; текущий статус GitHub не проверяется.",
     status: "Статус",
     changed: "Изменён",
     reason: "Причина",
@@ -259,6 +274,7 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "Groups (no primary group)",
     evidencedRoles: "Evidenced roles",
     noRole: "No applicable role claim is present.",
+    noMembership: "No evidenced group membership is present.",
     fullCard: "Full record",
     notRankingTitle: "Neither a ranking nor a biography",
     notRankingText:
@@ -267,12 +283,20 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "Two distinct signals show where research may continue: captured GitHub Issues and reproducible gap candidates. Neither signal alone proves a scientific void.",
     issueSnapshots: "Captured Issues",
+    issueEmptyTitle: "This snapshot contains no Issue records",
+    issueEmptyText:
+      "This means only that the current immutable release has zero allowlisted issue_snapshots. The portal does not query GitHub live and does not claim that no Issues are open now.",
+    issueScope: "Snapshot scope",
     componentsLabel: "Components",
     openIssue: "Open source issue",
     activeGaps: "Active gap candidates",
     componentContext: "Component context",
     archiveIntro:
       "Rejected or closed signals are retained so the next release can explain the state change.",
+    archiveEmpty:
+      "This release has no archived candidates. This is a release-level zero state, not proof that no directions were closed outside the snapshot.",
+    snapshotNotLive:
+      "The status applies only at captured_at; the current GitHub state is not checked.",
     status: "Status",
     changed: "Changed",
     reason: "Reason",
@@ -367,6 +391,7 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "Grupos (sin grupo principal)",
     evidencedRoles: "Roles documentados",
     noRole: "No existe una afirmación de rol aplicable.",
+    noMembership: "No existe una pertenencia a grupo demostrada.",
     fullCard: "Ficha completa",
     notRankingTitle: "Ni clasificación ni biografía",
     notRankingText:
@@ -375,12 +400,20 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "Dos señales distintas indican dónde continuar: Issues de GitHub capturados y candidatos reproducibles de vacíos. Ninguna señal demuestra por sí sola un vacío científico.",
     issueSnapshots: "Issues capturados",
+    issueEmptyTitle: "Este snapshot no contiene registros de Issues",
+    issueEmptyText:
+      "Esto solo significa que la versión inmutable actual tiene cero issue_snapshots allowlisted. El portal no consulta GitHub en vivo ni afirma que no haya Issues abiertos ahora.",
+    issueScope: "Alcance del snapshot",
     componentsLabel: "Componentes",
     openIssue: "Abrir issue original",
     activeGaps: "Candidatos activos de vacíos",
     componentContext: "Contexto del componente",
     archiveIntro:
       "Las señales rechazadas o cerradas se conservan para explicar el cambio de estado en la siguiente versión.",
+    archiveEmpty:
+      "Esta versión no contiene candidatos archivados. Es un estado cero de la versión, no una prueba de que no se cerraron direcciones fuera del snapshot.",
+    snapshotNotLive:
+      "El estado solo corresponde a captured_at; no se comprueba el estado actual de GitHub.",
     status: "Estado",
     changed: "Modificado",
     reason: "Motivo",
@@ -470,6 +503,7 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     groupsNoPrimary: "群组（无主要群组）",
     evidencedRoles: "有证据的角色",
     noRole: "没有适用的角色主张。",
+    noMembership: "没有有证据支持的群组成员关系。",
     fullCard: "完整记录",
     notRankingTitle: "既非排名，也非传记",
     notRankingText:
@@ -478,11 +512,18 @@ export const vnextCopy: Record<Locale, VNextCopy> = {
     openWorkIntro:
       "两类独立信号提示可继续研究之处：已捕获的 GitHub Issues 和可复现的空白候选。任何一种都不能单独证明科学空白。",
     issueSnapshots: "已捕获的 Issues",
+    issueEmptyTitle: "此快照不包含 Issue 记录",
+    issueEmptyText:
+      "这只表示当前不可变版本中的 allowlisted issue_snapshots 数量为零。门户不会实时查询 GitHub，也不声称现在没有开放的 Issues。",
+    issueScope: "快照范围",
     componentsLabel: "组件",
     openIssue: "打开原始 issue",
     activeGaps: "活跃空白候选",
     componentContext: "组件上下文",
     archiveIntro: "被拒绝或关闭的信号仍会保留，以便下一版本解释状态变化。",
+    archiveEmpty:
+      "当前版本没有已归档候选项。这只是版本中的零状态，并不证明快照之外没有已关闭方向。",
+    snapshotNotLive: "该状态仅对应 captured_at；门户不会检查 GitHub 当前状态。",
     status: "状态",
     changed: "变更时间",
     reason: "原因",

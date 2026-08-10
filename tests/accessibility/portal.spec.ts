@@ -125,6 +125,42 @@ test("skip link moves keyboard focus to main content", async ({ page }) => {
   await expect(page.locator("main")).toBeFocused();
 });
 
+test("catalogue cards name their collections and works filters keep URL state", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/catalog/`);
+  await expect(page.locator(".catalogue-grid article h2")).toHaveCount(8);
+  await expect(page.locator(".catalogue-grid")).toContainText("Публикации");
+  await expect(page.locator(".catalogue-grid")).toContainText("Персоны");
+
+  await page.goto(`${base}/ru/catalog/works/`);
+  await page.getByLabel("Год").selectOption("2002");
+  await page.getByRole("button", { name: "Применить" }).click();
+  await expect(page.locator("[data-works-filter-status]")).toContainText(
+    "публикаций найдено",
+  );
+  await expect(page).toHaveURL(/year=2002/u);
+  const results = page.locator("[data-work-results] .record-list li");
+  await expect(results.first()).toContainText("2002");
+  expect(await results.count()).toBeLessThanOrEqual(50);
+});
+
+test("community is paginated and zero Issue snapshot is explicit", async ({
+  page,
+}) => {
+  await page.goto(`${base}/ru/community/`);
+  await expect(page.locator(".community-record-grid article")).toHaveCount(30);
+  await expect(page.locator(".pagination")).toContainText("1");
+
+  await page.goto(`${base}/ru/open-work/`);
+  await expect(page.locator(".open-work-empty")).toContainText(
+    "В этом снимке нет записей Issues",
+  );
+  await expect(page.locator(".open-work-empty")).toContainText(
+    "не делает live-запрос к GitHub",
+  );
+});
+
 test("interactive graph is optional, lazy and keeps its table alternative", async ({
   page,
 }) => {
@@ -529,6 +565,12 @@ test.describe("without JavaScript", () => {
     page,
   }) => {
     await page.goto(`${base}/ru/`);
+    const navigationDisclosure = page.locator(
+      ".navigation-disclosure > summary",
+    );
+    if (await navigationDisclosure.isVisible()) {
+      await navigationDisclosure.click();
+    }
     await page
       .getByRole("navigation", { name: "Основная навигация" })
       .getByRole("link", { name: "Компоненты", exact: true })
@@ -536,7 +578,20 @@ test.describe("without JavaScript", () => {
     await expect(page).toHaveURL(new RegExp(`${base}/ru/components/$`));
     await expect(page.locator("main h1")).toContainText("Компоненты");
 
-    await page.getByRole("link", { name: "Графы", exact: true }).click();
+    await page.goto(`${base}/ru/catalog/works/`);
+    await page
+      .getByRole("link", { name: "Фильтры без JavaScript", exact: false })
+      .click();
+    await page.getByRole("link", { name: /^2002 \(/u }).click();
+    await expect(page).toHaveURL(/\/catalog\/works\/filter\/year\/2002\/$/u);
+    const facetRows = page.locator(".record-list > li");
+    await expect(facetRows.first()).toBeVisible();
+    expect(await facetRows.count()).toBeLessThanOrEqual(50);
+    for (const value of await facetRows.locator("p").allTextContents()) {
+      expect(value).toContain("2002");
+    }
+
+    await page.goto(`${base}/ru/graphs/`);
     await expect(page).toHaveURL(new RegExp(`${base}/ru/graphs/$`));
     await page
       .locator('a[href*="/graphs/GP_PP_AB_VERIFIED_ALL/"]')

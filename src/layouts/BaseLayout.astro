@@ -41,8 +41,20 @@ const uiCopy = uiReleaseCopy[locale];
           <span class="brand__title">AgroTool Knowledge Portal</span>
           <span class="brand__meta">{copy.eyebrow}</span>
         </a>
-        <SiteNav {locale} {active} />
-        <LanguageSwitcher currentLocale={locale} {path} />
+        <div class="desktop-navigation">
+          <SiteNav {locale} {active} />
+          <LanguageSwitcher currentLocale={locale} {path} />
+        </div>
+        <details class="navigation-disclosure">
+          <summary>
+            <span>{copy.navigationLabel}</span>
+            <span aria-hidden="true">＋</span>
+          </summary>
+          <div class="navigation-disclosure__panel">
+            <SiteNav {locale} {active} />
+            <LanguageSwitcher currentLocale={locale} {path} />
+          </div>
+        </details>
       </div>
       <div class="release-strip" aria-label={uiCopy.releaseStatus}>
         <div class="release-strip__inner">

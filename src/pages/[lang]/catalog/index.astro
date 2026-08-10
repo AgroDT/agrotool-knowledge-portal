@@ -39,6 +39,7 @@ const page = pageCopy[locale];
       {
         collectionKeys.map((collection) => (
           <article>
+            <h2>{copy[collection]}</h2>
             <p class="stat-number">
               {manifest.counts[collection].toLocaleString(locale)}
             </p>

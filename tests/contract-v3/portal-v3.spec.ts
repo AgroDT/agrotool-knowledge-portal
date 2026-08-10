@@ -232,6 +232,26 @@ test("people and open work avoid inferred leadership and readiness claims", asyn
   await expect(page.locator("main")).toContainText("2026-08-07T12:00:00Z");
 });
 
+test("mobile navigation is collapsed and uses a native disclosure", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/ru/`);
+  const disclosure = page.locator(".navigation-disclosure");
+  const summary = disclosure.locator("summary");
+  await expect(summary).toBeVisible();
+  await expect(disclosure).not.toHaveAttribute("open", "");
+  const componentLink = disclosure.getByRole("link", {
+    name: "Компоненты",
+    exact: true,
+  });
+  await expect(componentLink).not.toBeVisible();
+  await summary.click();
+  await expect(disclosure).toHaveAttribute("open", "");
+  await expect(componentLink).toBeVisible();
+  await expect(disclosure.getByRole("link", { name: "English" })).toBeVisible();
+});
+
 test("expert graph retains interactive, tabular and static equivalents", async ({
   page,
 }) => {

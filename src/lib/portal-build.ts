@@ -13,9 +13,8 @@ function gitValue(args: string[]): string {
 }
 
 export function getPortalBuild(dataReleaseId: string) {
-  const sourceCommit =
-    process.env.GITHUB_SHA?.toLocaleLowerCase("en") ??
-    gitValue(["rev-parse", "HEAD"]);
+  const sourceRef = process.env.GITHUB_SHA ?? "HEAD";
+  const sourceCommit = gitValue(["rev-parse", `${sourceRef}^{commit}`]);
   const sourceTimestamp = gitValue([
     "show",
     "-s",

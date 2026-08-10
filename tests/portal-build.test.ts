@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -30,7 +31,14 @@ describe("portal UI build identity", () => {
       data_release_id: "3.0.0+20260808",
       acceptance_report_path: null,
     });
-    expect(build.source_commit).toMatch(/^[0-9a-f]{40}$/u);
+    const sourceRef = process.env.GITHUB_SHA ?? "HEAD";
+    const expectedCommit = execFileSync(
+      "git",
+      ["rev-parse", `${sourceRef}^{commit}`],
+      { encoding: "utf8" },
+    ).trim();
+    expect(build.source_commit).toBe(expectedCommit);
+    expect(Number.isNaN(Date.parse(build.source_timestamp))).toBe(false);
   });
 
   it("rejects a stable UI without accepted owner evidence", () => {

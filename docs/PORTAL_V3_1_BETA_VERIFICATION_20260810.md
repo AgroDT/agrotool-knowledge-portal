@@ -5,7 +5,7 @@
 Статус: **automated GO для публикации UI beta; NO-GO для accepted/stable UI**
 
 Проверяемая реализация: commit
-`9c044c87aa6c856768f461a7c023fad698317f6e`
+`5d5969a2099100790b5705445d38a416883fd0bf`
 
 UI/data identity: `3.1.0-beta.1` / immutable `3.0.0+20260808`
 
@@ -39,7 +39,7 @@ Beta остаётся `not_accepted`, потому что:
 | Scale | evidence/download/community/graph tables paginated; facets вынесены из HTML |
 | Regression gates | machine-readable `/portal-route-budgets.json` блокирует превышения до Pages deployment |
 
-## Единый локальный gate
+## Единый локальный gate и кроссплатформенное уточнение
 
 Команда:
 
@@ -47,7 +47,8 @@ Beta остаётся `not_accepted`, потому что:
 npm run check
 ```
 
-Результат: exit code `0`, 612,7 секунды.
+Базовая реализация на exact head `aab132c126b26f2e76809247ff38ff1cb207a4e6`
+прошла эту команду с exit code `0` за 654,6 секунды.
 
 - Vitest: 118/118 tests в 12 files;
 - production Playwright: 41/41;
@@ -65,6 +66,21 @@ transient `ENOENT` внутри синхронизируемого `tests/.tmp`.
 прошёл (`575` files, `573` payload files), затем весь `npm run check` завершился
 с exit code `0`. Код gate не менялся без доказанной постоянной причины.
 
+Первый GitHub Ubuntu run на этом PR выявил реальную platform-sensitive границу:
+несколько mobile routes превышали 12 viewport на 0,04–0,66, а evidence/graph
+primary control оказывался ниже 844 px. Gate не ослаблялся. Commit
+`5d5969a2099100790b5705445d38a416883fd0bf` уменьшил catalogue page size с 50
+до 40, evidence page size с 12 до 10 и создал устойчивый mobile first-task
+запас. После исправления отдельно прошли:
+
+- `npm run build`, включая route budgets и link integrity;
+- format, lint и Astro typecheck: 0 errors/warnings/hints;
+- Vitest: 118/118;
+- production Playwright: 41/41.
+
+Новая production-сборка содержит 36 781 HTML pages и 1 310 701 локальное
+ссылочное разрешение. Exact-head Linux/Windows повтор выполняет GitHub CI.
+
 ## Maintained-route budgets
 
 Источник: сгенерированный production `/portal-route-budgets.json`, status
@@ -72,8 +88,8 @@ transient `ENOENT` внутри синхронизируемого `tests/.tmp`.
 
 | Метрика | Максимум | Budget |
 |---|---:|---:|
-| Core HTML raw/gzip | 135 220 / 26 099 bytes | 250 / 80 KiB |
-| Detail HTML raw/gzip | 387 639 / 70 571 bytes | 500 / 150 KiB |
+| Core HTML raw/gzip | 135 220 / 26 098 bytes | 250 / 80 KiB |
+| Detail HTML raw/gzip | 387 639 / 70 569 bytes | 500 / 150 KiB |
 | Home initial JS gzip | 328 bytes | 150 KiB |
 | Evidence initial JS gzip | 1 930 bytes | 100 KiB |
 | Graph index initial JS gzip | 1 162 bytes | 100 KiB |

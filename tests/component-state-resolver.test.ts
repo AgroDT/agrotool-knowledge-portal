@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   appliesToVersion,
+  assertPublishableComponentStateResolution,
   resolveComponentState,
   type StateEvent,
   type VersionContext,
@@ -154,6 +155,45 @@ describe("component state resolver", () => {
       reason: "unresolvable_version_range",
       selectedEventIds: [],
     });
+    expect(() => assertPublishableComponentStateResolution(result)).toThrow(
+      /unresolvable_version_range/u,
+    );
+  });
+
+  it("blocks publication when equally authoritative states lack reciprocal conflict", () => {
+    const result = resolveComponentState({
+      componentId: "CMPWATER",
+      line: "software",
+      context,
+      evidenceHierarchy: hierarchy,
+      events: [
+        event("CSE-AVAILABLE"),
+        event("CSE-WITHDRAWN", { state_value: "withdrawn" }),
+      ],
+    });
+
+    expect(result).toMatchObject({
+      status: "unknown",
+      reason: "ambiguous_unlinked_state",
+      selectedEventIds: [],
+    });
+    expect(() => assertPublishableComponentStateResolution(result)).toThrow(
+      "Component state package is invalid for CMPWATER/software/CTX-CMPWATER-SOFTWARE-1.0.0: ambiguous_unlinked_state",
+    );
+  });
+
+  it("allows honest unknown results that do not make the package invalid", () => {
+    const result = resolveComponentState({
+      componentId: "CMPWATER",
+      line: "software",
+      context,
+      evidenceHierarchy: hierarchy,
+      events: [],
+    });
+
+    expect(() =>
+      assertPublishableComponentStateResolution(result),
+    ).not.toThrow();
   });
 
   it("returns unknown when a valid context has no event", () => {

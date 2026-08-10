@@ -62,6 +62,30 @@ export type StateResolution<T extends StateEvent> = {
   decisionTrace: ResolutionDecisionStep[];
 };
 
+export const nonPublishableResolutionReasons = [
+  "context_scope_mismatch",
+  "unresolvable_version_range",
+  "ambiguous_unlinked_state",
+  "invalid_conflict_link",
+] as const satisfies readonly ResolutionReason[];
+
+export function assertPublishableComponentStateResolution<T extends StateEvent>(
+  resolution: StateResolution<T>,
+): void {
+  if (
+    (nonPublishableResolutionReasons as readonly ResolutionReason[]).includes(
+      resolution.reason,
+    )
+  ) {
+    const scope = resolution.context
+      ? `${resolution.context.componentId}/${resolution.context.line}/${resolution.context.contextId}`
+      : "context-unavailable";
+    throw new Error(
+      `Component state package is invalid for ${scope}: ${resolution.reason}`,
+    );
+  }
+}
+
 function parseSemver(version: string): {
   core: [number, number, number];
   prerelease: string[];

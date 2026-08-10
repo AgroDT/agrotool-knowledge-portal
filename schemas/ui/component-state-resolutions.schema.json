@@ -66,11 +66,7 @@
             "enum": [
               "resolved",
               "version_context_unavailable",
-              "context_scope_mismatch",
-              "unresolvable_version_range",
-              "no_applicable_evidence",
-              "ambiguous_unlinked_state",
-              "invalid_conflict_link"
+              "no_applicable_evidence"
             ]
           },
           "applicable_event_ids": { "$ref": "#/$defs/eventIds" },

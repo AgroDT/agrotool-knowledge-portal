@@ -1,4 +1,5 @@
 import {
+  assertPublishableComponentStateResolution,
   COMPONENT_STATE_RESOLVER_VERSION,
   componentSystemLines,
   resolveComponentState,
@@ -95,6 +96,7 @@ export function buildComponentStateArtifact() {
           context: publicContext ? toVersionContext(publicContext) : undefined,
           evidenceHierarchy: hierarchies[line] ?? [],
         });
+        assertPublishableComponentStateResolution(result);
         return {
           component_state_resolution_id: resolutionId(
             component.component_id,

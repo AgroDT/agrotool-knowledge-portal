@@ -42,6 +42,10 @@ decision trace, resolver/hierarchy versions и input IDs/hashes.
 Порядок resolver: lifecycle/component/line → version applicability → authority
 внутри line → дата внутри одного evidence class → сохранение применимых
 conflicts. Opaque range не сравнивается неявно и блокирует выпуск.
+Несовместимые одинаково применимые состояния без взаимной conflict-связи,
+non-reciprocal conflict и context scope mismatch также являются ошибкой
+пакета, а не публикуемым `unknown`. Допустимые причины `unknown` ограничены
+отсутствием контекста или применимого evidence.
 
 ### Evidence-aware search
 
@@ -78,7 +82,8 @@ Exit: ни один maintained artifact не называет UI приняты�
 - structured localization сохраняется до presentation layer.
 
 Exit: negative tests покрывают неприменимую новую версию, более сильное старое
-evidence, reciprocal conflict, missing event, opaque range и cross-line leak.
+evidence, reciprocal conflict, unlinked incompatible states, missing event,
+opaque range и cross-line leak; package-invalid outcomes останавливают build.
 
 ### PR 3 — evidence и единый search
 

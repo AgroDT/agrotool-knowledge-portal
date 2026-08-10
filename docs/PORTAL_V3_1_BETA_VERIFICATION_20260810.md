@@ -30,7 +30,7 @@ Beta остаётся `not_accepted`, потому что:
 | Governance | data stable и UI beta разделены в `/portal-build.json`, release strip и authoritative docs |
 | Evidence | search расположен до результатов; summary, claim type, source, locator, applicability и limitations видимы |
 | FR-019 | release-scoped manifest, 12 query shards и 20 prepared answers; единый engine имеет четыре answer states, 15 cases × 4 locales и combined URL filters |
-| FR-018 | опубликованы schema входного version context и объяснимый `/component-state-resolutions.json`; resolver применяет lifecycle/component/line, applicability, authority, date и reciprocal conflicts |
+| FR-018 | опубликованы schema входного version context и объяснимый `/component-state-resolutions.json`; resolver применяет lifecycle/component/line, applicability, authority, date и reciprocal conflicts; diagnostic `unknown` для невалидной неоднозначности не может попасть в публичный artifact |
 | Localization | `usedLocale`/status доходят до presentation; fallback получает `lang="ru"` и `fallback_ru` |
 | Catalogues/community | collection labels, FR-002 filters, shareable URL, single-facet no-JS routes и pagination |
 | Open work | явные zero/count/scope/snapshot/archive states без live GitHub claim |
@@ -99,6 +99,13 @@ primary control оказывался ниже 844 px. Gate не ослаблял
   и state-events hash
   `d23dc973476ca6238732209d869295ac9350c97e75610b9aaaa08a14f9e82eab`.
 
+Дополнительный негативный gate различает допустимый `unknown` и невалидный
+пакет: `version_context_unavailable` и отсутствие применимого evidence можно
+опубликовать как честное неизвестное состояние; `ambiguous_unlinked_state`,
+`invalid_conflict_link`, `context_scope_mismatch` и
+`unresolvable_version_range` останавливают build до публикации. Public artifact
+schema также не разрешает эти диагностические причины.
+
 Exact-head GitHub CI завершён на проверенном PR head
 `ba90d03d1f6210128728ae9f90eb75cd2c78f43e`, включающем проверенный code
 commit и документацию:
@@ -149,6 +156,22 @@ Beta-tag fail-closed integration check вернул `UI_BETA_TAG_BLOCKED`, пр�
 data tag — `DATA_RELEASE_TAG_OK v3.0.0-20260808`. Полный
 `npm run check` прошёл за 635,6 секунды; Vitest: 134/134 в 14 files,
 production Playwright: 42/42.
+
+### Fidelity follow-up: invalid resolver outcomes block publication
+
+Commit `95dcacd07b7013496ccd06d47c92f9e2b13b3cc6` закрыл оставшийся разрыв
+между диагностикой resolver и release semantics. Resolver по-прежнему создаёт
+объяснимый diagnostic result, однако artifact builder завершает сборку ошибкой
+для `ambiguous_unlinked_state`, `invalid_conflict_link`,
+`context_scope_mismatch` и `unresolvable_version_range`. Публичная schema не
+допускает эти причины, поэтому их нельзя обойти подстановкой готового JSON.
+
+Допустимые `version_context_unavailable` и `no_applicable_evidence` остаются
+честными `unknown`. На текущем immutable v3 production artifact содержит ровно
+20/20 `unknown / version_context_unavailable`. Полный `npm run check` завершён
+с exit code `0` за 636,9 секунды; Vitest: 136/136 в 14 files, все release,
+schema, privacy, determinism, build, link, budget, accessibility и browser
+stages прошли.
 
 ## Maintained-route budgets
 

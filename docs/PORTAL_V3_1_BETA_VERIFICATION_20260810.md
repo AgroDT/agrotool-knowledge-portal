@@ -132,6 +132,24 @@ evidence-backed roles помещены в нативный keyboard/no-JS disclo
 budget: максимум 630 DOM nodes, 80 focusable, 9,27 viewport height и один Tab
 до primary task. Пороговые значения не менялись.
 
+### Fidelity follow-up: accepted UI tag path
+
+Commit `83974c9a5f347465ecf3c78294f894eda413e9be` исправляет release-chain
+разрыв: Pages workflow теперь принимает authoritative namespace
+`portal-ui-v*`, а tag validator различает immutable data tags и UI tags.
+Stable UI tag принимается только при одновременных условиях:
+
+- stable SemVer без prerelease suffix;
+- `channel=stable` и `acceptance_status=accepted`;
+- непустой dated acceptance report;
+- `source_commit` совпадает с exact commit, включая корректное разрешение
+  annotated tag через `^{commit}`.
+
+Beta-tag fail-closed integration check вернул `UI_BETA_TAG_BLOCKED`, прежний
+data tag — `DATA_RELEASE_TAG_OK v3.0.0-20260808`. Полный
+`npm run check` прошёл за 635,6 секунды; Vitest: 134/134 в 14 files,
+production Playwright: 42/42.
+
 ## Maintained-route budgets
 
 Источник: сгенерированный production `/portal-route-budgets.json`, status

@@ -6,10 +6,10 @@
 `e3063ea1b5953ed1ccfe8ec137e9ef00bec2b091`
 
 Последний локально проверенный implementation commit:
-`b178768d29e0383586c545d789895dcbd40663bc`
+`83974c9a5f347465ecf3c78294f894eda413e9be`
 
 Предыдущий проверенный GitHub CI head:
-`53c9889b17a42f88732b8ca6cf86cce450c0dba2`
+`b9ad9931e3846ff5a32cc4172ad0d81e1aec99e7`
 
 Вердикт: **этапы A–B прошли локальные и GitHub CI gates и готовы к beta
 deployment; этап C не выполнен и
@@ -20,6 +20,7 @@ deployment; этап C не выполнен и
 | Контракт плана | Реализованное evidence |
 |---|---|
 | Честная release identity | `/portal-build.json`: data `3.0.0+20260808` stable, UI `3.1.0-beta.1` beta / not accepted |
+| UI tag path | Pages принимает `portal-ui-v*`; validator требует stable SemVer, `stable + accepted`, dated report и exact source commit |
 | FR-018 resolver | schema `component_version_contexts`, semantic default validator, resolver v2, `/component-state-resolutions.json` с input hashes и decision trace |
 | Fail-closed current state | 5 components × 4 lines = 20 resolutions; все 20 `unknown / version_context_unavailable` для immutable v3 |
 | FR-019 search | 4 locale manifests, 12 deterministic query shards, 20 prepared answers, четыре answer states и 15 cases × 4 locales |
@@ -35,10 +36,10 @@ deployment; этап C не выполнен и
 ## 2. Воспроизводимая проверка
 
 `npm run check` на implementation commit
-`b178768d29e0383586c545d789895dcbd40663bc` завершился с exit code `0` за
-655,4 секунды.
+`83974c9a5f347465ecf3c78294f894eda413e9be` завершился с exit code `0` за
+635,6 секунды.
 
-- Vitest: 126/126 в 13 files;
+- Vitest: 134/134 в 14 files;
 - production Playwright: 42/42, включая collapsed и expanded community states;
 - v2 contract: 8/8;
 - v3 synthetic contract и allowlist-preview contract: pass;
@@ -51,13 +52,13 @@ deployment; этап C не выполнен и
 - максимальный search query shard: 10 728 bytes gzip при budget 750 KiB.
 
 GitHub Actions на предыдущем exact проверенном head
-`53c9889b17a42f88732b8ca6cf86cce450c0dba2`:
+`b9ad9931e3846ff5a32cc4172ad0d81e1aec99e7`:
 
 - push run
-  [`31418764965`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31418764965):
+  [`31422603727`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31422603727):
   Ubuntu `SUCCESS`, Windows `SUCCESS`;
 - PR run
-  [`31418765439`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31418765439):
+  [`31422609421`](https://github.com/AgroDT/agrotool-knowledge-portal/actions/runs/31422609421):
   Ubuntu `SUCCESS`, Windows `SUCCESS`;
 - после этих runs PR #26 имел `mergeStateStatus: CLEAN`.
 

@@ -1,6 +1,6 @@
 # Трассируемость решений D-01—D-65 для vNext
 
-Дата: 2026-08-07; аудит статусов обновлён 2026-08-10
+Дата: 2026-08-07; аудит статусов обновлён 2026-08-11
 Статус: обязательная карта реализации и приёмки; data v3 stable, UI beta
 
 Источник решений —
@@ -52,7 +52,7 @@
 | D-35 | Immutable snapshot и live activity различимы | release UI/architecture | no live read; snapshot timestamp | 1, 4 |
 | D-36 | External Releases/Issues поступают snapshot package | issue/mapping snapshot C | source identity/hash/licence tests | 1 |
 | D-37 | Person roles разделены и evidence-backed | person_role_assertions C/UI | author-order/centrality negative tests | 1, 6 |
-| D-38 | Algorithmic group всегда hypothesis | group page vocabulary | status/label locale tests | 6 |
+| D-38 | Algorithmic group всегда hypothesis | group page vocabulary + published run ledger | status/label/parameter locale tests | 6 |
 | D-39 | Contact не inferred; участие через Issue | group/open-work UI | no email/inferred-contact scan | 6 |
 | D-40 | Readiness новичка не оценивается | open-work card | forbidden copy/property test | 1, 6 |
 | D-41 | Gaps разделены по семантическим типам | gap_candidates C/UI | enum and no-composite-score tests | 1, 6 |
@@ -67,7 +67,7 @@
 | D-50 | Архитектура выдерживает минимум 10× | scale fixture | CI scale report | 1, 5, 7–8 |
 | D-51 | Full graph использует aggregation и lazy details | cluster/chunk manifests | network/bundle scale assertions | 7–8 |
 | D-52 | Основной сценарий работает без graph/JS | static routes/tables/SVG | no-JS browser suite | 4–8 |
-| D-53 | Original content и fallback/status видимы | i18n/search/UI | locale/fallback/title tests | 4–5, 8 |
+| D-53 | Original content, labels и fallback/status видимы | i18n/search/UI | locale/enum/fallback/title tests | 4–5, 8 |
 | D-54 | Геофункциональность отсутствует в scope | product brief/non-goals | source/dependency review | 0, 8 |
 | D-55 | Первый slice содержит 3–5 evidence-rich components | production v3 package | end-to-end component trace test | production |
 | D-56 | Full graph находится в expert section | route/nav/home | link and initial-load test | 4, 7 |
@@ -106,7 +106,8 @@ reproducibility report. Production data gate D-55/D-61 нельзя закрыт
 | Production component version contexts | `blocked` | immutable data v3 не содержит нового allowlisted context; UI честно показывает `unknown` |
 | D-48/D-49 owner acceptance | `blocked` | signed dated review отсутствует |
 | D-50 scale/maintained-route budgets | `automated-pass` | 10× artifacts и production HTML/DOM/focus/height/JS budgets fail closed |
-| D-53 locale fallback | `automated-pass` | presentation сохраняет `usedLocale`, `lang` и видимый `fallback_ru`; ES/ZH editorial approval не заявлен |
+| D-38 group semantics | `automated-pass` | group остаётся `working_hypothesis`; allowlisted run IDs разрешаются в опубликованный ledger с algorithm, implementation, seed, resolution, thresholds, versions и input hash; отсутствие ledger показывается явно |
+| D-53 locale fallback and labels | `automated-pass` | presentation сохраняет `usedLocale`, `lang` и видимый `fallback_ru`; raw enums имеют четырёхъязычные labels, неизвестные значения не повышают статус; ES/ZH editorial approval не заявлен |
 | D-64 mobile | `automated-pass` | native disclosure, 390×844 first-task и route budgets проходят; owner mobile flow остаётся в D-48/D-49 |
 
 `blocked` строки запрещают только accepted/stable UI classification. Они не
@@ -117,3 +118,6 @@ reproducibility report. Production data gate D-55/D-61 нельзя закрыт
 [beta verification report](./PORTAL_V3_1_BETA_VERIFICATION_20260810.md), а
 ручной gate — в
 [owner acceptance checklist](./PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md).
+Follow-up по maintained Open Design handoff, публичным labels и параметрам групп
+зафиксирован в
+[PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md](./PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md).

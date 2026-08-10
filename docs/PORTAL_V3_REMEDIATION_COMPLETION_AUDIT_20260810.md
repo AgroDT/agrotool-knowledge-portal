@@ -82,3 +82,17 @@ GitHub Actions на предыдущем exact проверенном head
    [owner acceptance](./PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md).
 4. Только затем создать accepted UI tag/release и финальный reproducibility
    report.
+
+## 5. Follow-up от 2026-08-11
+
+Дополнительная проверка design handoff и публичной терминологии закрыла два
+остаточных разрыва: raw enum values в maintained views и отсутствие параметров
+воспроизводимости на group-version page. Исторические Open Design-артефакты
+синхронизированы с sharded evidence search, cluster-first graph, native mobile
+navigation и текущей state matrix.
+
+Implementation commit: `330d916591dc466c089c14fb62e9fc0cb0502b13`.
+Детальное evidence и границы — в
+[дополнении от 2026-08-11](./PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md).
+Классификация не изменилась: automated GO для beta, NO-GO для accepted/stable
+до D-48/D-49 и нового allowlist context.

@@ -240,3 +240,19 @@ DOM, visible focus targets, initial rows, page height, first-viewport task и
 До выполнения пунктов 1–2 UI остаётся beta. Пункт 3 не блокирует честный beta
 интерфейс с `unknown`, но блокирует заявление о version-resolved production
 состоянии компонентов.
+
+## Follow-up: design/labels/group parameters, 2026-08-11
+
+После основной beta verification дополнительно проверены maintained Open Design
+handoff, raw public enum values и FR-004 algorithm parameters. Commit
+`330d916591dc466c089c14fb62e9fc0cb0502b13` добавляет единый четырёхъязычный
+слой labels, показывает воспроизводимые параметры allowlisted community runs и
+добавляет browser/unit regressions. Публичные data artifacts не изменены.
+
+Полный `npm run check` завершился с exit code `0` за 644,1 секунды; Vitest —
+140/140 в 15 files. После order-only hardening graph-ledger fallback отдельно
+прошли format check и 13/13 targeted tests. Полный разбор и обновлённые design
+links находятся в
+[PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md](./PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md).
+
+Этот follow-up не закрывает D-48/D-49 и не разрешает stable UI release.

@@ -1,9 +1,12 @@
 # План remediation v3: UI beta → accepted stable
 
 Дата: 2026-08-10
-Статус: этапы A–B реализованы в PR #26; этап C ожидает внешние gates
+Статус: этапы A–B и design/labels follow-up реализованы в PR #26; этап C ожидает внешние gates
 Начальная ветка: `feat/portal-ui-v3.1-remediation`
 Data baseline: immutable `3.0.0+20260808`
+
+Дополнительное evidence от 2026-08-11:
+[design/labels/group parameters completion](./PORTAL_V3_1_DESIGN_LABEL_COMPLETION_20260811.md).
 
 ## 1. Цель и неизменяемые решения
 

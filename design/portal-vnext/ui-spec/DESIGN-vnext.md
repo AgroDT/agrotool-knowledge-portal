@@ -2,9 +2,36 @@
 
 ## Назначение
 
-`agrotool-portal-vnext-prototype.html` — самостоятельный high-fidelity прототип итерации **Map and Evidence**. Он использует только сущности релиза `0.0.0-synthetic-v3+20260807` и не описывает реальную AgroTool, реальных людей или научные результаты.
+`agrotool-portal-vnext-prototype.html` — исторический самостоятельный
+high-fidelity прототип итерации **Map and Evidence**. Он использует только
+синтетические сущности и не описывает реальную AgroTool, реальных людей или
+научные результаты. Поддерживаемая реализация — Astro UI
+`portal-ui-v3.1.0-beta.1`; при расхождении с прототипом действуют раздел ниже,
+`../TRANSFER_DECISIONS.md` и `../STATE_MATRIX.md`.
 
 Главное изменение относительно v1: портал открывается не каталогом и не графом, а устойчивой картой компонентов. Любой маршрут от карты ведёт к четырём независимым линиям доказательств: `scientific_model`, `software`, `data`, `validation`. Интерфейс не вычисляет composite maturity score.
+
+## Maintained v3.1 remediation overlay
+
+- На каждой странице независимо показаны стабильность data package и beta /
+  acceptance status интерфейса.
+- Evidence — claim-first: поиск и пять подготовленных вопросов находятся до
+  десяти SSR-записей; произвольный поиск читает детерминированные locale shards.
+- No-JS контракт evidence — первая paginated-страница и пять статических
+  question routes, а не многотысячный полный список.
+- Resolver выполняется при сборке: version applicability → evidence hierarchy →
+  date within authority → reciprocal conflicts. Отсутствующий context даёт
+  `unknown`; структурная неоднозначность блокирует package.
+- Community показывает 30 verified персон на страницу. Provisional — отдельный
+  opt-in, несколько membership не сводятся к primary.
+- Group-version раскрывает опубликованные run parameters; отсутствующие
+  параметры не реконструируются.
+- Graph index — cluster-first, detail chunks адресуемы и грузятся лениво.
+  Projection ID остаётся вторичным техническим полем и compatibility URL.
+- Узкая навигация — native disclosure без JS. Все primary enum values получают
+  локализованную подпись; raw code показывается только как audit metadata.
+- Реальные RU/EN/ES/ZH routes ограничены fail-closed бюджетами HTML/gzip, DOM,
+  focusables, initial rows, height, JS и artifact size.
 
 ## Визуальная система
 
@@ -57,18 +84,24 @@
 
 1. **Карта** — `CVOVERVIEW`, release passport, компоненты и безопасные входы.
 2. **Развитие** — четыре линии и именованный этап `HSTEST001`.
-3. **Evidence** — ledger `CMPWATER`, version applicability, competing evidence, публикации.
-4. **Поиск** — partial, ambiguous и no-answer состояния без генеративного научного синтеза.
+3. **Evidence** — claim-first search, пять prepared questions, visible summaries,
+   version applicability и paginated registry.
+4. **Поиск** — единый sharded extractive engine, partial, ambiguous и no-answer
+   без генеративного научного синтеза.
 5. **Люди и группы** — роли, членства, evidence, provisional opt-in.
 6. **Открытая работа** — gap candidates и snapshot Issue без readiness/priority inference.
-7. **Экспертный граф** — отдельный рабочий экран `GPTEST001`, verified default, A+B default, URL-state, SVG/table/text equivalents.
+7. **Экспертный граф** — cluster-first index, lazy addressable chunks и
+   совместимые projection routes; verified и A+B остаются default,
+   SVG/table/text equivalents обязательны.
 8. **Методика** — resolver, ограничения, выгрузки, локализация, correction contract.
 
 ## Компоненты
 
 ### Site header и release strip
 
-Sticky header поддерживает общую навигацию, мобильное меню и выбор структуры локали. Release strip всегда сообщает синтетическую границу данных.
+Header поддерживает общую навигацию, native mobile disclosure и выбор локали.
+Release strip раздельно сообщает data release/channel и UI version/channel /
+acceptance. В fixture-сборке он дополнительно сообщает синтетическую границу.
 
 ### Component map
 
@@ -103,9 +136,11 @@ Conflict сохраняет обе записи `CSEWATERVALA` и `CSEWATERVALB`
 
 Карточка показывает lifecycle, наблюдение, limitation и snapshot time. Она не добавляет priority, owner, newcomer readiness или научную оценку.
 
-### Expert graph workbench
+### Expert graph: cluster-first index and workbench
 
-Состав:
+Индекс сначала показывает человекочитаемые cluster cards и их ограничения,
+после выбора загружает один проверяемый chunk. Совместимый projection workbench
+содержит:
 
 - режимы исследования;
 - A–D layers с A+B по умолчанию;
@@ -128,7 +163,10 @@ Conflict сохраняет обе записи `CSEWATERVALA` и `CSEWATERVALB`
 - Узлы SVG доступны по Tab, Enter/Space и стрелкам.
 - Статусы не кодируются только цветом.
 - `prefers-reduced-motion` отключает движение.
-- При отключённом JavaScript все экраны идут последовательно; формы остаются GET-формами, `details`, таблица, evidence и SVG доступны.
+- При отключённом JavaScript остаются native `details`, GET/facet routes,
+  server pagination, первая evidence-страница, пять prepared answers, graph
+  table/text/static alternatives. Произвольный sharded search и canvas честно
+  обозначены как enhancement.
 - Reflow не требует горизонтального скролла страницы. Широкая graph table прокручивается внутри собственного контейнера.
 - Print stylesheet раскрывает все экраны и убирает управляющий chrome.
 
@@ -136,9 +174,10 @@ Conflict сохраняет обе записи `CSEWATERVALA` и `CSEWATERVALB`
 
 Архитектура предусматривает `ru`, `en`, `es`, `zh-Hans`. Прототип меняет только визуальное состояние локали: полный перевод не выдумывается поверх fixture. Контракт публикации должен хранить оригинал, перевод и translation status раздельно. `fallback_ru` всегда отображается как fallback, а не approved translation.
 
-## Перенос в Astro без React/Vue
+## Историческая схема переноса в Astro без React/Vue
 
-Рекомендуемая структура:
+Ниже сохранена исходная рекомендуемая структура прототипа. Фактическая
+maintained-структура шире и зафиксирована в `../TRANSFER_DECISIONS.md`:
 
 ```text
 src/
@@ -183,4 +222,8 @@ src/
 - Table/text/static SVG доступны без canvas.
 - Коррекция не меняет scientific JSON автоматически.
 - Публичный export не содержит локальных путей или приватных полей.
-
+- Search и prepared answers используют один release-scoped artifact contract.
+- Component resolver не публикует invalid ambiguity как UI state.
+- Cluster-first graph не требует загрузки projection-wide HTML.
+- Mobile menu, empty/error states и real-route budgets проверены в Playwright.
+- D-48/D-49 owner review остаётся отдельным gate для stable UI.

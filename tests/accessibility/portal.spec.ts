@@ -790,7 +790,7 @@ test("graph exposes a coherent screen-reader accessibility tree", async ({
   await page.goto(`${base}/en/graphs/GP_PP_AB_VERIFIED_ALL/`);
   const snapshot = await page.locator("main").ariaSnapshot();
   expect(snapshot).toContain(
-    'heading "Person ↔ person · A_CORE + B_COMPONENT · 1959–2026" [level=1]',
+    'heading "Person ↔ person · A — core + B — component · 1959–2026" [level=1]',
   );
   expect(snapshot).toContain("GP_PP_AB_VERIFIED_ALL");
   expect(snapshot).toContain('group "Filters and reproducible URL"');

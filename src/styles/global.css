@@ -2143,6 +2143,42 @@ footer {
   line-height: 1.15;
 }
 
+.community-record-grid .vnext-record-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+}
+
+.community-record-grid .vnext-record-card > * {
+  margin-block: 0;
+}
+
+.community-card-details {
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--line);
+}
+
+.community-card-details > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.community-card-details[open] > summary {
+  margin-bottom: 0.75rem;
+}
+
+.community-card-details > p,
+.community-card-details > ul {
+  margin-block: 0.65rem;
+}
+
+.community-record-grid .vnext-record-card > a:last-child {
+  margin-top: auto;
+}
+
 .line-mini-list,
 .tag-list,
 .evidence-list,

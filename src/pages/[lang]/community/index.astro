@@ -1,7 +1,7 @@
 ---
 import CommunityLedger from "../../../components/CommunityLedger.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { interfaceCopy, locales } from "../../../i18n/config";
+import { locales } from "../../../i18n/config";
 import { vnextCopy } from "../../../i18n/vnext-copy";
 import { withBase } from "../../../lib/paths";
 import { IS_V3_FIXTURE, IS_V3_RELEASE } from "../../../lib/release-data";
@@ -16,7 +16,6 @@ export function getStaticPaths() {
 
 const { locale } = Astro.props;
 const copy = vnextCopy[locale];
-const common = interfaceCopy[locale];
 ---
 
 <BaseLayout
@@ -34,9 +33,6 @@ const common = interfaceCopy[locale];
     <p class="home-actions">
       <a class="button-link" href="#verified-people">
         {copy.verifiedPeople} ↓
-      </a>
-      <a href={withBase(`/${locale}/catalog/persons/`)}>
-        {common.persons} →
       </a>
     </p>
     {IS_V3_FIXTURE && <p class="fixture-inline">SYN · {copy.syntheticLong}</p>}

@@ -57,6 +57,7 @@ const auditPages = [
     path: `${base}/ru/catalog/group_versions/GV2D24B75E7A2E4F56/`,
   },
   { path: `${base}/ru/search/` },
+  { path: `${base}/ru/community/` },
   { path: `${base}/ru/graphs/` },
   { path: `${base}/ru/routes/` },
   { path: `${base}/ru/methodology/` },
@@ -151,8 +152,18 @@ test("community is paginated and zero Issue snapshot is explicit", async ({
   page,
 }) => {
   await page.goto(`${base}/ru/community/`);
-  await expect(page.locator(".community-record-grid article")).toHaveCount(15);
+  await expect(page.locator(".community-record-grid article")).toHaveCount(30);
   await expect(page.locator(".pagination")).toContainText("1");
+  const firstCard = page.locator(".community-record-grid article").first();
+  const detail = firstCard.locator(".community-card-details");
+  await detail.locator("summary").click();
+  await expect(detail).toHaveAttribute("open", "");
+  await expect(detail).toContainText("Подтверждённые роли");
+  const results = await new AxeBuilder({ page })
+    .include(".community-record-grid")
+    .withTags(wcagTags)
+    .analyze();
+  expect(results.violations).toEqual([]);
 
   await page.goto(`${base}/ru/open-work/`);
   await expect(page.locator(".open-work-empty")).toContainText(

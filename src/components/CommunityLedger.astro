@@ -2,6 +2,7 @@
 import { interfaceCopy, type Locale } from "../i18n/config";
 import { humanLabel } from "../i18n/domain-labels";
 import { vnextCopy } from "../i18n/vnext-copy";
+import { COMMUNITY_PAGE_SIZE } from "../lib/pagination";
 import { withBase } from "../lib/paths";
 import { getV3Table, localized, type VNextRecord } from "../lib/vnext-data";
 import type { LocalizedText } from "../types/public-data.generated";
@@ -15,7 +16,6 @@ interface Props {
 const { locale, page }: Props = Astro.props;
 const copy = vnextCopy[locale];
 const common = interfaceCopy[locale];
-const pageSize = 15;
 const allPersons = getV3Table("persons") as VNextRecord[];
 const persons = allPersons.filter(
   (person) => person.identity_status === "verified",
@@ -43,9 +43,9 @@ const groupLabels = new Map(
     ] as const;
   }),
 );
-const pages = Math.max(1, Math.ceil(persons.length / pageSize));
-const start = (page - 1) * pageSize;
-const visiblePersons = persons.slice(start, start + pageSize);
+const pages = Math.max(1, Math.ceil(persons.length / COMMUNITY_PAGE_SIZE));
+const start = (page - 1) * COMMUNITY_PAGE_SIZE;
+const visiblePersons = persons.slice(start, start + COMMUNITY_PAGE_SIZE);
 const pagePath = (target: number) =>
   target === 1
     ? `/${locale}/community/`
@@ -82,46 +82,52 @@ const pagePath = (target: number) =>
           <article class="vnext-record-card">
             <p class="eyebrow">{personId} · verified</p>
             <h3>{String(person.display_name)}</h3>
-            <p>
-              <strong>{copy.groupsNoPrimary}:</strong>
-            </p>
-            {groupIds.length > 0 ? (
-              <ul class="tag-list">
-                {groupIds.map((id) => (
-                  <li>
-                    <LocalizedTextView
-                      value={
-                        groupLabels.get(id) ?? localized(undefined, locale)
-                      }
-                      {locale}
-                      showStatus={false}
-                    />{" "}
-                    · <code>{id}</code>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p class="empty-inline">{copy.noMembership}</p>
-            )}
-            <p>
-              <strong>{copy.evidencedRoles}:</strong>
-            </p>
-            {personRoles.length > 0 ? (
-              <ul>
-                {personRoles.map((role) => (
-                  <li>
-                    {humanLabel(String(role.role_type), locale)} ·{" "}
-                    {(role.component_ids as string[]).join(", ")} ·{" "}
-                    {String(
-                      role.period &&
-                        `${(role.period as VNextRecord).from}–${(role.period as VNextRecord).to}`,
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{copy.noRole}</p>
-            )}
+            <details class="community-card-details">
+              <summary>
+                {copy.groupsNoPrimary}: {groupIds.length} ·{" "}
+                {copy.evidencedRoles}: {personRoles.length}
+              </summary>
+              <p>
+                <strong>{copy.groupsNoPrimary}:</strong>
+              </p>
+              {groupIds.length > 0 ? (
+                <ul class="tag-list">
+                  {groupIds.map((id) => (
+                    <li>
+                      <LocalizedTextView
+                        value={
+                          groupLabels.get(id) ?? localized(undefined, locale)
+                        }
+                        {locale}
+                        showStatus={false}
+                      />{" "}
+                      · <code>{id}</code>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="empty-inline">{copy.noMembership}</p>
+              )}
+              <p>
+                <strong>{copy.evidencedRoles}:</strong>
+              </p>
+              {personRoles.length > 0 ? (
+                <ul>
+                  {personRoles.map((role) => (
+                    <li>
+                      {humanLabel(String(role.role_type), locale)} ·{" "}
+                      {(role.component_ids as string[]).join(", ")} ·{" "}
+                      {String(
+                        role.period &&
+                          `${(role.period as VNextRecord).from}–${(role.period as VNextRecord).to}`,
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{copy.noRole}</p>
+              )}
+            </details>
             <a href={withBase(`/${locale}/catalog/persons/${personId}/`)}>
               {copy.fullCard} →
             </a>

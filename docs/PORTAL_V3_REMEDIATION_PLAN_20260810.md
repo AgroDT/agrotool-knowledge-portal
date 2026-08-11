@@ -191,3 +191,10 @@ machine-readable D-48/D-49 record, public GitHub owner evidence, exact reviewed
 beta commit и metadata-only diff. Процедура зафиксирована в
 [UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md). Это подготавливает
 gate, но не заменяет фактическое решение владельца.
+
+Обновление 2026-08-11: повторный Stage C audit обнаружил, что executable
+activation gate не проверял обязательную связь stable UI с полным production
+v4 context release. Branch `fix/stable-ui-v4-context-gate` добавляет
+fail-closed schema/count/inventory check; подробности и актуальная матрица C1-C6
+зафиксированы в
+[PORTAL_V3_1_STAGE_C_READINESS_AUDIT_20260811.md](./PORTAL_V3_1_STAGE_C_READINESS_AUDIT_20260811.md).

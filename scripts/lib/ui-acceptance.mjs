@@ -12,6 +12,12 @@ const allowedActivationPathPatterns = [
   /^src\/lib\/portal-build\.ts$/u,
   /^package(?:-lock)?\.json$/u,
 ];
+const stableContextArtifactPaths = [
+  "json/component_version_contexts.json",
+  "csv/component_version_contexts.csv",
+  "schemas/component_version_contexts.schema.json",
+  "schemas/public-data.schema.json",
+];
 
 export function acceptanceRecordPath(reportPath) {
   if (!reportPattern.test(reportPath)) {
@@ -67,6 +73,42 @@ export function validateOwnerAcceptanceRecord({ record, portalBuild }) {
     throw new Error(`Invalid owner acceptance: ${errors.join("; ")}`);
   }
   return `UI_OWNER_ACCEPTANCE_OK ${record.reviewed_commit}`;
+}
+
+export function validateStableUiDataContext({ portalBuild, manifest }) {
+  if (portalBuild.channel !== "stable") {
+    return "UI_STABLE_DATA_CONTEXT_PENDING beta";
+  }
+
+  const errors = [];
+  if (manifest.schema_versions?.public_data !== "4.0.0") {
+    errors.push("public_data schema is not 4.0.0");
+  }
+  if (manifest.schema_versions?.component_version_contexts !== "4.0.0") {
+    errors.push("component_version_contexts schema is not 4.0.0");
+  }
+  if (
+    !Number.isInteger(manifest.counts?.component_version_contexts) ||
+    manifest.counts.component_version_contexts < 1
+  ) {
+    errors.push("component_version_contexts count is not positive");
+  }
+
+  const artifactPaths = new Set(
+    (manifest.artifacts ?? []).map((artifact) => artifact.path),
+  );
+  for (const path of stableContextArtifactPaths) {
+    if (!artifactPaths.has(path)) {
+      errors.push(`release manifest omits ${path}`);
+    }
+  }
+
+  if (errors.length > 0) {
+    throw new Error(
+      `Stable UI requires a validated production v4 context release: ${errors.join("; ")}`,
+    );
+  }
+  return `UI_STABLE_DATA_CONTEXT_OK ${manifest.release_id}`;
 }
 
 export function validateAcceptanceActivationPaths({ paths, reportPath }) {

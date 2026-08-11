@@ -10,10 +10,12 @@ import {
   ownerAcceptanceFlowIds,
   validateAcceptanceActivationPaths,
   validateOwnerAcceptanceRecord,
+  validateStableUiDataContext,
 } from "../scripts/lib/ui-acceptance.mjs";
 
 const reviewedCommit = "a".repeat(40);
 const reportPath = "docs/PORTAL_V3_1_OWNER_ACCEPTANCE_20260811.md";
+const dataReleaseId = "4.0.0+20260811";
 const knownLimitations = [
   "Broad-audience usability has not been independently validated.",
 ];
@@ -53,7 +55,7 @@ function record() {
     owner: "Portal owner",
     accepted_at: "2026-08-11T16:00:00+03:00",
     ui_version: "3.1.0",
-    data_release_id: "3.0.0+20260808",
+    data_release_id: dataReleaseId,
     reviewed_commit: reviewedCommit,
     deployed_url: "https://agrodt.github.io/agrotool-knowledge-portal/",
     report_path: reportPath,
@@ -67,7 +69,7 @@ function record() {
 
 const portalBuild = {
   ui_version: "3.1.0",
-  data_release_id: "3.0.0+20260808",
+  data_release_id: dataReleaseId,
   accepted_candidate_commit: reviewedCommit,
   acceptance_report_path: reportPath,
   known_limitations: knownLimitations,
@@ -143,5 +145,78 @@ describe("D-48/D-49 owner acceptance", () => {
         reportPath,
       }),
     ).toThrow("omits required file");
+  });
+
+  it("allows beta on v3 but rejects stable UI without a complete v4 context release", () => {
+    const v3Manifest = {
+      release_id: "3.0.0+20260808",
+      schema_versions: { public_data: "3.0.0" },
+      counts: { components: 5 },
+      artifacts: [],
+    };
+    expect(
+      validateStableUiDataContext({
+        portalBuild: { channel: "beta" },
+        manifest: v3Manifest,
+      }),
+    ).toBe("UI_STABLE_DATA_CONTEXT_PENDING beta");
+    expect(() =>
+      validateStableUiDataContext({
+        portalBuild: { channel: "stable" },
+        manifest: v3Manifest,
+      }),
+    ).toThrow("requires a validated production v4 context release");
+  });
+
+  it("accepts stable UI only with the complete v4 context inventory", () => {
+    const v4Manifest = {
+      release_id: dataReleaseId,
+      schema_versions: {
+        public_data: "4.0.0",
+        component_version_contexts: "4.0.0",
+      },
+      counts: { component_version_contexts: 20 },
+      artifacts: [
+        "json/component_version_contexts.json",
+        "csv/component_version_contexts.csv",
+        "schemas/component_version_contexts.schema.json",
+        "schemas/public-data.schema.json",
+      ].map((path) => ({ path })),
+    };
+    expect(
+      validateStableUiDataContext({
+        portalBuild: { channel: "stable" },
+        manifest: v4Manifest,
+      }),
+    ).toBe(`UI_STABLE_DATA_CONTEXT_OK ${dataReleaseId}`);
+
+    for (const field of ["public_data", "component_version_contexts"]) {
+      const invalid = structuredClone(v4Manifest);
+      delete invalid.schema_versions[field];
+      expect(() =>
+        validateStableUiDataContext({
+          portalBuild: { channel: "stable" },
+          manifest: invalid,
+        }),
+      ).toThrow(`${field} schema is not 4.0.0`);
+    }
+
+    const empty = structuredClone(v4Manifest);
+    empty.counts.component_version_contexts = 0;
+    expect(() =>
+      validateStableUiDataContext({
+        portalBuild: { channel: "stable" },
+        manifest: empty,
+      }),
+    ).toThrow("component_version_contexts count is not positive");
+
+    const incomplete = structuredClone(v4Manifest);
+    incomplete.artifacts.pop();
+    expect(() =>
+      validateStableUiDataContext({
+        portalBuild: { channel: "stable" },
+        manifest: incomplete,
+      }),
+    ).toThrow("release manifest omits schemas/public-data.schema.json");
   });
 });

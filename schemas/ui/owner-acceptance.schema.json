@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/ui/owner-acceptance.schema.json",
+  "title": "AgroTool Portal D-48/D-49 Owner Acceptance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision",
+    "owner",
+    "accepted_at",
+    "ui_version",
+    "data_release_id",
+    "reviewed_commit",
+    "deployed_url",
+    "report_path",
+    "owner_evidence_url",
+    "external_usability_validation_claimed",
+    "acknowledged_limitations",
+    "flows"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "decision": { "const": "accepted" },
+    "owner": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "accepted_at": { "type": "string", "format": "date-time" },
+    "ui_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "data_release_id": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?\\+[0-9]{8}$"
+    },
+    "reviewed_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "deployed_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "report_path": {
+      "type": "string",
+      "pattern": "^docs/[A-Za-z0-9_.-]+\\.md$"
+    },
+    "owner_evidence_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://github\\.com/AgroDT/agrotool-knowledge-portal/(?:pull|issues)/[0-9]+(?:#issuecomment-[0-9]+)?$"
+    },
+    "external_usability_validation_claimed": { "const": false },
+    "acknowledged_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "flows": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/flow" }
+    }
+  },
+  "$defs": {
+    "desktop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "understood_claims",
+        "task_completed",
+        "evidence_source_reached",
+        "url_locale_preserved"
+      ],
+      "properties": {
+        "understood_claims": { "const": true },
+        "task_completed": { "const": true },
+        "evidence_source_reached": { "const": true },
+        "url_locale_preserved": { "const": true }
+      }
+    },
+    "mobile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "understood_claims",
+        "task_completed",
+        "evidence_source_reached",
+        "url_locale_preserved",
+        "no_horizontal_overflow",
+        "primary_task_first_viewport"
+      ],
+      "properties": {
+        "understood_claims": { "const": true },
+        "task_completed": { "const": true },
+        "evidence_source_reached": { "const": true },
+        "url_locale_preserved": { "const": true },
+        "no_horizontal_overflow": { "const": true },
+        "primary_task_first_viewport": { "const": true }
+      }
+    },
+    "noJavaScript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content_available",
+        "navigation_available",
+        "evidence_source_reached"
+      ],
+      "properties": {
+        "content_available": { "const": true },
+        "navigation_available": { "const": true },
+        "evidence_source_reached": { "const": true }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flow_id",
+        "decision",
+        "desktop_1440x900",
+        "mobile_390x844",
+        "no_javascript",
+        "critical_blocks",
+        "notes"
+      ],
+      "properties": {
+        "flow_id": {
+          "enum": [
+            "development-history",
+            "component-state",
+            "methods-publications",
+            "people-groups",
+            "open-work"
+          ]
+        },
+        "decision": { "const": "pass" },
+        "desktop_1440x900": { "$ref": "#/$defs/desktop" },
+        "mobile_390x844": { "$ref": "#/$defs/mobile" },
+        "no_javascript": { "$ref": "#/$defs/noJavaScript" },
+        "critical_blocks": {
+          "type": "array",
+          "maxItems": 0,
+          "items": { "type": "string" }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

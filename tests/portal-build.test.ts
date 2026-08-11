@@ -29,6 +29,7 @@ describe("portal UI build identity", () => {
       channel: "beta",
       acceptance_status: "not_accepted",
       data_release_id: "3.0.0+20260808",
+      accepted_candidate_commit: null,
       acceptance_report_path: null,
     });
     const sourceRef = process.env.GITHUB_SHA ?? "HEAD";
@@ -39,6 +40,25 @@ describe("portal UI build identity", () => {
     ).trim();
     expect(build.source_commit).toBe(expectedCommit);
     expect(Number.isNaN(Date.parse(build.source_timestamp))).toBe(false);
+  });
+
+  it("accepts stable metadata only with an exact accepted candidate and report", () => {
+    const validate = validator();
+    const stable = {
+      ...getPortalBuild("3.0.0+20260808"),
+      ui_version: "3.1.0",
+      channel: "stable",
+      acceptance_status: "accepted",
+      accepted_candidate_commit: "a".repeat(40),
+      acceptance_report_path: "docs/PORTAL_OWNER_ACCEPTANCE_20260811.md",
+    };
+    expect(validate(stable), JSON.stringify(validate.errors)).toBe(true);
+
+    const invalidBeta = {
+      ...getPortalBuild("3.0.0+20260808"),
+      acceptance_report_path: "docs/PREMATURE.md",
+    };
+    expect(validate(invalidBeta)).toBe(false);
   });
 
   it("rejects a stable UI without accepted owner evidence", () => {

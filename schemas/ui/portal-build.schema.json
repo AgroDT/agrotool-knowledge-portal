@@ -12,6 +12,7 @@
     "data_release_id",
     "source_commit",
     "source_timestamp",
+    "accepted_candidate_commit",
     "acceptance_report_path",
     "known_limitations"
   ],
@@ -29,6 +30,12 @@
     },
     "source_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "source_timestamp": { "type": "string", "format": "date-time" },
+    "accepted_candidate_commit": {
+      "anyOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        { "type": "null" }
+      ]
+    },
     "acceptance_report_path": {
       "anyOf": [
         { "type": "string", "pattern": "^docs/[A-Za-z0-9_.-]+\\.md$" },
@@ -48,6 +55,7 @@
       "then": {
         "properties": {
           "acceptance_status": { "const": "accepted" },
+          "accepted_candidate_commit": { "type": "string" },
           "acceptance_report_path": { "type": "string" }
         }
       }
@@ -57,6 +65,16 @@
         "properties": { "acceptance_status": { "const": "accepted" } }
       },
       "then": { "properties": { "channel": { "const": "stable" } } }
+    },
+    {
+      "if": { "properties": { "channel": { "const": "beta" } } },
+      "then": {
+        "properties": {
+          "acceptance_status": { "const": "not_accepted" },
+          "accepted_candidate_commit": { "type": "null" },
+          "acceptance_report_path": { "type": "null" }
+        }
+      }
     }
   ]
 }

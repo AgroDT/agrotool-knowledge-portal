@@ -179,3 +179,9 @@ gate — разрешённый merge и live-проверка Pages beta.
 появления нового allowlist package с `component_version_contexts` и подписанной
 датированной D-48/D-49 owner acceptance. До этого интерфейс остаётся
 `3.1.0-beta.1 / not_accepted`; stable tag/release не создаётся.
+
+Обновление 2026-08-11: stable activation path теперь требует
+machine-readable D-48/D-49 record, public GitHub owner evidence, exact reviewed
+beta commit и metadata-only diff. Процедура зафиксирована в
+[UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md). Это подготавливает
+gate, но не заменяет фактическое решение владельца.

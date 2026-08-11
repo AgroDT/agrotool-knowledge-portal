@@ -624,6 +624,9 @@ components с достаточной сквозной трассировкой.
 
 Обязательные связи: exact UI source commit, текущий validated data release ID,
 UI SemVer, `beta|stable`, `not_accepted|accepted`, known limitations и optional
-dated acceptance report. `stable` разрешён только вместе с `accepted` и
-непустым report path. Изменение UI metadata не разрешает менять immutable
-payload, создавать version contexts или добавлять scientific facts.
+dated acceptance report. Beta имеет null report/candidate; `stable` разрешён
+только вместе с `accepted`, exact `accepted_candidate_commit`, датированной
+Markdown/JSON acceptance-парой и metadata-only activation diff по
+[UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md). Изменение UI
+metadata не разрешает менять immutable payload, создавать version contexts или
+добавлять scientific facts.

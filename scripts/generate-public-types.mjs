@@ -77,6 +77,11 @@ const typeTargets = [
     schema: "portal_config.schema.json",
     output: "portal-config-v3.generated.d.ts",
   },
+  {
+    version: "ui",
+    schema: "owner-acceptance.schema.json",
+    output: "owner-acceptance.generated.d.ts",
+  },
 ];
 
 const outputs = await Promise.all(

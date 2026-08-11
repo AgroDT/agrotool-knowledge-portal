@@ -591,6 +591,11 @@ source commit, data release и acceptance report. UI channel `stable` допус
 только при `acceptance_status: accepted`; data release при этом не
 переписывается и не получает ложную UX-классификацию.
 
+Stable build дополнительно связывает machine-readable owner record с exact
+reviewed beta commit и блокирует содержательные изменения после review. Точный
+порядок и разрешённый activation diff заданы в
+[UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md).
+
 ## 15. Выпуск и блокирующие проверки
 
 Публикация блокируется, если обнаружены:

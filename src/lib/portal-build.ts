@@ -1,8 +1,18 @@
 import { execFileSync } from "node:child_process";
 
-export const UI_VERSION = "3.1.0-beta.1" as const;
-export const UI_CHANNEL = "beta" as const;
-export const UI_ACCEPTANCE_STATUS = "not_accepted" as const;
+export type UiChannel = "beta" | "stable";
+export type UiAcceptanceStatus = "not_accepted" | "accepted";
+
+export const UI_VERSION: string = "3.1.0-beta.1";
+export const UI_CHANNEL: UiChannel = "beta";
+export const UI_ACCEPTANCE_STATUS: UiAcceptanceStatus = "not_accepted";
+export const UI_ACCEPTED_CANDIDATE_COMMIT: string | null = null;
+export const UI_ACCEPTANCE_REPORT_PATH: string | null = null;
+export const UI_KNOWN_LIMITATIONS = [
+  "Owner acceptance for the five D-30 flows is not recorded.",
+  "The v3 data release has no explicit component version contexts; production component-line resolution therefore remains unknown.",
+  "Broad-audience usability has not been independently validated.",
+] as const;
 
 function gitValue(args: string[]): string {
   return execFileSync("git", args, {
@@ -30,11 +40,8 @@ export function getPortalBuild(dataReleaseId: string) {
     data_release_id: dataReleaseId,
     source_commit: sourceCommit,
     source_timestamp: sourceTimestamp,
-    acceptance_report_path: null,
-    known_limitations: [
-      "Owner acceptance for the five D-30 flows is not recorded.",
-      "The v3 data release has no explicit component version contexts; production component-line resolution therefore remains unknown.",
-      "Broad-audience usability has not been independently validated.",
-    ],
+    accepted_candidate_commit: UI_ACCEPTED_CANDIDATE_COMMIT,
+    acceptance_report_path: UI_ACCEPTANCE_REPORT_PATH,
+    known_limitations: [...UI_KNOWN_LIMITATIONS],
   };
 }

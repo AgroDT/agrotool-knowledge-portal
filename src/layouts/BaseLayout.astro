@@ -10,6 +10,7 @@ import {
 } from "../lib/portal-build";
 import { manifest } from "../lib/release-data";
 import { withBase } from "../lib/paths";
+import { getUiReleasePresentation } from "../lib/ui-release-presentation";
 import "../styles/global.css";
 
 interface Props {
@@ -22,6 +23,10 @@ interface Props {
 const { locale, title, active, path = "/" } = Astro.props;
 const copy = interfaceCopy[locale];
 const uiCopy = uiReleaseCopy[locale];
+const uiState = getUiReleasePresentation(
+  { channel: UI_CHANNEL, acceptance_status: UI_ACCEPTANCE_STATUS },
+  uiCopy,
+);
 ---
 
 <!doctype html>
@@ -58,16 +63,21 @@ const uiCopy = uiReleaseCopy[locale];
       </div>
       <div class="release-strip" aria-label={uiCopy.releaseStatus}>
         <div class="release-strip__inner">
-          <span class="status-mark status-mark--beta" aria-hidden="true"></span>
+          <span
+            class:list={[
+              "status-mark",
+              { "status-mark--beta": !uiState.accepted },
+            ]}
+            aria-hidden="true"></span>
           <span
             ><strong>{uiCopy.data} {manifest.release_id}</strong> · {
               uiCopy.stable
             }</span
           >
           <span>
-            <strong>{uiCopy.interface} {UI_VERSION}</strong> · {uiCopy.beta} · {
-              uiCopy.notAccepted
-            }
+            <strong>{uiCopy.interface} {UI_VERSION}</strong> · {
+              uiState.channelLabel
+            } · {uiState.acceptanceLabel}
           </span>
           <span class="sr-only">{UI_CHANNEL} · {UI_ACCEPTANCE_STATUS}</span>
           <a href={withBase(`/${locale}/status/`)}>{copy.status}</a>

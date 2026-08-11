@@ -249,6 +249,10 @@
 101. Пять D-30 flows принимает владелец на desktop 1440×900 и mobile 390×844;
      любой critical block запрещает stable UI. Обязательного внешнего
      пользовательского исследования по-прежнему нет.
+101a. Owner decision хранится как датированный Markdown report и
+      machine-readable JSON с GitHub evidence. Stable activation является
+      metadata-only потомком reviewed beta commit; изменение product/data files
+      требует повторной приёмки.
 102. UX/performance budgets поддерживаемых routes fail closed. Они измеряют не
      только JavaScript/chunks, но и HTML, DOM, focusable elements, initial rows,
      page height и положение primary task.

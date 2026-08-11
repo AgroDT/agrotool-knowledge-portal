@@ -87,6 +87,11 @@ const typeTargets = [
     schema: "component_version_contexts.schema.json",
     output: "component-version-contexts-v4.generated.d.ts",
   },
+  {
+    version: "ui",
+    schema: "owner-acceptance.schema.json",
+    output: "owner-acceptance.generated.d.ts",
+  },
 ];
 
 const outputs = await Promise.all(

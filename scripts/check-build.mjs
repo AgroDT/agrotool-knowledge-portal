@@ -1,9 +1,15 @@
+import { execFileSync } from "node:child_process";
 import { access, readFile } from "node:fs/promises";
 
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
 import { readCurrentRelease } from "./lib/current-release.mjs";
+import {
+  acceptanceRecordPath,
+  validateAcceptanceActivationPaths,
+  validateOwnerAcceptanceRecord,
+} from "./lib/ui-acceptance.mjs";
 
 const locales = ["ru", "en", "es", "zh-Hans"];
 
@@ -13,6 +19,12 @@ const portalBuild = JSON.parse(
 const portalBuildSchema = JSON.parse(
   await readFile(
     new URL("../schemas/ui/portal-build.schema.json", import.meta.url),
+    "utf8",
+  ),
+);
+const ownerAcceptanceSchema = JSON.parse(
+  await readFile(
+    new URL("../schemas/ui/owner-acceptance.schema.json", import.meta.url),
     "utf8",
   ),
 );
@@ -87,13 +99,55 @@ if (
     "A release without component version contexts must fail closed with unknown resolutions",
   );
 }
-if (
-  portalBuild.channel !== "beta" ||
-  portalBuild.acceptance_status !== "not_accepted"
-) {
-  throw new Error(
-    "The remediated UI must remain beta until owner acceptance is recorded",
+if (portalBuild.channel === "stable") {
+  const reportPath = portalBuild.acceptance_report_path;
+  const reviewedCommit = portalBuild.accepted_candidate_commit;
+  if (typeof reportPath !== "string" || typeof reviewedCommit !== "string") {
+    throw new Error("Stable UI build omits owner acceptance identity");
+  }
+  await access(new URL(`../${reportPath}`, import.meta.url));
+  const recordPath = acceptanceRecordPath(reportPath);
+  const record = JSON.parse(
+    await readFile(new URL(`../${recordPath}`, import.meta.url), "utf8"),
   );
+  const validateAcceptance = ajv.compile(ownerAcceptanceSchema);
+  if (!validateAcceptance(record)) {
+    throw new Error(
+      `Invalid owner acceptance record: ${ajv.errorsText(validateAcceptance.errors)}`,
+    );
+  }
+  console.log(validateOwnerAcceptanceRecord({ record, portalBuild }));
+  try {
+    execFileSync(
+      "git",
+      [
+        "merge-base",
+        "--is-ancestor",
+        reviewedCommit,
+        portalBuild.source_commit,
+      ],
+      { stdio: "ignore" },
+    );
+  } catch {
+    throw new Error(
+      "Accepted beta candidate is not an ancestor of the stable UI source commit",
+    );
+  }
+  const activationPaths = execFileSync(
+    "git",
+    ["diff", "--name-only", `${reviewedCommit}..${portalBuild.source_commit}`],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+  )
+    .split(/\r?\n/u)
+    .filter(Boolean);
+  console.log(
+    validateAcceptanceActivationPaths({
+      paths: activationPaths,
+      reportPath,
+    }),
+  );
+} else {
+  console.log("UI_OWNER_ACCEPTANCE_PENDING beta/not_accepted");
 }
 
 for (const locale of locales) {
@@ -180,6 +234,7 @@ for (const path of [
   "schemas/v3/public-data.schema.json",
   "schemas/v4/component_version_contexts.schema.json",
   "schemas/v4/public-data.schema.json",
+  "schemas/ui/owner-acceptance.schema.json",
   "schemas/ui/component-state-resolutions.schema.json",
   "schemas/ui/portal-build.schema.json",
 ]) {

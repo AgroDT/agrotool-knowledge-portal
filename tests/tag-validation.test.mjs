@@ -12,6 +12,7 @@ const acceptedUi = {
   ui_version: "3.1.0",
   channel: "stable",
   acceptance_status: "accepted",
+  accepted_candidate_commit: "c".repeat(40),
   acceptance_report_path: "docs/PORTAL_V3_1_OWNER_ACCEPTANCE_20260810.md",
   source_commit: "a".repeat(40),
 };
@@ -60,6 +61,11 @@ describe("release tag namespaces", () => {
       "missing report",
       { ...acceptedUi, acceptance_report_path: null },
       "dated acceptance report",
+    ],
+    [
+      "missing accepted candidate",
+      { ...acceptedUi, accepted_candidate_commit: null },
+      "accepted beta candidate",
     ],
     [
       "prerelease version",

@@ -279,6 +279,11 @@ UI release использует tags `portal-ui-v<semver>` и `/portal-build.jso
 - `stable + accepted` — только при signed dated owner review пяти D-30 flows;
 - `stable + not_accepted` и `beta + accepted` — invalid и блокируют build.
 
+Непустой report path сам по себе недостаточен. Stable build валидирует
+датированный JSON record, пять уникальных PASS flows, owner/GitHub evidence,
+reviewed commit ancestry и metadata-only activation diff по
+[UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md).
+
 Редактирование release notes может уточнять эту классификацию, но tag/payload
 исторического data release не перемещается и не переписывается.
 

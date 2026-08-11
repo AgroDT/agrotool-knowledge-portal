@@ -185,3 +185,9 @@ semantic gates и точная процедура внешней поставк�
 [COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md).
 Это снимает неопределённость формата приёма, но не заменяет сам production
 allowlist package и не закрывает D-48/D-49.
+
+Обновление 2026-08-11: stable activation path теперь требует
+machine-readable D-48/D-49 record, public GitHub owner evidence, exact reviewed
+beta commit и metadata-only diff. Процедура зафиксирована в
+[UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md). Это подготавливает
+gate, но не заменяет фактическое решение владельца.

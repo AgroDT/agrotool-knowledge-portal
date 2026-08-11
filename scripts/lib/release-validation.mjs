@@ -117,6 +117,21 @@ export const v3TableDefinitions = {
   },
 };
 
+export const v4TableDefinitions = {
+  component_version_contexts: {
+    schema: "component_version_contexts.schema.json",
+    id: "component_version_context_id",
+    version: "4.0.0",
+  },
+};
+
+const componentSystemLines = [
+  "scientific_model",
+  "software",
+  "data",
+  "validation",
+];
+
 const communitySeeds = [11, 23, 37, 53, 71, 89, 107, 131, 151, 181];
 const communityResolutions = [0.5, 0.75, 1, 1.25, 1.5];
 
@@ -132,7 +147,18 @@ function schemaId(version, name) {
   return `${schemaBaseUrl}/v${schemaMajor(version)}/${name}`;
 }
 
-function definitionsForManifest(manifest) {
+export function definitionsForManifest(manifest) {
+  if (
+    manifest.schema_versions.public_data === "4.0.0" ||
+    Object.hasOwn(manifest.schema_versions, "component_version_contexts")
+  ) {
+    return {
+      ...tableDefinitions,
+      historical_stages: historicalStageV3Definition,
+      ...v3TableDefinitions,
+      ...v4TableDefinitions,
+    };
+  }
   if (
     manifest.schema_versions.public_data === "3.0.0" ||
     Object.hasOwn(manifest.schema_versions, "components")
@@ -148,7 +174,8 @@ function definitionsForManifest(manifest) {
     : tableDefinitions;
 }
 
-function publicDataVersionForDefinitions(definitions) {
+export function publicDataVersionForDefinitions(definitions) {
+  if (Object.hasOwn(definitions, "component_version_contexts")) return "4.0.0";
   if (Object.hasOwn(definitions, "components")) return "3.0.0";
   if (Object.hasOwn(definitions, "historical_stages")) return "2.0.0";
   return "1.0.0";
@@ -978,6 +1005,67 @@ function validateV3Rules(bundle, manifest, errors) {
 
   if (manifest.schema_versions.public_data !== "3.0.0") {
     errors.push("release.schema_versions.public_data: expected 3.0.0");
+  }
+}
+
+export function validateV4Rules(bundle, errors) {
+  if (!Array.isArray(bundle.component_version_contexts)) return;
+
+  const componentIds = new Set(
+    bundle.components.map((component) => component.component_id),
+  );
+  const activeComponentIds = bundle.components
+    .filter((component) => component.lifecycle_status === "active")
+    .map((component) => component.component_id)
+    .sort();
+  const evidenceIds = idSet(bundle.evidence_summaries, "evidence_summary_id");
+  const sourceIds = idSet(bundle.sources, "source_id");
+  const config = bundle.portal_config[0];
+  const hierarchyVersion = config?.evidence_hierarchy_version;
+  const activeDefaults = new Map();
+
+  for (const context of bundle.component_version_contexts) {
+    const id = context.component_version_context_id;
+    if (!componentIds.has(context.component_id)) {
+      errors.push(
+        `${id}.component_id: dangling reference ${context.component_id}`,
+      );
+    }
+    requireReferences(
+      errors,
+      `${id}.evidence_summary_ids`,
+      context.evidence_summary_ids,
+      evidenceIds,
+    );
+    requireReferences(
+      errors,
+      `${id}.source_ids`,
+      context.source_ids,
+      sourceIds,
+    );
+    if (context.evidence_hierarchy_version !== hierarchyVersion) {
+      errors.push(
+        `${id}: evidence hierarchy version differs from portal_config`,
+      );
+    }
+    if (context.public_status !== "active" && context.is_default) {
+      errors.push(`${id}: a non-active context cannot be the default`);
+    }
+    if (context.public_status === "active" && context.is_default) {
+      const scope = `${context.component_id}\u0000${context.line}`;
+      activeDefaults.set(scope, (activeDefaults.get(scope) ?? 0) + 1);
+    }
+  }
+
+  for (const componentId of activeComponentIds) {
+    for (const line of componentSystemLines) {
+      const count = activeDefaults.get(`${componentId}\u0000${line}`) ?? 0;
+      if (count !== 1) {
+        errors.push(
+          `${componentId}/${line}: expected exactly one active default version context, found ${count}`,
+        );
+      }
+    }
   }
 }
 
@@ -2214,6 +2302,7 @@ export async function validateRelease(releaseDirectory, options = {}) {
     errors,
   );
   validateV3Rules(bundle, manifest, errors);
+  validateV4Rules(bundle, errors);
   validateEvidenceRules(bundle, errors);
   validateCoauthorship(bundle, errors);
 

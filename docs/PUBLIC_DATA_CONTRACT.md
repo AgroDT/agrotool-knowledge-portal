@@ -573,6 +573,20 @@ Config является UX/release настройкой, а не scientific prop
 view. Manifest обязан повторять тот же default ID; missing, duplicate,
 dangling или расходящийся default блокирует выпуск.
 
+### 20.8.2. ComponentVersionContext v4
+
+Новый immutable release с `component_version_contexts` использует
+`public_data: 4.0.0` и schema таблицы `4.0.0`. Для каждой активной пары
+component × `scientific_model|software|data|validation` существует ровно один
+active default. Неактивный context не может быть default; component,
+evidence/source IDs и evidence hierarchy version обязаны разрешаться в том же
+release и его `portal_config`.
+
+Default является внешним allowlisted product/scientific выбором. Public builder
+не выводит его из даты state event, версии публикации или network metric.
+Полный package layout, пример и fail-closed процедура приёма заданы в
+[COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md).
+
 ### 20.9. Fact и overview model
 
 Public status различает:

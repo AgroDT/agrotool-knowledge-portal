@@ -179,3 +179,9 @@ gate — разрешённый merge и live-проверка Pages beta.
 появления нового allowlist package с `component_version_contexts` и подписанной
 датированной D-48/D-49 owner acceptance. До этого интерфейс остаётся
 `3.1.0-beta.1 / not_accepted`; stable tag/release не создаётся.
+
+Обновление 2026-08-11: consumer-side v4 inventory, schemas, generated types,
+semantic gates и точная процедура внешней поставки подготовлены в
+[COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md).
+Это снимает неопределённость формата приёма, но не заменяет сам production
+allowlist package и не закрывает D-48/D-49.

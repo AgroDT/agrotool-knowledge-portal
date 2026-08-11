@@ -700,6 +700,13 @@ applicability проверяется до authority и даты. Более но
 менее авторитетное событие не стирает применимое evidence; противоречащие
 результаты показываются вместе с границами и источниками.
 
+Production target/default context для resolver поступает только в полном
+allowlisted public-data v4 release. Его inventory, coverage и fail-closed
+приём определены в
+[COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md).
+До появления такого release consumer возвращает `unknown`, а не выводит target
+version из даты существующих событий.
+
 ### FR-019. Evidence-aware search
 
 Поиск должен обрабатывать пять сценариев D-30: история, состояние компонента,

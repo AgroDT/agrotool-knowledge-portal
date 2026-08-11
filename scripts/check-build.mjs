@@ -179,6 +179,7 @@ for (const path of [
   "schemas/v3/component_state_events.schema.json",
   "schemas/v3/public-data.schema.json",
   "schemas/v4/component_version_contexts.schema.json",
+  "schemas/v4/public-data.schema.json",
   "schemas/ui/component-state-resolutions.schema.json",
   "schemas/ui/portal-build.schema.json",
 ]) {

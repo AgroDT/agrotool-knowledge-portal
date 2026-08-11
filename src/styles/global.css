@@ -2448,6 +2448,21 @@ footer {
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 
+.prepared-answer-page > .vnext-page-intro {
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.prepared-answer-page > .vnext-page-intro h1 {
+  max-width: 24ch;
+  margin-block: 0.25rem 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 4.6rem);
+  line-height: 0.98;
+}
+
+.prepared-answer-page > .vnext-page-intro .lede {
+  margin-bottom: 0;
+}
+
 .empty-state {
   padding: 2rem;
   border: 1px dashed var(--ink);

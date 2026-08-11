@@ -199,3 +199,22 @@ workbench >250 KiB, graph manifest >500 KiB, detail chunk >250 KiB и search sha
 команде владельца: объединить PR #26 и проверить Pages **как beta**. Для
 accepted/stable после этого всё ещё нужны allowlisted component contexts и
 датированная owner acceptance.
+
+## 7. Live follow-up после beta deployment
+
+PR #26 был объединён как
+`9ca61508d463a00dbbc29000ec07646e85ea3aca`; Pages workflow `31441876647` и
+первичный live smoke завершились успешно. Более строгий preflight именно пяти
+D-30 owner-review routes затем обнаружил пробел scope в первоначальном
+route-budget evidence: 4/5 answer blocks начинались на 904–999 px при desktop
+viewport 900 px.
+
+Следовательно, утверждение выше о first-viewport coverage было доказано для
+перечисленных maintained routes, но не для всех пяти prepared routes. Это не
+отменяет beta deployment, который честно имеет `not_accepted`, однако запрещает
+начинать D-48/D-49 review на этом commit.
+
+Причина, correction и новые 40 fail-closed route cases зафиксированы в
+[D-30 first-viewport correction report](./PORTAL_V3_1_D30_FIRST_VIEWPORT_CORRECTION_20260811.md).
+Accepted/stable по-прежнему остаётся NO-GO до live verification correction,
+allowlisted component contexts и owner acceptance.

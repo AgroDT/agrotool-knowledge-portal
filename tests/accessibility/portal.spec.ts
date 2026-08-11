@@ -57,6 +57,13 @@ const auditPages = [
     path: `${base}/ru/catalog/group_versions/GV2D24B75E7A2E4F56/`,
   },
   { path: `${base}/ru/search/` },
+  ...[
+    "development-history",
+    "component-state",
+    "methods-publications",
+    "people-groups",
+    "open-work",
+  ].map((id) => ({ path: `${base}/ru/evidence/questions/${id}/` })),
   { path: `${base}/ru/community/` },
   { path: `${base}/ru/graphs/` },
   { path: `${base}/ru/routes/` },
@@ -348,6 +355,39 @@ test("claim-first evidence search reaches records outside the initial page", asy
     "status",
   ]) {
     await expect(page).toHaveURL(new RegExp(`[?&]${parameter}=`));
+  }
+});
+
+test("all prepared D-30 answers start in the first desktop and mobile viewport", async ({
+  page,
+}) => {
+  const flowIds = [
+    "development-history",
+    "component-state",
+    "methods-publications",
+    "people-groups",
+    "open-work",
+  ];
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const id of flowIds) {
+      await page.goto(`${base}/ru/evidence/questions/${id}/`);
+      const answer = page.locator("[data-answer-state]");
+      await expect(answer).toBeVisible();
+      const box = await answer.boundingBox();
+      expect(box?.y).toBeLessThan(viewport.height);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+      await expect(answer.locator("details")).toBeVisible();
+      await expect(answer.locator("a.button-link")).toBeVisible();
+    }
   }
 });
 
@@ -800,6 +840,27 @@ test("graph exposes a coherent screen-reader accessibility tree", async ({
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("all five prepared D-30 routes retain answers and public source paths", async ({
+    page,
+  }) => {
+    for (const id of [
+      "development-history",
+      "component-state",
+      "methods-publications",
+      "people-groups",
+      "open-work",
+    ]) {
+      await page.goto(`${base}/ru/evidence/questions/${id}/`);
+      await expect(page.locator("[data-answer-state]")).toBeVisible();
+      await expect(
+        page.locator("[data-answer-state] a.button-link"),
+      ).toBeVisible();
+      expect(
+        await page.locator('main a[href*="/catalog/sources/"]').count(),
+      ).toBeGreaterThan(0);
+    }
+  });
 
   test("core navigation and the graph table remain usable", async ({
     page,

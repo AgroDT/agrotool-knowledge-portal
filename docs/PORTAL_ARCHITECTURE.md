@@ -256,6 +256,11 @@ schema versions. V3 включается только при наличии и �
 обязательных v3 tables. Частичный v3 package блокирует build и не смешивается с
 v2 records.
 
+Public-data v4 является аддитивным полным inventory поверх v3 и добавляет
+обязательную таблицу `component_version_contexts`. Он принимается только по
+[COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md);
+наличие одной таблицы без полного v4 bundle, manifest и hashes блокирует release.
+
 Production v2 остаётся текущим до отдельного двухкоммитного v3 release.
 Synthetic v3 fixture доступен только tests/development и имеет блокирующий
 synthetic provenance marker.

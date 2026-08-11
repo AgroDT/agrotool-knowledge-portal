@@ -208,6 +208,11 @@ coverage. Public repository не определяет producer/cadence/transport
 GitHub App, PAT, deploy key, private credentials, scheduled harvest и live API
 fetch не являются частью vNext release process.
 
+Новый package с component version contexts принимается по точному v4 inventory,
+coverage и two-commit protocol из
+[COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md).
+Наличие schema или synthetic test не заменяет production allowlist evidence.
+
 ### 13.4. Critical v3 gates
 
 В дополнение к существующим gates stable release блокируют:

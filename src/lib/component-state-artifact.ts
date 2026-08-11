@@ -58,7 +58,10 @@ export function buildComponentStateArtifact() {
   >;
   const contextValidation = validateComponentVersionContexts({
     contexts,
-    componentIds: components.map((component) => component.component_id),
+    componentIds: components
+      .filter((component) => component.lifecycle_status === "active")
+      .map((component) => component.component_id),
+    allowedComponentIds: components.map((component) => component.component_id),
     lines: componentSystemLines,
     evidenceHierarchyVersion,
   });

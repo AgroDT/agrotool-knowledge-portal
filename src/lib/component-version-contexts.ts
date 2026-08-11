@@ -11,6 +11,7 @@ export type PublicComponentVersionContext = {
   version_scheme: "semver" | "opaque";
   is_default: boolean;
   evidence_hierarchy_version: string;
+  public_status: "active" | "deprecated" | "withdrawn";
 };
 
 export type ComponentVersionContextValidation = {
@@ -21,6 +22,7 @@ export type ComponentVersionContextValidation = {
 export function validateComponentVersionContexts(options: {
   contexts: PublicComponentVersionContext[];
   componentIds: string[];
+  allowedComponentIds?: string[];
   lines: readonly ComponentSystemLine[];
   evidenceHierarchyVersion: string;
 }): ComponentVersionContextValidation {
@@ -28,6 +30,12 @@ export function validateComponentVersionContexts(options: {
   const expectedScopes = new Set(
     options.componentIds.flatMap((componentId) =>
       options.lines.map((line) => `${componentId}\u0000${line}`),
+    ),
+  );
+  const allowedScopes = new Set(
+    (options.allowedComponentIds ?? options.componentIds).flatMap(
+      (componentId) =>
+        options.lines.map((line) => `${componentId}\u0000${line}`),
     ),
   );
   const seenIds = new Set<string>();
@@ -41,7 +49,7 @@ export function validateComponentVersionContexts(options: {
       );
     }
     seenIds.add(context.component_version_context_id);
-    if (!expectedScopes.has(scope)) {
+    if (!allowedScopes.has(scope)) {
       errors.push(
         `unexpected component-line scope ${context.component_id}/${context.line}`,
       );
@@ -53,7 +61,12 @@ export function validateComponentVersionContexts(options: {
         `${context.component_version_context_id}: evidence hierarchy version differs from portal_config`,
       );
     }
-    if (context.is_default) {
+    if (context.public_status !== "active" && context.is_default) {
+      errors.push(
+        `${context.component_version_context_id}: a non-active context cannot be the default`,
+      );
+    }
+    if (context.public_status === "active" && context.is_default) {
       defaultsByScope.set(scope, (defaultsByScope.get(scope) ?? 0) + 1);
     }
   }

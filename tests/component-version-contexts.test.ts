@@ -110,4 +110,33 @@ describe("component version context contract", () => {
     expect(invalid.valid).toBe(false);
     expect(invalid.errors[0]).toContain("differs from portal_config");
   });
+
+  it("allows historical contexts but rejects a non-active default", () => {
+    const historical = context("CVCLEGACY_SOFTWARE", {
+      component_id: "CMPLEGACY",
+      public_status: "deprecated",
+      is_default: false,
+    });
+    expect(
+      validateComponentVersionContexts({
+        contexts: [context("CVCWATER_SOFTWARE"), historical],
+        componentIds: ["CMPWATER"],
+        allowedComponentIds: ["CMPWATER", "CMPLEGACY"],
+        lines: ["software"],
+        evidenceHierarchyVersion: "1.0.0",
+      }),
+    ).toEqual({ valid: true, errors: [] });
+
+    const invalid = validateComponentVersionContexts({
+      contexts: [{ ...historical, is_default: true }],
+      componentIds: [],
+      allowedComponentIds: ["CMPLEGACY"],
+      lines: ["software"],
+      evidenceHierarchyVersion: "1.0.0",
+    });
+    expect(invalid.valid).toBe(false);
+    expect(invalid.errors).toContain(
+      "CVCLEGACY_SOFTWARE: a non-active context cannot be the default",
+    );
+  });
 });

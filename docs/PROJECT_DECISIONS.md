@@ -254,7 +254,9 @@
      page height и положение primary task.
 103. Допустимые version contexts и default для каждой пары component × line
      поступают только в новом allowlist input с provenance. Public builder не
-     выводит этот product/scientific выбор из даты существующих events.
+     выводит этот product/scientific выбор из даты существующих events. Точный
+     v4 release inventory и intake gates заданы в
+     [COMPONENT_VERSION_CONTEXTS_INTAKE.md](./COMPONENT_VERSION_CONTEXTS_INTAKE.md).
 104. State resolver работает build-time: applicability предшествует authority,
      authority предшествует дате, а применимые конфликты сохраняются. Browser
      получает готовый объяснимый resolution artifact.

@@ -88,6 +88,7 @@ test("canonical and UI schemas are published at their IDs", async ({
     `${base}/schemas/v1/graphs.schema.json`,
     `${base}/schemas/v2/historical_stages.schema.json`,
     `${base}/schemas/v4/component_version_contexts.schema.json`,
+    `${base}/schemas/v4/public-data.schema.json`,
     `${base}/schemas/ui/component-state-resolutions.schema.json`,
   ]) {
     const response = await page.goto(path);

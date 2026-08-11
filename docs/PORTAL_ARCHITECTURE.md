@@ -391,6 +391,10 @@ payload. `channel: stable` требует `acceptance_status: accepted` и сс�
 датированный owner report. Pages может публиковать stable data через beta UI,
 но должен явно показывать оба статуса.
 
+Stable consumer также читает одноимённый machine-readable acceptance record и
+проверяет, что activation commit отличается от reviewed beta только разрешённым
+metadata set. Детали: [UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md).
+
 Production route budget report измеряет raw/gzip HTML, DOM nodes, focusable
 elements, initial rows, viewport height и primary-task visibility для четырёх
 локалей. Synthetic scale artifacts не заменяют рендер maintained templates.

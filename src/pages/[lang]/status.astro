@@ -6,6 +6,7 @@ import { uiReleaseCopy } from "../../i18n/ui-release-copy";
 import { getPortalBuild } from "../../lib/portal-build";
 import { manifest } from "../../lib/release-data";
 import { withBase } from "../../lib/paths";
+import { getUiReleasePresentation } from "../../lib/ui-release-presentation";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -21,6 +22,10 @@ const copy = interfaceCopy[locale];
 const page = pageCopy[locale];
 const uiCopy = uiReleaseCopy[locale];
 const portalBuild = getPortalBuild(manifest.release_id);
+const uiState = getUiReleasePresentation(portalBuild, uiCopy);
+const acceptanceReportUrl = portalBuild.acceptance_report_path
+  ? `https://github.com/AgroDT/agrotool-knowledge-portal/blob/${portalBuild.source_commit}/${portalBuild.acceptance_report_path}`
+  : null;
 ---
 
 <BaseLayout
@@ -33,12 +38,16 @@ const portalBuild = getPortalBuild(manifest.release_id);
     <p class="eyebrow">{manifest.release_id}</p><h1>{copy.statusHeading}</h1><p
       class="lede"
     >
-      {uiCopy.betaNotice}
-    </p><div class="status-callout status-callout--beta" role="status">
+      {uiState.notice}
+    </p><div
+      class:list={["status-callout", uiState.calloutClass]}
+      role="status"
+    >
       <strong
-        >{uiCopy.interface} {portalBuild.ui_version} · {uiCopy.beta}</strong
+        >{uiCopy.interface}
+        {portalBuild.ui_version} · {uiState.channelLabel}</strong
       >
-      <span>{uiCopy.notAccepted}</span>
+      <span>{uiState.acceptanceLabel}</span>
     </div><h2>{uiCopy.data} · {uiCopy.stable}</h2><dl class="metadata-grid">
       <div><dt>snapshot_date</dt><dd>{manifest.snapshot_date}</dd></div><div>
         <dt>source_private_commit</dt><dd>
@@ -55,15 +64,17 @@ const portalBuild = getPortalBuild(manifest.release_id);
       </div><div>
         <dt>graph projections</dt><dd>{manifest.counts.graph_projections}</dd>
       </div>
-    </dl><h2>{uiCopy.interface} · {uiCopy.beta}</h2><dl class="metadata-grid">
+    </dl><h2>{uiCopy.interface} · {uiState.channelLabel}</h2><dl
+      class="metadata-grid"
+    >
       <div><dt>ui_version</dt><dd>{portalBuild.ui_version}</dd></div><div>
         <dt>channel</dt><dd>
-          {uiCopy.beta}
+          {uiState.channelLabel}
           <code>{portalBuild.channel}</code>
         </dd>
       </div><div>
         <dt>acceptance_status</dt><dd>
-          {uiCopy.notAccepted}
+          {uiState.acceptanceLabel}
           <code>{portalBuild.acceptance_status}</code>
         </dd>
       </div><div>
@@ -71,8 +82,20 @@ const portalBuild = getPortalBuild(manifest.release_id);
       </div><div>
         <dt>source_timestamp</dt><dd>{portalBuild.source_timestamp}</dd>
       </div><div>
+        <dt>accepted_candidate_commit</dt><dd>
+          <code>{portalBuild.accepted_candidate_commit ?? "—"}</code>
+        </dd>
+      </div><div>
         <dt>acceptance_report</dt><dd>
-          {portalBuild.acceptance_report_path ?? "—"}
+          {
+            acceptanceReportUrl && portalBuild.acceptance_report_path ? (
+              <a href={acceptanceReportUrl}>
+                {portalBuild.acceptance_report_path}
+              </a>
+            ) : (
+              "—"
+            )
+          }
         </dd>
       </div>
     </dl><p>

@@ -29,6 +29,9 @@ export function validateUiReleaseTag({ refName, portalBuild, sourceCommit }) {
   ) {
     throw new Error("UI release tags require a dated acceptance report");
   }
+  if (!/^[0-9a-f]{40}$/u.test(portalBuild.accepted_candidate_commit ?? "")) {
+    throw new Error("UI release tags require an accepted beta candidate");
+  }
   if (!/^[0-9]+\.[0-9]+\.[0-9]+$/u.test(portalBuild.ui_version)) {
     throw new Error("Stable UI release tags require a stable SemVer");
   }

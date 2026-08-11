@@ -13,6 +13,12 @@ Candidate commit: заполняется после зелёного GitHub CI �
 1440×900 и 390×844; основной flow повторяется без JavaScript через указанный
 prepared/static route.
 
+Этот файл остаётся pending template. После фактического решения создаётся новая
+датированная Markdown/JSON пара по
+[UI_ACCEPTANCE_ACTIVATION.md](./UI_ACCEPTANCE_ACTIVATION.md). JSON формирует
+integrator из явного GitHub-сообщения владельца; один автоматический preflight
+или заранее заполненный record не считается подписью.
+
 ## Общие критерии для каждого flow
 
 - [ ] Я понимаю, что именно утверждает страница и какие claims она не делает.

@@ -197,6 +197,11 @@ a:focus-visible,
   background: color-mix(in oklch, var(--warning) 8%, var(--paper));
 }
 
+.status-callout--stable {
+  border-left: 0.35rem solid var(--success);
+  background: color-mix(in oklch, var(--success) 8%, var(--paper));
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

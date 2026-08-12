@@ -120,20 +120,40 @@ fact**:
    npm run policy:check
    ```
 
-4. Для portal preview временно выбрать prerelease через
-   `public/data/current.json` с `channel: preview`, точным manifest SHA-256 и
-   `release_path: releases/<new-prerelease-id>`. Preview pointer разрешён только
-   на feature/release branch; он не является stable activation.
+4. Для portal preview выбрать уже провалидированный prerelease штатной
+   fail-closed командой (ручное вычисление hash и редактирование pointer не
+   требуется):
+
+   ```powershell
+   npm run release:data:preview -- <new-prerelease-id>
+   ```
+
+   Команда принимает только v4 prerelease с `public_commit: null`, повторно
+   валидирует полный package и записывает `public/data/current.json` с
+   `channel: preview`, точным manifest SHA-256 и release path. Preview pointer
+   разрешён только на feature/release branch; он не является stable activation.
 5. Выполнить полный `npm run check` в pinned Windows/Linux environments и
    убедиться, что `/component-state-resolutions.json` больше не возвращает
    `version_context_unavailable` для активных component-line scopes.
 6. Сохранить byte-identical double-build evidence и review manifest diff:
    новые scientific fields, source/evidence bindings, licences, warnings,
    counts и hashes.
-7. После одобрения создать новый stable release по двухкоммитному протоколу:
-   payload commit A содержит новый immutable directory с
-   `public_commit: null`; metadata-only commit B записывает SHA A, обновляет
-   checksums и stable `current.json`.
+7. После одобрения создать новый stable release по двухкоммитному протоколу.
+   Payload commit A содержит новый immutable directory с
+   `public_commit: null`. На его чистом HEAD выполнить:
+
+   ```powershell
+   $payloadCommit = git rev-parse HEAD
+   npm run release:data:finalize -- <new-stable-id> $payloadCommit
+   git diff -- public/data/current.json public/data/releases/<new-stable-id>
+   ```
+
+   Finalizer требует, чтобы все candidate files уже отслеживались в commit A,
+   HEAD точно совпадал с переданным SHA, а candidate directory и current pointer
+   были чистыми. Он сохраняет payload bytes и создаёт только три изменения для
+   metadata-only commit B: `release.json`, `checksums.sha256` и stable
+   `current.json`. Любое иное изменение отклоняется с восстановлением исходных
+   metadata bytes.
 8. Только после Pages-проверки точного data/UI commit проводить датированную
    D-48/D-49 owner acceptance. Без неё UI остаётся `beta / not_accepted`.
 
@@ -163,6 +183,7 @@ selection, semantic validation и полный синтетический intake
 npm run fixture:v4:check
 npm run validate:fixture:v4
 npm run fixture:v4:portal:check
+npm run release:v4:protocol:check
 ```
 
 Эти команды дважды детерминированно собирают полный fixture release, проверяют
@@ -170,6 +191,9 @@ JSON/CSV/schema/artifact/checksum inventory, строят портал и resolu
 проверяют links, budgets, WCAG A/AA, no-JS и видимость stable context IDs.
 Точный состав и ограничения репетиции зафиксированы в
 [отчёте от 2026-08-12](./PORTAL_V3_1_V4_INTAKE_REHEARSAL_20260812.md).
+Двухкоммитный preview/finalization path и его негативные проверки отдельно
+зафиксированы в
+[репетиции release protocol](./PORTAL_V3_1_V4_RELEASE_PROTOCOL_REHEARSAL_20260812.md).
 
 Synthetic fixture не закрывает production gate и не является AgroTool fact:
 production contexts должен передать внешний уполномоченный producer отдельным

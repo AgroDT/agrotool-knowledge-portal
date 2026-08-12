@@ -88,8 +88,10 @@ function artifactSchemaId(path, definitions, graphVersion) {
 
 export async function buildSyntheticV4Release(
   outputDirectory = syntheticV4ReleaseDirectory,
+  options = {},
 ) {
   const output = resolve(outputDirectory);
+  const releaseId = options.releaseId ?? syntheticV4ReleaseId;
   await buildSyntheticV3Release(output);
 
   const components = JSON.parse(
@@ -126,12 +128,12 @@ export async function buildSyntheticV4Release(
     const name = basename(path, ".json");
     await writeFile(
       join(output, "static", `${name}.svg`),
-      renderStaticSvg(graph, syntheticV4ReleaseId),
+      renderStaticSvg(graph, releaseId),
       "utf8",
     );
     await writeFile(
       join(output, "static", `${name}.png`),
-      renderStaticPng(graph, syntheticV4ReleaseId),
+      renderStaticPng(graph, releaseId),
     );
   }
 
@@ -186,7 +188,7 @@ export async function buildSyntheticV4Release(
 
   const release = {
     ...baseManifest,
-    release_id: syntheticV4ReleaseId,
+    release_id: releaseId,
     snapshot_date: snapshotDate,
     schema_versions: schemaVersions,
     algorithm_versions: {

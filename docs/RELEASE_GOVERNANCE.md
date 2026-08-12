@@ -265,6 +265,21 @@ prototype и затем на release candidate. Проверка фиксиру�
 10. Сохранить датированный reproducibility report со ссылками на CI, tag,
     manifest, hashes, design acceptance и остающиеся ограничения.
 
+Для v4 package preview pointer и metadata-only commit B создаются только
+проверяемыми командами:
+
+```powershell
+npm run release:data:preview -- <prerelease-id>
+$payloadCommit = git rev-parse HEAD
+npm run release:data:finalize -- <stable-id> $payloadCommit
+```
+
+Generic finalizer повторно проверяет v4 inventory и package validator, требует
+чистый tracked payload commit A и отклоняет prerelease, неверный SHA, грязный
+candidate, повторную finalization и любой diff кроме `release.json`,
+`checksums.sha256`, `current.json`. Исполняемая synthetic A/B репетиция входит в
+общий `npm run check`; она не заменяет production allowlist evidence.
+
 ### 13.7. Независимые data и UI releases
 
 Stable data package доказывает схемы, безопасность, provenance,

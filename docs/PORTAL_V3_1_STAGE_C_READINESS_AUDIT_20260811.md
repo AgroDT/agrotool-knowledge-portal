@@ -119,3 +119,26 @@ v4 bundle fixture и фактическим полным release/portal intake. 
 Статус C1 уточняется до `external-blocked / receiver-rehearsed`: executable
 consumer path проверен на синтетических данных, но production v4 package всё
 ещё отсутствует. C2, C4, C5 и C6 не изменились.
+
+## 8. Follow-up: fail-closed v4 release protocol от 2026-08-12
+
+После merge PR #31 (`032ffb9`) отдельно проверен переход от полного candidate
+directory к preview pointer и двухкоммитному stable release. Ранее этот путь
+оставался v3-specific и частично требовал ручного редактирования metadata.
+
+Добавленный generic protocol:
+
+- принимает только полностью валидный v4 package с положительным context count
+  и полным JSON/CSV/schema inventory;
+- выбирает только prerelease в `preview`, пересчитывая manifest SHA-256;
+- требует чистый HEAD commit A, tracked candidate files и
+  `public_commit: null`;
+- записывает SHA commit A и допускает в commit B ровно три metadata paths;
+- проверяет неизменность payload bytes и откатывает metadata при любой ошибке;
+- негативно проверяет stable-as-preview, prerelease finalization, неверный SHA,
+  грязный pointer и повторную finalization.
+
+Изолированная репетиция проходит на synthetic full v4 package; подробности — в
+[PORTAL_V3_1_V4_RELEASE_PROTOCOL_REHEARSAL_20260812.md](./PORTAL_V3_1_V4_RELEASE_PROTOCOL_REHEARSAL_20260812.md).
+Это повышает C2 до `external-blocked / protocol-rehearsed`, но не создаёт
+production v4 data, commit A/B или право на stable UI. C4–C6 не изменились.

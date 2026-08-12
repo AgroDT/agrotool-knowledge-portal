@@ -37,6 +37,9 @@
     "release:v3:stable:build": "node scripts/build-v3-stable-release.mjs",
     "release:v3:stable:check": "node scripts/check-v3-stable-release.mjs && node scripts/validate-release.mjs public/data/releases/3.0.0+20260808",
     "release:v3:stable:finalize": "node scripts/build-v3-stable-release.mjs --finalize",
+    "release:data:preview": "node scripts/select-data-release-preview.mjs",
+    "release:data:finalize": "node scripts/finalize-data-release.mjs",
+    "release:v4:protocol:check": "node scripts/check-v4-data-release-protocol.mjs",
     "generate:types": "node scripts/generate-public-types.mjs",
     "generate:types:check": "node scripts/generate-public-types.mjs --check",
     "search:build": "node scripts/build-search-index.mjs && node scripts/check-search-artifacts.mjs",
@@ -57,7 +60,7 @@
     "validate:current": "node scripts/validate-current.mjs",
     "validate:release": "node scripts/validate-release.mjs",
     "validate:tag": "node scripts/validate-tag.mjs",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run fixture:v3:check && npm run fixture:v4:check && npm run fixture:v3:scale:check && npm run validate:fixture && npm run validate:fixture:v3 && npm run validate:fixture:v4 && npm run validate:current && npm run release:derive:check && npm run release:v3:preview:check && npm run release:v3:stable:check && npm run secret:scan && npm run policy:check && npm run search:check && npm run graph:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check && npm run fixture:v3:portal:check && npm run fixture:v4:portal:check && npm run release:v3:preview:portal:check"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run generate:types:check && npm run fixture:check && npm run fixture:v3:check && npm run fixture:v4:check && npm run release:v4:protocol:check && npm run fixture:v3:scale:check && npm run validate:fixture && npm run validate:fixture:v3 && npm run validate:fixture:v4 && npm run validate:current && npm run release:derive:check && npm run release:v3:preview:check && npm run release:v3:stable:check && npm run secret:scan && npm run policy:check && npm run search:check && npm run graph:check && npm test && npm run build && npm run test:a11y && npm run fixture:portal:check && npm run fixture:v3:portal:check && npm run fixture:v4:portal:check && npm run release:v3:preview:portal:check"
   },
   "dependencies": {
     "astro": "7.1.4",

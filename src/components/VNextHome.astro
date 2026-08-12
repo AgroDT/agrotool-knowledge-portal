@@ -1,9 +1,10 @@
 ---
-import type { Locale } from "../i18n/config";
+import { interfaceCopy, type Locale } from "../i18n/config";
 import { vnextCopy } from "../i18n/vnext-copy";
 import {
   IS_V3_ALLOWLIST_PREVIEW,
   IS_V3_FIXTURE,
+  RELEASE_CHANNEL,
   manifest,
 } from "../lib/release-data";
 import { withBase } from "../lib/paths";
@@ -15,19 +16,17 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = vnextCopy[locale];
-const releaseLabel = IS_V3_FIXTURE
-  ? "SYN"
-  : IS_V3_ALLOWLIST_PREVIEW
-    ? "PREVIEW"
-    : "PUBLIC";
+const baseCopy = interfaceCopy[locale];
+const isPreview = IS_V3_ALLOWLIST_PREVIEW || RELEASE_CHANNEL === "preview";
+const releaseLabel = IS_V3_FIXTURE ? "SYN" : isPreview ? "PREVIEW" : "PUBLIC";
 const releaseTitle = IS_V3_FIXTURE
   ? copy.synthetic
-  : IS_V3_ALLOWLIST_PREVIEW
+  : isPreview
     ? copy.preview
     : copy.stable;
 const releaseDescription = IS_V3_FIXTURE
   ? copy.syntheticLong
-  : IS_V3_ALLOWLIST_PREVIEW
+  : isPreview
     ? copy.previewLong
     : copy.stableLong;
 const destinations = [
@@ -62,7 +61,21 @@ const destinations = [
       <p>{releaseDescription}</p>
       <dl>
         <div><dt>snapshot</dt><dd>{manifest.snapshot_date}</dd></div>
-        <div><dt>schema</dt><dd>public_data 3.0.0</dd></div>
+        <div>
+          <dt>schema</dt><dd>
+            public_data {manifest.schema_versions.public_data}
+          </dd>
+        </div>
+        <div>
+          <dt>{baseCopy.works}</dt><dd>
+            {manifest.counts.works.toLocaleString(locale)}
+          </dd>
+        </div>
+        <div>
+          <dt>{baseCopy.sources}</dt><dd>
+            {manifest.counts.sources.toLocaleString(locale)}
+          </dd>
+        </div>
         <div><dt>components</dt><dd>{manifest.counts.components}</dd></div>
       </dl>
     </aside>

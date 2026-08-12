@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "release_id": "4.0.0-rc.1+20260812",
+  "snapshot_date": "2026-08-12",
+  "base_public_release_id": "3.0.0+20260808",
+  "base_release_manifest_sha256": "b2cfd540e6d8ad7d163838dd093b365ae183440890ccc35fc7d90f4d91fd061c",
+  "selection_algorithm": "owner-confirmed-component-version-context-1.0.0",
+  "decision_status": "owner_confirmed",
+  "decision_date": "2026-08-12",
+  "decision_authority": "project_owner",
+  "decision_scope": "latest_publicly_documented_contexts",
+  "evidence_hierarchy_version": "1.0.0",
+  "limitations_ru": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий.",
+  "limitations_en": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability.",
+  "contexts": [
+    {
+      "component_version_context_id": "CVCBIOMASS_DATA_COMPONENT_CONTINUATION_2019",
+      "component_id": "CMPBIOMASS",
+      "line": "data",
+      "target_version": "component_continuation_2019",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE3DAC1DC6A7380741",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCBIOMASS_SCIENTIFIC_MODEL_4_0_0",
+      "component_id": "CMPBIOMASS",
+      "line": "scientific_model",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSEAB90374DAC515FD4",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCBIOMASS_SOFTWARE_4_0_0",
+      "component_id": "CMPBIOMASS",
+      "line": "software",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE2434B329496D67F5",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCBIOMASS_VALIDATION_4_0_0",
+      "component_id": "CMPBIOMASS",
+      "line": "validation",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE6A5C44E4D76F5DBF",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCCALIBRATION_DATA_VERSION_NOT_STATED",
+      "component_id": "CMPCALIBRATION",
+      "line": "data",
+      "target_version": "version_not_stated",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE81299E49942D4017",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCCALIBRATION_SCIENTIFIC_MODEL_4_0_0",
+      "component_id": "CMPCALIBRATION",
+      "line": "scientific_model",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE2D3DA908D7ED4C45",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCCALIBRATION_SOFTWARE_4_0_0",
+      "component_id": "CMPCALIBRATION",
+      "line": "software",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSEDB0416C2B208AC54",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCCALIBRATION_VALIDATION_4_0_0",
+      "component_id": "CMPCALIBRATION",
+      "line": "validation",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE80C31D8092D0B79F",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCEXPERIMENTAL_DATA_COMPONENT_CONTINUATION_2019",
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "data",
+      "target_version": "component_continuation_2019",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE8E58ED74F86052E7",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCEXPERIMENTAL_SCIENTIFIC_MODEL_MACSUR_2017",
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "scientific_model",
+      "target_version": "macsur_2017",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE10429C9BE3D54884",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCEXPERIMENTAL_SOFTWARE_AGROTOOL_UNSPECIFIED_2015",
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "software",
+      "target_version": "agrotool_unspecified_2015",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSEBCE7A61D4894F704",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCEXPERIMENTAL_VALIDATION_MACSUR_2017",
+      "component_id": "CMPEXPERIMENTAL",
+      "line": "validation",
+      "target_version": "macsur_2017",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE411C3147E77A486D",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCFORECASTING_DATA_COMPONENT_CONTINUATION_2019",
+      "component_id": "CMPFORECASTING",
+      "line": "data",
+      "target_version": "component_continuation_2019",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSEAB9D973943492F3A",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCFORECASTING_SCIENTIFIC_MODEL_4_0_0",
+      "component_id": "CMPFORECASTING",
+      "line": "scientific_model",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE2024024ABE571793",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCFORECASTING_SOFTWARE_4_0_0",
+      "component_id": "CMPFORECASTING",
+      "line": "software",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE3E1C472449FD99ED",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCFORECASTING_VALIDATION_4_0_0",
+      "component_id": "CMPFORECASTING",
+      "line": "validation",
+      "target_version": "4.0.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSE11CD97129B9F7ACA",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCSOILWATER_DATA_COMPONENT_CONTINUATION_2019",
+      "component_id": "CMPSOILWATER",
+      "line": "data",
+      "target_version": "component_continuation_2019",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSEA90BF7EFA25D31DF",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCSOILWATER_SCIENTIFIC_MODEL_3_5_0",
+      "component_id": "CMPSOILWATER",
+      "line": "scientific_model",
+      "target_version": "3.5.0",
+      "version_scheme": "semver",
+      "component_state_event_id": "CSEDC5EE7F54E457019",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCSOILWATER_SOFTWARE_SOIL_WATER_COMPONENT_2014",
+      "component_id": "CMPSOILWATER",
+      "line": "software",
+      "target_version": "soil_water_component_2014",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE569B8AD26869DE61",
+      "is_default": true
+    },
+    {
+      "component_version_context_id": "CVCSOILWATER_VALIDATION_AGROTOOL_UNSPECIFIED_2017",
+      "component_id": "CMPSOILWATER",
+      "line": "validation",
+      "target_version": "agrotool_unspecified_2017",
+      "version_scheme": "opaque",
+      "component_state_event_id": "CSE14F0983341B520A9",
+      "is_default": true
+    }
+  ]
+}

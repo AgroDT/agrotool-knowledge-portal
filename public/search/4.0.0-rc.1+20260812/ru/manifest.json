@@ -1,0 +1,69 @@
+{
+  "algorithm_version": "evidence-weighted-extractive-v2.0.0",
+  "answers": [
+    {
+      "path": "answers/development-history.json",
+      "question_id": "development-history",
+      "sha256": "95813e28c4dcfa6555ce8c5135a17f5c15228c3707c07de940e209ed91c0ed5a"
+    },
+    {
+      "path": "answers/component-state.json",
+      "question_id": "component-state",
+      "sha256": "8988ce1d833d67e4e63007de63530539cd51ba015ca8430b3156db08af90215a"
+    },
+    {
+      "path": "answers/methods-publications.json",
+      "question_id": "methods-publications",
+      "sha256": "d2476e1ae35e1c1e868af4d53a33257252596c80c424454b7d7897d363d77ff6"
+    },
+    {
+      "path": "answers/people-groups.json",
+      "question_id": "people-groups",
+      "sha256": "36c46800e68e166397543ef431466b23ea7ab1b6eec8da8e84fbcbc258450c97"
+    },
+    {
+      "path": "answers/open-work.json",
+      "question_id": "open-work",
+      "sha256": "f9b8149deb2c617fec569bc5052a224c8cd4a772ea2888ca124611429a6337db"
+    }
+  ],
+  "format_version": "1.0.0",
+  "input_count": 117,
+  "input_ids_sha256": "b512ef374407c2109f6055d646e7379e6d4a98658ffe0f00f732555d1622b669",
+  "limitations": "Результат является детерминированной выборкой allowlisted полей текущего выпуска, а не новым научным синтезом. Отсутствие совпадения не доказывает отсутствие исследования.",
+  "locale": "ru",
+  "normalization_version": "unicode-nfkd-alias-v1.0.0",
+  "release_id": "4.0.0-rc.1+20260812",
+  "schema_version": "1.0.0",
+  "shard_strategy": {
+    "kind": "stable-id-pages",
+    "maximum_entries": 50
+  },
+  "shards": [
+    {
+      "count": 50,
+      "path": "query-00.json",
+      "sha256": "bfa335f4436ba924a1e3270f59bf61cf5cdf97641e734e2c1829f26a4b4058b6"
+    },
+    {
+      "count": 50,
+      "path": "query-01.json",
+      "sha256": "ecf7d726c36700c1bffd6bc1b4c89dc9f9e85de0304e259a9629bb8ab62d431b"
+    },
+    {
+      "count": 17,
+      "path": "query-02.json",
+      "sha256": "faf887983177e5af5cdbe0c3c22ff8f7298f17a15a568ee24bc28b8bc837ddec"
+    }
+  ],
+  "source_release_manifest_sha256": "7f370d6199bc4d2690b0b55996ccb11c8460cd3f37736db85d35b8bf4c621135",
+  "stable_field_weights": {
+    "claim_type": 50,
+    "id": 100,
+    "locator": 20,
+    "object_id": 80,
+    "source_id": 60,
+    "subject_id": 80,
+    "summary": 40
+  }
+}

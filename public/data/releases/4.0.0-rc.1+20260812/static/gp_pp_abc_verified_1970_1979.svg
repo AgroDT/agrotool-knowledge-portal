@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GP_PP_ABC_VERIFIED_1970_1979" data-release-id="4.0.0-rc.1+20260812" data-node-count="5" data-edge-count="4">
+  <title>GP_PP_ABC_VERIFIED_1970_1979 static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":false}</metadata>
+  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
+  <line data-edge-id="ECO5F406FCDD74210B6" data-source-id="P000001" data-target-id="P000002" data-relation-type="coauthored_with" data-directed="false" x1="-174.958379842" y1="-62.298426073" x2="-72.61953699899999" y2="-207.33404291" stroke="#67766d"/>
+  <line data-edge-id="ECO5BCB274780511CB6" data-source-id="P000001" data-target-id="P000633" data-relation-type="coauthored_with" data-directed="false" x1="-174.958379842" y1="-62.298426073" x2="-0.3840285779999988" y2="-79.21573714300001" stroke="#67766d"/>
+  <line data-edge-id="ECO4582E6FC5810794C" data-source-id="P000001" data-target-id="P000636" data-relation-type="coauthored_with" data-directed="false" x1="-174.958379842" y1="-62.298426073" x2="-352.038054581" y2="22.801635102000006" stroke="#67766d"/>
+  <line data-edge-id="ECO5F9F99E9DFACA94B" data-source-id="P000002" data-target-id="P000633" data-relation-type="coauthored_with" data-directed="false" x1="-72.61953699899999" y1="-207.33404291" x2="-0.3840285779999988" y2="-79.21573714300001" stroke="#67766d"/>
+  <g data-node-id="P000001"><title>Полуэктов Ратмир Александрович</title><circle cx="-174.958379842" cy="-62.298426073" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000002"><title>Финтушал С. М.</title><circle cx="-72.61953699899999" cy="-207.33404291" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000427"><title>Yechezkel Mualem</title><circle cx="1100" cy="826.046571024" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000633"><title>Смысловский А. И.</title><circle cx="-0.3840285779999988" cy="-79.21573714300001" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000636"><title>Неусыпина Т. А.</title><circle cx="-352.038054581" cy="22.801635102000006" r="5" fill="#275c3e"/></g>
+</svg>

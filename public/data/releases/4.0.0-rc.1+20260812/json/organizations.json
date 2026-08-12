@@ -1,0 +1,138 @@
+[
+  {
+    "aliases": [
+      "Самарский национальный исследовательский университет им. академика С. П. Королёва"
+    ],
+    "country": null,
+    "last_verified_at": "2026-07-31",
+    "license_class": "third_party_metadata_source_terms",
+    "location": null,
+    "names": {
+      "ru": {
+        "status": "source",
+        "text": "Самарский национальный исследовательский университет им. академика С. П. Королёва"
+      }
+    },
+    "organization_id": "O2715E54281EFCCBB",
+    "organization_type": "research_organization",
+    "period": {
+      "from": null,
+      "to": null
+    },
+    "predecessor_ids": [],
+    "provenance_class": "canonical_corpus",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "S000053",
+      "S000054",
+      "S001169",
+      "S001170",
+      "S001171",
+      "S001172"
+    ],
+    "status": "verified",
+    "successor_ids": []
+  },
+  {
+    "aliases": [
+      "Самарский федеральный исследовательский центр РАН, лаборатория цифровых двойников растений"
+    ],
+    "country": null,
+    "last_verified_at": "2026-07-31",
+    "license_class": "third_party_metadata_source_terms",
+    "location": null,
+    "names": {
+      "ru": {
+        "status": "source",
+        "text": "Самарский федеральный исследовательский центр РАН, лаборатория цифровых двойников растений"
+      }
+    },
+    "organization_id": "OB2268B375D6E3C43",
+    "organization_type": "research_organization",
+    "period": {
+      "from": null,
+      "to": null
+    },
+    "predecessor_ids": [],
+    "provenance_class": "canonical_corpus",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "S000038",
+      "S000039",
+      "S001166",
+      "S001167",
+      "S001168"
+    ],
+    "status": "verified",
+    "successor_ids": []
+  },
+  {
+    "aliases": [
+      "V.I. Vernadsky Crimean Federal University"
+    ],
+    "country": null,
+    "last_verified_at": "2026-07-31",
+    "license_class": "third_party_metadata_source_terms",
+    "location": null,
+    "names": {
+      "en": {
+        "status": "source",
+        "text": "V.I. Vernadsky Crimean Federal University"
+      }
+    },
+    "organization_id": "ODF5FCE4E79C9D8BF",
+    "organization_type": "research_organization",
+    "period": {
+      "from": null,
+      "to": null
+    },
+    "predecessor_ids": [],
+    "provenance_class": "canonical_corpus",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "S001173",
+      "S001174",
+      "S001175",
+      "S001176"
+    ],
+    "status": "verified",
+    "successor_ids": []
+  },
+  {
+    "aliases": [
+      "ФГБУН НИИСХ Крыма, лаборатория ГИС-технологий и моделирования агроэкосистем"
+    ],
+    "country": null,
+    "last_verified_at": "2026-07-29",
+    "license_class": "third_party_metadata_source_terms",
+    "location": null,
+    "names": {
+      "ru": {
+        "status": "source",
+        "text": "ФГБУН НИИСХ Крыма, лаборатория ГИС-технологий и моделирования агроэкосистем"
+      }
+    },
+    "organization_id": "OF73EF71A3AF47065",
+    "organization_type": "research_organization",
+    "period": {
+      "from": null,
+      "to": null
+    },
+    "predecessor_ids": [],
+    "provenance_class": "canonical_corpus",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "S000064",
+      "S000065",
+      "S000066",
+      "S000883",
+      "S000884"
+    ],
+    "status": "verified",
+    "successor_ids": []
+  }
+]

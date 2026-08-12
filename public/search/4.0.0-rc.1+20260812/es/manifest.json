@@ -1,0 +1,69 @@
+{
+  "algorithm_version": "evidence-weighted-extractive-v2.0.0",
+  "answers": [
+    {
+      "path": "answers/development-history.json",
+      "question_id": "development-history",
+      "sha256": "a5fed3e5c8b68b26df6b3ced03a3eb683c9df9dc336f2746da6f108224a6bb4e"
+    },
+    {
+      "path": "answers/component-state.json",
+      "question_id": "component-state",
+      "sha256": "812e5ba12c888e7bb9c39758070b8bc2cae56778a83af0e6232c16068635de27"
+    },
+    {
+      "path": "answers/methods-publications.json",
+      "question_id": "methods-publications",
+      "sha256": "b29515fb0365c7bf1d1c0fd8533a4a2c2ae7968a86f48e4b1245b73df32a03c0"
+    },
+    {
+      "path": "answers/people-groups.json",
+      "question_id": "people-groups",
+      "sha256": "7ab350482180362ed2e245875b957b71abbe4685c651cb035f6426aebc3a137b"
+    },
+    {
+      "path": "answers/open-work.json",
+      "question_id": "open-work",
+      "sha256": "2e230206ed45578b0d104824ca6139782d859e3e7dabe7c7ebf9e64914c756c6"
+    }
+  ],
+  "format_version": "1.0.0",
+  "input_count": 117,
+  "input_ids_sha256": "b512ef374407c2109f6055d646e7379e6d4a98658ffe0f00f732555d1622b669",
+  "limitations": "El resultado es una selección determinista de campos allowlisted de la versión actual, no una nueva síntesis científica. La ausencia de coincidencias no prueba que no exista investigación.",
+  "locale": "es",
+  "normalization_version": "unicode-nfkd-alias-v1.0.0",
+  "release_id": "4.0.0-rc.1+20260812",
+  "schema_version": "1.0.0",
+  "shard_strategy": {
+    "kind": "stable-id-pages",
+    "maximum_entries": 50
+  },
+  "shards": [
+    {
+      "count": 50,
+      "path": "query-00.json",
+      "sha256": "03490b98d3721940bc6e83e44b3694044d1898a2def2bbc4e2147bc7515fc0bd"
+    },
+    {
+      "count": 50,
+      "path": "query-01.json",
+      "sha256": "b4076ff93999f8b8d3f604ce2a2754489d9aa1b05178d188315209a586206d28"
+    },
+    {
+      "count": 17,
+      "path": "query-02.json",
+      "sha256": "de34e181c2a64914a0d02423ba7bfb46a090191ba25619eeb9a72d49d2da43d9"
+    }
+  ],
+  "source_release_manifest_sha256": "7f370d6199bc4d2690b0b55996ccb11c8460cd3f37736db85d35b8bf4c621135",
+  "stable_field_weights": {
+    "claim_type": 50,
+    "id": 100,
+    "locator": 20,
+    "object_id": 80,
+    "source_id": 60,
+    "subject_id": 80,
+    "summary": 40
+  }
+}

@@ -67,6 +67,7 @@ const pointer =
       ) as ReleasePointer);
 export const RELEASE_ID = pointer.release_id;
 export const RELEASE_MANIFEST_SHA256 = pointer.release_manifest_sha256;
+export const RELEASE_CHANNEL = pointer.channel;
 export const IS_V3_RELEASE =
   v3ContractFixture ||
   v4ContractFixture ||

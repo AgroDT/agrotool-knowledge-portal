@@ -1,0 +1,802 @@
+[
+  {
+    "component_id": "CMPBIOMASS",
+    "component_version_context_id": "CVCBIOMASS_DATA_COMPONENT_CONTINUATION_2019",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E01DF461A87834CDE"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Biomass and yield: data — component_continuation_2019"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Биомасса и урожай: данные — component_continuation_2019"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_version": "component_continuation_2019",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPBIOMASS",
+    "component_version_context_id": "CVCBIOMASS_SCIENTIFIC_MODEL_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E0CF4E2C691379C6F"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Biomass and yield: scientific model — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Биомасса и урожай: научная модель — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPBIOMASS",
+    "component_version_context_id": "CVCBIOMASS_SOFTWARE_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E846C2512709E4975"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Biomass and yield: software — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Биомасса и урожай: программная реализация — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPBIOMASS",
+    "component_version_context_id": "CVCBIOMASS_VALIDATION_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ECB39642E17B367A2"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Biomass and yield: validation — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Биомасса и урожай: валидация — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_version_context_id": "CVCCALIBRATION_DATA_VERSION_NOT_STATED",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC52C9C7CA1A9FA8E"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Calibration and validation: data — version_not_stated"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Идентификация и валидация: данные — version_not_stated"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000222"
+    ],
+    "target_version": "version_not_stated",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_version_context_id": "CVCCALIBRATION_SCIENTIFIC_MODEL_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E3797FED3E66BF3A4"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Calibration and validation: scientific model — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Идентификация и валидация: научная модель — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_version_context_id": "CVCCALIBRATION_SOFTWARE_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ED673344AC8C97833"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Calibration and validation: software — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Идентификация и валидация: программная реализация — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_version_context_id": "CVCCALIBRATION_VALIDATION_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EA2DD20E7C1436716"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Calibration and validation: validation — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Идентификация и валидация: валидация — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_version_context_id": "CVCEXPERIMENTAL_DATA_COMPONENT_CONTINUATION_2019",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ED66E9E84F79BCCA1"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Experimental basis: data — component_continuation_2019"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Экспериментальная основа: данные — component_continuation_2019"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_version": "component_continuation_2019",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_version_context_id": "CVCEXPERIMENTAL_SCIENTIFIC_MODEL_MACSUR_2017",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC0EE801D8E50E441"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Experimental basis: scientific model — macsur_2017"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Экспериментальная основа: научная модель — macsur_2017"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "target_version": "macsur_2017",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_version_context_id": "CVCEXPERIMENTAL_SOFTWARE_AGROTOOL_UNSPECIFIED_2015",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EDE7D632B4FFE51AC"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Experimental basis: software — agrotool_unspecified_2015"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Экспериментальная основа: программная реализация — agrotool_unspecified_2015"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000708"
+    ],
+    "target_version": "agrotool_unspecified_2015",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_version_context_id": "CVCEXPERIMENTAL_VALIDATION_MACSUR_2017",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EC9271B4631933924"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Experimental basis: validation — macsur_2017"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Экспериментальная основа: валидация — macsur_2017"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "target_version": "macsur_2017",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_version_context_id": "CVCFORECASTING_DATA_COMPONENT_CONTINUATION_2019",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E1FE0B4FAF85B01F1"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Forecasting and decision support: data — component_continuation_2019"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Прогнозирование и поддержка решений: данные — component_continuation_2019"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_version": "component_continuation_2019",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_version_context_id": "CVCFORECASTING_SCIENTIFIC_MODEL_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E8D4125B890217387"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Forecasting and decision support: scientific model — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Прогнозирование и поддержка решений: научная модель — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_version_context_id": "CVCFORECASTING_SOFTWARE_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E85201ED2C9215053"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Forecasting and decision support: software — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Прогнозирование и поддержка решений: программная реализация — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_version_context_id": "CVCFORECASTING_VALIDATION_4_0_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "EE1E9D7FA79C865BA"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Forecasting and decision support: validation — 4.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Прогнозирование и поддержка решений: валидация — 4.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_version": "4.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_version_context_id": "CVCSOILWATER_DATA_COMPONENT_CONTINUATION_2019",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E68ACDA1B335D2155"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Soil water: data — component_continuation_2019"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Почвенная вода: данные — component_continuation_2019"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_version": "component_continuation_2019",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_version_context_id": "CVCSOILWATER_SCIENTIFIC_MODEL_3_5_0",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E6B91248519EDDF2D"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Soil water: scientific model — 3.5.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Почвенная вода: научная модель — 3.5.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000540"
+    ],
+    "target_version": "3.5.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_version_context_id": "CVCSOILWATER_SOFTWARE_SOIL_WATER_COMPONENT_2014",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E7C717B9FFB11EC06"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Soil water: software — soil_water_component_2014"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Почвенная вода: программная реализация — soil_water_component_2014"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000718"
+    ],
+    "target_version": "soil_water_component_2014",
+    "version_scheme": "opaque"
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_version_context_id": "CVCSOILWATER_VALIDATION_AGROTOOL_UNSPECIFIED_2017",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "E387671FB2C9C40A6"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "machine_draft",
+        "text": "Soil water: validation — agrotool_unspecified_2017"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Почвенная вода: валидация — agrotool_unspecified_2017"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "machine_draft",
+        "text": "This is the latest publicly documented context confirmed by the project owner on 12 August 2026. It does not establish current implementation or software/data availability, implementation quality, scientific validity, or field suitability."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это последний публично документированный контекст, подтверждённый владельцем проекта 12 августа 2026 года. Он не доказывает текущую реализацию или доступность программного кода либо данных, качество реализации, научную валидность или пригодность для полевых условий."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "S000776"
+    ],
+    "target_version": "agrotool_unspecified_2017",
+    "version_scheme": "opaque"
+  }
+]

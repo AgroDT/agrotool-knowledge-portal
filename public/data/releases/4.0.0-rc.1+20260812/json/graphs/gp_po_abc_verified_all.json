@@ -1,0 +1,234 @@
+{
+  "algorithm_version": "2.0.0-public-derived",
+  "edges": [
+    {
+      "confidence": "medium",
+      "derivation_method": "organization_authorship_projection",
+      "derivation_version": "2.0.0-public-derived",
+      "directed": true,
+      "evidence_summary_ids": [],
+      "id": "EBID0820E71EF6DFC51",
+      "period": {
+        "from": 2022,
+        "to": 2024
+      },
+      "relation_type": "affiliated_with",
+      "source": "P000076",
+      "source_ids": [
+        "S000038",
+        "S000039",
+        "S001168"
+      ],
+      "status": "algorithmic",
+      "target": "OB2268B375D6E3C43",
+      "weight": 1,
+      "work_ids": [
+        "W000031",
+        "W001052",
+        "W001053",
+        "W001054",
+        "W001055",
+        "W001056"
+      ]
+    },
+    {
+      "confidence": "medium",
+      "derivation_method": "organization_authorship_projection",
+      "derivation_version": "2.0.0-public-derived",
+      "directed": true,
+      "evidence_summary_ids": [],
+      "id": "EBI730AE0CF40E2E66F",
+      "period": {
+        "from": 2024,
+        "to": 2025
+      },
+      "relation_type": "affiliated_with",
+      "source": "P000090",
+      "source_ids": [
+        "S000038",
+        "S000053",
+        "S000054",
+        "S001169",
+        "S001170",
+        "S001171"
+      ],
+      "status": "algorithmic",
+      "target": "O2715E54281EFCCBB",
+      "weight": 1,
+      "work_ids": [
+        "W000038",
+        "W001058",
+        "W001059",
+        "W001061"
+      ]
+    },
+    {
+      "confidence": "medium",
+      "derivation_method": "organization_authorship_projection",
+      "derivation_version": "2.0.0-public-derived",
+      "directed": true,
+      "evidence_summary_ids": [],
+      "id": "EBI94B3EFB99553754E",
+      "period": {
+        "from": 2025,
+        "to": 2025
+      },
+      "relation_type": "affiliated_with",
+      "source": "P000091",
+      "source_ids": [
+        "S000038",
+        "S000053",
+        "S000054",
+        "S001172"
+      ],
+      "status": "algorithmic",
+      "target": "O2715E54281EFCCBB",
+      "weight": 1,
+      "work_ids": [
+        "W000038",
+        "W001060"
+      ]
+    },
+    {
+      "confidence": "medium",
+      "derivation_method": "organization_authorship_projection",
+      "derivation_version": "2.0.0-public-derived",
+      "directed": true,
+      "evidence_summary_ids": [],
+      "id": "EBI21EECC9B1BAF13DF",
+      "period": {
+        "from": 2019,
+        "to": 2019
+      },
+      "relation_type": "affiliated_with",
+      "source": "P000095",
+      "source_ids": [
+        "S000004",
+        "S000064",
+        "S000065",
+        "S000066"
+      ],
+      "status": "algorithmic",
+      "target": "OF73EF71A3AF47065",
+      "weight": 1,
+      "work_ids": [
+        "W000043"
+      ]
+    }
+  ],
+  "filters": {
+    "include_peripheral": false,
+    "relation_types": [
+      "affiliated_with"
+    ]
+  },
+  "graph_projection_id": "GP_PO_ABC_VERIFIED_ALL",
+  "identity_statuses": [
+    "verified"
+  ],
+  "input_sha256": "07d89c65447e1d752dfc5ddcdcdcd70c7075f02b9cb785b32173d8493c8edee5",
+  "layers": [
+    "A_CORE",
+    "B_COMPONENT",
+    "C_ECOSYSTEM"
+  ],
+  "mode": "person_organization",
+  "named_stage_ids": [],
+  "nodes": [
+    {
+      "core_group_version_ids": [],
+      "entity_type": "person",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "P000076",
+      "label": "Стрижаков Анатолий Олегович",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": -500,
+        "y": -1000
+      }
+    },
+    {
+      "core_group_version_ids": [],
+      "entity_type": "person",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "P000090",
+      "label": "Алексей Андреевич Галузин",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": -500,
+        "y": -333.333333333
+      }
+    },
+    {
+      "core_group_version_ids": [],
+      "entity_type": "person",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "P000091",
+      "label": "Табачинский Михаил Сергеевич",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": -500,
+        "y": 333.333333333
+      }
+    },
+    {
+      "core_group_version_ids": [],
+      "entity_type": "person",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "P000095",
+      "label": "Головастова Екатерина Сергеевна",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": -500,
+        "y": 1000
+      }
+    },
+    {
+      "core_group_version_ids": [],
+      "entity_type": "organization",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "O2715E54281EFCCBB",
+      "label": "Самарский национальный исследовательский университет им. академика С. П. Королёва",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": 500,
+        "y": -1000
+      }
+    },
+    {
+      "core_group_version_ids": [],
+      "entity_type": "organization",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "OB2268B375D6E3C43",
+      "label": "Самарский федеральный исследовательский центр РАН, лаборатория цифровых двойников растений",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": 500,
+        "y": 0
+      }
+    },
+    {
+      "core_group_version_ids": [],
+      "entity_type": "organization",
+      "group_version_ids": [],
+      "historical_stage_ids": [],
+      "id": "OF73EF71A3AF47065",
+      "label": "ФГБУН НИИСХ Крыма, лаборатория ГИС-технологий и моделирования агроэкосистем",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": 500,
+        "y": 1000
+      }
+    }
+  ],
+  "period": {
+    "from": 1959,
+    "to": 2026
+  }
+}

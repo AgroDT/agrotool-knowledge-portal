@@ -60,6 +60,14 @@ describe("component version context contract", () => {
     expect(validate([context("CVCWATER_SOFTWARE_1_0_0")])).toBe(true);
     expect(
       validate([
+        context("CVCWATER_SOFTWARE_DOCUMENTED", {
+          target_version: "soil_water_component_2014",
+          version_scheme: "opaque",
+        }),
+      ]),
+    ).toBe(true);
+    expect(
+      validate([
         context("CVCWATER_SOFTWARE_BAD", { target_version: "not-semver" }),
       ]),
     ).toBe(false);

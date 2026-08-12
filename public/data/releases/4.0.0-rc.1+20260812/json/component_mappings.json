@@ -1,0 +1,522 @@
+[
+  {
+    "component_id": "CMPBIOMASS",
+    "component_mapping_id": "CM18AB041BE81F88CD",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E846C2512709E4975"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_mapping_id": "CM1A14589177B073DE",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E8D4125B890217387"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "scientific_model",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_mapping_id": "CM1E7236DA2E89FE47",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E7C717B9FFB11EC06"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000718"
+    ],
+    "target_id": "W000567",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "soil_water_component_2014"
+    }
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_mapping_id": "CM314A75E8958E4190",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "EE1E9D7FA79C865BA"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "validation",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_mapping_id": "CM36EB4D9EBC41DE6B",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "EC52C9C7CA1A9FA8E"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "data",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000222"
+    ],
+    "target_id": "W000170",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "version_not_stated"
+    }
+  },
+  {
+    "component_id": "CMPBIOMASS",
+    "component_mapping_id": "CM3A2F8BF8A2AFCD60",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "ECB39642E17B367A2"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "validation",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_mapping_id": "CM4E2DC3E70656EE35",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E85201ED2C9215053"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_mapping_id": "CM59DAF2D3414A8D15",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "ED66E9E84F79BCCA1"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "data",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_id": "W000243",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "component_id": "CMPBIOMASS",
+    "component_mapping_id": "CM5AEB496853D8E4FC",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E0CF4E2C691379C6F"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "scientific_model",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_mapping_id": "CM5B25502D6F116B68",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "EC0EE801D8E50E441"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "scientific_model",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "target_id": "W000284",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    }
+  },
+  {
+    "component_id": "CMPFORECASTING",
+    "component_mapping_id": "CM735300F725C4B151",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E1FE0B4FAF85B01F1"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "data",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_id": "W000243",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_mapping_id": "CMA2EF2F6FF0E2659D",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "EDE7D632B4FFE51AC"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000708"
+    ],
+    "target_id": "W000560",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2015"
+    }
+  },
+  {
+    "component_id": "CMPBIOMASS",
+    "component_mapping_id": "CMA957E0C61C081D05",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E01DF461A87834CDE"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "data",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_id": "W000243",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_mapping_id": "CMADADDD48CF0B3DF5",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E6B91248519EDDF2D"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "scientific_model",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000540"
+    ],
+    "target_id": "W000432",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "3.5.0"
+    }
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_mapping_id": "CMADB22F174D23713F",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E387671FB2C9C40A6"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "validation",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000776"
+    ],
+    "target_id": "W000600",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "agrotool_unspecified_2017"
+    }
+  },
+  {
+    "component_id": "CMPSOILWATER",
+    "component_mapping_id": "CMC3B459E5DC69CEF0",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E68ACDA1B335D2155"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "data",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000328"
+    ],
+    "target_id": "W000243",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "component_continuation_2019"
+    }
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_mapping_id": "CMD61D3460B83446A8",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "ED673344AC8C97833"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_mapping_id": "CME5B31F7D300893F6",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "E3797FED3E66BF3A4"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "scientific_model",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPCALIBRATION",
+    "component_mapping_id": "CMEA6CB936F4371D58",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "EA2DD20E7C1436716"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "validation",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000082"
+    ],
+    "target_id": "W000051",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "4.0.0"
+    }
+  },
+  {
+    "component_id": "CMPEXPERIMENTAL",
+    "component_mapping_id": "CMF88ABED23811847C",
+    "confidence": null,
+    "derivation_method": "frozen_allowlist_mapping",
+    "derivation_version": "component-line-evidence-selection-1.0.0",
+    "evidence_summary_ids": [
+      "EC9271B4631933924"
+    ],
+    "last_verified_at": "2026-08-01",
+    "license_class": "project_cc_by_4_0",
+    "line": "validation",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "S000378"
+    ],
+    "target_id": "W000284",
+    "target_kind": "external_record",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "macsur_2017"
+    }
+  }
+]

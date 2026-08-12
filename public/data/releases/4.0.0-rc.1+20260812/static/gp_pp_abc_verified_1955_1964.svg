@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GP_PP_ABC_VERIFIED_1955_1964" data-release-id="4.0.0-rc.1+20260812" data-node-count="3" data-edge-count="1">
+  <title>GP_PP_ABC_VERIFIED_1955_1964 static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":false}</metadata>
+  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
+  <line data-edge-id="ECO5B51553E78D50DA0" data-source-id="P000681" data-target-id="P000682" data-relation-type="coauthored_with" data-directed="false" x1="-389.866284036" y1="-36.584102812" x2="-410.133715964" y2="-149.799666838" stroke="#67766d"/>
+  <g data-node-id="P000681"><title>Royal Harvard Brooks</title><circle cx="-389.866284036" cy="-36.584102812" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000682"><title>Arthur Thomas Corey</title><circle cx="-410.133715964" cy="-149.799666838" r="5" fill="#275c3e"/></g>
+  <g data-node-id="P000683"><title>Wilford Ray Gardner</title><circle cx="1100" cy="486.383769651" r="5" fill="#275c3e"/></g>
+</svg>

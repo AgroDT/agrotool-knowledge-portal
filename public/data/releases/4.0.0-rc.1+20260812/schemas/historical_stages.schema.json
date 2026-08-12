@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/historical_stages.schema.json",
+  "title": "PublicHistoricalStagesV3",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "allOf": [
+      { "$ref": "../v1/common.schema.json#/$defs/recordMetadata" },
+      {
+        "type": "object",
+        "required": [
+          "historical_stage_id",
+          "period",
+          "labels",
+          "descriptions",
+          "working_hypothesis",
+          "validation_status",
+          "event_type",
+          "affected_lines",
+          "component_ids",
+          "version_applicability",
+          "evidence_class",
+          "evidence_hierarchy_version",
+          "group_ids",
+          "group_version_ids",
+          "person_ids",
+          "work_ids",
+          "topic_ids",
+          "predecessor_stage_ids",
+          "successor_stage_ids",
+          "conflict_state_event_ids",
+          "evidence_summary_ids",
+          "derivation_method",
+          "derivation_version",
+          "limitations",
+          "source_ids"
+        ],
+        "properties": {
+          "historical_stage_id": {
+            "type": "string",
+            "pattern": "^HS[A-Z0-9_-]{2,62}$"
+          },
+          "period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "integer", "minimum": 1800, "maximum": 2200 },
+              "to": { "type": "integer", "minimum": 1800, "maximum": 2200 }
+            }
+          },
+          "labels": {
+            "$ref": "../v1/common.schema.json#/$defs/localizedText"
+          },
+          "descriptions": {
+            "$ref": "../v1/common.schema.json#/$defs/localizedText"
+          },
+          "working_hypothesis": { "type": "boolean" },
+          "validation_status": {
+            "enum": [
+              "working_hypothesis",
+              "evidence_supported",
+              "curated",
+              "historical_name_confirmed"
+            ]
+          },
+          "event_type": {
+            "enum": [
+              "scientific_model_change",
+              "software_release_change",
+              "data_change",
+              "validation_change",
+              "multi_line_change"
+            ]
+          },
+          "affected_lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": ["scientific_model", "software", "data", "validation"]
+            },
+            "uniqueItems": true
+          },
+          "component_ids": { "$ref": "#/$defs/componentIds" },
+          "version_applicability": {
+            "$ref": "../v3/component_mappings.schema.json#/$defs/versionApplicability"
+          },
+          "evidence_class": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "evidence_hierarchy_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "group_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^G[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "group_version_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^GV[A-Z0-9_-]{2,62}$" },
+            "uniqueItems": true
+          },
+          "person_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^P[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "work_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^W[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "topic_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^T[A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "predecessor_stage_ids": { "$ref": "#/$defs/stageIds" },
+          "successor_stage_ids": { "$ref": "#/$defs/stageIds" },
+          "conflict_state_event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^CSE[A-Z0-9_-]{1,60}$"
+            },
+            "uniqueItems": true
+          },
+          "evidence_summary_ids": {
+            "allOf": [
+              { "$ref": "../v1/common.schema.json#/$defs/evidenceIds" },
+              { "type": "array", "minItems": 1 }
+            ]
+          },
+          "derivation_method": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "derivation_version": { "type": "string", "minLength": 1 },
+          "limitations": {
+            "$ref": "../v1/common.schema.json#/$defs/localizedText"
+          },
+          "source_ids": {
+            "allOf": [
+              { "$ref": "../v1/common.schema.json#/$defs/sourceIds" },
+              { "type": "array", "minItems": 1 }
+            ]
+          }
+        }
+      }
+    ],
+    "unevaluatedProperties": false
+  },
+  "$defs": {
+    "componentIds": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^CMP[A-Z0-9_-]{1,61}$" },
+      "uniqueItems": true
+    },
+    "stageIds": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^HS[A-Z0-9_-]{2,62}$" },
+      "uniqueItems": true
+    }
+  }
+}

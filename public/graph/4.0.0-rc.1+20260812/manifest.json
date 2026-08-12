@@ -1,0 +1,795 @@
+{
+  "clustering": {
+    "browser_clustering": false,
+    "mode": "published_overlapping_group_versions",
+    "overlapping_memberships": true,
+    "primary_group_inference": false,
+    "seed": null
+  },
+  "clusters": [
+    {
+      "cluster_id": "CL0FAF45CFBD3E3C8C",
+      "component_ids": [
+        "calibration_validation",
+        "education_lineage",
+        "evapotranspiration_energy"
+      ],
+      "detail": {
+        "bytes": 2142,
+        "gzip_bytes": 877,
+        "path": "clusters/CL0FAF45CFBD3E3C8C.json",
+        "sha256": "fa7955d89f7366792f3b92ca6bbd3816893e800b8434c57d08162414289d8caa"
+      },
+      "group_version_id": "GV83DDCB7DE812ABF6",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Calibration and validation"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Калибровка и валидация"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 2,
+      "partition_key": "GV83DDCB7DE812ABF6",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL16412B39CD19D67E",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "education_lineage"
+      ],
+      "detail": {
+        "bytes": 43796,
+        "gzip_bytes": 4321,
+        "path": "clusters/CL16412B39CD19D67E.json",
+        "sha256": "452b3089d321832636b6e381b09e4e629b50eaf3211acb019a74e90e46462297"
+      },
+      "group_version_id": "GVE0E1A7524ED43AE5",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Biomass and yield"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Биомасса и урожай"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 26,
+      "partition_key": "GVE0E1A7524ED43AE5",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL3CEAFDCC8FE734A0",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "model_comparison_ensembles"
+      ],
+      "detail": {
+        "bytes": 193497,
+        "gzip_bytes": 8929,
+        "path": "clusters/CL3CEAFDCC8FE734A0.json",
+        "sha256": "e09931902451fa0fc7df2eedeb626c3b2e0420f34d3d9aba599e45b424383f7b"
+      },
+      "group_version_id": "GV31B5D88521798A7D",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Biomass and yield"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Биомасса и урожай"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 27,
+      "partition_key": "GV31B5D88521798A7D",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL570EF54ED3B9359A",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "education_lineage"
+      ],
+      "detail": {
+        "bytes": 43796,
+        "gzip_bytes": 4321,
+        "path": "clusters/CL570EF54ED3B9359A.json",
+        "sha256": "25347f1cbc338931d0683a613a1ac9179edb9489c273833a8172a96901297e89"
+      },
+      "group_version_id": "GVF3BA3AE84AA5271D",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Biomass and yield"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Биомасса и урожай"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 26,
+      "partition_key": "GVF3BA3AE84AA5271D",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL58B8F03E0FA78D96",
+      "component_ids": [
+        "agrotechnology",
+        "biomass_yield",
+        "forecasting_decision_support"
+      ],
+      "detail": {
+        "bytes": 9214,
+        "gzip_bytes": 1509,
+        "path": "clusters/CL58B8F03E0FA78D96.json",
+        "sha256": "4e133bd75cb25f26cb375bcee672ae3a7c86df77cf65d0346b753e6ee532ef21"
+      },
+      "group_version_id": "GV5631178E504E4BF4",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Agrotechnology"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Агротехнологии"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 9,
+      "partition_key": "GV5631178E504E4BF4",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL5D019538A6AB1E5B",
+      "component_ids": [
+        "education_lineage",
+        "history_versions",
+        "system_architecture"
+      ],
+      "detail": {
+        "bytes": 3118,
+        "gzip_bytes": 916,
+        "path": "clusters/CL5D019538A6AB1E5B.json",
+        "sha256": "f79467bb1c6d67554bdd2e3d4ec920d8036c1249c9cbb94fa8f99b5faca36b6e"
+      },
+      "group_version_id": "GV2D24B75E7A2E4F56",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Education lineage"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Образовательные связи"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 3,
+      "partition_key": "GV2D24B75E7A2E4F56",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL62588A78F81CBBD4",
+      "component_ids": [
+        "agrotechnology",
+        "calibration_validation",
+        "soil_water"
+      ],
+      "detail": {
+        "bytes": 100261,
+        "gzip_bytes": 9488,
+        "path": "clusters/CL62588A78F81CBBD4.json",
+        "sha256": "adbb558c90589a2cd7e0c12a993d28d59b658248363b7e8e2773712de104e53e"
+      },
+      "group_version_id": "GV9B75CA241970A4CD",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Soil water"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Почвенная вода"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 26,
+      "partition_key": "GV9B75CA241970A4CD",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL69172C5588A5E9AE",
+      "component_ids": [
+        "agrometeorology",
+        "agrotechnology",
+        "forecasting_decision_support"
+      ],
+      "detail": {
+        "bytes": 1332,
+        "gzip_bytes": 695,
+        "path": "clusters/CL69172C5588A5E9AE.json",
+        "sha256": "6eb73f1d94c035853cb9ba29a0f5acd12f210e5535b9ea1dae4d496d72169340"
+      },
+      "group_version_id": "GV3867C3E8EB6992EB",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Agrometeorology"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Агрометеорология"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 2,
+      "partition_key": "GV3867C3E8EB6992EB",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL769C674EE6E92C2A",
+      "component_ids": [
+        "agrotechnology",
+        "evapotranspiration_energy",
+        "forecasting_decision_support"
+      ],
+      "detail": {
+        "bytes": 11670,
+        "gzip_bytes": 1991,
+        "path": "clusters/CL769C674EE6E92C2A.json",
+        "sha256": "e7b616ffcf4833fd9d90a553844e5f5b063548c32248f536bc21d56b007cd8aa"
+      },
+      "group_version_id": "GV5AA8ADDC96249A16",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Forecasting and decision support"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Прогнозирование и поддержка решений"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 6,
+      "partition_key": "GV5AA8ADDC96249A16",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL7BB60CF837DA2457",
+      "component_ids": [
+        "experimental_basis",
+        "soil_water"
+      ],
+      "detail": {
+        "bytes": 1289,
+        "gzip_bytes": 634,
+        "path": "clusters/CL7BB60CF837DA2457.json",
+        "sha256": "7af6694823350e3af216f24a14f99c7a378267324c703e9e4262440e577bf288"
+      },
+      "group_version_id": "GV5E319468EAB6A6DF",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Experimental basis"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Экспериментальная база"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 2,
+      "partition_key": "GV5E319468EAB6A6DF",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL8BB589C99901622B",
+      "component_ids": [
+        "agrotechnology",
+        "calibration_validation",
+        "education_lineage"
+      ],
+      "detail": {
+        "bytes": 1376,
+        "gzip_bytes": 716,
+        "path": "clusters/CL8BB589C99901622B.json",
+        "sha256": "86a93d6f1398b754e8a9116e33e936da7907e5a77b6728ccfdd5ef8c4f837f9a"
+      },
+      "group_version_id": "GV7169B6B9ECBD8AF1",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Agrotechnology"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Агротехнологии"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 2,
+      "partition_key": "GV7169B6B9ECBD8AF1",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CL8F458B3A6E3F1884",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "experimental_basis"
+      ],
+      "detail": {
+        "bytes": 1307,
+        "gzip_bytes": 674,
+        "path": "clusters/CL8F458B3A6E3F1884.json",
+        "sha256": "20bf24c3ac6c60d7a7d2bcca421d87a61743e02f0988863f1e04e22834a16129"
+      },
+      "group_version_id": "GVC447C37F99356677",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Biomass and yield"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Биомасса и урожай"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 2,
+      "partition_key": "GVC447C37F99356677",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLA28AEEE4FA331746",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "soil_water"
+      ],
+      "detail": {
+        "bytes": 83472,
+        "gzip_bytes": 9187,
+        "path": "clusters/CLA28AEEE4FA331746.json",
+        "sha256": "a153d6a85aba73d5830679f096d1fe63c5ba269b3ba53ee72b42d9177d40ddad"
+      },
+      "group_version_id": "GV8094F147D4C2DDD0",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Calibration and validation"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Калибровка и валидация"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 17,
+      "partition_key": "GV8094F147D4C2DDD0",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLA45BDD7FFC8756B6",
+      "component_ids": [
+        "agrotechnology",
+        "biomass_yield",
+        "calibration_validation"
+      ],
+      "detail": {
+        "bytes": 17138,
+        "gzip_bytes": 2209,
+        "path": "clusters/CLA45BDD7FFC8756B6.json",
+        "sha256": "c9dd227d2cb8f6380eb9aaad817225155e094ce9dd4fc2b0bae296939301ef0e"
+      },
+      "group_version_id": "GVCB2486DF1A054B05",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Calibration and validation"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Калибровка и валидация"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 14,
+      "partition_key": "GVCB2486DF1A054B05",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLA6D507D3BB4DA667",
+      "component_ids": [
+        "agrotechnology",
+        "calibration_validation",
+        "education_lineage"
+      ],
+      "detail": {
+        "bytes": 2438,
+        "gzip_bytes": 797,
+        "path": "clusters/CLA6D507D3BB4DA667.json",
+        "sha256": "9f767b136f8bf70a7bcb0ee7e9552d355ae4e1da1f8bbe02ce517cace3e7d8b0"
+      },
+      "group_version_id": "GV41A8EF358D3A4D30",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Agrotechnology"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Агротехнологии"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 3,
+      "partition_key": "GV41A8EF358D3A4D30",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLB3DB727C8F114211",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "soil_water"
+      ],
+      "detail": {
+        "bytes": 119439,
+        "gzip_bytes": 11425,
+        "path": "clusters/CLB3DB727C8F114211.json",
+        "sha256": "d7f537c6b762ac416403d8f816a697a2042f15c6d7e37f3638c49146e61919a8"
+      },
+      "group_version_id": "GVA840D21A1C377A7F",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Calibration and validation"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Калибровка и валидация"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 22,
+      "partition_key": "GVA840D21A1C377A7F",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLB7E8CBEECC0F9C5A",
+      "component_ids": [
+        "calibration_validation",
+        "gis_remote_sensing",
+        "soil_water"
+      ],
+      "detail": {
+        "bytes": 26614,
+        "gzip_bytes": 3431,
+        "path": "clusters/CLB7E8CBEECC0F9C5A.json",
+        "sha256": "3b2a426bd9116723442e06e143fa451767570532f1487a5d60c8a098cd21b0c8"
+      },
+      "group_version_id": "GV964BD269387156A5",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Soil water"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Почвенная вода"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 6,
+      "partition_key": "GV964BD269387156A5",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLB8C8BC0DADC976CE",
+      "component_ids": [],
+      "detail": {
+        "bytes": 3364,
+        "gzip_bytes": 976,
+        "path": "clusters/CLB8C8BC0DADC976CE.json",
+        "sha256": "866887b5a3efa33727b5b0d08e1b2e9d6b5ee936a885326820d4f217493cadd4"
+      },
+      "group_version_id": null,
+      "labels": null,
+      "limitations": null,
+      "member_count": 12,
+      "partition_key": "UNGROUPED",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLCAB989F99943627D",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "education_lineage"
+      ],
+      "detail": {
+        "bytes": 43796,
+        "gzip_bytes": 4321,
+        "path": "clusters/CLCAB989F99943627D.json",
+        "sha256": "e799e3761705a7579018fe667022d3c4d5224de225a1b6cf30cedd6ba109abed"
+      },
+      "group_version_id": "GV5919557667A423D9",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Biomass and yield"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Биомасса и урожай"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 26,
+      "partition_key": "GV5919557667A423D9",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLE05E6CA846BE6171",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "soil_water"
+      ],
+      "detail": {
+        "bytes": 104398,
+        "gzip_bytes": 10037,
+        "path": "clusters/CLE05E6CA846BE6171.json",
+        "sha256": "b7c200ac02dac62145c2341e8940b5f7c527179f026fb225db18c2ca38b0ae1b"
+      },
+      "group_version_id": "GVF71A6ECEF2AEEA3E",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Calibration and validation"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Калибровка и валидация"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 14,
+      "partition_key": "GVF71A6ECEF2AEEA3E",
+      "working_hypothesis": true
+    },
+    {
+      "cluster_id": "CLF037FC83348F0A5E",
+      "component_ids": [
+        "biomass_yield",
+        "calibration_validation",
+        "model_comparison_ensembles"
+      ],
+      "detail": {
+        "bytes": 193497,
+        "gzip_bytes": 8931,
+        "path": "clusters/CLF037FC83348F0A5E.json",
+        "sha256": "0338f17276afeccbda66c43979ba1427c25b61556fee4135018ce383bb45e474"
+      },
+      "group_version_id": "GV77D4D49A24529029",
+      "labels": {
+        "en": {
+          "status": "reviewed",
+          "text": "Working hypothesis: Biomass and yield"
+        },
+        "ru": {
+          "status": "source",
+          "text": "Рабочая гипотеза: Биомасса и урожай"
+        }
+      },
+      "limitations": {
+        "en": {
+          "status": "reviewed",
+          "text": "Algorithmic candidate, not a demonstrated scientific school; centrality is not scientific quality."
+        },
+        "ru": {
+          "status": "source",
+          "text": "Алгоритмический кандидат, не доказанная научная школа; центральность не означает научное качество."
+        }
+      },
+      "member_count": 27,
+      "partition_key": "GV77D4D49A24529029",
+      "working_hypothesis": true
+    }
+  ],
+  "graph_version": "portal-cluster-manifest-1.0.0",
+  "initial_state": {
+    "expanded_clusters": [],
+    "focus_depth": 1,
+    "mode": "cluster_first"
+  },
+  "release_id": "4.0.0-rc.1+20260812",
+  "source_algorithm_version": "2.0.0-public-derived",
+  "source_projection_id": "GP_PP_AB_VERIFIED_ALL"
+}

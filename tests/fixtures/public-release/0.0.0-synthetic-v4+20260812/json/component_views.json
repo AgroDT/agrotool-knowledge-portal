@@ -1,0 +1,204 @@
+[
+  {
+    "audience": "new_reader",
+    "component_ids": [
+      "CMPAGRO",
+      "CMPCROP",
+      "CMPSOIL",
+      "CMPWATER",
+      "CMPWEATHER"
+    ],
+    "component_view_id": "CVOVERVIEW",
+    "derivation_method": "synthetic_fixture",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "approved",
+        "text": "A compact synthetic map for a new reader."
+      },
+      "es": {
+        "status": "approved",
+        "text": "A compact synthetic map for a new reader."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Компактная синтетическая карта для нового читателя."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "A compact synthetic map for a new reader."
+      }
+    },
+    "edges": [
+      {
+        "child_component_id": "CMPCROP",
+        "parent_component_id": "CMPAGRO"
+      },
+      {
+        "child_component_id": "CMPSOIL",
+        "parent_component_id": "CMPAGRO"
+      },
+      {
+        "child_component_id": "CMPWATER",
+        "parent_component_id": "CMPAGRO"
+      },
+      {
+        "child_component_id": "CMPWEATHER",
+        "parent_component_id": "CMPAGRO"
+      }
+    ],
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Overview map"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Overview map"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Обзорная карта"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Overview map"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic fixture only; it does not describe the real AgroTool."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic fixture only; it does not describe the real AgroTool."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Только синтетический fixture; не описывает реальную AgroTool."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic fixture only; it does not describe the real AgroTool."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "overview",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPAGRO"
+    ],
+    "source_ids": [
+      "STEST001"
+    ],
+    "view_version": "1.0.0"
+  },
+  {
+    "audience": "researcher",
+    "component_ids": [
+      "CMPAGRO",
+      "CMPCROP",
+      "CMPSOIL",
+      "CMPWATER",
+      "CMPWEATHER"
+    ],
+    "component_view_id": "CVSCIENTIFIC",
+    "derivation_method": "synthetic_fixture",
+    "derivation_version": "1.0.0",
+    "descriptions": {
+      "en": {
+        "status": "approved",
+        "text": "An alternative synthetic scientific hierarchy."
+      },
+      "es": {
+        "status": "approved",
+        "text": "An alternative synthetic scientific hierarchy."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Альтернативная синтетическая предметная иерархия."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "An alternative synthetic scientific hierarchy."
+      }
+    },
+    "edges": [
+      {
+        "child_component_id": "CMPCROP",
+        "parent_component_id": "CMPAGRO"
+      },
+      {
+        "child_component_id": "CMPSOIL",
+        "parent_component_id": "CMPAGRO"
+      },
+      {
+        "child_component_id": "CMPWATER",
+        "parent_component_id": "CMPSOIL"
+      },
+      {
+        "child_component_id": "CMPWEATHER",
+        "parent_component_id": "CMPAGRO"
+      }
+    ],
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Scientific view"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Scientific view"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Научное представление"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Scientific view"
+      }
+    },
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic fixture only; it does not describe the real AgroTool."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic fixture only; it does not describe the real AgroTool."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Только синтетический fixture; не описывает реальную AgroTool."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic fixture only; it does not describe the real AgroTool."
+      }
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "purpose": "scientific",
+    "record_version": "3.0.0",
+    "root_component_ids": [
+      "CMPAGRO"
+    ],
+    "source_ids": [
+      "STEST001"
+    ],
+    "view_version": "1.0.0"
+  }
+]

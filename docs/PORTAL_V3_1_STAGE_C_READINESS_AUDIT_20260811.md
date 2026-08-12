@@ -101,3 +101,21 @@ Accepted stable не доказывает независимую broad-user usab
 лидерство исследователей или официальность algorithmic groups. Owner
 acceptance доказывает только прохождение D-30 flows владельцем на точном commit
 с явно признанными limitations.
+
+## 7. Follow-up: полный v4 intake rehearsal от 2026-08-12
+
+После публикации PR #30 повторный аудит receiver нашёл разрыв между unit-level
+v4 bundle fixture и фактическим полным release/portal intake. Разрыв закрыт
+синтетической репетицией, описанной в
+[PORTAL_V3_1_V4_INTAKE_REHEARSAL_20260812.md](./PORTAL_V3_1_V4_INTAKE_REHEARSAL_20260812.md):
+
+- полный v4 directory, manifest, JSON/CSV, schemas, hashes и static equivalents;
+- byte-identical double build и независимый release validator;
+- 20 default contexts для 5 active components × 4 lines;
+- сборка 297 страниц и 20 explainable resolutions без
+  `version_context_unavailable`;
+- browser contract для visible context ID, unknown/conflict, WCAG и no-JS.
+
+Статус C1 уточняется до `external-blocked / receiver-rehearsed`: executable
+consumer path проверен на синтетических данных, но production v4 package всё
+ещё отсутствует. C2, C4, C5 и C6 не изменились.

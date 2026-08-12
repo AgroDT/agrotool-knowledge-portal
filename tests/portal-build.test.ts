@@ -73,4 +73,14 @@ describe("portal UI build identity", () => {
       "/acceptance_status",
     );
   });
+
+  it("drops the v3-only context limitation for a v4 data release", () => {
+    const build = getPortalBuild("4.0.0+20260812");
+    expect(build.known_limitations).not.toContainEqual(
+      expect.stringContaining("v3 data release"),
+    );
+    expect(build.known_limitations).toContain(
+      "Owner acceptance for the five D-30 flows is not recorded.",
+    );
+  });
 });

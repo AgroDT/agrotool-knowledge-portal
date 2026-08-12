@@ -1,0 +1,44 @@
+[
+  {
+    "allowed_issue_repositories": [
+      "AgroDT/agrotool-synthetic-fixture"
+    ],
+    "default_component_view_id": "CVOVERVIEW",
+    "evidence_hierarchies": {
+      "data": [
+        "data_release_manifest",
+        "data_descriptor",
+        "repository_documentation_data",
+        "bibliographic_signal_data"
+      ],
+      "scientific_model": [
+        "peer_reviewed_primary",
+        "reviewed_synthesis",
+        "project_documentation",
+        "bibliographic_signal"
+      ],
+      "software": [
+        "signed_release_manifest",
+        "release_manifest",
+        "repository_documentation",
+        "terminology_signal"
+      ],
+      "validation": [
+        "validation_report_primary",
+        "peer_reviewed_validation",
+        "project_validation_report",
+        "bibliographic_signal_validation"
+      ]
+    },
+    "evidence_hierarchy_version": "1.0.0",
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "portal_config_id": "PCV3TEST",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST001"
+    ]
+  }
+]

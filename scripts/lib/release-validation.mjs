@@ -1002,10 +1002,6 @@ function validateV3Rules(bundle, manifest, errors) {
       );
     }
   }
-
-  if (manifest.schema_versions.public_data !== "3.0.0") {
-    errors.push("release.schema_versions.public_data: expected 3.0.0");
-  }
 }
 
 export function validateV4Rules(bundle, errors) {

@@ -1,0 +1,32 @@
+[
+  {
+    "captured_at": "2026-08-07T12:00:00Z",
+    "component_ids": [
+      "CMPWEATHER"
+    ],
+    "gap_candidate_ids": [
+      "GAPVALID001"
+    ],
+    "issue_number": 1,
+    "issue_snapshot_id": "ISTEST001",
+    "labels": [
+      "synthetic",
+      "validation"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "link_only",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "repository": "AgroDT/agrotool-synthetic-fixture",
+    "repository_url": "https://github.com/AgroDT/agrotool-synthetic-fixture",
+    "snapshot_sha256": "34c7d0b1ec443ed32b4cb906cd0b13b41eef0325de50f3c4567101781526a2db",
+    "source_api_identity": "fixture:issues:1",
+    "source_ids": [
+      "STEST002"
+    ],
+    "state": "open",
+    "title": "Synthetic open work for contract testing",
+    "url": "https://github.com/AgroDT/agrotool-synthetic-fixture/issues/1"
+  }
+]

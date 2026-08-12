@@ -1,0 +1,1122 @@
+[
+  {
+    "component_id": "CMPAGRO",
+    "component_version_context_id": "CVCAGRO_DATA",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO data context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO data context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPAGRO data context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO data context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPAGRO",
+    "component_version_context_id": "CVCAGRO_SCIENTIFIC_MODEL",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO scientific_model context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO scientific_model context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPAGRO scientific_model context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO scientific_model context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPAGRO",
+    "component_version_context_id": "CVCAGRO_SOFTWARE",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO software context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO software context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPAGRO software context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO software context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPAGRO",
+    "component_version_context_id": "CVCAGRO_VALIDATION",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO validation context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO validation context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPAGRO validation context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPAGRO validation context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCROP",
+    "component_version_context_id": "CVCCROP_DATA",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP data context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP data context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPCROP data context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP data context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCROP",
+    "component_version_context_id": "CVCCROP_SCIENTIFIC_MODEL",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP scientific_model context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP scientific_model context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPCROP scientific_model context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP scientific_model context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCROP",
+    "component_version_context_id": "CVCCROP_SOFTWARE",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP software context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP software context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPCROP software context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP software context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPCROP",
+    "component_version_context_id": "CVCCROP_VALIDATION",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP validation context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP validation context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPCROP validation context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPCROP validation context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPSOIL",
+    "component_version_context_id": "CVCSOIL_DATA",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL data context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL data context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPSOIL data context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL data context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPSOIL",
+    "component_version_context_id": "CVCSOIL_SCIENTIFIC_MODEL",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL scientific_model context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL scientific_model context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPSOIL scientific_model context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL scientific_model context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPSOIL",
+    "component_version_context_id": "CVCSOIL_SOFTWARE",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL software context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL software context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPSOIL software context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL software context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPSOIL",
+    "component_version_context_id": "CVCSOIL_VALIDATION",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL validation context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL validation context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPSOIL validation context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPSOIL validation context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWATER",
+    "component_version_context_id": "CVCWATER_DATA",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER data context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER data context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWATER data context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER data context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWATER",
+    "component_version_context_id": "CVCWATER_SCIENTIFIC_MODEL",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER scientific_model context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER scientific_model context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWATER scientific_model context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER scientific_model context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWATER",
+    "component_version_context_id": "CVCWATER_SOFTWARE",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER software context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER software context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWATER software context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER software context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWATER",
+    "component_version_context_id": "CVCWATER_VALIDATION",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER validation context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER validation context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWATER validation context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWATER validation context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWEATHER",
+    "component_version_context_id": "CVCWEATHER_DATA",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER data context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER data context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWEATHER data context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER data context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "data",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWEATHER",
+    "component_version_context_id": "CVCWEATHER_SCIENTIFIC_MODEL",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER scientific_model context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER scientific_model context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWEATHER scientific_model context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER scientific_model context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "scientific_model",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWEATHER",
+    "component_version_context_id": "CVCWEATHER_SOFTWARE",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER software context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER software context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWEATHER software context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER software context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "software",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  },
+  {
+    "component_id": "CMPWEATHER",
+    "component_version_context_id": "CVCWEATHER_VALIDATION",
+    "evidence_hierarchy_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST005"
+    ],
+    "is_default": true,
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER validation context 1.0.0"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER validation context 1.0.0"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic CMPWEATHER validation context 1.0.0"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic CMPWEATHER validation context 1.0.0"
+      }
+    },
+    "last_verified_at": "2026-08-12",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic contract fixture only; not an AgroTool production fact."
+      }
+    },
+    "line": "validation",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "4.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_version": "1.0.0",
+    "version_scheme": "semver"
+  }
+]

@@ -1,0 +1,2298 @@
+{
+  "algorithm_version": "synthetic-layout-1.0.0",
+  "community_analysis": {
+    "analysis_version": "1.0.0",
+    "coassignment": [
+      {
+        "coassignment_rate": 1,
+        "run_count": 100,
+        "source_person_id": "PTEST001",
+        "target_person_id": "PTEST002"
+      }
+    ],
+    "core_threshold": 0.8,
+    "periphery_threshold": 0.6,
+    "resolutions": [
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "runs": [
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.5,
+        "run_id": "CRSYN_L_050_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 0.75,
+        "run_id": "CRSYN_L_075_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1,
+        "run_id": "CRSYN_L_100_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.25,
+        "run_id": "CRSYN_L_125_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "louvain",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "networkx",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "3.6.1",
+        "resolution": 1.5,
+        "run_id": "CRSYN_L_150_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.5,
+        "run_id": "CRSYN_D_050_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 0.75,
+        "run_id": "CRSYN_D_075_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1,
+        "run_id": "CRSYN_D_100_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.25,
+        "run_id": "CRSYN_D_125_181",
+        "seed": 181
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_011",
+        "seed": 11
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_023",
+        "seed": 23
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_037",
+        "seed": 37
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_053",
+        "seed": 53
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_071",
+        "seed": 71
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_089",
+        "seed": 89
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_107",
+        "seed": 107
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_131",
+        "seed": 131
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_151",
+        "seed": 151
+      },
+      {
+        "algorithm": "leiden",
+        "assignments": [
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST001"
+          },
+          {
+            "community_id": "CTEST001",
+            "person_id": "PTEST002"
+          }
+        ],
+        "implementation": "igraph",
+        "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+        "modularity": 0,
+        "package_version": "1.0.0",
+        "resolution": 1.5,
+        "run_id": "CRSYN_D_150_181",
+        "seed": 181
+      }
+    ],
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71,
+      89,
+      107,
+      131,
+      151,
+      181
+    ]
+  },
+  "edges": [
+    {
+      "confidence": "high",
+      "derivation_method": "fractional_coauthorship",
+      "derivation_version": "1.0.0",
+      "directed": false,
+      "evidence_summary_ids": [],
+      "id": "RTEST001",
+      "period": {
+        "from": 2005,
+        "to": 2010
+      },
+      "relation_type": "coauthored_with",
+      "source": "PTEST001",
+      "source_ids": [
+        "STEST001",
+        "STEST002"
+      ],
+      "status": "confirmed",
+      "target": "PTEST002",
+      "weight": 1.333333333333,
+      "work_ids": [
+        "WTEST001",
+        "WTEST002"
+      ]
+    },
+    {
+      "confidence": "high",
+      "derivation_method": "explicit_public_evidence",
+      "derivation_version": "1.0.0",
+      "directed": true,
+      "evidence_summary_ids": [
+        "ETEST001"
+      ],
+      "id": "RTEST002",
+      "period": {
+        "from": 2005,
+        "to": 2010
+      },
+      "relation_type": "supervised_by",
+      "source": "PTEST002",
+      "source_ids": [
+        "STEST001"
+      ],
+      "status": "confirmed",
+      "target": "PTEST001",
+      "weight": 1,
+      "work_ids": []
+    },
+    {
+      "confidence": "high",
+      "derivation_method": "explicit_project_record",
+      "derivation_version": "1.0.0",
+      "directed": false,
+      "evidence_summary_ids": [
+        "ETEST004"
+      ],
+      "id": "RTEST003",
+      "period": {
+        "from": 2008,
+        "to": 2010
+      },
+      "relation_type": "same_project_as",
+      "source": "PTEST001",
+      "source_ids": [
+        "STEST002"
+      ],
+      "status": "confirmed",
+      "target": "PTEST002",
+      "weight": 1,
+      "work_ids": [
+        "WTEST002"
+      ]
+    },
+    {
+      "confidence": "high",
+      "derivation_method": "public_membership_projection",
+      "derivation_version": "2.0.0-synthetic",
+      "directed": true,
+      "evidence_summary_ids": [
+        "ETEST002"
+      ],
+      "id": "EGTEST001",
+      "period": {
+        "from": 2005,
+        "to": 2010
+      },
+      "relation_type": "member_of_group_version",
+      "source": "PTEST001",
+      "source_ids": [
+        "STEST001",
+        "STEST002"
+      ],
+      "status": "confirmed",
+      "target": "GVTEST001",
+      "weight": 1,
+      "work_ids": [
+        "WTEST001",
+        "WTEST002"
+      ]
+    },
+    {
+      "confidence": "high",
+      "derivation_method": "public_group_version_projection",
+      "derivation_version": "2.0.0-synthetic",
+      "directed": true,
+      "evidence_summary_ids": [
+        "ETEST002"
+      ],
+      "id": "EGTEST002",
+      "period": {
+        "from": 2005,
+        "to": 2010
+      },
+      "relation_type": "version_of_group",
+      "source": "GVTEST001",
+      "source_ids": [
+        "STEST001",
+        "STEST002"
+      ],
+      "status": "confirmed",
+      "target": "GTEST001",
+      "weight": 1,
+      "work_ids": []
+    },
+    {
+      "confidence": "medium",
+      "derivation_method": "curated_change_point_review",
+      "derivation_version": "2.0.0-synthetic",
+      "directed": true,
+      "evidence_summary_ids": [
+        "ETEST003"
+      ],
+      "id": "EGTEST003",
+      "period": {
+        "from": 2005,
+        "to": 2010
+      },
+      "relation_type": "active_during_stage",
+      "source": "GVTEST001",
+      "source_ids": [
+        "STEST001",
+        "STEST002"
+      ],
+      "status": "probable",
+      "target": "HSTEST001",
+      "weight": 1,
+      "work_ids": [
+        "WTEST001",
+        "WTEST002"
+      ]
+    }
+  ],
+  "filters": {
+    "include_peripheral": false
+  },
+  "graph_projection_id": "GPTEST001",
+  "identity_statuses": [
+    "verified"
+  ],
+  "input_sha256": "02b27aea8167877ebec1c5f84d041e6eb9f2ad16ee99c6f89cc4d73087dc3951",
+  "layers": [
+    "A_CORE",
+    "B_COMPONENT"
+  ],
+  "mode": "person_person",
+  "named_stage_ids": [
+    "HSTEST001"
+  ],
+  "nodes": [
+    {
+      "core_group_version_ids": [
+        "GVTEST001"
+      ],
+      "entity_type": "person",
+      "group_version_ids": [
+        "GVTEST001",
+        "GVTEST002"
+      ],
+      "historical_stage_ids": [
+        "HSTEST001"
+      ],
+      "id": "PTEST001",
+      "label": "Researcher Alpha",
+      "peripheral_group_version_ids": [
+        "GVTEST002"
+      ],
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "core_group_version_ids": [
+        "GVTEST001"
+      ],
+      "entity_type": "person",
+      "group_version_ids": [
+        "GVTEST001"
+      ],
+      "historical_stage_ids": [
+        "HSTEST001"
+      ],
+      "id": "PTEST002",
+      "label": "Researcher Beta",
+      "peripheral_group_version_ids": [],
+      "position": {
+        "x": 120,
+        "y": 0
+      }
+    },
+    {
+      "entity_type": "group",
+      "group_version_ids": [
+        "GVTEST001"
+      ],
+      "historical_stage_ids": [
+        "HSTEST001"
+      ],
+      "id": "GTEST001",
+      "label": "Water-regime modelling",
+      "position": {
+        "x": 60,
+        "y": 85
+      }
+    },
+    {
+      "entity_type": "group_version",
+      "group_version_ids": [
+        "GVTEST001"
+      ],
+      "historical_stage_ids": [
+        "HSTEST001"
+      ],
+      "id": "GVTEST001",
+      "label": "Water-regime modelling (2005-2010)",
+      "position": {
+        "x": 120,
+        "y": 85
+      }
+    },
+    {
+      "entity_type": "historical_stage",
+      "group_version_ids": [
+        "GVTEST001"
+      ],
+      "historical_stage_ids": [
+        "HSTEST001"
+      ],
+      "id": "HSTEST001",
+      "label": "Water-regime modelling stage",
+      "position": {
+        "x": 180,
+        "y": 85
+      }
+    }
+  ],
+  "period": {
+    "from": 2005,
+    "to": 2010
+  }
+}

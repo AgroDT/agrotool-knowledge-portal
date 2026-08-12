@@ -20,14 +20,20 @@ type ReleasePointer = {
 
 const v2ContractFixture = process.env.AGROTOOL_V2_CONTRACT_FIXTURE === "1";
 const v3ContractFixture = process.env.AGROTOOL_V3_CONTRACT_FIXTURE === "1";
+const v4ContractFixture = process.env.AGROTOOL_V4_CONTRACT_FIXTURE === "1";
 const v3AllowlistPreview = process.env.AGROTOOL_V3_ALLOWLIST_PREVIEW === "1";
 const v2FixtureReleaseId = "0.0.0-synthetic+20260803";
 const v3FixtureReleaseId = "0.0.0-synthetic-v3+20260807";
+const v4FixtureReleaseId = "0.0.0-synthetic-v4+20260812";
 const v3AllowlistPreviewReleaseId = "3.0.0-rc.1+20260808";
 
 if (
-  [v2ContractFixture, v3ContractFixture, v3AllowlistPreview].filter(Boolean)
-    .length > 1
+  [
+    v2ContractFixture,
+    v3ContractFixture,
+    v4ContractFixture,
+    v3AllowlistPreview,
+  ].filter(Boolean).length > 1
 ) {
   throw new Error(
     "AGROTOOL fixture and preview build modes are mutually exclusive",
@@ -36,9 +42,14 @@ if (
 
 const fixtureReleaseId = v3ContractFixture
   ? v3FixtureReleaseId
-  : v2FixtureReleaseId;
+  : v4ContractFixture
+    ? v4FixtureReleaseId
+    : v2FixtureReleaseId;
 const pointer =
-  v2ContractFixture || v3ContractFixture || v3AllowlistPreview
+  v2ContractFixture ||
+  v3ContractFixture ||
+  v4ContractFixture ||
+  v3AllowlistPreview
     ? ({
         release_id: v3AllowlistPreview
           ? v3AllowlistPreviewReleaseId
@@ -57,8 +68,14 @@ const pointer =
 export const RELEASE_ID = pointer.release_id;
 export const RELEASE_MANIFEST_SHA256 = pointer.release_manifest_sha256;
 export const IS_V3_RELEASE =
-  v3ContractFixture || v3AllowlistPreview || /^3\./u.test(pointer.release_id);
-export const IS_V3_FIXTURE = v3ContractFixture;
+  v3ContractFixture ||
+  v4ContractFixture ||
+  v3AllowlistPreview ||
+  /^(?:3|4)\./u.test(pointer.release_id);
+// Legacy public name: both v3 and v4 contract releases use the synthetic
+// vNext presentation path and never read production search/graph artifacts.
+export const IS_V3_FIXTURE = v3ContractFixture || v4ContractFixture;
+export const IS_V4_FIXTURE = v4ContractFixture;
 export const IS_V3_ALLOWLIST_PREVIEW = v3AllowlistPreview;
 export const PAGE_SIZE = 40;
 
@@ -77,7 +94,7 @@ export type PublicTableBundle = PublicDataBundle & {
 };
 
 const releaseRoot =
-  v2ContractFixture || v3ContractFixture
+  v2ContractFixture || v3ContractFixture || v4ContractFixture
     ? resolve("tests", "fixtures", "public-release", fixtureReleaseId)
     : v3AllowlistPreview
       ? resolve("public", "data", "releases", v3AllowlistPreviewReleaseId)

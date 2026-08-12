@@ -116,9 +116,15 @@ const evidence = [
                 <div>
                   <dt>{copy.versionContext}</dt>
                   <dd>
-                    {state.context
-                      ? `${state.context.targetVersion} · ${state.context.versionScheme}`
-                      : copy.contextUnavailable}
+                    {state.context ? (
+                      <>
+                        {state.context.targetVersion} ·{" "}
+                        {state.context.versionScheme} ·{" "}
+                        <code>{state.context.contextId}</code>
+                      </>
+                    ) : (
+                      copy.contextUnavailable
+                    )}
                   </dd>
                 </div>
                 <div>

@@ -2,14 +2,17 @@ import { defineConfig } from "astro/config";
 
 const v2ContractFixture = process.env.AGROTOOL_V2_CONTRACT_FIXTURE === "1";
 const v3ContractFixture = process.env.AGROTOOL_V3_CONTRACT_FIXTURE === "1";
+const v4ContractFixture = process.env.AGROTOOL_V4_CONTRACT_FIXTURE === "1";
 const v3AllowlistPreview = process.env.AGROTOOL_V3_ALLOWLIST_PREVIEW === "1";
 const fixturePortal = v2ContractFixture
   ? "v2-portal"
   : v3ContractFixture
     ? "v3-portal"
-    : v3AllowlistPreview
-      ? "v3-allowlist-preview-portal"
-      : null;
+    : v4ContractFixture
+      ? "v4-portal"
+      : v3AllowlistPreview
+        ? "v3-allowlist-preview-portal"
+        : null;
 
 export default defineConfig({
   site: "https://agrodt.github.io",

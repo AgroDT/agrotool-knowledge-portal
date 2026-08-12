@@ -27,6 +27,10 @@ UI metadata на `stable / accepted`. Поэтому activation commit явля�
 Чтобы это различие не позволило незаметно изменить интерфейс после review,
 build проверяет одновременно:
 
+- current data manifest имеет `public_data: 4.0.0`,
+  `component_version_contexts: 4.0.0`, положительный context count и полный
+  JSON/CSV/schema inventory; stable поверх data v3 блокируется до чтения owner
+  record;
 - `accepted_candidate_commit` является предком stable source commit;
 - между ними менялись только Markdown evidence, `portal-build.ts` и optional
   package version/lock metadata;
@@ -107,6 +111,9 @@ merge Pages проверяется на main commit; затем tag `portal-ui-v
 
 Build возвращает:
 
+- `UI_STABLE_DATA_CONTEXT_PENDING beta` для допустимой beta поверх data v3;
+- `UI_STABLE_DATA_CONTEXT_OK <data release ID>` только для полного
+  провалидированного production v4 context release;
 - `UI_OWNER_ACCEPTANCE_PENDING beta/not_accepted` для честной beta;
 - `UI_OWNER_ACCEPTANCE_OK <reviewed SHA>` и
   `UI_ACCEPTANCE_ACTIVATION_OK <N> files` только для доказанного stable;

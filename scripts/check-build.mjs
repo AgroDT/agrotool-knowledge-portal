@@ -9,6 +9,7 @@ import {
   acceptanceRecordPath,
   validateAcceptanceActivationPaths,
   validateOwnerAcceptanceRecord,
+  validateStableUiDataContext,
 } from "./lib/ui-acceptance.mjs";
 
 const locales = ["ru", "en", "es", "zh-Hans"];
@@ -99,6 +100,12 @@ if (
     "A release without component version contexts must fail closed with unknown resolutions",
   );
 }
+console.log(
+  validateStableUiDataContext({
+    portalBuild,
+    manifest: currentRelease.manifest,
+  }),
+);
 if (portalBuild.channel === "stable") {
   const reportPath = portalBuild.acceptance_report_path;
   const reviewedCommit = portalBuild.accepted_candidate_commit;

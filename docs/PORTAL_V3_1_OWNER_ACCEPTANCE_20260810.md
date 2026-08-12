@@ -4,7 +4,7 @@
 
 Статус: **PENDING — не подписано владельцем**
 
-UI/data: `3.1.0-beta.1` / `3.0.0+20260808`
+Template baseline UI/data: `3.1.0-beta.1` / `3.0.0+20260808`
 
 Candidate commit: заполняется после зелёного GitHub CI и Pages beta deploy.
 
@@ -12,6 +12,11 @@ Candidate commit: заполняется после зелёного GitHub CI �
 заполненного решения не означает acceptance. Проверка выполняется на
 1440×900 и 390×844; основной flow повторяется без JavaScript через указанный
 prepared/static route.
+
+Текущий data v3 можно использовать только для rehearsal: его
+`version_context_unavailable` запрещает stable activation. Фактическая review
+проводится на новом exact beta commit после production v4 context release; в
+новой датированной Markdown/JSON pair записываются реальные UI/data identities.
 
 Этот файл остаётся pending template. После фактического решения создаётся новая
 датированная Markdown/JSON пара по
@@ -48,8 +53,11 @@ Routes: `/ru/evidence/questions/development-history/` (canonical),
 Routes: `/ru/evidence/questions/component-state/`, `/ru/components/`.
 
 - [ ] Могу выбрать компонент и различить scientific/software/data/validation.
-- [ ] Понимаю, почему текущий data release показывает `unknown` без version
-      context, и не воспринимаю это как отсутствие разработки.
+- [ ] Вижу production version context каждой активной component-line пары и
+      понимаю его evidence/limitations boundary.
+- [ ] Если линия имеет `unknown`, причина — отсутствие применимого evidence, а
+      не `version_context_unavailable`; это не воспринимается как отсутствие
+      разработки.
 - [ ] Могу открыть event ledger и связанное evidence.
 
 Решение: `PASS / BLOCK`  Комментарий: ______________________________

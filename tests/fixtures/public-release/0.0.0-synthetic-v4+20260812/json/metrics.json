@@ -1,0 +1,45 @@
+[
+  {
+    "definition": {
+      "en": {
+        "status": "approved",
+        "text": "Number of included works."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Number of included works."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Число включённых работ."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Number of included works."
+      }
+    },
+    "entity_id": "PTEST001",
+    "filters": {
+      "identity_statuses": [
+        "verified"
+      ],
+      "layers": [
+        "A_CORE",
+        "B_COMPONENT"
+      ]
+    },
+    "graph_projection_id": "GPTEST001",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "metric_id": "KTEST001",
+    "metric_type": "publication_count",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "value": 2
+  }
+]

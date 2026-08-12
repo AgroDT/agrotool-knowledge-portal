@@ -1,0 +1,80 @@
+[
+  {
+    "component_id": "CMPWATER",
+    "component_mapping_id": "CMWATERSOFTWARE",
+    "confidence": null,
+    "derivation_method": "release_manifest",
+    "derivation_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST006"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_id": "agrotool.water",
+    "target_kind": "software_module",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "component_id": "CMPWATER",
+    "component_mapping_id": "CMWATERSCIENCE",
+    "confidence": null,
+    "derivation_method": "source_assertion",
+    "derivation_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST007"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "line": "scientific_model",
+    "mapping_status": "source_asserted",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST001"
+    ],
+    "target_id": "TTEST002",
+    "target_kind": "topic",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  },
+  {
+    "component_id": "CMPWEATHER",
+    "component_mapping_id": "CMWEATHERCANDIDATE",
+    "confidence": "medium",
+    "derivation_method": "terminology_match",
+    "derivation_version": "1.0.0",
+    "evidence_summary_ids": [
+      "ETEST013"
+    ],
+    "last_verified_at": "2026-08-07",
+    "license_class": "project_cc_by_4_0",
+    "line": "software",
+    "mapping_status": "candidate",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "3.0.0",
+    "source_ids": [
+      "STEST002"
+    ],
+    "target_id": "agrotool.weather",
+    "target_kind": "software_module",
+    "version_applicability": {
+      "kind": "exact",
+      "version": "1.0.0"
+    }
+  }
+]

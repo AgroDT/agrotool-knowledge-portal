@@ -1,0 +1,30 @@
+[
+  {
+    "accessed_at": "2026-08-03",
+    "authority_level": "primary",
+    "last_verified_at": "2026-08-03",
+    "license_class": "link_only",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_class": "institutional",
+    "source_id": "STEST001",
+    "source_type": "institutional_repository",
+    "title": "Synthetic primary source",
+    "url": "https://example.org/synthetic-primary"
+  },
+  {
+    "accessed_at": "2026-08-03",
+    "authority_level": "authoritative_metadata",
+    "last_verified_at": "2026-08-03",
+    "license_class": "third_party_metadata_source_terms",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_class": "bibliographic_registry",
+    "source_id": "STEST002",
+    "source_type": "doi_registry_metadata",
+    "title": "Synthetic bibliographic record",
+    "url": "https://example.org/synthetic-metadata"
+  }
+]

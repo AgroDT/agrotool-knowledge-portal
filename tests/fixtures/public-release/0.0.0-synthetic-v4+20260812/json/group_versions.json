@@ -1,0 +1,375 @@
+[
+  {
+    "algorithm_run_ids": [
+      "CRSYN_L_050_011",
+      "CRSYN_L_050_023",
+      "CRSYN_L_050_037",
+      "CRSYN_L_050_053",
+      "CRSYN_L_050_071",
+      "CRSYN_L_050_089",
+      "CRSYN_L_050_107",
+      "CRSYN_L_050_131",
+      "CRSYN_L_050_151",
+      "CRSYN_L_050_181",
+      "CRSYN_L_075_011",
+      "CRSYN_L_075_023",
+      "CRSYN_L_075_037",
+      "CRSYN_L_075_053",
+      "CRSYN_L_075_071",
+      "CRSYN_L_075_089",
+      "CRSYN_L_075_107",
+      "CRSYN_L_075_131",
+      "CRSYN_L_075_151",
+      "CRSYN_L_075_181",
+      "CRSYN_L_100_011",
+      "CRSYN_L_100_023",
+      "CRSYN_L_100_037",
+      "CRSYN_L_100_053",
+      "CRSYN_L_100_071",
+      "CRSYN_L_100_089",
+      "CRSYN_L_100_107",
+      "CRSYN_L_100_131",
+      "CRSYN_L_100_151",
+      "CRSYN_L_100_181",
+      "CRSYN_L_125_011",
+      "CRSYN_L_125_023",
+      "CRSYN_L_125_037",
+      "CRSYN_L_125_053",
+      "CRSYN_L_125_071",
+      "CRSYN_L_125_089",
+      "CRSYN_L_125_107",
+      "CRSYN_L_125_131",
+      "CRSYN_L_125_151",
+      "CRSYN_L_125_181",
+      "CRSYN_L_150_011",
+      "CRSYN_L_150_023",
+      "CRSYN_L_150_037",
+      "CRSYN_L_150_053",
+      "CRSYN_L_150_071",
+      "CRSYN_L_150_089",
+      "CRSYN_L_150_107",
+      "CRSYN_L_150_131",
+      "CRSYN_L_150_151",
+      "CRSYN_L_150_181",
+      "CRSYN_D_050_011",
+      "CRSYN_D_050_023",
+      "CRSYN_D_050_037",
+      "CRSYN_D_050_053",
+      "CRSYN_D_050_071",
+      "CRSYN_D_050_089",
+      "CRSYN_D_050_107",
+      "CRSYN_D_050_131",
+      "CRSYN_D_050_151",
+      "CRSYN_D_050_181",
+      "CRSYN_D_075_011",
+      "CRSYN_D_075_023",
+      "CRSYN_D_075_037",
+      "CRSYN_D_075_053",
+      "CRSYN_D_075_071",
+      "CRSYN_D_075_089",
+      "CRSYN_D_075_107",
+      "CRSYN_D_075_131",
+      "CRSYN_D_075_151",
+      "CRSYN_D_075_181",
+      "CRSYN_D_100_011",
+      "CRSYN_D_100_023",
+      "CRSYN_D_100_037",
+      "CRSYN_D_100_053",
+      "CRSYN_D_100_071",
+      "CRSYN_D_100_089",
+      "CRSYN_D_100_107",
+      "CRSYN_D_100_131",
+      "CRSYN_D_100_151",
+      "CRSYN_D_100_181",
+      "CRSYN_D_125_011",
+      "CRSYN_D_125_023",
+      "CRSYN_D_125_037",
+      "CRSYN_D_125_053",
+      "CRSYN_D_125_071",
+      "CRSYN_D_125_089",
+      "CRSYN_D_125_107",
+      "CRSYN_D_125_131",
+      "CRSYN_D_125_151",
+      "CRSYN_D_125_181",
+      "CRSYN_D_150_011",
+      "CRSYN_D_150_023",
+      "CRSYN_D_150_037",
+      "CRSYN_D_150_053",
+      "CRSYN_D_150_071",
+      "CRSYN_D_150_089",
+      "CRSYN_D_150_107",
+      "CRSYN_D_150_131",
+      "CRSYN_D_150_151",
+      "CRSYN_D_150_181"
+    ],
+    "change_explanation": {
+      "en": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Первая синтетическая версия."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      }
+    },
+    "component_ids": [
+      "soil_water"
+    ],
+    "dominant_topic_ids": [
+      "TTEST002"
+    ],
+    "evidence_summary_ids": [
+      "ETEST002"
+    ],
+    "group_id": "GTEST001",
+    "group_version_id": "GVTEST001",
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Water-regime modelling"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Water-regime modelling"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Моделирование водного режима"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Water-regime modelling"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "This is a synthetic working hypothesis."
+      },
+      "es": {
+        "status": "approved",
+        "text": "This is a synthetic working hypothesis."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Это синтетическая рабочая гипотеза."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "This is a synthetic working hypothesis."
+      }
+    },
+    "membership_ids": [
+      "MTEST001",
+      "MTEST002",
+      "MTEST003"
+    ],
+    "name_validation": "passed",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "working_hypothesis": true
+  },
+  {
+    "algorithm_run_ids": [
+      "CRSYN_L_050_011",
+      "CRSYN_L_050_023",
+      "CRSYN_L_050_037",
+      "CRSYN_L_050_053",
+      "CRSYN_L_050_071",
+      "CRSYN_L_050_089",
+      "CRSYN_L_050_107",
+      "CRSYN_L_050_131",
+      "CRSYN_L_050_151",
+      "CRSYN_L_050_181",
+      "CRSYN_L_075_011",
+      "CRSYN_L_075_023",
+      "CRSYN_L_075_037",
+      "CRSYN_L_075_053",
+      "CRSYN_L_075_071",
+      "CRSYN_L_075_089",
+      "CRSYN_L_075_107",
+      "CRSYN_L_075_131",
+      "CRSYN_L_075_151",
+      "CRSYN_L_075_181",
+      "CRSYN_L_100_011",
+      "CRSYN_L_100_023",
+      "CRSYN_L_100_037",
+      "CRSYN_L_100_053",
+      "CRSYN_L_100_071",
+      "CRSYN_L_100_089",
+      "CRSYN_L_100_107",
+      "CRSYN_L_100_131",
+      "CRSYN_L_100_151",
+      "CRSYN_L_100_181",
+      "CRSYN_L_125_011",
+      "CRSYN_L_125_023",
+      "CRSYN_L_125_037",
+      "CRSYN_L_125_053",
+      "CRSYN_L_125_071",
+      "CRSYN_L_125_089",
+      "CRSYN_L_125_107",
+      "CRSYN_L_125_131",
+      "CRSYN_L_125_151",
+      "CRSYN_L_125_181",
+      "CRSYN_L_150_011",
+      "CRSYN_L_150_023",
+      "CRSYN_L_150_037",
+      "CRSYN_L_150_053",
+      "CRSYN_L_150_071",
+      "CRSYN_L_150_089",
+      "CRSYN_L_150_107",
+      "CRSYN_L_150_131",
+      "CRSYN_L_150_151",
+      "CRSYN_L_150_181",
+      "CRSYN_D_050_011",
+      "CRSYN_D_050_023",
+      "CRSYN_D_050_037",
+      "CRSYN_D_050_053",
+      "CRSYN_D_050_071",
+      "CRSYN_D_050_089",
+      "CRSYN_D_050_107",
+      "CRSYN_D_050_131",
+      "CRSYN_D_050_151",
+      "CRSYN_D_050_181",
+      "CRSYN_D_075_011",
+      "CRSYN_D_075_023",
+      "CRSYN_D_075_037",
+      "CRSYN_D_075_053",
+      "CRSYN_D_075_071",
+      "CRSYN_D_075_089",
+      "CRSYN_D_075_107",
+      "CRSYN_D_075_131",
+      "CRSYN_D_075_151",
+      "CRSYN_D_075_181",
+      "CRSYN_D_100_011",
+      "CRSYN_D_100_023",
+      "CRSYN_D_100_037",
+      "CRSYN_D_100_053",
+      "CRSYN_D_100_071",
+      "CRSYN_D_100_089",
+      "CRSYN_D_100_107",
+      "CRSYN_D_100_131",
+      "CRSYN_D_100_151",
+      "CRSYN_D_100_181",
+      "CRSYN_D_125_011",
+      "CRSYN_D_125_023",
+      "CRSYN_D_125_037",
+      "CRSYN_D_125_053",
+      "CRSYN_D_125_071",
+      "CRSYN_D_125_089",
+      "CRSYN_D_125_107",
+      "CRSYN_D_125_131",
+      "CRSYN_D_125_151",
+      "CRSYN_D_125_181",
+      "CRSYN_D_150_011",
+      "CRSYN_D_150_023",
+      "CRSYN_D_150_037",
+      "CRSYN_D_150_053",
+      "CRSYN_D_150_071",
+      "CRSYN_D_150_089",
+      "CRSYN_D_150_107",
+      "CRSYN_D_150_131",
+      "CRSYN_D_150_151",
+      "CRSYN_D_150_181"
+    ],
+    "change_explanation": {
+      "en": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Первая синтетическая версия."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Initial synthetic version."
+      }
+    },
+    "component_ids": [
+      "soil_water"
+    ],
+    "dominant_topic_ids": [
+      "TTEST002"
+    ],
+    "evidence_summary_ids": [],
+    "group_id": "GTEST002",
+    "group_version_id": "GVTEST002",
+    "labels": {
+      "en": {
+        "status": "approved",
+        "text": "Algorithmic collaboration community"
+      },
+      "es": {
+        "status": "approved",
+        "text": "Algorithmic collaboration community"
+      },
+      "ru": {
+        "status": "source",
+        "text": "Алгоритмическое сообщество сотрудничества"
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Algorithmic collaboration community"
+      }
+    },
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Algorithmic signal only."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Algorithmic signal only."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Только алгоритмический сигнал."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Algorithmic signal only."
+      }
+    },
+    "membership_ids": [
+      "MTEST004"
+    ],
+    "name_validation": "passed",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST002"
+    ],
+    "working_hypothesis": true
+  }
+]

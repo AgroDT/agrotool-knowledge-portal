@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/components.schema.json",
+  "title": "PublicComponentsV3",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "allOf": [
+      { "$ref": "../v1/common.schema.json#/$defs/recordMetadata" },
+      {
+        "type": "object",
+        "required": [
+          "component_id",
+          "labels",
+          "definitions",
+          "aliases",
+          "lifecycle_status",
+          "predecessor_component_ids",
+          "successor_component_ids",
+          "replacement_component_ids",
+          "evidence_summary_ids",
+          "source_ids"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "pattern": "^CMP[A-Z0-9_-]{1,61}$"
+          },
+          "labels": {
+            "$ref": "../v1/common.schema.json#/$defs/localizedText"
+          },
+          "definitions": {
+            "$ref": "../v1/common.schema.json#/$defs/localizedText"
+          },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "lifecycle_status": {
+            "enum": ["active", "deprecated", "split", "merged"]
+          },
+          "predecessor_component_ids": {
+            "$ref": "#/$defs/componentIds"
+          },
+          "successor_component_ids": {
+            "$ref": "#/$defs/componentIds"
+          },
+          "replacement_component_ids": {
+            "$ref": "#/$defs/componentIds"
+          },
+          "evidence_summary_ids": {
+            "$ref": "../v1/common.schema.json#/$defs/evidenceIds"
+          },
+          "source_ids": {
+            "allOf": [
+              { "$ref": "../v1/common.schema.json#/$defs/sourceIds" },
+              { "type": "array", "minItems": 1 }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "lifecycle_status": { "enum": ["split", "merged"] }
+              }
+            },
+            "then": {
+              "properties": {
+                "replacement_component_ids": {
+                  "type": "array",
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "unevaluatedProperties": false
+  },
+  "$defs": {
+    "componentIds": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^CMP[A-Z0-9_-]{1,61}$" },
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "confidence": "high",
+    "derivation_method": "fractional_coauthorship",
+    "derivation_version": "1.0.0",
+    "directed": false,
+    "evidence_summary_ids": [],
+    "fractional_weight": 1.333333333333,
+    "joint_work_count": 2,
+    "last_verified_at": "2026-08-03",
+    "layer_distribution": {
+      "A_CORE": 1,
+      "B_COMPONENT": 1,
+      "C_ECOSYSTEM": 0,
+      "D_CONTEXT": 0
+    },
+    "license_class": "third_party_metadata_source_terms",
+    "organization_ids": [
+      "OTEST001"
+    ],
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "relation_id": "RTEST001",
+    "relation_type": "coauthored_with",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "source_person_id": "PTEST001",
+    "status": "confirmed",
+    "target_person_id": "PTEST002",
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "work_ids": [
+      "WTEST001",
+      "WTEST002"
+    ]
+  },
+  {
+    "confidence": "high",
+    "derivation_method": "explicit_public_evidence",
+    "derivation_version": "1.0.0",
+    "directed": true,
+    "evidence_summary_ids": [
+      "ETEST001"
+    ],
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "organization_ids": [
+      "OTEST001"
+    ],
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "relation_id": "RTEST002",
+    "relation_type": "supervised_by",
+    "source_ids": [
+      "STEST001"
+    ],
+    "source_person_id": "PTEST002",
+    "status": "confirmed",
+    "target_person_id": "PTEST001",
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "work_ids": []
+  },
+  {
+    "confidence": "high",
+    "derivation_method": "explicit_project_record",
+    "derivation_version": "1.0.0",
+    "directed": false,
+    "evidence_summary_ids": [
+      "ETEST004"
+    ],
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "organization_ids": [
+      "OTEST001"
+    ],
+    "period": {
+      "from": 2008,
+      "to": 2010
+    },
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "relation_id": "RTEST003",
+    "relation_type": "same_project_as",
+    "source_ids": [
+      "STEST002"
+    ],
+    "source_person_id": "PTEST001",
+    "status": "confirmed",
+    "target_person_id": "PTEST002",
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "work_ids": [
+      "WTEST002"
+    ]
+  }
+]

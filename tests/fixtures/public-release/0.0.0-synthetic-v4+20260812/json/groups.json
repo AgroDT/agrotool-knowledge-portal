@@ -1,0 +1,39 @@
+[
+  {
+    "group_id": "GTEST001",
+    "group_type": "component_development_group",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "predecessor_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "status": "evidence_supported",
+    "successor_ids": [],
+    "version_ids": [
+      "GVTEST001"
+    ]
+  },
+  {
+    "group_id": "GTEST002",
+    "group_type": "algorithmic_collaboration_community",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "predecessor_ids": [],
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "source_ids": [
+      "STEST002"
+    ],
+    "status": "algorithmic_candidate",
+    "successor_ids": [],
+    "version_ids": [
+      "GVTEST002"
+    ]
+  }
+]

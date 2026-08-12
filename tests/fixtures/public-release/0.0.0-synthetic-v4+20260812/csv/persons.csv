@@ -1,0 +1,4 @@
+person_id,aliases,display_name,group_ids,identity_status,last_verified_at,license_class,openalex_id,orcid,organization_ids,provenance_class,public_status,record_version,roles,source_ids,topic_ids,warning,work_ids
+PTEST001,"[""A. Researcher""]",Researcher Alpha,"[""GTEST001"",""GTEST002""]",verified,2026-08-03,third_party_metadata_source_terms,,,"[""OTEST001""]",project_authored,active,1.0.0,"[""researcher""]","[""STEST001"",""STEST002""]","[""TTEST002""]",,"[""WTEST001"",""WTEST002""]"
+PTEST002,[],Researcher Beta,"[""GTEST001""]",verified,2026-08-03,third_party_metadata_source_terms,,,"[""OTEST001""]",project_authored,active,1.0.0,"[""researcher""]","[""STEST001""]","[""TTEST002""]",,"[""WTEST001"",""WTEST002""]"
+PTEST003,[],Researcher Gamma,"[""GTEST001""]",provisional,2026-08-03,third_party_metadata_source_terms,,,[],project_authored,active,1.0.0,[],"[""STEST002""]","[""TTEST002""]",Synthetic provisional identity; excluded from default views.,"[""WTEST001""]"

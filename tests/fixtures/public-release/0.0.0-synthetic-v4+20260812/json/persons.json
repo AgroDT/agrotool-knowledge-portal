@@ -1,0 +1,98 @@
+[
+  {
+    "aliases": [
+      "A. Researcher"
+    ],
+    "display_name": "Researcher Alpha",
+    "group_ids": [
+      "GTEST001",
+      "GTEST002"
+    ],
+    "identity_status": "verified",
+    "last_verified_at": "2026-08-03",
+    "license_class": "third_party_metadata_source_terms",
+    "openalex_id": null,
+    "orcid": null,
+    "organization_ids": [
+      "OTEST001"
+    ],
+    "person_id": "PTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [
+      "researcher"
+    ],
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "work_ids": [
+      "WTEST001",
+      "WTEST002"
+    ]
+  },
+  {
+    "aliases": [],
+    "display_name": "Researcher Beta",
+    "group_ids": [
+      "GTEST001"
+    ],
+    "identity_status": "verified",
+    "last_verified_at": "2026-08-03",
+    "license_class": "third_party_metadata_source_terms",
+    "openalex_id": null,
+    "orcid": null,
+    "organization_ids": [
+      "OTEST001"
+    ],
+    "person_id": "PTEST002",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [
+      "researcher"
+    ],
+    "source_ids": [
+      "STEST001"
+    ],
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "work_ids": [
+      "WTEST001",
+      "WTEST002"
+    ]
+  },
+  {
+    "aliases": [],
+    "display_name": "Researcher Gamma",
+    "group_ids": [
+      "GTEST001"
+    ],
+    "identity_status": "provisional",
+    "last_verified_at": "2026-08-03",
+    "license_class": "third_party_metadata_source_terms",
+    "openalex_id": null,
+    "orcid": null,
+    "organization_ids": [],
+    "person_id": "PTEST003",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [],
+    "source_ids": [
+      "STEST002"
+    ],
+    "topic_ids": [
+      "TTEST002"
+    ],
+    "warning": "Synthetic provisional identity; excluded from default views.",
+    "work_ids": [
+      "WTEST001"
+    ]
+  }
+]

@@ -1,0 +1,630 @@
+{
+  "algorithm_versions": {
+    "component_state_resolution": "component-state-resolver-v2.0.0",
+    "gap_detection": "synthetic-gap-1.0.0",
+    "graph_projection": "synthetic-layout-1.0.0",
+    "group_consensus": "synthetic-consensus-1.0.0"
+  },
+  "artifacts": [
+    {
+      "bytes": 175,
+      "media_type": "text/markdown",
+      "path": "CHANGELOG.md",
+      "schema_id": null,
+      "sha256": "c3a256ecf211924cc4bf990fa77a13c5af8fdb25d881879bf3253f5778cda6c4"
+    },
+    {
+      "bytes": 983,
+      "media_type": "text/csv",
+      "path": "csv/component_mappings.csv",
+      "schema_id": null,
+      "sha256": "74011f23e204230fedbeb7857f36d6349c1496cfd28de4835322003e545355dc"
+    },
+    {
+      "bytes": 3272,
+      "media_type": "text/csv",
+      "path": "csv/component_state_events.csv",
+      "schema_id": null,
+      "sha256": "4b25e4ce7f5bbc61c42be4567ad07a64fe46936a438998085f7d0021a26020f7"
+    },
+    {
+      "bytes": 19739,
+      "media_type": "text/csv",
+      "path": "csv/component_version_contexts.csv",
+      "schema_id": null,
+      "sha256": "fc09a184e07e8427e800b95d2c88005eff9a5846f497230463ae49306bbe8d60"
+    },
+    {
+      "bytes": 3691,
+      "media_type": "text/csv",
+      "path": "csv/component_views.csv",
+      "schema_id": null,
+      "sha256": "791266a29f8280e47ae89eed0787f8bc7dcf7daa6844915172d7f702b2ca95d3"
+    },
+    {
+      "bytes": 4111,
+      "media_type": "text/csv",
+      "path": "csv/components.csv",
+      "schema_id": null,
+      "sha256": "ca33462241fa93082312d1b1408f2e60d2f9ae01eca0a59d36e44893124a13e4"
+    },
+    {
+      "bytes": 8631,
+      "media_type": "text/csv",
+      "path": "csv/evidence_summaries.csv",
+      "schema_id": null,
+      "sha256": "c3298593d108cbff004bb60c7f3a4f0515967c0b5fa5ff59e64f7aef7c61294c"
+    },
+    {
+      "bytes": 1988,
+      "media_type": "text/csv",
+      "path": "csv/gap_candidates.csv",
+      "schema_id": null,
+      "sha256": "5903a049696992bacdaf7ed26a4a2aa6071278c9ab337a36c02381f48e7eed78"
+    },
+    {
+      "bytes": 6777,
+      "media_type": "text/csv",
+      "path": "csv/group_versions.csv",
+      "schema_id": null,
+      "sha256": "9e5c0dcaf13ab181b61db3ff717ca6c44ff122c60fbc8697e13e91bf6eb48979"
+    },
+    {
+      "bytes": 493,
+      "media_type": "text/csv",
+      "path": "csv/groups.csv",
+      "schema_id": null,
+      "sha256": "cf412a321e49d7df3900fb2c49cc35677748eb8194ae5681545bd5366481bc41"
+    },
+    {
+      "bytes": 2307,
+      "media_type": "text/csv",
+      "path": "csv/historical_stages.csv",
+      "schema_id": null,
+      "sha256": "c02050a2ed4eb4a24fa87be6d22639b755bb4828b99cfab198a114ae21767072"
+    },
+    {
+      "bytes": 698,
+      "media_type": "text/csv",
+      "path": "csv/issue_snapshots.csv",
+      "schema_id": null,
+      "sha256": "1f36df18653b33fd9a979e6af1c80814b0b33584606439553f95a2dec1244681"
+    },
+    {
+      "bytes": 2309,
+      "media_type": "text/csv",
+      "path": "csv/memberships.csv",
+      "schema_id": null,
+      "sha256": "630ef9ce5995e1d56588afd89b3a347b22c58c65172f3611a518bee03f59fabb"
+    },
+    {
+      "bytes": 696,
+      "media_type": "text/csv",
+      "path": "csv/metrics.csv",
+      "schema_id": null,
+      "sha256": "9b53d942dd1a048a84b099e79bc741e8663852e9b60e896c51c03eca922baf1f"
+    },
+    {
+      "bytes": 648,
+      "media_type": "text/csv",
+      "path": "csv/organizations.csv",
+      "schema_id": null,
+      "sha256": "d88fbe0224409b153648db72575a7f39e64baad935df421a6f3d5b2230dba4a1"
+    },
+    {
+      "bytes": 1238,
+      "media_type": "text/csv",
+      "path": "csv/person_relations.csv",
+      "schema_id": null,
+      "sha256": "1277cfb960f2efb6dedb49b660ec39f784149fee8ee387652e50bdf1a672532d"
+    },
+    {
+      "bytes": 1659,
+      "media_type": "text/csv",
+      "path": "csv/person_role_assertions.csv",
+      "schema_id": null,
+      "sha256": "ef5c9d64832ab8c90df3f7efc56035a6776254d737a32bc8fc52e673afb04182"
+    },
+    {
+      "bytes": 976,
+      "media_type": "text/csv",
+      "path": "csv/persons.csv",
+      "schema_id": null,
+      "sha256": "def3ac7bf173974e8d410f11ba00ca756f62633a3babf04b76cd3e5dbc3f4a59"
+    },
+    {
+      "bytes": 856,
+      "media_type": "text/csv",
+      "path": "csv/portal_config.csv",
+      "schema_id": null,
+      "sha256": "e5bac6b90f3034ea4f8c14d95bf5555d1301c6d2bac29fcd38e646ccc6ce7717"
+    },
+    {
+      "bytes": 1351,
+      "media_type": "text/csv",
+      "path": "csv/routes.csv",
+      "schema_id": null,
+      "sha256": "2e46e697790a2aa05320d30acfd4b3a7f5aa855d0c2bd3b12ee740a74426f262"
+    },
+    {
+      "bytes": 564,
+      "media_type": "text/csv",
+      "path": "csv/sources.csv",
+      "schema_id": null,
+      "sha256": "a7ddfeed1f8eee194bef2f8f0e74f711dce4e8fddb418250a36d0cf7ee2827f1"
+    },
+    {
+      "bytes": 1660,
+      "media_type": "text/csv",
+      "path": "csv/topics.csv",
+      "schema_id": null,
+      "sha256": "cd254ac6369c4137a4191c32194c2b30654b868b0bc66ad7ba7d58bef4585c39"
+    },
+    {
+      "bytes": 1448,
+      "media_type": "text/csv",
+      "path": "csv/works.csv",
+      "schema_id": null,
+      "sha256": "2ee1b5a5e51559dd39b968ed9e3a6f5df7147cc7cf3db36abf347c2741686b42"
+    },
+    {
+      "bytes": 5548,
+      "media_type": "application/graphml+xml",
+      "path": "graphml/gptest001.graphml",
+      "schema_id": null,
+      "sha256": "30f245a606f94c03eb4cfed27d03440610bd17b8b0605692905624119f3a7d84"
+    },
+    {
+      "bytes": 2097,
+      "media_type": "application/json",
+      "path": "json/component_mappings.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/component_mappings.schema.json",
+      "sha256": "9e2369234e59ea00ff00a6c382ec2b41b37e0832f3832959b00aaededd60357e"
+    },
+    {
+      "bytes": 5809,
+      "media_type": "application/json",
+      "path": "json/component_state_events.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/component_state_events.schema.json",
+      "sha256": "6dfceb338ec64ff36a08dae1b0aed3a966ba47fab579bfa277e2279758130581"
+    },
+    {
+      "bytes": 31959,
+      "media_type": "application/json",
+      "path": "json/component_version_contexts.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v4/component_version_contexts.schema.json",
+      "sha256": "70bb77c238e3af539fe18aadb91c95577cd558c746b3112fd086c28f0c6be001"
+    },
+    {
+      "bytes": 5259,
+      "media_type": "application/json",
+      "path": "json/component_views.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/component_views.schema.json",
+      "sha256": "6340f070d9ecdac52b8006516279808f19e4c840b4bbf22b9dded89fa0afbf2f"
+    },
+    {
+      "bytes": 6902,
+      "media_type": "application/json",
+      "path": "json/components.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/components.schema.json",
+      "sha256": "dd6f75c1d6f8245a5e9a0028e7ce89a0b45068bc999b845c0264ce40f64b3eed"
+    },
+    {
+      "bytes": 15271,
+      "media_type": "application/json",
+      "path": "json/evidence_summaries.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/evidence_summaries.schema.json",
+      "sha256": "678db422edf95479e24227dd326257a9f6b39b3e62ed922f8e015cb7d36e69be"
+    },
+    {
+      "bytes": 3068,
+      "media_type": "application/json",
+      "path": "json/gap_candidates.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/gap_candidates.schema.json",
+      "sha256": "cd2e4a98cd07434b7a0963a31883b8e70908af81be0230e32c8e17ed28e5b610"
+    },
+    {
+      "bytes": 62078,
+      "media_type": "application/json",
+      "path": "json/graphs/gptest001.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v2/graphs.schema.json",
+      "sha256": "42276c99e752991736daf7c87c44b8cab56543c70aa5f65cad9213dd6beb172a"
+    },
+    {
+      "bytes": 9154,
+      "media_type": "application/json",
+      "path": "json/group_versions.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/group_versions.schema.json",
+      "sha256": "ab9025aea615affe0e706be4245bfaee045085b6ff30840dbe3264d36cfc79dd"
+    },
+    {
+      "bytes": 930,
+      "media_type": "application/json",
+      "path": "json/groups.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/groups.schema.json",
+      "sha256": "a5993b9381c0eadb97d99d82847ac94846f487095983667c8c363e212aaefeb8"
+    },
+    {
+      "bytes": 3009,
+      "media_type": "application/json",
+      "path": "json/historical_stages.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/historical_stages.schema.json",
+      "sha256": "8ef051a906e3211fcc9e0e22ddf16ab1110ca211706f4a06b09c09c24a4d6b97"
+    },
+    {
+      "bytes": 926,
+      "media_type": "application/json",
+      "path": "json/issue_snapshots.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/issue_snapshots.schema.json",
+      "sha256": "d41e62ddf711305068a5cab95dc1654487da201dc28613737806c60badd247a5"
+    },
+    {
+      "bytes": 4305,
+      "media_type": "application/json",
+      "path": "json/memberships.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/memberships.schema.json",
+      "sha256": "2d71c033ccd63048f0a67b795f1865b88d02eb5ad38827fcc98f1d1df542949b"
+    },
+    {
+      "bytes": 995,
+      "media_type": "application/json",
+      "path": "json/metrics.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/metrics.schema.json",
+      "sha256": "8a8fd993b9e6f4e6e2996f6fd1047702196a67fe7cbbd23b549fc1cad53145f2"
+    },
+    {
+      "bytes": 935,
+      "media_type": "application/json",
+      "path": "json/organizations.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/organizations.schema.json",
+      "sha256": "59e87b79085cdf9febfe4db73d1f4295ea9f90fde31348c4c1889e734cb35b1a"
+    },
+    {
+      "bytes": 2579,
+      "media_type": "application/json",
+      "path": "json/person_relations.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/person_relations.schema.json",
+      "sha256": "31945654ea44d2fdf0142cb93d6edc415b10862aeab84b4eeed1e7ff5dfab6a9"
+    },
+    {
+      "bytes": 2527,
+      "media_type": "application/json",
+      "path": "json/person_role_assertions.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/person_role_assertions.schema.json",
+      "sha256": "475ba34cfb7bd81bc74b4f471b929930ad49687625ba8cd2d6b2a1f88eee6bfc"
+    },
+    {
+      "bytes": 2057,
+      "media_type": "application/json",
+      "path": "json/persons.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/persons.schema.json",
+      "sha256": "5e5ef212834d9ecbc2813e4972a710258dda151a9707ac28f36d5bed40ea0b40"
+    },
+    {
+      "bytes": 1154,
+      "media_type": "application/json",
+      "path": "json/portal_config.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v3/portal_config.schema.json",
+      "sha256": "83578e0886334c3631c2f04230c143aaf341f51ae5f3f5aebc2abddbe4ed1841"
+    },
+    {
+      "bytes": 1974,
+      "media_type": "application/json",
+      "path": "json/routes.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/routes.schema.json",
+      "sha256": "eaff132c9cfc61e51e33e42e5fd7a3f281952d3e5aaac6fa4a4e60f166ea46af"
+    },
+    {
+      "bytes": 973,
+      "media_type": "application/json",
+      "path": "json/sources.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/sources.schema.json",
+      "sha256": "38b10b7c453d199abacf03be62e8e3efe941961b194d99d7a0e42e26cd1825e8"
+    },
+    {
+      "bytes": 2578,
+      "media_type": "application/json",
+      "path": "json/topics.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/topics.schema.json",
+      "sha256": "be201fa399cadc69207d6035827aa64c7ed038337fc45316eb8b1133ec765e6b"
+    },
+    {
+      "bytes": 2600,
+      "media_type": "application/json",
+      "path": "json/works.json",
+      "schema_id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/works.schema.json",
+      "sha256": "468ac28955ea504ceb096d0dbf32d41d78310a2e9acf11f9b62eddd360a0463b"
+    },
+    {
+      "bytes": 2941,
+      "media_type": "application/json",
+      "path": "schemas/common.schema.json",
+      "schema_id": null,
+      "sha256": "bf44d2e57c4c5f191b1f5d2b0a90dd653cce61c293be779c0317e4296d165627"
+    },
+    {
+      "bytes": 3319,
+      "media_type": "application/json",
+      "path": "schemas/component_mappings.schema.json",
+      "schema_id": null,
+      "sha256": "bf0dd170b5c2768b68b9d5abc8edb9f5664ff537c607c414a7e4acd15b211863"
+    },
+    {
+      "bytes": 3614,
+      "media_type": "application/json",
+      "path": "schemas/component_state_events.schema.json",
+      "schema_id": null,
+      "sha256": "86f8e85d523b5ed3cf22392bfd3784a89918db343ca2c74778f7d88a0ca9a25e"
+    },
+    {
+      "bytes": 2452,
+      "media_type": "application/json",
+      "path": "schemas/component_version_contexts.schema.json",
+      "schema_id": null,
+      "sha256": "848fd7e6afa0fc1940bf00b8e1b5c61e3a72c99dd11409bd0183d70d9e3e79ee"
+    },
+    {
+      "bytes": 3307,
+      "media_type": "application/json",
+      "path": "schemas/component_views.schema.json",
+      "schema_id": null,
+      "sha256": "f2409b834041a3a084fb265a193c850f75c3855d278690872b8b5498bd7b14df"
+    },
+    {
+      "bytes": 2559,
+      "media_type": "application/json",
+      "path": "schemas/components.schema.json",
+      "schema_id": null,
+      "sha256": "fb297e1b9412088a5eea218cd3c6ad0693969805b3459d35d1a4b3e3dc98658f"
+    },
+    {
+      "bytes": 787,
+      "media_type": "application/json",
+      "path": "schemas/current.schema.json",
+      "schema_id": null,
+      "sha256": "632d132a966a45de84e5d859ff0dfb35cf3b2442c1c7a120813134f594c0e9b9"
+    },
+    {
+      "bytes": 1989,
+      "media_type": "application/json",
+      "path": "schemas/evidence_summaries.schema.json",
+      "schema_id": null,
+      "sha256": "77dcbe43cb8fe49a4219a1e70c368696d88970d99e173c828b31a0a37ace6357"
+    },
+    {
+      "bytes": 4447,
+      "media_type": "application/json",
+      "path": "schemas/gap_candidates.schema.json",
+      "schema_id": null,
+      "sha256": "6d720174f2cb6e430e4e74fe17b1f8e2140f1979d61c6ffac4a769fb2b925098"
+    },
+    {
+      "bytes": 6385,
+      "media_type": "application/json",
+      "path": "schemas/graphs.schema.json",
+      "schema_id": null,
+      "sha256": "712f053c7d8ed268102a0aae23712982fd6b0b7285917d886f8592c7b78bf5bb"
+    },
+    {
+      "bytes": 2453,
+      "media_type": "application/json",
+      "path": "schemas/group_versions.schema.json",
+      "schema_id": null,
+      "sha256": "c6fd70ef592d38c3f82f0e003521504a5827112004e474596bb492fcee37fc16"
+    },
+    {
+      "bytes": 1917,
+      "media_type": "application/json",
+      "path": "schemas/groups.schema.json",
+      "schema_id": null,
+      "sha256": "57d020550e5b9ea0fb4cc90d475da4dff971f5f018ad026e40bfacf9b6b05883"
+    },
+    {
+      "bytes": 5397,
+      "media_type": "application/json",
+      "path": "schemas/historical_stages.schema.json",
+      "schema_id": null,
+      "sha256": "8e00aa5caab3daf07d0c1dff59b1a8cccea50521b7f694c32ec402ea442559e3"
+    },
+    {
+      "bytes": 2647,
+      "media_type": "application/json",
+      "path": "schemas/issue_snapshots.schema.json",
+      "schema_id": null,
+      "sha256": "50042856b43be84b233a5f6f486b01191f5cc021f693926e324d3b9a007699c9"
+    },
+    {
+      "bytes": 2125,
+      "media_type": "application/json",
+      "path": "schemas/memberships.schema.json",
+      "schema_id": null,
+      "sha256": "9cfb3e455aed9eb9ecca4beb2348008cdb9f08daa56a6ba3a4172a526a53a2a0"
+    },
+    {
+      "bytes": 1467,
+      "media_type": "application/json",
+      "path": "schemas/metrics.schema.json",
+      "schema_id": null,
+      "sha256": "22acaec9c3e8fe6ea49bf56ccf2c5c893d01e2eadca5bc17cbd5e2f027788a66"
+    },
+    {
+      "bytes": 1752,
+      "media_type": "application/json",
+      "path": "schemas/organizations.schema.json",
+      "schema_id": null,
+      "sha256": "13a7fa8fa781f545bc41975df32d4f3edac57f6a170ea92ee6c4d6b943a49b40"
+    },
+    {
+      "bytes": 3274,
+      "media_type": "application/json",
+      "path": "schemas/person_relations.schema.json",
+      "schema_id": null,
+      "sha256": "9d7394ce2c68bf48dcbca261b8354c7a25d4307d71090c2c09b9821436c86519"
+    },
+    {
+      "bytes": 2520,
+      "media_type": "application/json",
+      "path": "schemas/person_role_assertions.schema.json",
+      "schema_id": null,
+      "sha256": "af9315718c232daf2d95ac9d5a50494281725427e3dedfcd7d2e6c42fdc2eb0e"
+    },
+    {
+      "bytes": 2297,
+      "media_type": "application/json",
+      "path": "schemas/persons.schema.json",
+      "schema_id": null,
+      "sha256": "888f43f96b0411cbaf6d09ccd7d59c5193a7203fdd3ae74e352cf45539fcb289"
+    },
+    {
+      "bytes": 2259,
+      "media_type": "application/json",
+      "path": "schemas/portal_config.schema.json",
+      "schema_id": null,
+      "sha256": "25b1d6248134f8e6ccc136c75845ee46a6e701177b0263698861ec0b6de9aa93"
+    },
+    {
+      "bytes": 2278,
+      "media_type": "application/json",
+      "path": "schemas/public-data.schema.json",
+      "schema_id": null,
+      "sha256": "5b3ae0a38bce5c7f199c9715d8fee217be427c65e67a7f53814bd6bcbc530675"
+    },
+    {
+      "bytes": 2934,
+      "media_type": "application/json",
+      "path": "schemas/release.schema.json",
+      "schema_id": null,
+      "sha256": "e0f9ed69ebfe8ecf37c9d64f577d1b61c258da5857a90b09d4c0726944fff1b1"
+    },
+    {
+      "bytes": 2136,
+      "media_type": "application/json",
+      "path": "schemas/routes.schema.json",
+      "schema_id": null,
+      "sha256": "4478abdd950b4864bb85741e9dc2d6d94f0ecb4cdcf51d673f0565917a0dfe00"
+    },
+    {
+      "bytes": 1443,
+      "media_type": "application/json",
+      "path": "schemas/sources.schema.json",
+      "schema_id": null,
+      "sha256": "e48f0e9f382ffd1f8733c4aa43ded69352655a9d8abbcb116119b49f454bfe48"
+    },
+    {
+      "bytes": 1627,
+      "media_type": "application/json",
+      "path": "schemas/topics.schema.json",
+      "schema_id": null,
+      "sha256": "fa62eff9891059803b397c28d46429e44b4cc99743d916410a5634b0e034a336"
+    },
+    {
+      "bytes": 3902,
+      "media_type": "application/json",
+      "path": "schemas/works.schema.json",
+      "schema_id": null,
+      "sha256": "7063df265140c5ed34b39dbce64601bc95b806b4ec499843f85611d0e47e4233"
+    },
+    {
+      "bytes": 483,
+      "media_type": "image/png",
+      "path": "static/gptest001.png",
+      "schema_id": null,
+      "sha256": "1c27d44317dcd04d5ac4add20cc8e439bf90e0a7218173d06601a151d5e5ef79"
+    },
+    {
+      "bytes": 2601,
+      "media_type": "image/svg+xml",
+      "path": "static/gptest001.svg",
+      "schema_id": null,
+      "sha256": "3f0262f829d3e4a87506420f1aa2e32ac13d28f0b967cc75a5a3b3dbf28775f8"
+    }
+  ],
+  "counts": {
+    "component_mappings": 3,
+    "component_state_events": 4,
+    "component_version_contexts": 20,
+    "component_views": 2,
+    "components": 5,
+    "evidence_summaries": 13,
+    "gap_candidates": 2,
+    "graph_projections": 1,
+    "group_versions": 2,
+    "groups": 2,
+    "historical_stages": 1,
+    "issue_snapshots": 1,
+    "memberships": 4,
+    "metrics": 1,
+    "organizations": 1,
+    "person_relations": 3,
+    "person_role_assertions": 2,
+    "persons": 3,
+    "portal_config": 1,
+    "routes": 1,
+    "sources": 2,
+    "topics": 2,
+    "works": 2
+  },
+  "filters": {
+    "default_component_view_id": "CVOVERVIEW",
+    "default_identity_statuses": [
+      "verified"
+    ],
+    "default_layers": [
+      "A_CORE",
+      "B_COMPONENT"
+    ],
+    "fixture_kind": "synthetic_v4_context_intake"
+  },
+  "license_summary": {
+    "link_only": 2,
+    "project_cc_by_4_0": 68,
+    "third_party_metadata_source_terms": 7
+  },
+  "locales": [
+    "ru",
+    "en",
+    "es",
+    "zh-Hans"
+  ],
+  "public_commit": null,
+  "release_id": "0.0.0-synthetic-v4+20260812",
+  "schema_versions": {
+    "component_mappings": "3.0.0",
+    "component_state_events": "3.0.0",
+    "component_version_contexts": "4.0.0",
+    "component_views": "3.0.0",
+    "components": "3.0.0",
+    "evidence_summaries": "1.0.0",
+    "gap_candidates": "3.0.0",
+    "graphs": "2.0.0",
+    "group_versions": "1.0.0",
+    "groups": "1.0.0",
+    "historical_stages": "3.0.0",
+    "issue_snapshots": "3.0.0",
+    "memberships": "1.0.0",
+    "metrics": "1.0.0",
+    "organizations": "1.0.0",
+    "person_relations": "1.0.0",
+    "person_role_assertions": "3.0.0",
+    "persons": "1.0.0",
+    "portal_config": "3.0.0",
+    "public_data": "4.0.0",
+    "release": "1.0.0",
+    "routes": "1.0.0",
+    "sources": "1.0.0",
+    "topics": "1.0.0",
+    "works": "1.0.0"
+  },
+  "snapshot_date": "2026-08-12",
+  "source_private_commit": "0000000000000000000000000000000000000000",
+  "translation_completeness": {
+    "en": 1,
+    "es": 1,
+    "ru": 1,
+    "zh-Hans": 1
+  },
+  "warnings": [
+    "Synthetic v4 fixture; not a scientific or production release.",
+    "All component version contexts exist only to test the public intake contract."
+  ]
+}

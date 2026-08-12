@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrodt.github.io/agrotool-knowledge-portal/schemas/v1/memberships.schema.json",
+  "title": "PublicMemberships",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "allOf": [
+      { "$ref": "common.schema.json#/$defs/recordMetadata" },
+      {
+        "type": "object",
+        "required": [
+          "membership_id",
+          "person_id",
+          "group_version_id",
+          "membership_status",
+          "period",
+          "roles",
+          "supporting_layer_ids",
+          "evidence_summary_ids",
+          "algorithmic_score",
+          "algorithm_version",
+          "limitations",
+          "source_ids"
+        ],
+        "properties": {
+          "membership_id": {
+            "type": "string",
+            "pattern": "^M[A-Z0-9_-]{3,63}$"
+          },
+          "person_id": { "type": "string", "pattern": "^P[A-Z0-9_-]{3,63}$" },
+          "group_version_id": {
+            "type": "string",
+            "pattern": "^GV[A-Z0-9_-]{2,62}$"
+          },
+          "membership_status": {
+            "enum": ["confirmed", "probable", "algorithmic"]
+          },
+          "period": { "$ref": "common.schema.json#/$defs/period" },
+          "roles": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+            "uniqueItems": true
+          },
+          "supporting_layer_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]{3,63}$" },
+            "uniqueItems": true
+          },
+          "evidence_summary_ids": {
+            "$ref": "common.schema.json#/$defs/evidenceIds"
+          },
+          "algorithmic_score": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "algorithm_version": { "type": ["string", "null"] },
+          "limitations": { "$ref": "common.schema.json#/$defs/localizedText" },
+          "source_ids": { "$ref": "common.schema.json#/$defs/sourceIds" }
+        }
+      }
+    ],
+    "unevaluatedProperties": false
+  }
+}

@@ -10,9 +10,10 @@ export const UI_ACCEPTED_CANDIDATE_COMMIT: string | null = null;
 export const UI_ACCEPTANCE_REPORT_PATH: string | null = null;
 export const UI_KNOWN_LIMITATIONS = [
   "Owner acceptance for the five D-30 flows is not recorded.",
-  "The v3 data release has no explicit component version contexts; production component-line resolution therefore remains unknown.",
   "Broad-audience usability has not been independently validated.",
 ] as const;
+const V3_CONTEXT_LIMITATION =
+  "The v3 data release has no explicit component version contexts; production component-line resolution therefore remains unknown.";
 
 function gitValue(args: string[]): string {
   return execFileSync("git", args, {
@@ -32,6 +33,12 @@ export function getPortalBuild(dataReleaseId: string) {
     sourceCommit,
   ]);
 
+  const knownLimitations: string[] = [UI_KNOWN_LIMITATIONS[0]];
+  if (/^3\./u.test(dataReleaseId)) {
+    knownLimitations.push(V3_CONTEXT_LIMITATION);
+  }
+  knownLimitations.push(UI_KNOWN_LIMITATIONS[1]);
+
   return {
     schema_version: "1.0.0" as const,
     ui_version: UI_VERSION,
@@ -42,6 +49,6 @@ export function getPortalBuild(dataReleaseId: string) {
     source_timestamp: sourceTimestamp,
     accepted_candidate_commit: UI_ACCEPTED_CANDIDATE_COMMIT,
     acceptance_report_path: UI_ACCEPTANCE_REPORT_PATH,
-    known_limitations: [...UI_KNOWN_LIMITATIONS],
+    known_limitations: knownLimitations,
   };
 }

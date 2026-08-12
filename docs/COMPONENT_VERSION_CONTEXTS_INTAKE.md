@@ -156,6 +156,22 @@ fact**:
 ## 6. Результат текущей готовности
 
 Public repository содержит v4 bundle schema, generated types, release-inventory
-selection и semantic validation. Это делает входной интерфейс однозначным, но
-не закрывает production gate само по себе: production contexts должен передать
-внешний уполномоченный producer отдельным GitHub release PR.
+selection, semantic validation и полный синтетический intake rehearsal. Перед
+проверкой внешнего кандидата можно локально выполнить:
+
+```powershell
+npm run fixture:v4:check
+npm run validate:fixture:v4
+npm run fixture:v4:portal:check
+```
+
+Эти команды дважды детерминированно собирают полный fixture release, проверяют
+JSON/CSV/schema/artifact/checksum inventory, строят портал и resolution artifact,
+проверяют links, budgets, WCAG A/AA, no-JS и видимость stable context IDs.
+Точный состав и ограничения репетиции зафиксированы в
+[отчёте от 2026-08-12](./PORTAL_V3_1_V4_INTAKE_REHEARSAL_20260812.md).
+
+Synthetic fixture не закрывает production gate и не является AgroTool fact:
+production contexts должен передать внешний уполномоченный producer отдельным
+GitHub release PR. Приём такого PR всё равно требует шагов раздела 4 на его
+фактических байтах и provenance.

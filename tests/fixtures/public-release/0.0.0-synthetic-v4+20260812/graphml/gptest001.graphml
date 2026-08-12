@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="label" for="node" attr.name="label" attr.type="string"/>
+  <key id="entity_type" for="node" attr.name="entity_type" attr.type="string"/>
+  <key id="relation_type" for="edge" attr.name="relation_type" attr.type="string"/>
+  <key id="directed" for="edge" attr.name="directed" attr.type="boolean"/>
+  <key id="weight" for="edge" attr.name="weight" attr.type="double"/>
+  <key id="period" for="edge" attr.name="period" attr.type="string"/>
+  <key id="work_ids" for="edge" attr.name="work_ids" attr.type="string"/>
+  <key id="evidence_summary_ids" for="edge" attr.name="evidence_summary_ids" attr.type="string"/>
+  <key id="source_ids" for="edge" attr.name="source_ids" attr.type="string"/>
+  <key id="confidence" for="edge" attr.name="confidence" attr.type="string"/>
+  <key id="status" for="edge" attr.name="status" attr.type="string"/>
+  <key id="derivation_method" for="edge" attr.name="derivation_method" attr.type="string"/>
+  <key id="derivation_version" for="edge" attr.name="derivation_version" attr.type="string"/>
+  <graph id="GPTEST001" edgedefault="undirected">
+    <node id="PTEST001"><data key="label">Researcher Alpha</data><data key="entity_type">person</data></node>
+    <node id="PTEST002"><data key="label">Researcher Beta</data><data key="entity_type">person</data></node>
+    <node id="GTEST001"><data key="label">Water-regime modelling</data><data key="entity_type">group</data></node>
+    <node id="GVTEST001"><data key="label">Water-regime modelling (2005-2010)</data><data key="entity_type">group_version</data></node>
+    <node id="HSTEST001"><data key="label">Water-regime modelling stage</data><data key="entity_type">historical_stage</data></node>
+    <edge id="RTEST001" source="PTEST001" target="PTEST002" directed="false"><data key="relation_type">coauthored_with</data><data key="directed">false</data><data key="weight">1.333333333333</data><data key="period">{&quot;from&quot;:2005,&quot;to&quot;:2010}</data><data key="work_ids">[&quot;WTEST001&quot;,&quot;WTEST002&quot;]</data><data key="evidence_summary_ids">[]</data><data key="source_ids">[&quot;STEST001&quot;,&quot;STEST002&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">fractional_coauthorship</data><data key="derivation_version">1.0.0</data></edge>
+    <edge id="RTEST002" source="PTEST002" target="PTEST001" directed="true"><data key="relation_type">supervised_by</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2005,&quot;to&quot;:2010}</data><data key="work_ids">[]</data><data key="evidence_summary_ids">[&quot;ETEST001&quot;]</data><data key="source_ids">[&quot;STEST001&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">explicit_public_evidence</data><data key="derivation_version">1.0.0</data></edge>
+    <edge id="RTEST003" source="PTEST001" target="PTEST002" directed="false"><data key="relation_type">same_project_as</data><data key="directed">false</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2008,&quot;to&quot;:2010}</data><data key="work_ids">[&quot;WTEST002&quot;]</data><data key="evidence_summary_ids">[&quot;ETEST004&quot;]</data><data key="source_ids">[&quot;STEST002&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">explicit_project_record</data><data key="derivation_version">1.0.0</data></edge>
+    <edge id="EGTEST001" source="PTEST001" target="GVTEST001" directed="true"><data key="relation_type">member_of_group_version</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2005,&quot;to&quot;:2010}</data><data key="work_ids">[&quot;WTEST001&quot;,&quot;WTEST002&quot;]</data><data key="evidence_summary_ids">[&quot;ETEST002&quot;]</data><data key="source_ids">[&quot;STEST001&quot;,&quot;STEST002&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">public_membership_projection</data><data key="derivation_version">2.0.0-synthetic</data></edge>
+    <edge id="EGTEST002" source="GVTEST001" target="GTEST001" directed="true"><data key="relation_type">version_of_group</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2005,&quot;to&quot;:2010}</data><data key="work_ids">[]</data><data key="evidence_summary_ids">[&quot;ETEST002&quot;]</data><data key="source_ids">[&quot;STEST001&quot;,&quot;STEST002&quot;]</data><data key="confidence">high</data><data key="status">confirmed</data><data key="derivation_method">public_group_version_projection</data><data key="derivation_version">2.0.0-synthetic</data></edge>
+    <edge id="EGTEST003" source="GVTEST001" target="HSTEST001" directed="true"><data key="relation_type">active_during_stage</data><data key="directed">true</data><data key="weight">1</data><data key="period">{&quot;from&quot;:2005,&quot;to&quot;:2010}</data><data key="work_ids">[&quot;WTEST001&quot;,&quot;WTEST002&quot;]</data><data key="evidence_summary_ids">[&quot;ETEST003&quot;]</data><data key="source_ids">[&quot;STEST001&quot;,&quot;STEST002&quot;]</data><data key="confidence">medium</data><data key="status">probable</data><data key="derivation_method">curated_change_point_review</data><data key="derivation_version">2.0.0-synthetic</data></edge>
+  </graph>
+</graphml>

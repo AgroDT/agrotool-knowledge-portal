@@ -1,0 +1,185 @@
+[
+  {
+    "algorithm_version": "synthetic-consensus-1.0.0",
+    "algorithmic_score": 0.92,
+    "evidence_summary_ids": [
+      "ETEST002"
+    ],
+    "group_version_id": "GVTEST001",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая запись."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic record."
+      }
+    },
+    "membership_id": "MTEST001",
+    "membership_status": "confirmed",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "person_id": "PTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [],
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "supporting_layer_ids": [
+      "LCOAUTHOR",
+      "LTOPIC"
+    ]
+  },
+  {
+    "algorithm_version": "synthetic-consensus-1.0.0",
+    "algorithmic_score": 0.88,
+    "evidence_summary_ids": [
+      "ETEST001",
+      "ETEST002"
+    ],
+    "group_version_id": "GVTEST001",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая запись."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic record."
+      }
+    },
+    "membership_id": "MTEST002",
+    "membership_status": "confirmed",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "person_id": "PTEST002",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [],
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "supporting_layer_ids": [
+      "LCOAUTHOR",
+      "LTOPIC"
+    ]
+  },
+  {
+    "algorithm_version": "synthetic-consensus-1.0.0",
+    "algorithmic_score": 0.63,
+    "evidence_summary_ids": [],
+    "group_version_id": "GVTEST001",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая запись."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic record."
+      }
+    },
+    "membership_id": "MTEST003",
+    "membership_status": "algorithmic",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "person_id": "PTEST003",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [],
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "supporting_layer_ids": [
+      "LCOAUTHOR"
+    ]
+  },
+  {
+    "algorithm_version": "synthetic-consensus-1.0.0",
+    "algorithmic_score": 0.61,
+    "evidence_summary_ids": [],
+    "group_version_id": "GVTEST002",
+    "last_verified_at": "2026-08-03",
+    "license_class": "project_cc_by_4_0",
+    "limitations": {
+      "en": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "es": {
+        "status": "approved",
+        "text": "Synthetic record."
+      },
+      "ru": {
+        "status": "source",
+        "text": "Синтетическая запись."
+      },
+      "zh-Hans": {
+        "status": "approved",
+        "text": "Synthetic record."
+      }
+    },
+    "membership_id": "MTEST004",
+    "membership_status": "algorithmic",
+    "period": {
+      "from": 2005,
+      "to": 2010
+    },
+    "person_id": "PTEST001",
+    "provenance_class": "project_authored",
+    "public_status": "active",
+    "record_version": "1.0.0",
+    "roles": [],
+    "source_ids": [
+      "STEST001",
+      "STEST002"
+    ],
+    "supporting_layer_ids": [
+      "LCOAUTHOR"
+    ]
+  }
+]

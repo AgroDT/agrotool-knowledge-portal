@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" data-projection-id="GPTEST001" data-release-id="0.0.0-synthetic-v4+20260812" data-node-count="5" data-edge-count="6">
+  <title>GPTEST001 static graph alternative</title>
+  <desc>Static graph with matching projection, filters, positions, directed relations and release identifier.</desc>
+  <metadata>{"include_peripheral":false,"synthetic":true}</metadata>
+  <defs><marker id="directed-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#67766d"/></marker></defs>
+  <line data-edge-id="RTEST001" data-source-id="PTEST001" data-target-id="PTEST002" data-relation-type="coauthored_with" data-directed="false" x1="100" y1="100" x2="220" y2="100" stroke="#67766d"/>
+  <line data-edge-id="RTEST002" data-source-id="PTEST002" data-target-id="PTEST001" data-relation-type="supervised_by" data-directed="true" x1="220" y1="100" x2="100" y2="100" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="RTEST003" data-source-id="PTEST001" data-target-id="PTEST002" data-relation-type="same_project_as" data-directed="false" x1="100" y1="100" x2="220" y2="100" stroke="#67766d"/>
+  <line data-edge-id="EGTEST001" data-source-id="PTEST001" data-target-id="GVTEST001" data-relation-type="member_of_group_version" data-directed="true" x1="100" y1="100" x2="220" y2="185" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EGTEST002" data-source-id="GVTEST001" data-target-id="GTEST001" data-relation-type="version_of_group" data-directed="true" x1="220" y1="185" x2="160" y2="185" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <line data-edge-id="EGTEST003" data-source-id="GVTEST001" data-target-id="HSTEST001" data-relation-type="active_during_stage" data-directed="true" x1="220" y1="185" x2="280" y2="185" stroke="#67766d" marker-end="url(#directed-arrow)"/>
+  <g data-node-id="PTEST001"><title>Researcher Alpha</title><circle cx="100" cy="100" r="5" fill="#275c3e"/></g>
+  <g data-node-id="PTEST002"><title>Researcher Beta</title><circle cx="220" cy="100" r="5" fill="#275c3e"/></g>
+  <g data-node-id="GTEST001"><title>Water-regime modelling</title><circle cx="160" cy="185" r="5" fill="#275c3e"/></g>
+  <g data-node-id="GVTEST001"><title>Water-regime modelling (2005-2010)</title><circle cx="220" cy="185" r="5" fill="#275c3e"/></g>
+  <g data-node-id="HSTEST001"><title>Water-regime modelling stage</title><circle cx="280" cy="185" r="5" fill="#275c3e"/></g>
+</svg>
